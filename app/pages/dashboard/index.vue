@@ -121,7 +121,7 @@ workspaceStore.setWorkspaces(workspaces.value || []);
               <div class="flex items-center gap-4">
                 <UAvatar
                   size="3xl"
-                  class="rounded-lg bg-transparent"
+                  class="rounded-squircle bg-transparent"
                   :src="entityAvatarUrl(personalWorkspace.id)"
                 />
 
@@ -208,7 +208,7 @@ workspaceStore.setWorkspaces(workspaces.value || []);
                 <div class="flex items-start justify-between gap-3">
                   <UAvatar
                     size="xl"
-                    class="rounded-lg bg-transparent"
+                    class="rounded-squircle bg-transparent"
                     :src="entityAvatarUrl(workspace.id)"
                   />
 

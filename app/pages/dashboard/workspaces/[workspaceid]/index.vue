@@ -6,10 +6,6 @@ definePageMeta({
   middleware: ["auth"],
 });
 
-useSeoMeta({
-  title: "Collections",
-});
-
 const toast = useToast();
 const route = useRoute();
 
@@ -32,103 +28,355 @@ if (error.value) {
     icon: "material-symbols:error",
   });
 
-  navigateTo("/dashboard");
+  await navigateTo("/dashboard");
 }
+
+useSeoMeta({
+  title: () => workspace.value?.title ?? "Collections",
+});
+
+type CollectionItem = APIResponseWorkspaceCollectionItem;
+type StatusFilter = "all" | "published" | "draft";
+type SortKey = "updated" | "created" | "title";
+
+const filterText = ref("");
+const statusFilter = ref<StatusFilter>("all");
+const sortKey = ref<SortKey>("updated");
+
+const statusTabs = [
+  { label: "All", value: "all" },
+  { label: "Published", value: "published" },
+  { label: "Drafts", value: "draft" },
+];
+
+const sortOptions = [
+  { label: "Recently updated", value: "updated", icon: "i-lucide-clock" },
+  { label: "Recently created", value: "created", icon: "i-lucide-sparkles" },
+  { label: "Title (A–Z)", value: "title", icon: "i-lucide-arrow-down-a-z" },
+];
+
+const collections = computed(() => workspace.value?.collections ?? []);
+
+const isPublished = (collection: CollectionItem) =>
+  !!collection.publishedVersionName;
+
+const collectionStatus = (collection: CollectionItem) => {
+  if (collection.version?.published) {
+    return {
+      label: collection.version.name
+        ? `Published · ${collection.version.name}`
+        : "Published",
+      color: "success" as const,
+      icon: "i-lucide-circle-check",
+    };
+  }
+
+  if (collection.publishedVersionName) {
+    return {
+      label: "Unpublished changes",
+      color: "warning" as const,
+      icon: "i-lucide-pencil-line",
+    };
+  }
+
+  return {
+    label: "Draft",
+    color: "neutral" as const,
+    icon: "i-lucide-file-pen-line",
+  };
+};
+
+const publishedCount = computed(
+  () => collections.value.filter(isPublished).length,
+);
+
+const draftCount = computed(
+  () => collections.value.length - publishedCount.value,
+);
+
+const visibleCollections = computed(() => {
+  const query = filterText.value.trim().toLowerCase();
+
+  const filtered = collections.value.filter((collection) => {
+    if (statusFilter.value === "published" && !isPublished(collection)) {
+      return false;
+    }
+
+    if (statusFilter.value === "draft" && isPublished(collection)) {
+      return false;
+    }
+
+    if (!query) return true;
+
+    return (
+      collection.title.toLowerCase().includes(query) ||
+      collection.description.toLowerCase().includes(query)
+    );
+  });
+
+  return [...filtered].sort((a, b) => {
+    if (sortKey.value === "title") {
+      return (a.title || "Untitled").localeCompare(b.title || "Untitled");
+    }
+
+    return (
+      new Date(b[sortKey.value]).getTime() -
+      new Date(a[sortKey.value]).getTime()
+    );
+  });
+});
+
+const hasActiveFilters = computed(
+  () => filterText.value.trim() !== "" || statusFilter.value !== "all",
+);
+
+const clearFilters = () => {
+  filterText.value = "";
+  statusFilter.value = "all";
+};
+
+const pluralize = (count: number, word: string) =>
+  `${count} ${word}${count === 1 ? "" : "s"}`;
 </script>
 
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader title="Collections" />
-
-      <UPageBody>
-        <div>
-          <div class="flex items-center justify-between gap-4 pb-10">
-            <UInput
-              placeholder="Search..."
-              icon="iconamoon:search-duotone"
-              size="lg"
-              type="search"
+      <UPageHeader :ui="{ root: 'border-b-0' }">
+        <template #title>
+          <div class="flex items-center gap-4">
+            <UAvatar
+              size="3xl"
+              class="rounded-squircle bg-transparent"
+              :src="entityAvatarUrl(workspace?.id)"
             />
 
-            <UButton
-              color="primary"
-              icon="mdi:plus"
-              @click="collectionStore.showNewCollectionModal"
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span>{{ workspace?.title }}</span>
+
+                <UBadge
+                  v-if="workspace?.type === 'personal'"
+                  color="warning"
+                  variant="subtle"
+                  size="sm"
+                >
+                  Personal
+                </UBadge>
+              </div>
+
+              <span class="text-sm font-normal text-(--ui-text-muted)">
+                {{
+                  workspace?.description ||
+                  (workspace?.type === "personal"
+                    ? "Your private space for collections only you manage."
+                    : "No description provided.")
+                }}
+              </span>
+            </div>
+          </div>
+        </template>
+
+        <template #links>
+          <UButton
+            color="primary"
+            icon="mdi:plus"
+            @click="collectionStore.showNewCollectionModal"
+          >
+            <span class="w-max"> New collection </span>
+          </UButton>
+        </template>
+      </UPageHeader>
+
+      <UPageBody>
+        <div class="flex flex-col gap-6">
+          <!-- Toolbar -->
+          <div
+            v-if="collections.length"
+            class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+          >
+            <UTabs
+              v-model="statusFilter"
+              :items="
+                statusTabs.map((tab) => ({
+                  ...tab,
+                  badge:
+                    tab.value === 'all'
+                      ? collections.length
+                      : tab.value === 'published'
+                        ? publishedCount
+                        : draftCount,
+                }))
+              "
+              :content="false"
+              size="sm"
+              variant="pill"
+              color="neutral"
+              class="w-full md:w-auto"
+            />
+
+            <div class="flex items-center gap-2">
+              <UInput
+                v-model="filterText"
+                placeholder="Search collections..."
+                icon="iconamoon:search-duotone"
+                type="search"
+                class="w-full md:w-72"
+              />
+
+              <USelect
+                v-model="sortKey"
+                :items="sortOptions"
+                :icon="
+                  sortOptions.find((option) => option.value === sortKey)?.icon
+                "
+                aria-label="Sort collections"
+                class="w-48 shrink-0"
+              />
+            </div>
+          </div>
+
+          <!-- Collections -->
+          <div
+            v-if="visibleCollections.length"
+            class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+          >
+            <NuxtLink
+              v-for="collection in visibleCollections"
+              :key="collection.id"
+              :to="`/dashboard/collections/${collection.id}`"
+              class="group flex flex-col gap-4 rounded-xl border border-(--ui-border) bg-(--ui-bg) p-5 transition-all hover:-translate-y-0.5 hover:border-(--ui-primary)/50 hover:shadow-lg"
             >
-              <span class="w-max"> Create a new collection </span>
+              <div class="flex items-start justify-between gap-3">
+                <UAvatar
+                  size="xl"
+                  class="rounded-squircle bg-transparent"
+                  :src="
+                    withCacheBuster(collection.imageUrl, collection.updated) ||
+                    entityAvatarUrl(collection.id)
+                  "
+                />
+
+                <UBadge
+                  :color="collectionStatus(collection).color"
+                  :icon="collectionStatus(collection).icon"
+                  variant="subtle"
+                  size="sm"
+                >
+                  {{ collectionStatus(collection).label }}
+                </UBadge>
+              </div>
+
+              <div class="flex flex-1 flex-col gap-1">
+                <span
+                  class="font-semibold transition-colors group-hover:text-(--ui-primary)"
+                  :class="{
+                    'text-(--ui-text-muted) italic': !collection.title,
+                  }"
+                >
+                  {{ collection.title || "Untitled collection" }}
+                </span>
+
+                <p class="line-clamp-3 text-sm text-(--ui-text-muted)">
+                  {{ collection.description || "No description provided." }}
+                </p>
+              </div>
+
+              <div
+                class="flex items-center gap-4 border-t border-(--ui-border) pt-4 text-xs text-(--ui-text-muted)"
+              >
+                <span
+                  class="flex items-center gap-1"
+                  :title="
+                    $dayjs(collection.updated).format('MMMM D, YYYY h:mm A')
+                  "
+                >
+                  <UIcon name="i-lucide-clock" class="size-4" />
+                  Updated {{ $dayjs(collection.updated).fromNow() }}
+                </span>
+
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="ml-auto size-4 transition-transform group-hover:translate-x-1 group-hover:text-(--ui-primary)"
+                />
+              </div>
+            </NuxtLink>
+          </div>
+
+          <!-- No results for the current filters -->
+          <div
+            v-else-if="collections.length && hasActiveFilters"
+            class="flex flex-col items-center gap-2 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-10 text-center"
+          >
+            <UIcon
+              name="i-lucide-search-x"
+              class="size-8 text-(--ui-text-dimmed)"
+            />
+
+            <p class="font-medium">
+              <template v-if="filterText.trim()">
+                No collections match "{{ filterText.trim() }}"
+              </template>
+
+              <template v-else>
+                No
+                {{ statusFilter === "published" ? "published" : "draft" }}
+                collections
+              </template>
+            </p>
+
+            <UButton variant="link" size="sm" @click="clearFilters">
+              Clear filters
             </UButton>
           </div>
 
+          <!-- No collections at all -->
           <div
-            v-if="workspace?.collections && workspace.collections.length > 0"
-            class="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3"
+            v-else-if="!collections.length"
+            class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-12 text-center"
           >
-            <ULink
-              v-for="collection in workspace?.collections"
-              :key="collection.id"
-              :to="`/dashboard/collections/${collection.id}`"
-              class="flex w-full flex-col gap-4 rounded-md border border-slate-200 bg-white px-6 py-5 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-zinc-800"
+            <div
+              class="flex size-12 items-center justify-center rounded-full bg-(--ui-primary)/10"
             >
-              <div class="flex w-full items-start justify-between gap-2">
-                <div class="flex flex-col">
-                  <p class="text-lg leading-tight font-medium">
-                    {{ collection.title }}
-                  </p>
+              <UIcon
+                name="i-lucide-library"
+                class="size-6 text-(--ui-primary)"
+              />
+            </div>
 
-                  <span class="text-sm text-slate-500">
-                    Updated on
-                    {{ $dayjs(collection.updated).format("MMMM DD, YYYY") }}
-                  </span>
-                </div>
+            <p class="text-lg font-medium">No collections yet</p>
 
-                <UAvatar
-                  :src="collection.imageUrl"
-                  size="xl"
-                  class="rounded-lg bg-transparent"
-                />
-              </div>
-
-              <div>
-                <p class="line-clamp-4">
-                  {{ collection.description }}
-                </p>
-              </div>
-            </ULink>
-          </div>
-
-          <div
-            v-if="workspace?.collections?.length === 0"
-            class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8"
-          >
-            <UIcon name="mingcute:empty-box-line" size="48" />
-
-            <p class="text-center text-lg font-medium">No collections found</p>
-
-            <p class="text-center text-sm text-slate-500">
-              You can add a new collection by clicking the button above.
+            <p class="max-w-sm text-sm text-(--ui-text-muted)">
+              Collections group related resources like papers, datasets and code
+              so you can version and publish them together.
             </p>
+
+            <UButton
+              color="primary"
+              variant="soft"
+              icon="mdi:plus"
+              class="mt-2"
+              @click="collectionStore.showNewCollectionModal"
+            >
+              Create a collection
+            </UButton>
           </div>
 
-          <USeparator
-            v-if="
-              workspace?.hiddenCollectionsCount &&
-              workspace?.hiddenCollectionsCount > 0
-            "
-            class="py-5"
-            dashed
+          <!-- Hidden collections -->
+          <NuxtLink
+            v-if="workspace?.hiddenCollectionsCount"
+            :to="`/dashboard/workspaces/${workspaceid}/settings/hidden-collections`"
+            class="flex items-center justify-center gap-1.5 text-xs text-(--ui-text-dimmed) transition-colors hover:text-(--ui-text-muted)"
           >
-            <NuxtLink
-              :to="`/dashboard/workspaces/${workspaceid}/settings/hidden-collections`"
-              class="text-xs text-slate-300 transition-all hover:text-slate-400"
-            >
-              This workspace has {{ workspace?.hiddenCollectionsCount }} hidden
-              collection{{ workspace?.hiddenCollectionsCount > 1 ? "s" : "" }}.
-            </NuxtLink>
-          </USeparator>
-
-          <ModalNewCollection />
+            <UIcon name="i-lucide-eye-off" class="size-3.5" />
+            {{
+              pluralize(workspace.hiddenCollectionsCount, "hidden collection")
+            }}
+            in this workspace
+          </NuxtLink>
         </div>
+
+        <ModalNewCollection />
       </UPageBody>
     </UPage>
   </UContainer>

@@ -340,7 +340,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
             <UAvatar
               :src="entityAvatarUrl(currentWorkspace?.id)"
               size="2xs"
-              class="shrink-0 rounded-lg bg-transparent"
+              class="shrink-0 rounded-squircle bg-transparent"
             />
 
             <span
@@ -394,7 +394,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
             <UAvatar
               :src="entityAvatarUrl(selectedCollection)"
               size="2xs"
-              class="shrink-0 rounded-lg bg-transparent"
+              class="shrink-0 rounded-squircle bg-transparent"
             />
 
             <span
@@ -448,7 +448,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
             <UAvatar
               :src="entityAvatarUrl(selectedResource)"
               size="2xs"
-              class="shrink-0 rounded-lg bg-transparent"
+              class="shrink-0 rounded-squircle bg-transparent"
             />
 
             <span

@@ -9,6 +9,9 @@ interface APIResponseWorkspaceCollectionItem {
   updated: string;
 
   version: Version | null;
+
+  /** Name of the latest published version, or null if never published */
+  publishedVersionName: string | null;
 }
 
 interface APIResponseWorkspace {

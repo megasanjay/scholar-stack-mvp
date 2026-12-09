@@ -52,6 +52,22 @@ export default defineEventHandler(async (event) => {
     return collectionAccess?.hidden;
   });
 
+  // Latest published version of each visible collection, so the UI can tell
+  // a never-published draft apart from a published collection with new edits
+  const publishedVersions = await prisma.version.findMany({
+    distinct: ["collectionId"],
+    orderBy: { created: "desc" },
+    select: { collectionId: true, name: true },
+    where: {
+      collectionId: { in: visibleCollections.map((c) => c.id) },
+      published: true,
+    },
+  });
+
+  const publishedVersionNames = new Map(
+    publishedVersions.map((version) => [version.collectionId, version.name]),
+  );
+
   const responseWorkspace: APIResponseWorkspace = {
     id: workspace.id,
     title: workspace.title,
@@ -63,6 +79,7 @@ export default defineEventHandler(async (event) => {
         ? collection.Version[0].collectionDescription
         : "",
       imageUrl: collection.imageUrl,
+      publishedVersionName: publishedVersionNames.get(collection.id) ?? null,
       updated: collection.updated.toISOString(),
       version: collection.Version[0]
         ? {
