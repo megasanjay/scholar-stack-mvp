@@ -44,8 +44,7 @@ const logos = [
           :offset-y="0"
           :size="60"
           class="absolute -inset-px h-full w-full [mask-image:radial-gradient(white,transparent_90%)] stroke-slate-300/80 stroke-[4] [stroke-dasharray:5_6] [stroke-dashoffset:10]"
-        >
-        </GridPattern>
+        />
 
         <div class="font-display relative text-4xl font-bold">
           <div
@@ -82,7 +81,7 @@ const logos = [
                     fill-rule="evenodd"
                     d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
                     clip-rule="evenodd"
-                  ></path>
+                  />
                 </svg>
               </NuxtLink>
 
@@ -98,7 +97,7 @@ const logos = [
                 >
                   <path
                     d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
-                  ></path>
+                  />
                 </svg>
                 Watch video
               </a>
@@ -203,7 +202,7 @@ const logos = [
 
     <div>
       <Vue3Marquee clone gradient>
-        <NuxtLink to="/#" v-for="logo in logos" :key="logo.alt">
+        <NuxtLink v-for="logo in logos" :key="logo.alt" to="/#">
           <img
             class="mx-6 h-auto w-[130px] grayscale transition-all hover:grayscale-0"
             :src="logo.src"

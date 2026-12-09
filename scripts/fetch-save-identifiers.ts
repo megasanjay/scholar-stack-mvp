@@ -20,7 +20,7 @@ const main = async () => {
   const prefixData = JSON.parse(fs.readFileSync(prefixFilePath, "utf8"));
 
   const response = await axios.get(
-    `https://registry.api.identifiers.org/restApi/namespaces?size=1000&sort=name,asc`,
+    "https://registry.api.identifiers.org/restApi/namespaces?size=1000&sort=name,asc",
   );
 
   const { namespaces } = response.data._embedded;

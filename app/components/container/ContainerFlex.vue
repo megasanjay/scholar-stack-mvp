@@ -67,6 +67,6 @@ const gapClass = computed(() => {
 
 <template>
   <div :class="`flex w-full ${alignClass} ${justifyClass} ${gapClass}`">
-    <slot></slot>
+    <slot />
   </div>
 </template>

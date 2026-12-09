@@ -15,19 +15,19 @@ defineProps({
       <h2 class="text-lg font-medium">{{ title }}</h2>
 
       <div class="flex items-center">
-        <slot name="header-extra"></slot>
+        <slot name="header-extra" />
       </div>
     </div>
 
     <div class="px-6 pb-7">
-      <slot></slot>
+      <slot />
     </div>
 
     <div
       v-if="$slots.action"
       class="h-[65px] rounded-b-lg border-t border-slate-200 bg-slate-50 px-6 py-3"
     >
-      <slot name="action"></slot>
+      <slot name="action" />
     </div>
   </div>
 </template>

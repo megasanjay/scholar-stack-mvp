@@ -1,0 +1,25 @@
+# setting the minimum release age to 5 days (7200 minutes) to ensure that releases are stable before being used in the workspace
+minimumReleaseAge: 7200
+blockExoticSubdeps: true
+minimumReleaseAgeStrict: true
+# vue-tsc 3.3.14 misreads v-for variables in templates; 3.4.1 fixes it.
+# Pinned to the exact versions so later releases still wait 5 days.
+minimumReleaseAgeExclude:
+  - vue-tsc@3.4.1
+  - "@vue/language-core@3.4.1"
+  - "@volar/language-core@2.4.33"
+  - "@volar/language-service@2.4.33"
+  - "@volar/source-map@2.4.33"
+  - "@volar/typescript@2.4.33"
+
+allowBuilds:
+  "@prisma/engines": true
+  bcrypt: true
+  core-js-pure: false
+  esbuild: true
+  prisma: true
+  sqlite3: false
+  vue-demi: true
+
+packages:
+  - "."

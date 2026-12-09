@@ -10,10 +10,10 @@
   },
   "eslint.useFlatConfig": true,
   "vue.codeActions.enabled": false,
-  "editor.hover.enabled": true,
+  "editor.hover.enabled": "on",
   "editor.quickSuggestions": {
     "strings": "on"
   },
   "tailwindCSS.classAttributes": ["active-class", "inactive-class"],
-  "prisma.pinToPrisma6": true
+  "prisma.pinToPrisma6": false
 }

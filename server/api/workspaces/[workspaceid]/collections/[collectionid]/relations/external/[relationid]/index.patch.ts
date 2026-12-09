@@ -78,7 +78,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  let updatedAction = "";
+  let updatedAction: string;
 
   if (
     originalRelation.resourceType === relation.resourceType &&

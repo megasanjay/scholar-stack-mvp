@@ -10,7 +10,7 @@ const route = useRoute();
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader title="Settings"> </UPageHeader>
+      <UPageHeader title="Settings" />
 
       <UPageBody>
         <div>

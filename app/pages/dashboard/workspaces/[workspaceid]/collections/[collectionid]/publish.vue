@@ -201,9 +201,8 @@ const publishCollection = async () => {
           >
             <template #description>
               You are about to publish the collection
-              <strong>{{ collection?.title }}</strong
-              >. This will make the collection available to the public under the
-              version
+              <strong>{{ collection?.title }}</strong>. This will make the
+              collection available to the public under the version
               <UBadge color="success" size="sm">
                 {{ calver.inc("yyyy.ww.minor", "", "calendar.minor") }}
               </UBadge>

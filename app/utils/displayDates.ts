@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 
-// eslint-disable-next-line import/no-named-as-default-member
 dayjs.extend(utc);
 
 const displayShortDate = (date: string) => {
@@ -15,21 +14,19 @@ const displayLongDate = (date: string) => {
 const displayDateDifference = (date: string) => {
   const now = dayjs();
 
-  let difference = 0;
-
-  difference = now.diff(date, "second");
+  let difference = now.diff(date, "second");
 
   if (difference < 60) {
-    return `a few seconds`;
+    return "a few seconds";
   }
 
   difference = now.diff(date, "minute");
 
   if (difference < 60) {
     if (difference === 1) {
-      return `a minute`;
+      return "a minute";
     } else if (difference < 10) {
-      return `a few minutes`;
+      return "a few minutes";
     } else {
       return `${difference} minutes`;
     }
@@ -39,7 +36,7 @@ const displayDateDifference = (date: string) => {
 
   if (difference < 24) {
     if (difference === 1) {
-      return `an hour`;
+      return "an hour";
     } else {
       return `${difference} hours`;
     }
@@ -49,7 +46,7 @@ const displayDateDifference = (date: string) => {
 
   if (difference < 30) {
     if (difference === 1) {
-      return `a day`;
+      return "a day";
     } else {
       return `${difference} days`;
     }
@@ -59,7 +56,7 @@ const displayDateDifference = (date: string) => {
 
   if (difference < 12) {
     if (difference === 1) {
-      return `a month`;
+      return "a month";
     } else {
       return `${difference} months`;
     }
@@ -68,7 +65,7 @@ const displayDateDifference = (date: string) => {
   difference = now.diff(date, "year");
 
   if (difference === 1) {
-    return `a year`;
+    return "a year";
   } else {
     return `${difference} years`;
   }

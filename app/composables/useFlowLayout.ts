@@ -6,7 +6,7 @@ import { ref } from "vue";
  * Composable to run the layout algorithm on the graph.
  * It uses the `dagre` library to calculate the layout of the nodes and edges.
  */
-export function useLayout() {
+export function useFlowLayout() {
   const { findNode } = useVueFlow();
 
   const graph = ref(new dagre.graphlib.Graph());

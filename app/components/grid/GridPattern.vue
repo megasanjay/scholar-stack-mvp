@@ -42,7 +42,7 @@ provide("grid-context", props);
       height="100%"
       stroke-width="0"
       :fill="`url(#grid-pattern-${id})`"
-    ></rect>
+    />
 
     <slot />
   </svg>
