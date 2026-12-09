@@ -69,11 +69,31 @@ model Workspace {
 
     type WorkspaceType @default(organization)
 
-    created         DateTime          @default(now())
-    updated         DateTime          @updatedAt
-    WorkspaceMember WorkspaceMember[]
-    Invite          Invite[]
-    Collection      Collection[]
+    // Public vanity handle for the org page at /org/<slug>. Assigned by a
+    // platform admin (scripts/assign-workspace-slug.ts), never self-serve, so
+    // nobody can squat on an institution's name. Organization workspaces only.
+    // Never use it in citable identifiers: those must survive a rename.
+    slug String? @unique
+
+    created               DateTime                @default(now())
+    updated               DateTime                @updatedAt
+    WorkspaceMember       WorkspaceMember[]
+    Invite                Invite[]
+    Collection            Collection[]
+    WorkspaceSlugRedirect WorkspaceSlugRedirect[]
+}
+
+// Slugs a workspace used to have, so old /org/<slug> links keep redirecting
+// after a rename. A slug here stays reserved for that workspace.
+model WorkspaceSlugRedirect {
+    slug String @id
+
+    workspaceId String
+    workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+    created DateTime @default(now())
+
+    @@index([workspaceId])
 }
 
 enum WorkspaceType {

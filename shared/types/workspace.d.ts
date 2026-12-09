@@ -22,6 +22,9 @@ interface APIResponseWorkspace {
 
   type: "personal" | "organization";
 
+  /** Public org page handle (/org/<slug>), assigned by a platform admin */
+  slug: string | null;
+
   collections: APIResponseWorkspaceCollectionItem[];
 
   hiddenCollectionsCount: number;
@@ -38,3 +41,36 @@ interface Workspace {
 }
 
 type Workspaces = Array<Workspace>;
+
+interface APIResponseOrgProfileCollection {
+  id: number;
+  type: string;
+
+  title: string;
+  description: string;
+  imageUrl: string;
+
+  /** Latest published version */
+  versionName: string;
+  publishedOn: string;
+
+  views: number;
+}
+
+type APIResponseOrgProfile =
+  | {
+      id: string;
+      slug: string;
+
+      title: string;
+      description: string;
+
+      /** Public collections with at least one published version */
+      collections: APIResponseOrgProfileCollection[];
+
+      redirect?: undefined;
+    }
+  | {
+      /** The slug requested is a former one; this is the current slug */
+      redirect: string;
+    };

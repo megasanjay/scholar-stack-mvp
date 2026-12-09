@@ -291,6 +291,26 @@ const deleteWorkspace = () => {
               <UIcon name="i-lucide-shield" class="size-4" />
               {{ permission?.permission ?? "—" }}
             </span>
+
+            <ULink
+              v-if="workspace?.slug"
+              :to="`/org/${workspace.slug}`"
+              target="_blank"
+              class="flex items-center gap-1.5 font-mono"
+            >
+              <UIcon name="i-lucide-globe" class="size-4" />
+              /org/{{ workspace.slug }}
+            </ULink>
+
+            <UTooltip
+              v-else-if="!isPersonal"
+              text="Contact us to claim a public URL for your organization"
+            >
+              <span class="flex items-center gap-1.5">
+                <UIcon name="i-lucide-globe" class="size-4" />
+                No public page
+              </span>
+            </UTooltip>
           </div>
         </div>
       </div>

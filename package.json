@@ -20,6 +20,7 @@
     "scripts:truncate:tables": "tsx ./scripts/truncate-tables.ts",
     "scripts:fetch:save:identifiers": "tsx ./scripts/fetch-save-identifiers.ts",
     "scripts:compare:identifiers": "tsx ./scripts/compare-identifiers.ts",
+    "scripts:assign:workspace:slug": "tsx ./scripts/assign-workspace-slug.ts",
     "postinstall": "nuxt prepare && prisma generate",
     "prune-branches": "git removed-branches --prune --force",
     "git-removed-branches": "git removed-branches",

@@ -99,6 +99,7 @@ export default defineEventHandler(async (event) => {
     })),
     description: workspace.description,
     hiddenCollectionsCount: hiddenCollections.length || 0,
+    slug: workspace.slug,
     memberCount: workspace._count.WorkspaceMember,
     type: workspace.type,
   };
