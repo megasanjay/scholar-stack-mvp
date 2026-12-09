@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 
-defineProps({
-  collection: {
-    default: () => ({}),
-    required: false,
-    type: Object as PropType<CollectionGETAPIResponse>,
+const props = defineProps({
+  canEdit: {
+    default: false,
+    type: Boolean,
   },
   collectionid: {
     required: true,
@@ -15,199 +14,157 @@ defineProps({
     required: true,
     type: Object as PropType<ResourceType>,
   },
+  showType: {
+    default: true,
+    type: Boolean,
+  },
 });
 
-const resourceTypeOptions = RESOURCE_TYPE_JSON;
-
-const selectIcon = (type: string) => {
-  return selectResourceType(type).icon;
-};
-
-const selectResourceType = (type: string) => {
-  return (
-    resourceTypeOptions.find((resourceType) => resourceType.value === type) || {
+const resourceType = computed(
+  () =>
+    RESOURCE_TYPE_JSON.find(
+      (type) => type.value === props.resource.resourceType,
+    ) ?? {
       icon: "mdi:file-question",
       label: "Unknown",
       value: "unknown",
-    }
-  );
-};
+    },
+);
+
+const isDeleted = computed(() => props.resource.action === "delete");
+
+const detailPath = computed(
+  () => `/collections/${props.collectionid}/resources/${props.resource.id}`,
+);
+
+const identifierUrl = computed(() => {
+  const { identifier, identifierType } = props.resource;
+
+  if (!identifier || !identifierType) {
+    return undefined;
+  }
+
+  return identifierType === "url"
+    ? safeHttpUrl(identifier)
+    : `https://identifiers.org/${identifierType}/${identifier}`;
+});
+
+const status = computed(() => {
+  switch (props.resource.action) {
+    case "create":
+      return { color: "success" as const, label: "New" };
+    case "update":
+      return { color: "info" as const, label: "Updated" };
+    case "delete":
+      return { color: "error" as const, label: "Marked for deletion" };
+    default:
+      return null;
+  }
+});
 </script>
 
 <template>
-  <NuxtLink
-    :to="
-      resource.action === 'delete'
-        ? ''
-        : `/collections/${collectionid}/resources/${resource.id}`
+  <div
+    class="group relative flex items-start gap-4 px-4 py-4 transition-colors sm:px-6"
+    :class="
+      isDeleted
+        ? 'bg-(--ui-error)/5'
+        : 'focus-within:bg-(--ui-bg-elevated)/50 hover:bg-(--ui-bg-elevated)/50'
     "
-    class="flex w-full flex-grow flex-col rounded-md border px-6 pt-6 shadow-sm transition-all hover:shadow-md"
-    :class="{
-      'cursor-not-allowed border-red-300 bg-red-50 !shadow-none':
-        resource.action === 'delete',
-      'border-slate-300 bg-white':
-        !resource.action || resource.action === 'clone',
-      'border-blue-300 bg-cyan-50/20': resource.action === 'create',
-      'border-emerald-400 bg-emerald-50/20': resource.action === 'update',
-      'border-red-600 bg-white': resource.filledIn === false,
-    }"
   >
-    <div class="flex w-full items-center justify-start gap-2 pb-2">
-      <UIcon :name="selectIcon(resource.resourceType)" class="size-6" />
-
-      <USeparator orientation="vertical" class="h-5" />
-
-      <div class="flex w-full flex-col gap-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-lg leading-5 font-medium">
-            {{ resource.title || "No title provided" }}
-          </span>
-
-          <div class="flex items-center justify-end gap-2">
-            <UBadge
-              v-if="resource.filledIn === false"
-              color="error"
-              size="md"
-              variant="outline"
-              icon="mdi:alert"
-            >
-              Needs to be filled in
-            </UBadge>
-
-            <UTooltip
-              :disabled="
-                !(
-                  resource.action === 'create' ||
-                  resource.action === 'update' ||
-                  resource.action === 'delete'
-                )
-              "
-            >
-              <div class="flex gap-2">
-                <UBadge
-                  v-if="resource.action === 'create'"
-                  type="info"
-                  size="md"
-                  variant="outline"
-                  icon="mdi:new-box"
-                >
-                  New Resource
-                </UBadge>
-
-                <UBadge
-                  v-if="resource.action === 'delete'"
-                  type="error"
-                  size="md"
-                  variant="outline"
-                  icon="jam:delete"
-                >
-                  Marked for deletion
-                </UBadge>
-
-                <UBadge
-                  v-if="resource.action === 'update'"
-                  type="success"
-                  size="md"
-                  variant="outline"
-                  icon="clarity:new-solid"
-                >
-                  Updated
-                </UBadge>
-              </div>
-
-              <template #content>
-                <span>
-                  Last modified on {{ displayLongDate(resource.updated) }}
-                </span>
-              </template>
-            </UTooltip>
-
-            <UButton
-              v-if="resource.action === 'delete'"
-              size="sm"
-              color="error"
-              icon="mdi:undo"
-            >
-              Undo delete
-            </UButton>
-
-            <USeparator
-              v-if="resource.action !== 'clone'"
-              orientation="vertical"
-              class="h-5"
-            />
-
-            <UBadge color="info" variant="outline">
-              {{ selectResourceType(resource.resourceType).label || "Unknown" }}
-            </UBadge>
-
-            <USeparator
-              v-if="resource.versionLabel"
-              orientation="vertical"
-              class="h-5"
-            />
-
-            <UBadge v-if="resource.versionLabel" color="info" variant="soft">
-              {{ resource.versionLabel || "No version label" }}
-            </UBadge>
-          </div>
-        </div>
-      </div>
+    <div
+      class="flex size-10 shrink-0 items-center justify-center rounded-lg"
+      :class="isDeleted ? 'bg-(--ui-error)/10' : 'bg-(--ui-primary)/10'"
+    >
+      <UIcon
+        :name="resourceType.icon"
+        class="size-5"
+        :class="isDeleted ? 'text-(--ui-error)' : 'text-(--ui-primary)'"
+      />
     </div>
 
-    <p class="border-t border-dashed border-slate-300 py-3">
-      {{ resource.description || "No description provided" }}
-    </p>
+    <div class="flex min-w-0 flex-1 flex-col gap-1">
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <span
+          v-if="isDeleted"
+          class="truncate font-medium text-(--ui-text-muted) line-through"
+        >
+          {{ resource.title || "Untitled resource" }}
+        </span>
 
-    <div
-      class="flex w-full items-center gap-2 border-t border-slate-400 pt-3 pb-4"
-    >
-      <UBadge
-        :color="resource.identifierType ? 'info' : 'error'"
-        size="sm"
-        variant="outline"
+        <!-- Stretched link: the ::after covers the whole row -->
+        <NuxtLink
+          v-else
+          :to="detailPath"
+          class="truncate font-medium transition-colors group-hover:text-(--ui-primary) after:absolute after:inset-0 focus:outline-none"
+          :class="{ 'text-(--ui-text-muted) italic': !resource.title }"
+        >
+          {{ resource.title || "Untitled resource" }}
+        </NuxtLink>
+
+        <UBadge v-if="status" :color="status.color" variant="subtle" size="sm">
+          {{ status.label }}
+        </UBadge>
+
+        <UBadge
+          v-if="resource.filledIn === false"
+          color="warning"
+          variant="subtle"
+          size="sm"
+          icon="i-lucide-triangle-alert"
+        >
+          Needs details
+        </UBadge>
+      </div>
+
+      <p
+        v-if="resource.description"
+        class="line-clamp-2 text-sm text-(--ui-text-muted)"
       >
-        {{ resource.identifierType || "No identifier provided" }}
-      </UBadge>
+        {{ resource.description }}
+      </p>
 
-      <USeparator orientation="vertical" class="h-5" />
+      <div
+        class="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-(--ui-text-dimmed) *:not-first:before:mr-2 *:not-first:before:content-['·']"
+      >
+        <span v-if="showType">{{ resourceType.label }}</span>
 
-      <div class="flex w-full items-center justify-between gap-8">
-        <div class="group w-max">
+        <span v-if="resource.versionLabel">{{ resource.versionLabel }}</span>
+
+        <span v-if="identifierUrl" class="min-w-0 truncate">
           <ULink
-            :to="
-              resource.identifierType !== 'url'
-                ? `https://identifiers.org/${resource.identifierType}/${resource.identifier}`
-                : safeHttpUrl(resource.identifier)
-            "
-            class="flex items-center gap-1 font-medium text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
+            :to="identifierUrl"
             target="_blank"
-            @click.stop=""
+            class="relative z-10 text-(--ui-text-dimmed) hover:text-(--ui-primary) hover:underline"
           >
             {{ resource.identifier }}
-
-            <Icon
-              v-if="resource.identifierType"
-              name="mdi:external-link"
-              size="16"
-              class="flex items-center text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
-            />
           </ULink>
-        </div>
+        </span>
 
-        <div class="flex items-center gap-2">
-          <NuxtLink
-            v-if="
-              resource.action !== 'delete' && !collection?.version?.published
-            "
-            :to="`/collections/${collectionid}/resources/${resource.id}/edit`"
-          >
-            <UButton size="sm" icon="akar-icons:edit" color="primary">
-              Edit
-            </UButton>
-          </NuxtLink>
-        </div>
+        <UTooltip :text="displayLongDate(resource.updated)">
+          <span class="relative z-10">
+            {{ displayDateDifference(resource.updated) }} ago
+          </span>
+        </UTooltip>
       </div>
     </div>
-  </NuxtLink>
+
+    <div class="relative z-10 flex shrink-0 items-center gap-1 self-center">
+      <UButton
+        v-if="canEdit && !isDeleted"
+        size="sm"
+        color="neutral"
+        variant="ghost"
+        icon="i-lucide-pencil"
+        aria-label="Edit resource"
+        :to="`${detailPath}/edit`"
+      />
+
+      <UIcon
+        v-if="!isDeleted"
+        name="i-lucide-chevron-right"
+        class="size-4 text-(--ui-text-dimmed) transition-transform group-hover:translate-x-0.5"
+      />
+    </div>
+  </div>
 </template>
