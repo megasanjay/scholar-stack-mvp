@@ -204,6 +204,16 @@ const releaseBadge = computed(() => {
 
 const hasChangelog = computed(() => !!version.value?.changelog?.trim());
 
+// New drafts are seeded with placeholder text, so if it's still there the
+// changelog hasn't been written for this version yet
+const isChangelogUnchanged = computed(
+  () => hasChangelog.value && isMockChangelog(version.value?.changelog ?? ""),
+);
+
+const isChangelogUpdated = computed(
+  () => hasChangelog.value && !isChangelogUnchanged.value,
+);
+
 /* -------------------------------------------------------------------------- */
 /*                                   Publish                                  */
 /* -------------------------------------------------------------------------- */
@@ -509,6 +519,20 @@ const publishCollection = async () => {
                 </div>
               </template>
 
+              <UAlert
+                v-if="isChangelogUnchanged"
+                color="warning"
+                variant="subtle"
+                icon="i-lucide-triangle-alert"
+                :title="
+                  collection?.hasPublishedVersion
+                    ? 'Changelog not updated since the previous release'
+                    : 'Changelog not updated since this draft was created'
+                "
+                description="Update it to describe what changed in this version before publishing."
+                class="mb-4"
+              />
+
               <MarkdownRender
                 v-if="hasChangelog"
                 :content="version?.changelog ?? ''"
@@ -675,22 +699,30 @@ const publishCollection = async () => {
                 <li class="flex items-start gap-2.5">
                   <UIcon
                     :name="
-                      hasChangelog
+                      isChangelogUpdated
                         ? 'i-lucide-circle-check'
-                        : 'i-lucide-circle-dashed'
+                        : isChangelogUnchanged
+                          ? 'i-lucide-triangle-alert'
+                          : 'i-lucide-circle-dashed'
                     "
                     class="mt-0.5 size-4 shrink-0"
                     :class="
-                      hasChangelog
+                      isChangelogUpdated
                         ? 'text-(--ui-success)'
-                        : 'text-(--ui-text-dimmed)'
+                        : isChangelogUnchanged
+                          ? 'text-(--ui-warning)'
+                          : 'text-(--ui-text-dimmed)'
                     "
                   />
 
                   <span>
-                    Changelog written
+                    Changelog updated
                     <span class="block text-xs text-(--ui-text-dimmed)">
-                      Recommended
+                      {{
+                        isChangelogUnchanged
+                          ? "Recommended · not updated since the last release"
+                          : "Recommended"
+                      }}
                     </span>
                   </span>
                 </li>
