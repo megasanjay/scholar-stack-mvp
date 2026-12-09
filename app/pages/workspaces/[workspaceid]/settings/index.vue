@@ -1,27 +1,32 @@
 <script setup lang="ts">
-import { UInput } from "#components";
+import { z } from "zod";
+import { useClipboard } from "@vueuse/core";
+import type { FormSubmitEvent } from "#ui/types";
+
+import { useWorkspaceStore } from "@/stores/workspace";
 
 const toast = useToast();
-
-const workspaceName = ref("");
-const workspaceDescription = ref("");
-const deleteWorkspaceModalIsOpen = ref(false);
-
-const saveLoading = ref(false);
-const importLoading = ref(false);
-const importFileInput = ref<HTMLInputElement | null>(null);
-const selectedFileName = ref("");
-const selectedFile = ref<File | null>(null);
+const workspaceStore = useWorkspaceStore();
 
 const { workspaceid } = useRoute().params as { workspaceid: string };
 
-const { data: workspace, error } = await useFetch(
-  `/api/workspaces/${workspaceid}`,
-  {},
+const TITLE_MAX = 100;
+const DESCRIPTION_MAX = 500;
+
+const {
+  data: workspace,
+  error,
+  refresh: refreshWorkspace,
+} = await useFetch(`/api/workspaces/${workspaceid}`, {
+  key: `workspace-${workspaceid}`,
+});
+
+const { data: permission } = await useFetch(
+  `/api/workspaces/${workspaceid}/permissions`,
 );
 
 if (error.value) {
-  console.log(error.value);
+  console.error(error.value);
 
   toast.add({
     title: "Something went wrong",
@@ -30,97 +35,121 @@ if (error.value) {
     icon: "material-symbols:error",
   });
 
-  navigateTo("/dashboard");
+  await navigateTo("/dashboard");
 }
 
-if (workspace.value) {
-  workspaceName.value = workspace.value.title;
-  workspaceDescription.value = workspace.value.description;
-}
+const isOwner = computed(() => permission.value?.permission === "owner");
+const isPersonal = computed(() => workspace.value?.type === "personal");
 
-const personalWorkspace = computed(() => {
-  return workspace.value?.type === "personal";
+/**
+ * Details form
+ */
+const schema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(1, "Name is required")
+    .max(TITLE_MAX, `Name must be ${TITLE_MAX} characters or fewer`),
+  description: z
+    .string()
+    .trim()
+    .max(
+      DESCRIPTION_MAX,
+      `Description must be ${DESCRIPTION_MAX} characters or fewer`,
+    ),
 });
 
-const updateWorkspaceDetails = async () => {
+type Schema = z.output<typeof schema>;
+
+const state = reactive<Schema>({
+  title: workspace.value?.title ?? "",
+  description: workspace.value?.description ?? "",
+});
+
+const isDirty = computed(
+  () =>
+    state.title.trim() !== (workspace.value?.title ?? "") ||
+    state.description.trim() !== (workspace.value?.description ?? ""),
+);
+
+const resetForm = () => {
+  state.title = workspace.value?.title ?? "";
+  state.description = workspace.value?.description ?? "";
+};
+
+const saveLoading = ref(false);
+
+const updateWorkspaceDetails = async (event: FormSubmitEvent<Schema>) => {
   saveLoading.value = true;
 
-  await $fetch(`/api/workspaces/${workspaceid}`, {
-    body: JSON.stringify({
-      title: workspaceName.value.trim(),
-      description: workspaceDescription.value.trim(),
-    }),
-
-    method: "PUT",
-  })
-    .then((_res) => {
-      toast.add({
-        title: "Success",
-        color: "success",
-        description:
-          "Your workspace details have been updated. Please wait for a few seconds to see the changes.",
-      });
-
-      window.location.reload();
-    })
-    .catch((err) => {
-      console.error(err);
-
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "We couldn't update your workspace details",
-        icon: "material-symbols:error",
-      });
-    })
-    .finally(() => {
-      saveLoading.value = false;
+  try {
+    await $fetch(`/api/workspaces/${workspaceid}`, {
+      body: {
+        title: event.data.title,
+        description: event.data.description,
+      },
+      method: "PUT",
     });
-};
 
-const deleteWorkspace = () => {
-  toast.add({
-    title: "Not implemented",
-    color: "error",
-    description: "This feature is not implemented yet",
-    icon: "material-symbols:error",
-  });
+    await refreshWorkspace();
+    resetForm();
 
-  deleteWorkspaceModalIsOpen.value = false;
-};
+    // Keep the header's workspace switcher in sync without a full reload
+    const cached = workspaceStore.workspaces.find((w) => w.id === workspaceid);
 
-const handleFileSelect = (event: Event) => {
-  const target = event.target as HTMLInputElement;
-  const file = target.files?.[0];
+    if (cached) {
+      cached.title = event.data.title;
+      cached.description = event.data.description;
+      workspaceStore.sortWorkspaces();
+    }
 
-  if (file) {
-    selectedFileName.value = file.name;
-    selectedFile.value = file;
-  } else {
-    selectedFileName.value = "";
-    selectedFile.value = null;
-  }
-};
-
-const importCollection = async () => {
-  const file = selectedFile.value;
-
-  if (!file) {
     toast.add({
-      title: "No file selected",
+      title: "Workspace updated",
+      color: "success",
+      description: "Your changes have been saved.",
+      icon: "material-symbols:check-circle-outline",
+    });
+  } catch (err) {
+    console.error(err);
+
+    toast.add({
+      title: "Something went wrong",
       color: "error",
-      description: "Please select a JSON file to import",
+      description: "We couldn't update your workspace details",
       icon: "material-symbols:error",
     });
-
-    return;
+  } finally {
+    saveLoading.value = false;
   }
+};
+
+/**
+ * Workspace info
+ */
+const { copy, copied } = useClipboard();
+
+const collectionCount = computed(
+  () =>
+    (workspace.value?.collections.length ?? 0) +
+    (workspace.value?.hiddenCollectionsCount ?? 0),
+);
+
+/**
+ * Import collection
+ */
+const importFile = ref<File | null | undefined>(null);
+const importLoading = ref(false);
+
+const importCollection = async () => {
+  const file = importFile.value;
+
+  if (!file) return;
 
   if (file.type !== "application/json" && !file.name.endsWith(".json")) {
     toast.add({
       title: "Invalid file type",
       color: "error",
-      description: "Please select a valid JSON file",
+      description: "Please select a collection export (.json) file",
       icon: "material-symbols:error",
     });
 
@@ -130,13 +159,10 @@ const importCollection = async () => {
   importLoading.value = true;
 
   try {
-    // Read the file as text
-    const fileContent = await file.text();
-
-    // Parse JSON
     let importData: Record<string, unknown>;
+
     try {
-      importData = JSON.parse(fileContent) as Record<string, unknown>;
+      importData = JSON.parse(await file.text()) as Record<string, unknown>;
     } catch {
       toast.add({
         title: "Invalid JSON file",
@@ -144,12 +170,10 @@ const importCollection = async () => {
         description: "The file does not contain valid JSON",
         icon: "material-symbols:error",
       });
-      importLoading.value = false;
 
       return;
     }
 
-    // Send JSON object to API
     const response = await $fetch<{
       collectionId: number;
       statusCode: number;
@@ -162,19 +186,13 @@ const importCollection = async () => {
     toast.add({
       title: "Collection imported",
       color: "success",
-      description: "Your collection has been imported successfully",
+      description: "Taking you to your new collection…",
       icon: "material-symbols:check-circle-outline",
     });
 
-    // Reset file input
-    if (importFileInput.value) {
-      importFileInput.value.value = "";
-    }
-    selectedFileName.value = "";
-    selectedFile.value = null;
+    importFile.value = null;
 
-    // Navigate to the imported collection
-    navigateTo(`/collections/${response.collectionId}`);
+    await navigateTo(`/collections/${response.collectionId}`);
   } catch (err: unknown) {
     console.error(err);
 
@@ -193,179 +211,325 @@ const importCollection = async () => {
     importLoading.value = false;
   }
 };
+
+/**
+ * Delete workspace
+ */
+const deleteModalOpen = ref(false);
+const deleteConfirmText = ref("");
+
+const deleteConfirmed = computed(
+  () =>
+    !!workspace.value?.title &&
+    deleteConfirmText.value.trim() === workspace.value.title,
+);
+
+watch(deleteModalOpen, (open) => {
+  if (!open) deleteConfirmText.value = "";
+});
+
+const deleteWorkspace = () => {
+  toast.add({
+    title: "Not implemented",
+    color: "error",
+    description: "Deleting workspaces isn't available yet",
+    icon: "material-symbols:error",
+  });
+
+  deleteModalOpen.value = false;
+};
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
-    <CardWithAction title="Name">
-      <p class="my-3 text-sm">
-        This is the name of your workspace. A workspace is a place where you can
-        organize your collections as well as invite other users to collaborate
-        on your projects.
-      </p>
+  <div class="flex flex-col gap-8">
+    <UAlert
+      v-if="!isOwner"
+      color="neutral"
+      variant="subtle"
+      icon="i-lucide-lock"
+      title="View only"
+      description="Only workspace owners can change these settings."
+    />
 
-      <UInput
-        v-model="workspaceName"
-        placeholder="Workspace Name"
-        class="w-full"
-        size="lg"
-      />
+    <!-- Summary -->
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-(--ui-border) bg-(--ui-bg) p-5 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex min-w-0 items-center gap-3">
+        <UAvatar
+          size="xl"
+          class="rounded-squircle shrink-0 bg-transparent"
+          :src="entityAvatarUrl(workspace?.id)"
+        />
 
-      <template #action>
-        <div class="flex items-center justify-end">
-          <UButton
-            color="primary"
-            icon="humbleicons:save"
-            size="lg"
-            :loading="saveLoading"
-            :disabled="workspaceName.trim() === ''"
-            @click="updateWorkspaceDetails"
-          >
-            <span class="w-max"> Save </span>
-          </UButton>
-        </div>
-      </template>
-    </CardWithAction>
+        <div class="flex min-w-0 flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="truncate font-semibold">
+              {{ state.title.trim() || "Untitled workspace" }}
+            </span>
 
-    <CardWithAction title="Description">
-      <p class="my-3 text-sm">
-        This is the description of your workspace. You can change it to anything
-        you want.
-      </p>
-
-      <UTextarea
-        v-model="workspaceDescription"
-        placeholder="Workspace Description"
-        class="w-full"
-        size="lg"
-        :rows="4"
-      />
-
-      <template #action>
-        <div class="flex items-center justify-end">
-          <UButton
-            color="primary"
-            icon="humbleicons:save"
-            size="lg"
-            :loading="saveLoading"
-            :disabled="workspaceName.trim() === ''"
-            @click="updateWorkspaceDetails"
-          >
-            Save
-          </UButton>
-        </div>
-      </template>
-    </CardWithAction>
-
-    <CardWithAction title="Import collection" class="border-red-200">
-      <p class="my-3 text-sm text-yellow-500">
-        This feature will allow you to import a collection from a file. Only a
-        JSON file exported from the platform will be supported. You can export a
-        collection by clicking the `Export` button on the collection page.
-      </p>
-
-      <UInput
-        ref="importFileInput"
-        type="file"
-        accept="application/json,.json"
-        class="w-full"
-        size="lg"
-        @change="handleFileSelect"
-      />
-
-      <p v-if="selectedFileName" class="mt-2 text-sm text-gray-600">
-        Selected: {{ selectedFileName }}
-      </p>
-
-      <template #action>
-        <div class="flex items-center justify-end">
-          <UButton
-            color="primary"
-            icon="humbleicons:upload"
-            size="lg"
-            :loading="importLoading"
-            :disabled="importLoading || !selectedFileName"
-            @click="importCollection"
-          >
-            Import
-          </UButton>
-        </div>
-      </template>
-    </CardWithAction>
-
-    <CardWithAction title="Delete workspace" class="border-red-200">
-      <p class="my-3 font-medium text-red-600/70">
-        Permanently remove your workspace. This action is not reversible, so
-        please continue with caution. This will not delete your collections and
-        resources. You will lose access to those projects.
-      </p>
-
-      <template #action>
-        <ContainerFlex justify="end">
-          <UModal v-model="deleteWorkspaceModalIsOpen">
-            <UButton
-              color="error"
-              icon="ph:warning-duotone"
-              size="lg"
-              :disabled="personalWorkspace"
+            <UBadge
+              :color="isPersonal ? 'warning' : 'neutral'"
+              variant="subtle"
+              size="sm"
+              class="shrink-0"
             >
-              <span class="w-max"> Delete </span>
+              {{ isPersonal ? "Personal" : "Organization" }}
+            </UBadge>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-(--ui-text-muted)"
+          >
+            <span class="flex items-center gap-1.5">
+              <UIcon name="i-lucide-library" class="size-4" />
+              {{ collectionCount }}
+              {{ collectionCount === 1 ? "collection" : "collections" }}
+            </span>
+
+            <span class="flex items-center gap-1.5 capitalize">
+              <UIcon name="i-lucide-shield" class="size-4" />
+              {{ permission?.permission ?? "—" }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <UButton
+        color="neutral"
+        variant="soft"
+        size="sm"
+        :trailing-icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+        class="max-w-full shrink-0 self-start font-mono text-xs sm:self-auto"
+        :aria-label="copied ? 'Copied' : 'Copy workspace ID'"
+        @click="copy(workspaceid)"
+      >
+        <span class="truncate">{{ workspaceid }}</span>
+      </UButton>
+    </section>
+
+    <!-- Details -->
+    <UForm
+      :schema="schema"
+      :state="state"
+      :disabled="!isOwner"
+      class="overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+      @submit="updateWorkspaceDetails"
+    >
+      <div class="flex flex-col gap-1 px-6 pt-5">
+        <h2 class="text-lg font-semibold">Workspace details</h2>
+
+        <p class="text-sm text-(--ui-text-muted)">
+          A workspace is where you organize collections and collaborate with
+          your team.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-5 p-6">
+        <UFormField
+          label="Name"
+          name="title"
+          required
+          :hint="`${state.title.length}/${TITLE_MAX}`"
+          :help="
+            isPersonal
+              ? 'This is your private workspace. Only you can see it.'
+              : undefined
+          "
+        >
+          <UInput
+            v-model="state.title"
+            placeholder="e.g. Neuroscience Lab"
+            :maxlength="TITLE_MAX"
+            class="w-full"
+            size="lg"
+          />
+        </UFormField>
+
+        <UFormField
+          label="Description"
+          name="description"
+          :hint="`${state.description.length}/${DESCRIPTION_MAX}`"
+          help="Shown at the top of the workspace page."
+        >
+          <UTextarea
+            v-model="state.description"
+            placeholder="What is this workspace for?"
+            :maxlength="DESCRIPTION_MAX"
+            :rows="4"
+            autoresize
+            class="w-full"
+            size="lg"
+          />
+        </UFormField>
+      </div>
+
+      <div
+        class="flex items-center justify-between gap-3 border-t border-(--ui-border) bg-(--ui-bg-muted) px-6 py-3"
+      >
+        <span
+          class="flex items-center gap-1.5 text-sm"
+          :class="isDirty ? 'text-(--ui-warning)' : 'text-(--ui-text-dimmed)'"
+        >
+          <UIcon
+            :name="isDirty ? 'i-lucide-circle-dot' : 'i-lucide-check'"
+            class="size-4"
+          />
+          {{ isDirty ? "Unsaved changes" : "All changes saved" }}
+        </span>
+
+        <div class="flex items-center gap-2">
+          <UButton
+            v-if="isDirty"
+            color="neutral"
+            variant="ghost"
+            :disabled="saveLoading"
+            @click="resetForm"
+          >
+            Discard
+          </UButton>
+
+          <UButton
+            type="submit"
+            color="primary"
+            icon="i-lucide-save"
+            :loading="saveLoading"
+            :disabled="!isOwner || !isDirty"
+          >
+            Save changes
+          </UButton>
+        </div>
+      </div>
+    </UForm>
+
+    <!-- Import -->
+    <section
+      class="overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+    >
+      <div class="flex flex-col gap-1 px-6 pt-5">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-semibold">Import a collection</h2>
+
+          <UBadge color="info" variant="subtle" size="sm">Beta</UBadge>
+        </div>
+
+        <p class="text-sm text-(--ui-text-muted)">
+          Restore a collection from a JSON file exported with the
+          <span class="font-medium text-(--ui-text)">Export</span> button on a
+          collection page. It will be added to this workspace as a new
+          collection.
+        </p>
+      </div>
+
+      <div class="p-6">
+        <UFileUpload
+          v-model="importFile"
+          accept="application/json,.json"
+          icon="i-lucide-file-json"
+          label="Drop your export file here"
+          description="JSON files only"
+          layout="list"
+          :disabled="importLoading"
+          class="min-h-40 w-full"
+        />
+      </div>
+
+      <div
+        class="flex items-center justify-end border-t border-(--ui-border) bg-(--ui-bg-muted) px-6 py-3"
+      >
+        <UButton
+          color="primary"
+          icon="i-lucide-upload"
+          :loading="importLoading"
+          :disabled="!importFile"
+          @click="importCollection"
+        >
+          Import collection
+        </UButton>
+      </div>
+    </section>
+
+    <!-- Danger zone -->
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lg font-semibold text-(--ui-error)">Danger zone</h2>
+
+      <div
+        class="flex flex-col gap-4 rounded-xl border border-(--ui-error)/30 bg-(--ui-bg) p-6 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div class="flex flex-col gap-1">
+          <span class="font-medium">Delete this workspace</span>
+
+          <p class="text-sm text-(--ui-text-muted)">
+            <template v-if="isPersonal">
+              Your personal workspace can't be deleted.
+            </template>
+
+            <template v-else>
+              Permanently remove this workspace. Collections and resources are
+              not deleted, but you will lose access to them.
+            </template>
+          </p>
+        </div>
+
+        <UModal
+          v-model:open="deleteModalOpen"
+          title="Delete workspace"
+          :ui="{ footer: 'justify-end' }"
+        >
+          <UButton
+            color="error"
+            variant="soft"
+            icon="i-lucide-trash-2"
+            class="shrink-0"
+            :disabled="isPersonal || !isOwner"
+          >
+            Delete workspace
+          </UButton>
+
+          <template #body>
+            <div class="flex flex-col gap-4">
+              <UAlert
+                color="error"
+                variant="subtle"
+                icon="i-lucide-triangle-alert"
+                title="This action cannot be undone"
+                description="Collections and resources in this workspace are not deleted, but you and your team will lose access to them."
+              />
+
+              <UFormField
+                :label="`Type “${workspace?.title}” to confirm`"
+                name="confirm"
+              >
+                <UInput
+                  v-model="deleteConfirmText"
+                  :placeholder="workspace?.title"
+                  autocomplete="off"
+                  class="w-full"
+                />
+              </UFormField>
+            </div>
+          </template>
+
+          <template #footer>
+            <UButton
+              color="neutral"
+              variant="ghost"
+              @click="deleteModalOpen = false"
+            >
+              Cancel
             </UButton>
 
-            <template #content>
-              <UCard>
-                <div class="sm:flex sm:items-start">
-                  <div class="size-[50px]">
-                    <ClientOnly>
-                      <Vue3Lottie
-                        animation-link="https://cdn.lottiel.ink/assets/l7OR00APs2klZnMWu8G4t.json"
-                        :height="50"
-                        :width="50"
-                        :loop="1"
-                      />
-                    </ClientOnly>
-                  </div>
-
-                  <div class="mt-2 text-center sm:ml-4 sm:text-left">
-                    <h3 class="text-base leading-6 font-semibold text-gray-900">
-                      Are you sure you want to delete this workspace?
-                    </h3>
-
-                    <div class="mt-2">
-                      <p class="text-sm text-gray-500">
-                        This action is not reversible, so please continue with
-                        caution. This will not delete your collections and
-                        resources. You will lose access to those projects.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <template #footer>
-                  <div class="flex items-center justify-end gap-2">
-                    <UButton
-                      icon="material-symbols:cancel-outline"
-                      color="error"
-                      variant="soft"
-                      @click="deleteWorkspaceModalIsOpen = false"
-                    >
-                      Cancel
-                    </UButton>
-
-                    <UButton
-                      color="error"
-                      icon="ph:warning-duotone"
-                      @click="deleteWorkspace"
-                    >
-                      <span class="w-max"> Delete workspace </span>
-                    </UButton>
-                  </div>
-                </template>
-              </UCard>
-            </template>
-          </UModal>
-        </ContainerFlex>
-      </template>
-    </CardWithAction>
+            <UButton
+              color="error"
+              icon="i-lucide-trash-2"
+              :disabled="!deleteConfirmed"
+              @click="deleteWorkspace"
+            >
+              Delete workspace
+            </UButton>
+          </template>
+        </UModal>
+      </div>
+    </section>
   </div>
 </template>
