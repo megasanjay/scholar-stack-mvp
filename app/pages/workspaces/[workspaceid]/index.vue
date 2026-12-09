@@ -326,8 +326,6 @@ const clearFilters = () => {
             </UButton>
           </div>
         </div>
-
-        <ModalNewCollection />
       </UPageBody>
     </UPage>
   </UContainer>

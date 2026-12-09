@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { loggedIn } = useUserSession();
+
 const colorMode = useColorMode();
 
 const color = computed(() =>
@@ -40,5 +42,12 @@ useSeoMeta({
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+
+    <!-- Opened from anywhere: header, account menu, dashboard, workspaces -->
+    <template v-if="loggedIn">
+      <ModalNewWorkspace />
+
+      <ModalNewCollection />
+    </template>
   </UApp>
 </template>

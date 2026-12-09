@@ -379,12 +379,5 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
         </UBadge>
       </HeaderBreadcrumbItem>
     </TransitionFade>
-
-    <ModalNewWorkspace />
-
-    <ModalNewCollection
-      v-if="route.params.collectionid"
-      :workspaceid="selectedWorkspace"
-    />
   </div>
 </template>

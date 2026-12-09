@@ -4,6 +4,7 @@ import type { DropdownMenuItem } from "@nuxt/ui";
 const { clear, user } = useUserSession();
 const route = useRoute();
 const workspaceStore = useWorkspaceStore();
+const collectionStore = useCollectionStore();
 
 // The workspace in the URL, or on collection pages the collection's workspace
 const currentWorkspaceId = computed(() => {
@@ -19,54 +20,50 @@ const logout = async () => {
   await navigateTo("/login");
 };
 
+const fullName = computed(() =>
+  [user.value?.givenName, user.value?.familyName].filter(Boolean).join(" "),
+);
+
 const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
-      label: `${user?.value?.givenName} ${user?.value?.familyName}`,
-      avatar: {
-        src: personAvatarUrl(user?.value?.id),
-      },
+      label: fullName.value,
+      slot: "account" as const,
       type: "label",
-    },
-    {
-      icon: "material-symbols:account-circle",
-      label: "Account settings",
-      to: "/account/settings",
     },
   ],
   [
     {
-      icon: "material-symbols:dashboard",
+      icon: "i-lucide-layout-dashboard",
       label: "Dashboard",
       to: "/dashboard",
     },
     {
-      icon: "material-symbols:home",
-      label: "Home page",
-      to: "/",
+      icon: "i-lucide-user",
+      label: "Profile",
+      to: "/profile",
     },
   ],
   [
     {
-      icon: "material-symbols:add-circle",
-      label: "Create a new workspace",
+      icon: "i-lucide-plus",
+      label: "New collection",
+      onSelect: () => collectionStore.showNewCollectionModal(),
     },
-    {
-      icon: "material-symbols:star",
-      label: "Starred collections",
-      to: "/collections/starred",
-    },
-    {
-      icon: "material-symbols:visibility-off",
-      label: "Hidden collections",
-      to: `/workspaces/${currentWorkspaceId.value}/settings/hidden-collections`,
-      disabled: !currentWorkspaceId.value,
-    },
+    ...(currentWorkspaceId.value
+      ? [
+          {
+            icon: "i-lucide-eye-off",
+            label: "Hidden collections",
+            to: `/workspaces/${currentWorkspaceId.value}/settings/hidden-collections`,
+          },
+        ]
+      : []),
   ],
   [
     {
-      icon: "majesticons:logout",
-      label: "Logout",
+      icon: "i-lucide-log-out",
+      label: "Log out",
       onSelect: logout,
     },
   ],
@@ -85,14 +82,30 @@ const items = computed<DropdownMenuItem[][]>(() => [
       <UDropdownMenu
         v-if="loggedIn"
         :items="items"
-        arrow
-        :content="{
-          align: 'end',
-        }"
-        :ui="{
-          content: 'w-48',
-        }"
+        :content="{ align: 'end', sideOffset: 8 }"
+        :ui="{ content: 'w-64' }"
       >
+        <template #account>
+          <div class="flex min-w-0 items-center gap-3 py-1 text-left">
+            <UAvatar
+              :src="personAvatarUrl(user?.id)"
+              :alt="fullName"
+              size="md"
+              class="shrink-0"
+            />
+
+            <div class="flex min-w-0 flex-col">
+              <span class="truncate text-sm font-medium text-(--ui-text)">
+                {{ fullName || "Your account" }}
+              </span>
+
+              <span class="truncate text-xs font-normal text-(--ui-text-muted)">
+                {{ user?.emailAddress }}
+              </span>
+            </div>
+          </div>
+        </template>
+
         <UButton
           :avatar="{
             src: personAvatarUrl(user?.id),

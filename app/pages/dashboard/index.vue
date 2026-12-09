@@ -304,8 +304,6 @@ workspaceStore.setWorkspaces(workspaces.value || []);
             </div>
           </section>
         </div>
-
-        <ModalNewWorkspace />
       </UPageBody>
     </UPage>
   </UContainer>

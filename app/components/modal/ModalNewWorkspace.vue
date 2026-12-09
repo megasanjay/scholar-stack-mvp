@@ -14,7 +14,12 @@ const loading = ref(false);
 
 const schema = z.object({
   name: z.string().min(1, "Name is required"),
-  description: z.string().min(1, "Description is required"),
+  description: z
+    .string()
+    .max(
+      MAX_DESCRIPTION_LENGTH,
+      `Description must be ${MAX_DESCRIPTION_LENGTH} characters or fewer`,
+    ),
 });
 
 type Schema = z.output<typeof schema>;
@@ -40,6 +45,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       loading.value = false;
 
       workspaceStore.hideNewWorkspaceModal();
+
+      state.name = "";
+      state.description = "";
 
       toast.add({
         title: "Workspace created",
@@ -71,35 +79,70 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 <template>
   <UModal
     v-model:open="workspaceStore.newWorkspaceModalIsOpen"
-    title="Create new workspace"
+    title="Create a new workspace"
+    description="A shared space for your team's collections."
+    :ui="{ footer: 'justify-end' }"
   >
     <template #body>
       <UForm
         ref="createForm"
         :schema="schema"
         :state="state"
-        class="gap-4"
+        class="flex flex-col gap-4"
         @submit="onSubmit"
       >
-        <UFormField label="Name" name="name">
-          <UInput v-model="state.name" placeholder="My awesome workspace" />
+        <UFormField label="Name" name="name" required>
+          <UInput
+            v-model="state.name"
+            placeholder="e.g. Ophthalmology Research Lab"
+            class="w-full"
+            autofocus
+          />
         </UFormField>
 
         <UFormField label="Description" name="description">
+          <template #hint>
+            <span
+              class="text-xs tabular-nums"
+              :class="
+                state.description.length > MAX_DESCRIPTION_LENGTH
+                  ? 'text-error'
+                  : 'text-muted'
+              "
+            >
+              {{ state.description.length }}/{{ MAX_DESCRIPTION_LENGTH }}
+            </span>
+          </template>
+
           <UTextarea
             v-model="state.description"
-            :maxrows="4"
-            placeholder="This is my awesome workspace!"
+            placeholder="Who this workspace is for and what it holds"
+            :rows="3"
+            :maxrows="5"
+            :maxlength="MAX_DESCRIPTION_LENGTH"
+            autoresize
+            class="w-full"
           />
         </UFormField>
       </UForm>
     </template>
 
     <template #footer>
-      <UButton type="submit" :loading="loading" @click="createForm?.submit()">
-        <template #trailing>
-          <Icon name="i-heroicons-arrow-right-20-solid" size="20" />
-        </template>
+      <UButton
+        color="neutral"
+        variant="ghost"
+        :disabled="loading"
+        @click="workspaceStore.hideNewWorkspaceModal()"
+      >
+        Cancel
+      </UButton>
+
+      <UButton
+        type="submit"
+        :loading="loading"
+        trailing-icon="i-heroicons-arrow-right-20-solid"
+        @click="createForm?.submit()"
+      >
         Create workspace
       </UButton>
     </template>

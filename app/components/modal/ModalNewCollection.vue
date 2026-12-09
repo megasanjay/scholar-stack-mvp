@@ -5,23 +5,48 @@ import type { FormSubmitEvent } from "#ui/types";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 
 import { useCollectionStore } from "@/stores/collection";
+import { useWorkspaceStore } from "@/stores/workspace";
 
 const toast = useToast();
 const route = useRoute();
 
 const collectionStore = useCollectionStore();
+const workspaceStore = useWorkspaceStore();
 
-// Collection pages have no workspace in their URL, so they pass it in
-const props = defineProps({
-  workspaceid: {
-    default: "",
-    type: String,
-  },
+// Mounted once for the whole app, so the workspace is picked in the form.
+// Workspace pages have it in the URL; collection pages record it in the store.
+const contextWorkspaceId = computed(() => {
+  if (route.params.workspaceid) return route.params.workspaceid as string;
+
+  return route.params.collectionid ? workspaceStore.currentWorkspaceId : "";
 });
 
-const workspaceid = computed(
-  () => props.workspaceid || (route.params.workspaceid as string),
+const {
+  data: workspaces,
+  execute: fetchWorkspaces,
+  status: workspacesStatus,
+} = useLazyFetch("/api/workspaces", {
+  immediate: false,
+  key: "new-collection-workspaces",
+  server: false,
+});
+
+const workspaceOptions = computed(() =>
+  (workspaces.value ?? []).map((workspace) => ({
+    avatar: { src: entityAvatarUrl(workspace.id) },
+    label:
+      workspace.type === "personal"
+        ? `${workspace.title || "Personal"} (personal)`
+        : workspace.title || "Untitled workspace",
+    value: workspace.id,
+  })),
 );
+
+const defaultWorkspaceId = () =>
+  contextWorkspaceId.value ||
+  workspaces.value?.find((workspace) => workspace.type === "personal")?.id ||
+  workspaces.value?.[0]?.id ||
+  "";
 
 const COLLECTION_TYPE_DESCRIPTIONS: Record<string, string> = {
   organization: "Outputs from a lab, group or institution",
@@ -46,6 +71,7 @@ const schema = z.object({
       `Description must be ${MAX_DESCRIPTION_LENGTH} characters or fewer`,
     ),
   type: z.string().min(1, "Collection type is required"),
+  workspaceId: z.string().min(1, "Choose a workspace"),
 });
 
 type Schema = z.output<typeof schema>;
@@ -56,7 +82,22 @@ const state = reactive({
   name: mockCollectionData.name,
   description: mockCollectionData.description,
   type: "project",
+  workspaceId: "",
 });
+
+// Refresh the list each time so newly created workspaces show up
+watch(
+  () => collectionStore.newCollectionModalIsOpen,
+  async (isOpen) => {
+    if (!isOpen) return;
+
+    state.workspaceId = contextWorkspaceId.value;
+
+    await fetchWorkspaces();
+
+    if (!state.workspaceId) state.workspaceId = defaultWorkspaceId();
+  },
+);
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   const body = {
@@ -67,7 +108,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
   loading.value = true;
 
-  await $fetch(`/api/workspaces/${workspaceid.value}/collections`, {
+  await $fetch(`/api/workspaces/${event.data.workspaceId}/collections`, {
     body,
     method: "POST",
   })
@@ -118,6 +159,22 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         class="flex flex-col gap-4"
         @submit="onSubmit"
       >
+        <UFormField label="Workspace" name="workspaceId" required>
+          <USelectMenu
+            v-model="state.workspaceId"
+            :items="workspaceOptions"
+            value-key="value"
+            :avatar="
+              workspaceOptions.find((o) => o.value === state.workspaceId)
+                ?.avatar
+            "
+            :loading="workspacesStatus === 'pending'"
+            :search-input="workspaceOptions.length > 6"
+            placeholder="Select a workspace"
+            class="w-full"
+          />
+        </UFormField>
+
         <UFormField label="Name" name="name" required>
           <UInput
             v-model="state.name"
