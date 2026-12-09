@@ -1,3 +1,4 @@
 <script setup lang="ts">
-navigateTo("/dashboard");
+// Redirect in the router so no empty page is ever rendered and transitioned
+definePageMeta({ redirect: "/dashboard" });
 </script>

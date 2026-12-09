@@ -1,25 +1,6 @@
 <script setup lang="ts">
+// Redirect in the router so no empty page is ever rendered and transitioned
 definePageMeta({
-  layout: "app-layout",
-  middleware: ["auth"],
+  redirect: (to) => `/workspaces/${to.params.workspaceid}`,
 });
-
-const route = useRoute();
-
-const { workspaceid } = route.params as {
-  collectionid: string;
-  workspaceid: string;
-};
-
-navigateTo(`/workspaces/${workspaceid}`);
 </script>
-
-<template>
-  <client-only>
-    <Vue3Lottie
-      animation-link="https://assets10.lottiefiles.com/packages/lf20_AQEOul.json"
-      :height="200"
-      :width="200"
-    />
-  </client-only>
-</template>
