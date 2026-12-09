@@ -26,7 +26,12 @@ useSeoMeta({
 const personalWorkspace = computed(() => workspace.value?.type === "personal");
 
 const schema = z.object({
-  user: z.email("Enter a valid email address"),
+  user: z
+    .string()
+    .trim()
+    .refine((value) => !value || z.email().safeParse(value).success, {
+      message: "Enter a valid email address",
+    }),
 });
 
 type Schema = z.output<typeof schema>;
@@ -368,6 +373,8 @@ const cancelInvitation = async (memberId: string) => {
 };
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
+  if (!event.data.user) return;
+
   const body = {
     user: event.data.user,
   };
@@ -513,7 +520,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                 size="lg"
                 class="shrink-0 justify-center"
                 :loading="inviteLoading || workspacePermissionGetLoading"
-                :disabled="!canInvite"
+                :disabled="!canInvite || !state.user.trim()"
               >
                 Send invite
               </UButton>
