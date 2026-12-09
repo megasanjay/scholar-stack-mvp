@@ -1,5 +1,24 @@
 [
   {
+    "deprecated": false,
+    "label": " Ontology of Biological and Clinical Statistics",
+    "pattern": "^OBCS:\\d+$",
+    "placeholder": "0000086",
+    "resources": [
+      {
+        "name": "OBCS via OLS",
+        "deprecated": false,
+        "description": "OBCS stands for the Ontology of Biological and Clinical Statistics",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/obcs",
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/obcs/classes?obo_id=OBCS:{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "obcs"
+  },
+  {
     "deprecated": true,
     "label": "3DMET",
     "pattern": "^B\\d{5}$",
@@ -59,7 +78,7 @@
   {
     "deprecated": false,
     "label": "AccessClinicalData@NIAID",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "2096a0d6-1846-4b98-9ba3-e4065d82111d",
     "resources": [
       {
@@ -78,7 +97,7 @@
   {
     "deprecated": false,
     "label": "ACCOuNT Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "e322c7d9-a0fa-4a1d-83f0-0f06bda87fe8",
     "resources": [
       {
@@ -154,14 +173,14 @@
   {
     "deprecated": false,
     "label": "Affymetrix Probeset",
-    "pattern": "\\d{4,}((_[asx])?_at)?",
+    "pattern": "^\\d{4,}((_[asx])?_at)?$",
     "placeholder": "243002_at",
     "resources": [
       {
         "name": "Affymetrix ProbeSet in Santa Clara",
-        "deprecated": false,
+        "deprecated": true,
         "description": "Affymetrix ProbeSet in Santa Clara",
-        "official": true,
+        "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.affymetrix.com/",
         "urlPattern": "https://www.affymetrix.com/LinkServlet?probeset={$id}"
@@ -172,15 +191,15 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://cu.affymetrix.bio2rdf.org/fct/",
-        "urlPattern": "http://cu.affymetrix.bio2rdf.org/describe/?url=http://bio2rdf.org/affymetrix:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org",
+        "urlPattern": "http://bio2rdf.org/affymetrix:{$id}"
       }
     ],
     "type": "other",
     "value": "affy.probeset"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "AFTOL",
     "pattern": "^\\d+$",
     "placeholder": "959",
@@ -438,15 +457,15 @@
         "description": "Animal TFDB at Hubei Bioinformatics & Molecular Imaging Key Laboratory",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.bioguo.org/AnimalTFDB/family_index.php",
-        "urlPattern": "http://www.bioguo.org/AnimalTFDB/family.php?fam={$id}"
+        "resourceHomeUrl": "https://guolab.wchscu.cn/AnimalTFDB4",
+        "urlPattern": "https://guolab.wchscu.cn/AnimalTFDB4//#/family_summary/TF/{$id}"
       }
     ],
     "type": "other",
     "value": "atfdb.family"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Antibiotic Resistance Genes Database",
     "pattern": "^[A-Z_]{3}[0-9]{4,}$",
     "placeholder": "CAE46076",
@@ -505,7 +524,7 @@
   {
     "deprecated": false,
     "label": "Anvil",
-    "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
     "placeholder": "00077f1c-c45a-47ba-8e6c-1bf6b6b43fce",
     "resources": [
       {
@@ -617,7 +636,7 @@
     "value": "aop.stressor"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "APD",
     "pattern": "^\\d{5}$",
     "placeholder": "01001",
@@ -780,7 +799,7 @@
   {
     "deprecated": false,
     "label": "arXiv",
-    "pattern": "^(\\w+(\\-\\w+)?(\\.\\w+)?)?\\d{4,7}(\\.\\d+(v\\d+)?)?$",
+    "pattern": "^(\\w+(\\-\\w+)?(\\.\\w+)?\\/?)?\\d{4,7}(\\.\\d+(v\\d+)?)?$",
     "placeholder": "0807.4956v1",
     "resources": [
       {
@@ -797,7 +816,7 @@
     "value": "arxiv"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ASAP",
     "pattern": "^[A-Za-z0-9-]+$",
     "placeholder": "ABE-0009634",
@@ -808,7 +827,7 @@
         "description": "ASAP at University of Wisconsin",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://asap.ahabs.wisc.edu/asap/home.php",
+        "resourceHomeUrl": "https://www.genome.wisc.edu/tools/asap.htm",
         "urlPattern": "http://asap.ahabs.wisc.edu/asap/feature_info.php?LocationID=WIS&FeatureID={$id}"
       }
     ],
@@ -816,7 +835,7 @@
     "value": "asap"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "AspGD Locus",
     "pattern": "^[A-Za-z_0-9]+$",
     "placeholder": "ASPL0000349247",
@@ -835,7 +854,7 @@
     "value": "aspgd.locus"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "AspGD Protein",
     "pattern": "^[A-Za-z_0-9]+$",
     "placeholder": "ASPL0000349247",
@@ -913,7 +932,7 @@
   {
     "deprecated": false,
     "label": "Austrian Library Network",
-    "pattern": "AC[0-9]{8}",
+    "pattern": "^AC[0-9]{8}$",
     "placeholder": "AC00963334",
     "resources": [
       {
@@ -930,7 +949,7 @@
     "value": "obv"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "AutDB",
     "pattern": "^[A-Z]+[A-Z-0-9]{2,}$",
     "placeholder": "ADA",
@@ -1044,7 +1063,7 @@
     "value": "bdgp.insertion"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "BeetleBase",
     "pattern": "^TC\\d+$",
     "placeholder": "TC010103",
@@ -1236,8 +1255,8 @@
   {
     "deprecated": false,
     "label": "BindingDB",
-    "pattern": "^\\w\\d+$",
-    "placeholder": "e999",
+    "pattern": "^\\d+$",
+    "placeholder": "999",
     "resources": [
       {
         "name": "BindingDB",
@@ -1246,7 +1265,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.bindingdb.org",
-        "urlPattern": "http://www.bindingdb.org/compact/{$id}"
+        "urlPattern": "http://www.bindingdb.org/rwd/entry/{$id}"
       }
     ],
     "type": "other",
@@ -1359,7 +1378,7 @@
   {
     "deprecated": false,
     "label": "BioData Catalyst",
-    "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "0000ffeb-36e0-4a29-b21d-84423bda979d",
     "resources": [
       {
@@ -1378,7 +1397,7 @@
   {
     "deprecated": false,
     "label": "BioData Catalyst",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "3dab719c-1fa0-461b-a543-5f0e564a9be4",
     "resources": [
       {
@@ -1393,6 +1412,44 @@
     ],
     "type": "other",
     "value": "4503"
+  },
+  {
+    "deprecated": false,
+    "label": "BioDeep Database",
+    "pattern": "^BioDeep_\\d{11}$",
+    "placeholder": "BioDeep_00000000001",
+    "resources": [
+      {
+        "name": "PANOMIX",
+        "deprecated": false,
+        "description": "PANOMIX Biomedical Tech Co., LTD (abbreviation: PANOMIX) was established in Suzhou Industrial Park in 2013. The company has more than 80 world-leading mass spectrometry equipment, can provide more than 100 detection and analysis services and more than 20 clinical detection products. The business segment covers scientific research services, industrial services, new drug services, clinical detection services, clinical products and health management, with a layout of universities, research institutes, hospitals and enterprises in 34 provinces, municipalities and autonomous regions, serving more than 1,000 customers. PANOMIX focuses on the research and clinical application development of cutting-edge metabolomics technology, and is committed to becoming a complete solution provider of metabolomics precision medicine and precision nutrition, helping you support a healthy metabolism.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://en.panomix.com/",
+        "urlPattern": "https://query.biodeep.cn/metabolite/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "biodeep"
+  },
+  {
+    "deprecated": false,
+    "label": "Biofactoid",
+    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "placeholder": "5df17c41-acb7-4c42-a37b-fe323688bc64",
+    "resources": [
+      {
+        "name": "Donnelly Centre for Cellular and Biomolecular Research",
+        "deprecated": false,
+        "description": "Donnelly Centre is a global research hub where scientists from diverse fields explore the power of genomic technology to advance discovery, medicine and health.\n",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://thedonnellycentre.utoronto.ca/",
+        "urlPattern": "https://biofactoid.org/document/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "biofactoid"
   },
   {
     "deprecated": false,
@@ -1416,7 +1473,7 @@
   {
     "deprecated": false,
     "label": "BioKC",
-    "pattern": "bkc[0-9]*",
+    "pattern": "^bkc[0-9]*$",
     "placeholder": "bkc640",
     "resources": [
       {
@@ -1463,8 +1520,8 @@
         "description": "BMRB collects, annotates, archives, and disseminates (worldwide in the public domain) the important spectral and quantitative data derived from NMR spectroscopic investigations of biological macromolecules and metabolites. The goal is to empower scientists in their analysis of the structure, dynamics, and chemistry of biological systems and to support further development of the field of biomolecular NMR spectroscopy.",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.bmrb.wisc.edu/",
-        "urlPattern": "http://rest.bmrb.wisc.edu/bmrb/{$id}/html"
+        "resourceHomeUrl": "https://bmrb.io/",
+        "urlPattern": "https://bmrb.io/data_library/summary/index.php?bmrbId={$id}"
       }
     ],
     "type": "other",
@@ -1480,7 +1537,7 @@
         "name": "BioModels Database",
         "deprecated": false,
         "description": "BioModels Database",
-        "official": true,
+        "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/biomodels/",
         "urlPattern": "https://www.ebi.ac.uk/biomodels/{$id}"
@@ -1495,13 +1552,22 @@
         "urlPattern": "https://www.omicsdi.org/dataset/biomodels/{$id}"
       },
       {
-        "name": "Caltech mirror",
+        "name": "BioModels.org Database",
         "deprecated": false,
+        "description": "BioModels Database from biomodels.org is a data resource that allows biologists to store, search and retrieve published mathematical models of biological interests.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://biomodels.org/",
+        "urlPattern": "https://biomodels.org/{$id}"
+      },
+      {
+        "name": "Caltech mirror",
+        "deprecated": true,
         "description": "Caltech mirror",
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://biomodels.caltech.edu/",
-        "urlPattern": "http://biomodels.caltech.edu/{$id}"
+        "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100107/{$id}"
       }
     ],
     "type": "other",
@@ -1527,7 +1593,7 @@
     "value": "bionumbers"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "BioPortal",
     "pattern": "^\\d+$",
     "placeholder": "1046",
@@ -1553,7 +1619,7 @@
     "resources": [
       {
         "name": "BioProject at DNA Data Bank of Japan",
-        "deprecated": false,
+        "deprecated": true,
         "description": "BioProject at DNA Data Bank of Japan",
         "official": false,
         "protectedUrls": false,
@@ -1594,8 +1660,8 @@
         "description": "BioSample at DNA Data Bank of Japan",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://trace.ddbj.nig.ac.jp/biosample/",
-        "urlPattern": "http://trace.ddbj.nig.ac.jp/BSSearch/biosample?acc={$id}"
+        "resourceHomeUrl": "https://www.ddbj.nig.ac.jp/biosample",
+        "urlPattern": "https://ddbj.nig.ac.jp/search/entry/biosample/{$id}"
       },
       {
         "name": "BioSample at NCBI",
@@ -1641,7 +1707,7 @@
   {
     "deprecated": false,
     "label": "BioSimulators",
-    "pattern": "[a-zA-Z0-9-_]+",
+    "pattern": "^[a-zA-Z0-9-_]+$",
     "placeholder": "vcell",
     "resources": [
       {
@@ -1677,7 +1743,7 @@
     "value": "biostudies"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "BioSystems",
     "pattern": "^\\d+$",
     "placeholder": "001",
@@ -1774,7 +1840,7 @@
   {
     "deprecated": false,
     "label": "BloodPAC",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "00000d53-99bc-4d3e-8ed7-6dc358baccb7",
     "resources": [
       {
@@ -1810,7 +1876,7 @@
     "value": "bdsc"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Blue Brain Project Knowledge Graph",
     "pattern": "^[-\\w]+(?:\\/[-\\w]+)(?:\\/\\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b)$",
     "placeholder": "topological-sampling/studios/f0ba2f3e-aa6f-4264-8d18-8ee65cf6f61a",
@@ -1829,9 +1895,9 @@
     "value": "bbkg"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Blue Brain Project Topological sampling Knowledge Graph",
-    "pattern": "\\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b",
+    "pattern": "^\\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b$",
     "placeholder": "f0ba2f3e-aa6f-4264-8d18-8ee65cf6f61a",
     "resources": [
       {
@@ -1933,7 +1999,7 @@
     "value": "broad"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "BugBase Expt",
     "pattern": "^\\d+$",
     "placeholder": "288",
@@ -1952,7 +2018,7 @@
     "value": "bugbase.expt"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "BugBase Protocol",
     "pattern": "^\\d+$",
     "placeholder": "67",
@@ -1974,7 +2040,7 @@
     "deprecated": false,
     "label": "BYKdb",
     "pattern": "^[A-Z0-9]+$",
-    "placeholder": "A0A009E7X8",
+    "placeholder": "A0A009HB13",
     "resources": [
       {
         "name": "BYKdb at CNRS",
@@ -1982,8 +2048,8 @@
         "description": "BYKdb at CNRS",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://bykdb.ibcp.fr/BYKdb/",
-        "urlPattern": "https://bykdb.ibcp.fr/data/html/annotated/{$id}.html"
+        "resourceHomeUrl": "https://bykdb.lyon.inserm.fr/BYKdb/BYKdbIndex",
+        "urlPattern": "https://bykdb.lyon.inserm.fr/data/html/annotated/{$id}.html"
       }
     ],
     "type": "other",
@@ -2067,8 +2133,8 @@
         "description": "Canadian Drug Identification Number at Health Canada",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://webprod3.hc-sc.gc.ca/dpd-bdpp/index-eng.jsp",
-        "urlPattern": "http://webprod3.hc-sc.gc.ca/dpd-bdpp/info.do?lang=eng&code={$id}"
+        "resourceHomeUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html",
+        "urlPattern": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code={$id}"
       }
     ],
     "type": "other",
@@ -2115,7 +2181,7 @@
   {
     "deprecated": false,
     "label": "Canine Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "0002346e-5ee7-45fb-8c92-8333f8e13854",
     "resources": [
       {
@@ -2472,7 +2538,7 @@
     "value": "cellosaurus"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "CGSC Strain",
     "pattern": "^\\d+$",
     "placeholder": "74",
@@ -2491,7 +2557,7 @@
     "value": "cgsc"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "CharProt",
     "pattern": "^CH_\\d+$",
     "placeholder": "CH_001923",
@@ -2578,7 +2644,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/chembl",
-        "urlPattern": "https://www.ebi.ac.uk/chembl/entity/{$id}"
+        "urlPattern": "https://www.ebi.ac.uk/chembl/id_lookup/{$id}"
       }
     ],
     "type": "other",
@@ -2601,7 +2667,7 @@
       },
       {
         "name": "ChEMBL compound RDF",
-        "deprecated": false,
+        "deprecated": true,
         "description": "ChEMBL compound RDF",
         "official": false,
         "protectedUrls": false,
@@ -2610,7 +2676,7 @@
       },
       {
         "name": "ChEMBL compound RDF through EBI RDF Platform",
-        "deprecated": false,
+        "deprecated": true,
         "description": "ChEMBL compound RDF through EBI RDF Platform",
         "official": false,
         "protectedUrls": false,
@@ -2629,7 +2695,7 @@
     "resources": [
       {
         "name": "ChEMBL target RDF",
-        "deprecated": false,
+        "deprecated": true,
         "description": "ChEMBL target RDF",
         "official": false,
         "protectedUrls": false,
@@ -2638,7 +2704,7 @@
       },
       {
         "name": "ChEMBL target RDF through EBI RDF Platform",
-        "deprecated": false,
+        "deprecated": true,
         "description": "ChEMBL target RDF through EBI RDF Platform",
         "official": false,
         "protectedUrls": false,
@@ -2680,7 +2746,7 @@
   {
     "deprecated": false,
     "label": "Chemical Component Dictionary",
-    "pattern": "^\\w{1,3}$",
+    "pattern": "^(\\w{5}|\\w{1,3})$",
     "placeholder": "AB0",
     "resources": [
       {
@@ -2695,6 +2761,25 @@
     ],
     "type": "other",
     "value": "pdb-ccd"
+  },
+  {
+    "deprecated": false,
+    "label": "Chemical Information Ontology",
+    "pattern": "^CHEMINF:\\d+$",
+    "placeholder": "000306",
+    "resources": [
+      {
+        "name": "CHEMINF via OLS",
+        "deprecated": false,
+        "description": "The chemical information ontology (cheminf) describes information entities about chemical entities. It provides qualitative and quantitative attributes to richly describe chemicals.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/cheminf",
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/cheminf/classes?obo_id=CHEMINF:{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "cheminf"
   },
   {
     "deprecated": false,
@@ -2737,7 +2822,7 @@
   {
     "deprecated": false,
     "label": "Chicago Pandemic Response Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "00002b0f-0adf-4015-b2b7-b38f9337044a",
     "resources": [
       {
@@ -2754,7 +2839,7 @@
     "value": "dg.63d5"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Circular double stranded DNA sequences composed",
     "pattern": "^[A-Z0-9]{6,7}$",
     "placeholder": "M77F7JM",
@@ -2828,6 +2913,25 @@
     ],
     "type": "other",
     "value": "civic.eid"
+  },
+  {
+    "deprecated": false,
+    "label": "CIViC Feature",
+    "pattern": "^[0-9]+$",
+    "placeholder": "5",
+    "resources": [
+      {
+        "name": "Washington University in St. Louis",
+        "deprecated": false,
+        "description": "Washington University in St. Louis is a place where people matter and serious work is done. Our mission is to discover and disseminate knowledge, and to protect the freedom of inquiry through research, teaching and learning.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://wustl.edu/",
+        "urlPattern": "https://civicdb.org/links/feature/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "civic.fid"
   },
   {
     "deprecated": false,
@@ -3153,7 +3257,7 @@
     "value": "comptox"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Compulyeast",
     "pattern": "^([A-N,R-Z][0-9][A-Z][A-Z, 0-9][A-Z, 0-9][0-9])|([O,P,Q][0-9][A-Z, 0-9][A-Z, 0-9][A-Z, 0-9][0-9])$",
     "placeholder": "O08709",
@@ -3364,7 +3468,7 @@
   {
     "deprecated": false,
     "label": "CryptoDB",
-    "pattern": "^\\w+",
+    "pattern": "^\\w+$",
     "placeholder": "cgd7_230",
     "resources": [
       {
@@ -3381,7 +3485,7 @@
     "value": "cryptodb"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "CSA",
     "pattern": "^[0-9][A-Za-z0-9]{3}$",
     "placeholder": "1a05",
@@ -3476,7 +3580,7 @@
     "value": "ctd.gene"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Cube db",
     "pattern": "^[A-Za-z_0-9]+$",
     "placeholder": "AKR",
@@ -3495,7 +3599,7 @@
     "value": "cubedb"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "CutDB",
     "pattern": "^\\d+$",
     "placeholder": "25782",
@@ -3516,7 +3620,7 @@
   {
     "deprecated": false,
     "label": "DailyMed",
-    "pattern": "^[A-Za-z0-9-]+",
+    "pattern": "^[A-Za-z0-9-]+$",
     "placeholder": "973a9333-fec7-46dd-8eb5-25738f06ee54",
     "resources": [
       {
@@ -3552,7 +3656,7 @@
     "value": "dandi"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DARC",
     "pattern": "^\\d+$",
     "placeholder": "1250",
@@ -3744,7 +3848,7 @@
   {
     "deprecated": false,
     "label": "DataONE",
-    "pattern": "\\S+",
+    "pattern": "^\\S+$",
     "placeholder": "00030692-0FE1-4A1B-955E-A2E55D659267",
     "resources": [
       {
@@ -3754,14 +3858,14 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.dataone.org",
-        "urlPattern": "https://cn.dataone.org/cn/v2/resolve/{{$id}}"
+        "urlPattern": "https://cn.dataone.org/cn/v2/resolve/%7B{$id}%7D"
       }
     ],
     "type": "other",
     "value": "d1id"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DATF",
     "pattern": "^AT[1-5]G\\d{5}(\\.\\d+)?$",
     "placeholder": "AT1G01030.1",
@@ -3820,7 +3924,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.ddbj.nig.ac.jp/",
-        "urlPattern": "http://getentry.ddbj.nig.ac.jp/getentry/na/{$id}"
+        "urlPattern": "https://getentry.ddbj.nig.ac.jp/getentry/na/{$id}"
       },
       {
         "name": "dbEST through European Nucleotide Archive (ENA)",
@@ -3836,7 +3940,7 @@
     "value": "dbest"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DBG2 Introns",
     "pattern": "^\\w{1,2}\\.(\\w{1,2}\\.)?[A-Za-z0-9]+$",
     "placeholder": "Cu.me.I1",
@@ -3874,7 +3978,7 @@
     "value": "dbgap"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "dbProbe",
     "pattern": "^\\d+$",
     "placeholder": "1000000",
@@ -3913,8 +4017,8 @@
         "description": "SNP2TFBS",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://ccg.epfl.ch/snp2tfbs/",
-        "urlPattern": "https://ccg.epfl.ch/cgi-bin/snp2tfbs/snpviewer_form_parser.cgi?snpid={$id}"
+        "resourceHomeUrl": "https://epd.expasy.org/",
+        "urlPattern": "https://epd.expasy.org/cgi-bin/snp2tfbs/snpviewer_form_parser.cgi?snpid={$id}"
       }
     ],
     "type": "other",
@@ -4036,6 +4140,25 @@
   },
   {
     "deprecated": false,
+    "label": "Digital Object Container Identifier (DOCiD)",
+    "pattern": "^20\\.500\\.14351\\/[a-zA-Z0-9]+$",
+    "placeholder": "20.500.14351/6d03b3a8b3ff12360f21",
+    "resources": [
+      {
+        "name": "Training Centre in Communication (TCC Africa)",
+        "deprecated": false,
+        "description": "TCC Africa is the official resolution provider for DOCiD™ (Digital Object Container Identifier) managed by the Africa PID Alliance, enabling persistent, open access to African research outputs and indigenous knowledge containers. ",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.tcc-africa.org/",
+        "urlPattern": "https://docid.africapidalliance.org/docid/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "docid"
+  },
+  {
+    "deprecated": false,
     "label": "DisProt",
     "pattern": "^DP\\d{5}$",
     "placeholder": "DP00003",
@@ -4102,6 +4225,25 @@
   },
   {
     "deprecated": false,
+    "label": "DOME Registry",
+    "pattern": "^[a-z0-9]{10}$",
+    "placeholder": "88n4lxv68p",
+    "resources": [
+      {
+        "name": "DOME Registry",
+        "deprecated": false,
+        "description": "A registry providing a curated set of annotations for ML papers following the DOME recommendations",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://registry.dome-ml.org/",
+        "urlPattern": "https://registry.dome-ml.org/review/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "dome"
+  },
+  {
+    "deprecated": true,
     "label": "DOMMINO",
     "pattern": "^[0-9][A-Za-z0-9]{3}$",
     "placeholder": "2GC4",
@@ -4120,7 +4262,7 @@
     "value": "dommino"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DOOR",
     "pattern": "^\\d+$",
     "placeholder": "1398574",
@@ -4151,14 +4293,14 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.dpvweb.net/",
-        "urlPattern": "http://www.dpvweb.net/dpv/showdpv.php?dpvno={$id}"
+        "urlPattern": "https://www.dpvweb.net/dpv/showdpv/?dpvno={$id}"
       }
     ],
     "type": "other",
     "value": "dpv"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DragonDB Allele",
     "pattern": "^\\w+$",
     "placeholder": "cho",
@@ -4177,7 +4319,7 @@
     "value": "dragondb.allele"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DragonDB DNA",
     "pattern": "^\\d\\w+$",
     "placeholder": "3hB06",
@@ -4196,7 +4338,7 @@
     "value": "dragondb.dna"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DragonDB Locus",
     "pattern": "^\\w+$",
     "placeholder": "DEF",
@@ -4215,7 +4357,7 @@
     "value": "dragondb.locus"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "DragonDB Protein",
     "pattern": "^\\w+$",
     "placeholder": "AMDEFA",
@@ -4264,8 +4406,8 @@
         "description": "DrugBank drug information",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.drugbank.ca/",
-        "urlPattern": "http://www.drugbank.ca/drugs/{$id}"
+        "resourceHomeUrl": "https://www.drugbank.com",
+        "urlPattern": "https://go.drugbank.com/drugs/{$id}"
       }
     ],
     "type": "other",
@@ -4405,7 +4547,7 @@
     "value": "echobase"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "EcoGene",
     "pattern": "^EG\\d+$",
     "placeholder": "EG10173",
@@ -4464,14 +4606,14 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/edam",
-        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/edam/terms?short_form={$id}"
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/edam/classes/http%253A%252F%252Fedamontology.org%252F{$id}"
       }
     ],
     "type": "other",
     "value": "edam"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "eggNOG",
     "pattern": "^\\w+$",
     "placeholder": "veNOG12876",
@@ -4530,7 +4672,7 @@
   {
     "deprecated": false,
     "label": "EMPIAR",
-    "pattern": "EMPIAR-\\d{5,}",
+    "pattern": "^EMPIAR-\\d{5,}$",
     "placeholder": "EMPIAR-10002",
     "resources": [
       {
@@ -4586,7 +4728,7 @@
         "description": "ENCODE: Encyclopedia of DNA Elements",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "www.encodeproject.org",
+        "resourceHomeUrl": "https://www.encodeproject.org",
         "urlPattern": "https://www.encodeproject.org/{$id}"
       }
     ],
@@ -4628,7 +4770,7 @@
       },
       {
         "name": "Ensembl US West mirror",
-        "deprecated": false,
+        "deprecated": true,
         "description": "Ensembl US West mirror",
         "official": false,
         "protectedUrls": false,
@@ -4784,7 +4926,7 @@
   {
     "deprecated": false,
     "label": "Environmental Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "00000014-990c-48f2-b0a8-fbb533860512",
     "resources": [
       {
@@ -4817,12 +4959,12 @@
       },
       {
         "name": "Enzyme Portal through EMBL-EBI",
-        "deprecated": false,
+        "deprecated": true,
         "description": "Enzyme Portal through EMBL-EBI",
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/enzymeportal",
-        "urlPattern": "https://www.ebi.ac.uk/enzymeportal/ec/{$id}"
+        "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100835/{$id}"
       },
       {
         "name": "ExploreEnz at Trinity College",
@@ -4835,7 +4977,7 @@
       },
       {
         "name": "IntEnZ (Integrated relational Enzyme database)",
-        "deprecated": false,
+        "deprecated": true,
         "description": "IntEnZ (Integrated relational Enzyme database)",
         "official": false,
         "protectedUrls": false,
@@ -4892,6 +5034,25 @@
     ],
     "type": "other",
     "value": "euclinicaltrials"
+  },
+  {
+    "deprecated": false,
+    "label": "European Genome-phenome Archive",
+    "pattern": "^EGA[SCPNRXZDBF][0-9]{11}$",
+    "placeholder": "EGAD00001008392",
+    "resources": [
+      {
+        "name": "European Genome-phenome Archive",
+        "deprecated": false,
+        "description": "The European Genome-phenome Archive (EGA) is a global network for permanent archiving and sharing of personally identifiable genetic, phenotypic, and clinical data generated for the purposes of biomedical research projects or in the context of research-focused healthcare systems. Jointly managed by the European Bioinformatics Institute (EMBL-EBI) in Cambridge (UK) and the Centre for Genomic Regulation (CRG) in Barcelona.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://ega-archive.org/",
+        "urlPattern": "https://ega-archive.org/identifiers/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "ega"
   },
   {
     "deprecated": false,
@@ -4971,7 +5132,7 @@
   {
     "deprecated": false,
     "label": "Evidence Code Ontology",
-    "pattern": "ECO:\\d{7}$",
+    "pattern": "^ECO:\\d{7}$",
     "placeholder": "0000006",
     "resources": [
       {
@@ -5091,7 +5252,7 @@
     "value": "efo"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "F-SNP",
     "pattern": "^rs\\d+$",
     "placeholder": "rs17852708",
@@ -5127,6 +5288,25 @@
     ],
     "type": "other",
     "value": "facebase"
+  },
+  {
+    "deprecated": false,
+    "label": "FAIRMD Lipids",
+    "pattern": "^(?:lipid/[A-Za-z0-9]+|simulations/\\d+|experiment/(?:OP|FF)/(?:unpublished/[A-Za-z0-9_-]+|10\\.\\d{4,9}/[A-Za-z0-9._/-]+)/\\d+)$",
+    "placeholder": "lipid/CHOL",
+    "resources": [
+      {
+        "name": "University of Bergen",
+        "deprecated": false,
+        "description": "The University of Bergen (UiB) is a public, research-intensive university in Bergen, Norway, established by parliament in 1946 with institutional roots dating back to the 19th century. UiB offers a broad range of disciplines across eight faculties—including medicine and law—and is especially well known for marine, earth and climate science research. It enrolls around 20,000 students, is regularly ranked among Norway’s top universities, and participates in international partnerships like the Coimbra Group.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.uib.no",
+        "urlPattern": "https://lipids.fairmd.org/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "fairmd.lipids"
   },
   {
     "deprecated": false,
@@ -5187,8 +5367,8 @@
         "description": "FlowRepository",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://flowrepository.org/",
-        "urlPattern": "https://flowrepository.org/id/{$id}"
+        "resourceHomeUrl": "http://flowrepository.org/",
+        "urlPattern": "http://flowrepository.org/id/{$id}"
       }
     ],
     "type": "other",
@@ -5244,7 +5424,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://bioportal.bioontology.org/ontologies/FMA",
-        "urlPattern": "http://purl.bioontology.org/ontology/FMA_subset/FMA:{$id}"
+        "urlPattern": "https://bioportal.bioontology.org/ontologies/FMA/fma:fma{$id}"
       },
       {
         "name": "Foundational Model of Anatomy via Ontology Lookup Service (OLS)",
@@ -5431,7 +5611,7 @@
     "value": "fungidb"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "GABI",
     "pattern": "^\\w+$",
     "placeholder": "2679240",
@@ -5471,7 +5651,7 @@
   {
     "deprecated": false,
     "label": "Gemeinsame Normdatei",
-    "pattern": "[0-9X\\-]+",
+    "pattern": "^[0-9X\\-]+$",
     "placeholder": "117145750",
     "resources": [
       {
@@ -5524,6 +5704,25 @@
     ],
     "type": "other",
     "value": "gsso"
+  },
+  {
+    "deprecated": false,
+    "label": "gene Expression Analysis Resource",
+    "pattern": "[dp]\\.[a-z0-9]{8}",
+    "placeholder": "d.a59037e8",
+    "resources": [
+      {
+        "name": "gene Expression Analysis Resource",
+        "deprecated": false,
+        "description": "The gEAR is a published data repository and analysis tool focusing on gene expression and -omics data. Its primary research focus is the inner ear and how these data relate to hearing loss and restoration.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://umgear.org",
+        "urlPattern": "https://umgear.org/p?id={$id}"
+      }
+    ],
+    "type": "other",
+    "value": "gear"
   },
   {
     "deprecated": false,
@@ -5601,8 +5800,8 @@
         "description": "Gene Ontology Reference at The Gene Ontology Consortium",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.geneontology.org/cgi-bin/references.cgi",
-        "urlPattern": "https://github.com/geneontology/go-site/blob/master/metadata/gorefs/goref-{$id}.md"
+        "resourceHomeUrl": "http://www.geneontology.org",
+        "urlPattern": "https://geneontology.org/GO_REF/{$id}"
       }
     ],
     "type": "other",
@@ -5639,8 +5838,8 @@
         "description": "GeneCards at Weizmann Institute",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.genecards.org/",
-        "urlPattern": "https://www.genecards.org/cgi-bin/carddisp.pl?gene={$id}"
+        "resourceHomeUrl": "https://www.genecards.org/",
+        "urlPattern": "https://www.genecards.org/card/{$id}"
       }
     ],
     "type": "other",
@@ -5666,7 +5865,7 @@
     "value": "genedb"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "GeneFarm",
     "pattern": "^\\d+$",
     "placeholder": "4892",
@@ -5683,6 +5882,44 @@
     ],
     "type": "other",
     "value": "genefarm"
+  },
+  {
+    "deprecated": false,
+    "label": "Genetic Testing Registry Labs",
+    "pattern": "\\d+",
+    "placeholder": "000320401",
+    "resources": [
+      {
+        "name": "National Center for Biotechnology Information",
+        "deprecated": false,
+        "description": "The National Center for Biotechnology Information advances science and health by providing access to biomedical and genomic information.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ncbi.nlm.nih.gov/",
+        "urlPattern": "https://www.ncbi.nlm.nih.gov/gtr/labs/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "gtrl"
+  },
+  {
+    "deprecated": false,
+    "label": "Genetic Testing Registry Tests",
+    "pattern": "\\d+",
+    "placeholder": "000260236",
+    "resources": [
+      {
+        "name": "National Center for Biotechnology Information",
+        "deprecated": false,
+        "description": "The National Center for Biotechnology Information advances science and health by providing access to biomedical and genomic information.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ncbi.nlm.nih.gov/",
+        "urlPattern": "https://www.ncbi.nlm.nih.gov/gtr/tests/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "gtr"
   },
   {
     "deprecated": false,
@@ -5772,7 +6009,7 @@
   {
     "deprecated": false,
     "label": "GenoMEL Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "000e5d06-1326-4b6f-8d8a-95c63374c7c1",
     "resources": [
       {
@@ -5960,7 +6197,7 @@
     "value": "gitlab"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "GLIDA GPCR",
     "pattern": "^[A-Z-_0-9]+$",
     "placeholder": "ACM1_HUMAN",
@@ -5979,7 +6216,7 @@
     "value": "glida.gpcr"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "GLIDA Ligand",
     "pattern": "^L\\d+$",
     "placeholder": "L000001",
@@ -6444,7 +6681,7 @@
     "value": "gramene.taxonomy"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "GreenGenes",
     "pattern": "^\\d+$",
     "placeholder": "100000",
@@ -6493,15 +6730,15 @@
         "description": "GRIN at Maryland",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.ars-grin.gov/cgi-bin/npgs/html/index.pl?language=en",
-        "urlPattern": "http://www.ars-grin.gov/cgi-bin/npgs/html/taxon.pl?{$id}"
+        "resourceHomeUrl": "https://npgsweb.ars-grin.gov/gringlobal/taxon/abouttaxonomy",
+        "urlPattern": "https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomydetail?id={$id}"
       }
     ],
     "type": "other",
     "value": "grin.taxonomy"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "GRSDB",
     "pattern": "^\\d+$",
     "placeholder": "10142",
@@ -6681,7 +6918,7 @@
     "value": "gxa.gene"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "H-InvDb Locus",
     "pattern": "^HIX\\d{7}(\\.\\d+)?$",
     "placeholder": "HIX0004394",
@@ -6700,7 +6937,7 @@
     "value": "hinv.locus"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "H-InvDb Protein",
     "pattern": "^HIP\\d{9}(\\.\\d+)?$",
     "placeholder": "HIP000030660",
@@ -6719,7 +6956,7 @@
     "value": "hinv.protein"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "H-InvDb Transcript",
     "pattern": "^HIT\\d{9}(\\.\\d+)?$",
     "placeholder": "HIT000195363",
@@ -6768,8 +7005,8 @@
         "description": "HCVDB at CNRS",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://euhcvdb.ibcp.fr/euHCVdb/",
-        "urlPattern": "https://euhcvdb.ibcp.fr/euHCVdb/do/displayHCVEntry?primaryAC={$id}"
+        "resourceHomeUrl": "https://euhcvdb.lyon.inserm.fr/euHCVdb",
+        "urlPattern": "https://euhcvdb.lyon.inserm.fr/euHCVdb/do/displayHCVEntry?primaryAC={$id}"
       }
     ],
     "type": "other",
@@ -6778,7 +7015,7 @@
   {
     "deprecated": false,
     "label": "HEAL Data Platform",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "007e4996-c902-49a0-8fe8-b363f1d3fb23",
     "resources": [
       {
@@ -6793,6 +7030,25 @@
     ],
     "type": "other",
     "value": "dg.h35l"
+  },
+  {
+    "deprecated": false,
+    "label": "HeartData",
+    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+    "placeholder": "00018c2f-25bf-439b-a58f-8c098118300d",
+    "resources": [
+      {
+        "name": "Baker Heart and Diabetes Institute",
+        "deprecated": false,
+        "description": "Australia's leading heart and diabetes research institute.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://baker.edu.au",
+        "urlPattern": "https://commons.heartdata.baker.edu.au/ga4gh/drs/v1/objects/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "drs.heartdata"
   },
   {
     "deprecated": false,
@@ -6883,7 +7139,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.genenames.org",
-        "urlPattern": "https://www.genenames.org/cgi-bin/genefamilies/set/{$id}"
+        "urlPattern": "https://www.genenames.org/data/genegroup/#!/group/{$id}"
       }
     ],
     "type": "other",
@@ -6931,7 +7187,7 @@
     "deprecated": false,
     "label": "HOGENOM",
     "pattern": "^\\w+$",
-    "placeholder": "HBG284870",
+    "placeholder": "HOMO_3.PE998",
     "resources": [
       {
         "name": "HOGENOM at CNRS",
@@ -6939,8 +7195,8 @@
         "description": "HOGENOM at CNRS",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://pbil.univ-lyon1.fr/databases/hogenom/",
-        "urlPattern": "http://pbil.univ-lyon1.fr/cgi-bin/view-tree.pl?db=HOGENOM5&query={$id}"
+        "resourceHomeUrl": "http://hogenom.univ-lyon1.fr/",
+        "urlPattern": "http://hogenom.univ-lyon1.fr/query_sequence?Go=Submit+Query&seq={$id}"
       }
     ],
     "type": "other",
@@ -6950,7 +7206,7 @@
     "deprecated": false,
     "label": "HOMD Sequence Metainformation",
     "pattern": "^SEQF\\d+$",
-    "placeholder": "SEQF1003",
+    "placeholder": "SEQF1003.1",
     "resources": [
       {
         "name": "HOMD sequence metainformation at The Forsyth Institute",
@@ -6958,8 +7214,8 @@
         "description": "HOMD sequence metainformation at The Forsyth Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.homd.org/index.php",
-        "urlPattern": "http://www.homd.org/modules.php?op=modload&name=GenomeList&file=index&link=detailinfo&seqid={$id}"
+        "resourceHomeUrl": "https://www.homd.org/",
+        "urlPattern": "https://v31.homd.org/genome/genome_description?gid={$id}"
       }
     ],
     "type": "other",
@@ -6977,15 +7233,15 @@
         "description": "HOMD taxon information at The Forsyth Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.homd.org/index.php",
-        "urlPattern": "http://www.homd.org/modules.php?op=modload&name=HOMD&file=index&oraltaxonid={$id}&view=dynamic"
+        "resourceHomeUrl": "http://www.homd.org/",
+        "urlPattern": "https://www.homd.org/taxa/tax_description?otid={$id}"
       }
     ],
     "type": "other",
     "value": "homd.taxon"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Homeodomain Research",
     "pattern": "^\\d+$",
     "placeholder": "63",
@@ -7015,8 +7271,8 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://homologene.bio2rdf.org/fct",
-        "urlPattern": "http://homologene.bio2rdf.org/describe/?url=http://bio2rdf.org/homologene:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org",
+        "urlPattern": "http://bio2rdf.org/describe/?url=http://bio2rdf.org/homologene:{$id}"
       },
       {
         "name": "Homologene at NCBI",
@@ -7032,7 +7288,7 @@
     "value": "homologene"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "HOVERGEN",
     "pattern": "^HBG\\d+$",
     "placeholder": "HBG004341",
@@ -7070,7 +7326,7 @@
     "value": "hpa"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "HPRD",
     "pattern": "^\\d+$",
     "placeholder": "00001",
@@ -7222,7 +7478,7 @@
         "description": "Human Phenotype Ontology at Institute for Medical Genetics and Human Genetics",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://human-phenotype-ontology.github.io/",
+        "resourceHomeUrl": "https://hpo.jax.org/",
         "urlPattern": "https://hpo.jax.org/app/browse/term/HP:{$id}"
       },
       {
@@ -7286,7 +7542,7 @@
     "value": "hpm.peptide"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Human Proteome Map Protein",
     "pattern": "^\\d+$",
     "placeholder": "1968",
@@ -7317,7 +7573,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.who.int/classifications/icd/en/",
-        "urlPattern": "http://apps.who.int/classifications/icd10/browse/2010/en#/{$id}"
+        "urlPattern": "https://icd.who.int/browse10/2019/en#/{$id}"
       }
     ],
     "type": "other",
@@ -7335,8 +7591,8 @@
         "description": "ICEberg element at Shanghai Jiaotong University",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://db-mml.sjtu.edu.cn/ICEberg/",
-        "urlPattern": "http://db-mml.sjtu.edu.cn/ICEberg/feature_page.php?ice_id={$id}"
+        "resourceHomeUrl": "https://bioinfo-mml.sjtu.edu.cn/ICEberg2",
+        "urlPattern": "https://bioinfo-mml.sjtu.edu.cn/ICEberg2/feature_page.php?ice_id={$id}"
       }
     ],
     "type": "other",
@@ -7354,8 +7610,8 @@
         "description": "ICEberg family at Shanghai Jiaotong University",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://db-mml.sjtu.edu.cn/ICEberg/",
-        "urlPattern": "http://db-mml.sjtu.edu.cn/ICEberg/browse_result.php?type=fam&fam_id={$id}"
+        "resourceHomeUrl": "https://bioinfo-mml.sjtu.edu.cn/ICEberg2",
+        "urlPattern": "https://bioinfo-mml.sjtu.edu.cn/ICEberg2/browse_result.php?type=fam&fam_id={$id}"
       }
     ],
     "type": "other",
@@ -7441,16 +7697,25 @@
     "deprecated": false,
     "label": "Identifiers.org Terms",
     "pattern": "^[A-Za-z]+$",
-    "placeholder": "identifierPattern",
+    "placeholder": "Namespace",
     "resources": [
       {
         "name": "IdoT via biomodels.net",
-        "deprecated": false,
+        "deprecated": true,
         "description": "IdoT via biomodels.net",
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://identifiers.org/",
         "urlPattern": "https://biomodels.net/vocab/idot.rdf#{$id}"
+      },
+      {
+        "name": "idot via github",
+        "deprecated": false,
+        "description": "identifiers.org ontology terms via github repository",
+        "official": false,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://github.com/identifiers-org/ontop",
+        "urlPattern": "https://github.com/identifiers-org/ontop/tree/main/idorg-ontology#idot{$id}"
       }
     ],
     "type": "other",
@@ -7494,10 +7759,10 @@
         "name": "IMEx Consortium though Intact",
         "deprecated": false,
         "description": "IMEx Consortium though Intact",
-        "official": false,
+        "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/intact/",
-        "urlPattern": "https://imexcentral.org/icentral/imex/rec/{$id}"
+        "urlPattern": "https://www.ebi.ac.uk/intact/search?query={$id}#interaction"
       }
     ],
     "type": "other",
@@ -7516,7 +7781,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/imgt/hla/allele.html",
-        "urlPattern": "https://www.ebi.ac.uk/cgi-bin/imgt/hla/get_allele.cgi?{$id}"
+        "urlPattern": "https://www.ebi.ac.uk/ipd/imgt/hla/alleles/?query=eq(name,%22{$id}%22)"
       }
     ],
     "type": "other",
@@ -7539,7 +7804,7 @@
       },
       {
         "name": "IMGT LIGM through DKFZ (SRS)",
-        "deprecated": false,
+        "deprecated": true,
         "description": "IMGT LIGM through DKFZ (SRS)",
         "official": false,
         "protectedUrls": false,
@@ -7570,6 +7835,44 @@
     "value": "iedb"
   },
   {
+    "deprecated": true,
+    "label": "Immunology Database and Analysis Portal (ImmPort)",
+    "pattern": "^[sS][dD][yY]\\d+$",
+    "placeholder": "sdy998",
+    "resources": [
+      {
+        "name": "Immunology Database and Analysis Portal (ImmPort) Team",
+        "deprecated": true,
+        "description": "The Immunology Database and Analysis Portal (ImmPort) is developed and maintained by Peraton in partnership with Immune System Sciences, the University of California, San Francisco,  and ICF.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://docs.immport.org/home/team/",
+        "urlPattern": "https://immport.org/shared/study/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "sdy"
+  },
+  {
+    "deprecated": false,
+    "label": "Immunology Database and Analysis Portal (ImmPort)",
+    "pattern": "^[sS][dD][yY]\\d+$",
+    "placeholder": "sdy998",
+    "resources": [
+      {
+        "name": "Immunology Database and Analysis Portal (ImmPort) Team",
+        "deprecated": false,
+        "description": "The Immunology Database and Analysis Portal (ImmPort) is developed and maintained by Peraton in partnership with Immune System Sciences, the University of California, San Francisco, and ICF.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.immport.org/home",
+        "urlPattern": "https://immport.org/shared/study/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "immport"
+  },
+  {
     "deprecated": false,
     "label": "InChI",
     "pattern": "^InChI\\=1S?\\/[A-Za-z0-9\\.]+(\\+[0-9]+)?(\\/[cnpqbtmsih][A-Za-z0-9\\-\\+\\(\\)\\,\\/\\?\\;\\.]+)*$",
@@ -7591,7 +7894,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.chemspider.com/",
-        "urlPattern": "http://www.chemspider.com/{$id}"
+        "urlPattern": "https://www.chemspider.com/search?params={$id}"
       },
       {
         "name": "InChI through NIST",
@@ -7618,7 +7921,7 @@
   {
     "deprecated": false,
     "label": "InChIKey",
-    "pattern": "^[A-Z]{14}\\-[A-Z]{10}(\\-[A-Z])?",
+    "pattern": "^[A-Z]{14}\\-[A-Z]{10}(\\-[A-Z])?$",
     "placeholder": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
     "resources": [
       {
@@ -7637,7 +7940,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.chemspider.com/",
-        "urlPattern": "http://www.chemspider.com/inchikey={$id}"
+        "urlPattern": "https://www.chemspider.com/search?params={$id}"
       },
       {
         "name": "Scholia",
@@ -7670,6 +7973,25 @@
     ],
     "type": "other",
     "value": "ido"
+  },
+  {
+    "deprecated": false,
+    "label": "InfoFlora Objects and properties",
+    "pattern": "^[A-Za-z0-9]+$",
+    "placeholder": "code0001",
+    "resources": [
+      {
+        "name": "InfoFlora",
+        "deprecated": false,
+        "description": "The National Data and Information Center on the Swiss Flora",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.infoflora.ch/",
+        "urlPattern": "https://purl.infoflora.ch/concept/ifloprop/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "ifloprop"
   },
   {
     "deprecated": false,
@@ -7786,6 +8108,25 @@
   },
   {
     "deprecated": false,
+    "label": "Integrated Chemical Environment - Chemical data",
+    "pattern": "^\\d{2,7}-\\d{2}-\\d|DTXSID\\d{7,9}|[A-Z]{14}-[A-Z]{8}[SN][A-Z]-[A-Z]$",
+    "placeholder": "DTXSID7032004",
+    "resources": [
+      {
+        "name": "National Institute of Environmental Health Sciences",
+        "deprecated": false,
+        "description": "At EMBL-EBI, we make the world’s public biological data freely available to the scientific community via a range of services and tools, perform basic research and provide professional training in bioinformatics. \nWe are part of the European Molecular Biology Laboratory (EMBL), an international, innovative and interdisciplinary research organisation funded by 26 member states and two associate member states.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://ice.ntp.niehs.nih.gov",
+        "urlPattern": "https://ice.ntp.niehs.nih.gov/api/v1/search?chemid={$id}"
+      }
+    ],
+    "type": "other",
+    "value": "ice.chem"
+  },
+  {
+    "deprecated": false,
     "label": "Integrated Microbial Genomes Gene",
     "pattern": "^\\d+$",
     "placeholder": "638309541",
@@ -7862,17 +8203,17 @@
   },
   {
     "deprecated": false,
-    "label": "International Geo Sample Number",
+    "label": "International Generic Sample Number",
     "pattern": "^[A-Za-z]{2,4}[A-Za-z0-9.-]{1,71}$",
     "placeholder": "AU124",
     "resources": [
       {
-        "name": "SESAR, the System for Earth Sample Registration",
+        "name": "IGSN via generic endpoint",
         "deprecated": false,
-        "description": "SESAR is a community platform that operates a sample registry for researchers, institutions, and sample facilities to openly share information about their samples. SESAR provides tools to upload sample metadata and register samples with IGSN as a globally unique identifier to make them Findable, Accessible, Interoperable, and Reusable (FAIR). SESAR’s services include providing access to the sample metadata catalog via the SESAR Catalog Search tool, maintaining sample metadata profiles, and distributing IGSN.\n \nSESAR is a project funded by the US National Science Foundation.",
+        "description": "IGSN via generic endpoint",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.geosamples.org/",
+        "resourceHomeUrl": "https://ev.igsn.org/home",
         "urlPattern": "http://igsn.org/{$id}"
       }
     ],
@@ -7910,8 +8251,8 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://interpro.bio2rdf.org/fct/",
-        "urlPattern": "http://interpro.bio2rdf.org/describe/?url=http://bio2rdf.org/interpro:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org/",
+        "urlPattern": "http://bio2rdf.org/interpro:{$id}"
       },
       {
         "name": "InterPro",
@@ -7946,7 +8287,7 @@
     "value": "ird.segment"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "iRefWeb",
     "pattern": "^\\d+$",
     "placeholder": "617102",
@@ -7993,7 +8334,7 @@
     "value": "isbn"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ISFinder",
     "pattern": "^IS\\w+(\\-\\d)?$",
     "placeholder": "ISA1083-2",
@@ -8023,8 +8364,8 @@
         "description": "ISSN at Library of Congress",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://catalog.loc.gov/webvoy.htm",
-        "urlPattern": "https://catalog.loc.gov/vwebv/search?searchCode=STNO&searchArg={$id}&searchType=1&recCount=25"
+        "resourceHomeUrl": "http://catalog.loc.gov",
+        "urlPattern": "https://search.catalog.loc.gov/search?option=keyword&query={$id}"
       },
       {
         "name": "ISSN Portal",
@@ -8154,7 +8495,7 @@
     "value": "jaxmice"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "JCGGDB",
     "pattern": "^JCGG-STR\\d{6}$",
     "placeholder": "JCGG-STR008690",
@@ -8175,7 +8516,7 @@
   {
     "deprecated": false,
     "label": "JCOIN",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "2afacf00-9a1d-4d80-8c32-69d3923d3913",
     "resources": [
       {
@@ -8194,7 +8535,7 @@
   {
     "deprecated": false,
     "label": "JCOIN Portal",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "005bf193-fa93-44c0-9b2b-9b039f94d692",
     "resources": [
       {
@@ -8252,7 +8593,7 @@
     "deprecated": false,
     "label": "JWS Online",
     "pattern": "^\\w+$",
-    "placeholder": "curien",
+    "placeholder": "curien1",
     "resources": [
       {
         "name": "JWS Online Model Repository at Amsterdam",
@@ -8269,7 +8610,7 @@
         "description": "JWS Online Model Repository at Manchester",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://jjj.mib.ac.uk/index.html",
+        "resourceHomeUrl": "http://jjj.mib.ac.uk/models",
         "urlPattern": "http://jjj.mib.ac.uk/models/{$id}"
       },
       {
@@ -8535,7 +8876,7 @@
   {
     "deprecated": false,
     "label": "Kids First",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "00026f50-858a-446b-8ed9-b0e3ecd7b20e",
     "resources": [
       {
@@ -8554,7 +8895,7 @@
   {
     "deprecated": false,
     "label": "Kids First Data Catalog",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "0000324e-e2d9-4ccd-b25b-2d16c8a87b28",
     "resources": [
       {
@@ -8601,7 +8942,7 @@
   {
     "deprecated": false,
     "label": "KNApSAcK",
-    "pattern": "^C\\d{8}",
+    "pattern": "^C\\d{8}$",
     "placeholder": "C00000001",
     "resources": [
       {
@@ -8616,6 +8957,25 @@
     ],
     "type": "other",
     "value": "knapsack"
+  },
+  {
+    "deprecated": false,
+    "label": "KnetMiner",
+    "pattern": "^[a-z0-9_]+/[A-Za-z0-9._-]+$",
+    "placeholder": "triticum_aestivum/TRAESCS5D02G004100",
+    "resources": [
+      {
+        "name": "KnetMiner",
+        "deprecated": false,
+        "description": "KnetMiner's public gene pages, served at app.knetminer.com. Each page presents a gene's context within the KnetMiner knowledge graph: linked traits and phenotypes, GO terms, pathways, orthologs, protein interactions and the publications supporting each connection, together with an interactive network view.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://knetminer.com/",
+        "urlPattern": "https://app.knetminer.com/genepage/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "knetminer"
   },
   {
     "deprecated": false,
@@ -8676,6 +9036,25 @@
   },
   {
     "deprecated": false,
+    "label": "LifeWatch Metadata Catalogue",
+    "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
+    "placeholder": "6e3b1371-59d7-481a-9db4-cd0d0de98436",
+    "resources": [
+      {
+        "name": "LifeWatch ERIC",
+        "deprecated": false,
+        "description": "LifeWatch ERIC is a European Research Infrastructure Consortium dedicated to advancing e-Science in biodiversity and ecosystem studies and unites diverse scientific communities and connects distributed observatories and research centres into unified, accessible online platforms. ",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://metadatacatalogue.lifewatch.eu/",
+        "urlPattern": "https://metadatacatalogue.lifewatch.eu/srv/eng/catalog.search#/metadata/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "lw"
+  },
+  {
+    "deprecated": false,
     "label": "Ligand Expo",
     "pattern": "^(\\w){3}$",
     "placeholder": "ABC",
@@ -8703,7 +9082,7 @@
     "value": "ligandexpo"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Ligand-Gated Ion Channel database",
     "pattern": "^\\w+$",
     "placeholder": "5HT3Arano",
@@ -8762,7 +9141,7 @@
   {
     "deprecated": false,
     "label": "LINCS Cell",
-    "pattern": "(^LCL-\\d+$)|(^LDC-\\d+$)|(^ES-\\d+$)|(^LSC-\\d+$)|(^LPC-\\d+$)",
+    "pattern": "^(LCL-\\d+)|(LDC-\\d+)|(ES-\\d+)|(LSC-\\d+)|(LPC-\\d+)$",
     "placeholder": "LCL-2085",
     "resources": [
       {
@@ -8845,7 +9224,7 @@
     "value": "lincs.smallmolecule"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Linear double stranded DNA sequences",
     "pattern": "^[A-Z0-9]{6,7}$",
     "placeholder": "6VDC956",
@@ -8911,7 +9290,7 @@
     "value": "lipidmaps"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "LipidBank",
     "pattern": "^\\w+\\d+$",
     "placeholder": "BBA0001",
@@ -8923,11 +9302,30 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://lipidbank.jp/index.html",
-        "urlPattern": "http://lipidbank.jp/cgi-bin/detail.cgi?id={$id}"
+        "urlPattern": "https://lipidbank.jp/data/{$id}.cdx"
       }
     ],
     "type": "other",
     "value": "lipidbank"
+  },
+  {
+    "deprecated": false,
+    "label": "LncBook",
+    "pattern": "^HSALNG\\d{7}$",
+    "placeholder": "HSALNG0006197",
+    "resources": [
+      {
+        "name": "National Genomics Data Center",
+        "deprecated": false,
+        "description": "The National Genomics Data Center (NGDC) advances life & health sciences by providing open access to a suite of resources, with the aim to translate big data into big discoveries and support worldwide activities in both academia and industry.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://ngdc.cncb.ac.cn/?lang=en",
+        "urlPattern": "https://ngdc.cncb.ac.cn/lncbook/gene?geneid={$id}"
+      }
+    ],
+    "type": "other",
+    "value": "lncbook"
   },
   {
     "deprecated": false,
@@ -8973,7 +9371,7 @@
       },
       {
         "name": "Locus Reference Genomic through Ensembl mirror (US west)",
-        "deprecated": false,
+        "deprecated": true,
         "description": "Locus Reference Genomic through Ensembl mirror (US west)",
         "official": false,
         "protectedUrls": false,
@@ -8996,8 +9394,8 @@
         "description": "MACiE database of mechanisms, annotation and classification in enzymes",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://www.ebi.ac.uk/thornton-srv/databases/MACiE/index.html",
-        "urlPattern": "https://www.ebi.ac.uk/thornton-srv/databases/cgi-bin/MACiE/entry/getPage.pl?id={$id}"
+        "resourceHomeUrl": "https://www.ebi.ac.uk/thornton-srv/m-csa/about/",
+        "urlPattern": "https://www.ebi.ac.uk/thornton-srv/m-csa/search/?s={$id}"
       }
     ],
     "type": "other",
@@ -9204,7 +9602,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.massbank.jp",
-        "urlPattern": "https://massbank.jp/RecordDisplay?id={$id}"
+        "urlPattern": "https://massbank.jp/MassBank/RecordDisplay?id={$id}"
       }
     ],
     "type": "other",
@@ -9278,8 +9676,8 @@
         "description": "MatrixDB Association",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://matrixdb.univ-lyon1.fr/",
-        "urlPattern": "http://matrixdb.univ-lyon1.fr//cgi-bin/current/newPort?type=association&value={$id}&class=Association"
+        "resourceHomeUrl": "https://matrixdb.expasy.org",
+        "urlPattern": "https://matrixdb.expasy.org/association/{$id}"
       }
     ],
     "type": "other",
@@ -9344,8 +9742,27 @@
   },
   {
     "deprecated": false,
+    "label": "MediaDive mediums",
+    "pattern": "^[A-Z]?[0-9]{1,5}[a-z]?$",
+    "placeholder": "1011c",
+    "resources": [
+      {
+        "name": "Leibniz-Institut DSMZ-Deutsche Sammlung von Mikroorganismen und Zellkulturen",
+        "deprecated": false,
+        "description": "The mission of the Leibniz Institute DSMZ is the research, provision and use of microbial and cellular biodiversity. The DSMZ is both a research infrastructure used by science and industry for non-commercial purposes and a research institution in the field of microbial biodiversity research.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.dsmz.de/",
+        "urlPattern": "https://mediadive.dsmz.de/medium/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mediadive.medium"
+  },
+  {
+    "deprecated": false,
     "label": "Medical Action Ontology",
-    "pattern": "\\d{7}",
+    "pattern": "^\\d{7}$",
     "placeholder": "0001073",
     "resources": [
       {
@@ -9397,7 +9814,7 @@
       }
     ],
     "type": "other",
-    "value": "mmmp:biomaps"
+    "value": "mmmp.biomaps"
   },
   {
     "deprecated": false,
@@ -9411,8 +9828,8 @@
         "description": "MEROPS database at Sanger Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://merops.sanger.ac.uk/index.htm",
-        "urlPattern": "http://merops.sanger.ac.uk/cgi-bin/pepsum?mid={$id}"
+        "resourceHomeUrl": "https://www.ebi.ac.uk/merops/",
+        "urlPattern": "https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id={$id}"
       }
     ],
     "type": "other",
@@ -9430,8 +9847,8 @@
         "description": "Merops Family at Sanger Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://merops.sanger.ac.uk/index.htm",
-        "urlPattern": "http://merops.sanger.ac.uk/cgi-bin/famsum?family={$id}"
+        "resourceHomeUrl": "https://www.ebi.ac.uk/merops/",
+        "urlPattern": "https://www.ebi.ac.uk/merops/cgi-bin/famsum?family={$id}"
       }
     ],
     "type": "other",
@@ -9449,8 +9866,8 @@
         "description": "MEROPS Inhibitor at Sanger Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://merops.sanger.ac.uk/index.htm",
-        "urlPattern": "http://merops.sanger.ac.uk/cgi-bin/pepsum?id={$id}"
+        "resourceHomeUrl": "https://www.ebi.ac.uk/merops",
+        "urlPattern": "https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id={$id}"
       }
     ],
     "type": "other",
@@ -9459,7 +9876,7 @@
   {
     "deprecated": false,
     "label": "MeSH",
-    "pattern": "^(C|D)\\d{6,9}$",
+    "pattern": "^(C|D|M)\\d{6,9}$",
     "placeholder": "C000100",
     "resources": [
       {
@@ -9470,6 +9887,15 @@
         "protectedUrls": false,
         "resourceHomeUrl": "http://id.nlm.nih.gov/mesh/",
         "urlPattern": "http://id.nlm.nih.gov/mesh/{$id}"
+      },
+      {
+        "name": "MeSH via National Library of Medicine",
+        "deprecated": false,
+        "description": "MeSH via National Library of Medicine",
+        "official": false,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.nlm.nih.gov/",
+        "urlPattern": "https://www.ncbi.nlm.nih.gov/mesh/?term={$id}"
       }
     ],
     "type": "other",
@@ -9483,7 +9909,7 @@
     "resources": [
       {
         "name": "MeSH at National Library of Medicine",
-        "deprecated": false,
+        "deprecated": true,
         "description": "MeSH at National Library of Medicine",
         "official": false,
         "protectedUrls": false,
@@ -9502,7 +9928,7 @@
     "resources": [
       {
         "name": "MeSH 2013 at National Library of Medicine",
-        "deprecated": false,
+        "deprecated": true,
         "description": "MeSH 2013 at National Library of Medicine",
         "official": false,
         "protectedUrls": false,
@@ -9512,6 +9938,25 @@
     ],
     "type": "other",
     "value": "mesh.2013"
+  },
+  {
+    "deprecated": false,
+    "label": "MetaboBank",
+    "pattern": "^MTB[KL]S\\d+$",
+    "placeholder": "MTBKS1",
+    "resources": [
+      {
+        "name": "MetaboBank",
+        "deprecated": false,
+        "description": "MetaboBank is a public repository of metabolomics data at DDBJ, NIG",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://mb2.ddbj.nig.ac.jp/",
+        "urlPattern": "https://mb2.ddbj.nig.ac.jp/study/{$id}.html"
+      }
+    ],
+    "type": "other",
+    "value": "metabobank"
   },
   {
     "deprecated": false,
@@ -9535,7 +9980,7 @@
   {
     "deprecated": false,
     "label": "MetaboLights",
-    "pattern": "^MTBLS\\d+$",
+    "pattern": "^MTBL[CS]\\d+$",
     "placeholder": "MTBLS1",
     "resources": [
       {
@@ -9675,6 +10120,44 @@
   },
   {
     "deprecated": false,
+    "label": "Metadata Management and distribution system for Multiple GNSS Networks",
+    "pattern": "^[a-zA-Z0-9]+\\.[a-f0-9]{24}$",
+    "placeholder": "station.6051b2f8b9142a5b8c676342",
+    "resources": [
+      {
+        "name": "Royal Observatory of Belgium",
+        "deprecated": false,
+        "description": "The Royal Observatory of Belgium (ROB) is a scientific research institution. The main activities are Reference Systems and Planetology, Seismology and Gravimetry, Astronomy and Astrophysics and Solar Physics and Space Weather.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.astro.oma.be/en/",
+        "urlPattern": "https://gnss-metadata.eu/MOID/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "moid"
+  },
+  {
+    "deprecated": false,
+    "label": "Metadata4Ing",
+    "pattern": "[A-Za-z_0-9]*",
+    "placeholder": "ProcessingStep",
+    "resources": [
+      {
+        "name": "RWTH Aachen University",
+        "deprecated": false,
+        "description": "Organization information obtained from ROR API using ROR ID 'https://ror.org/04xfq0f34' with Wikidata IDs [Q273263], and ISNI IDs [0000 0001 0728 696X]",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "http://www.rwth-aachen.de/cms/~a/root/lidx/1/",
+        "urlPattern": "http://w3id.org/nfdi4ing/metadata4ing#{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "m4i"
+  },
+  {
+    "deprecated": false,
     "label": "MetaNetX chemical",
     "pattern": "^(MNXM\\d+|BIOMASS|WATER)$",
     "placeholder": "MNXM1723",
@@ -9731,7 +10214,7 @@
     "value": "metanetx.reaction"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "METLIN",
     "pattern": "^\\d{4}$",
     "placeholder": "1455",
@@ -9779,6 +10262,44 @@
   },
   {
     "deprecated": false,
+    "label": "MGnify Analysis",
+    "pattern": "^MGYA\\d{8}$",
+    "placeholder": "MGYA00791518",
+    "resources": [
+      {
+        "name": "MGnify",
+        "deprecated": false,
+        "description": "The free-to-use MGnify platform provides assembly, analysis and archiving of microbiome-derived nucleic acid sequence data from a wide range of biomes, with analysis results providing taxonomic and functional\nprofiles. The platform also includes MGnify Proteins, a database of protein sequences derived from the analysis of metagenomic assemblies, and MGnify Genomes, a resource of biome-specific catalogues of microbial genomes, including extensive functional annotations.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/metagenomics",
+        "urlPattern": "https://www.ebi.ac.uk/metagenomics/analyses/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mgnify.analysis"
+  },
+  {
+    "deprecated": false,
+    "label": "MGnify Genome",
+    "pattern": "^MGYG\\d{9}(\\.\\d+)?$",
+    "placeholder": "MGYG000004903",
+    "resources": [
+      {
+        "name": "MGnify",
+        "deprecated": false,
+        "description": "The free-to-use MGnify platform provides assembly, analysis and archiving of microbiome-derived nucleic acid sequence data from a wide range of biomes, with analysis results providing taxonomic and functional\nprofiles. The platform also includes MGnify Proteins, a database of protein sequences derived from the analysis of metagenomic assemblies, and MGnify Genomes, a resource of biome-specific catalogues of microbial genomes, including extensive functional annotations.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/metagenomics",
+        "urlPattern": "https://www.ebi.ac.uk/metagenomics/genomes/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mgnify.genome"
+  },
+  {
+    "deprecated": false,
     "label": "MGnify Project",
     "pattern": "^[A-Z]+[0-9]+$",
     "placeholder": "ERP004492",
@@ -9795,6 +10316,25 @@
     ],
     "type": "other",
     "value": "mgnify.proj"
+  },
+  {
+    "deprecated": false,
+    "label": "MGnify Protein",
+    "pattern": "^MGYP\\d{12}$",
+    "placeholder": "MGYP000261684433",
+    "resources": [
+      {
+        "name": "MGnify",
+        "deprecated": false,
+        "description": "The free-to-use MGnify platform provides assembly, analysis and archiving of microbiome-derived nucleic acid sequence data from a wide range of biomes, with analysis results providing taxonomic and functional\nprofiles. The platform also includes MGnify Proteins, a database of protein sequences derived from the analysis of metagenomic assemblies, and MGnify Genomes, a resource of biome-specific catalogues of microbial genomes, including extensive functional annotations.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/metagenomics",
+        "urlPattern": "https://www.ebi.ac.uk/metagenomics/proteins/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mgnify.protein"
   },
   {
     "deprecated": false,
@@ -9817,13 +10357,32 @@
   },
   {
     "deprecated": false,
+    "label": "MGnify Study",
+    "pattern": "^MGYS\\d{8}$",
+    "placeholder": "MGYS00006794",
+    "resources": [
+      {
+        "name": "MGnify",
+        "deprecated": false,
+        "description": "The free-to-use MGnify platform provides assembly, analysis and archiving of microbiome-derived nucleic acid sequence data from a wide range of biomes, with analysis results providing taxonomic and functional\nprofiles. The platform also includes MGnify Proteins, a database of protein sequences derived from the analysis of metagenomic assemblies, and MGnify Genomes, a resource of biome-specific catalogues of microbial genomes, including extensive functional annotations.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/metagenomics",
+        "urlPattern": "https://www.ebi.ac.uk/metagenomics/studies/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mgnify.study"
+  },
+  {
+    "deprecated": false,
     "label": "Microbial Protein Interaction Database",
     "pattern": "^\\d+$",
-    "placeholder": "172",
+    "placeholder": "1776",
     "resources": [
       {
         "name": "Microbial Protein Interaction Database",
-        "deprecated": false,
+        "deprecated": true,
         "description": "Microbial Protein Interaction Database",
         "official": false,
         "protectedUrls": false,
@@ -9884,7 +10443,7 @@
   {
     "deprecated": false,
     "label": "MIDRC Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "000007c3-356a-4d59-a6c0-0ee920b60305",
     "resources": [
       {
@@ -9922,7 +10481,7 @@
   {
     "deprecated": false,
     "label": "MINID Test",
-    "pattern": "[A-Za-z0-9]+$",
+    "pattern": "^[A-Za-z0-9]+$",
     "placeholder": "3SBPLMKKVEVR",
     "resources": [
       {
@@ -9979,7 +10538,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://mint.bio.uniroma2.it/mint/",
-        "urlPattern": "http://mint.bio.uniroma2.it/mint/search/inFrameInteraction.do?interactionAc={$id}"
+        "urlPattern": "https://mint.bio.uniroma2.it/index.php/results-interactions/?id={$id}"
       }
     ],
     "type": "other",
@@ -10007,7 +10566,7 @@
   {
     "deprecated": false,
     "label": "miRBase mature sequence",
-    "pattern": "MIMAT\\d{7}",
+    "pattern": "^MIMAT\\d{7}$",
     "placeholder": "MIMAT0000001",
     "resources": [
       {
@@ -10026,7 +10585,7 @@
   {
     "deprecated": false,
     "label": "miRBase Sequence",
-    "pattern": "MI\\d{7}",
+    "pattern": "^MI\\d{7}$",
     "placeholder": "MI0000001",
     "resources": [
       {
@@ -10093,7 +10652,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/miriam/",
-        "urlPattern": "https://www.ebi.ac.uk/miriam/main/resources/{$id}"
+        "urlPattern": "https://resolver.api.identifiers.org/resolveMirId/{$id}"
       }
     ],
     "type": "other",
@@ -10119,7 +10678,7 @@
     "value": "mirnest"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "miRTarBase",
     "pattern": "^MIRT\\d{6}$",
     "placeholder": "MIRT000002",
@@ -10196,6 +10755,25 @@
   },
   {
     "deprecated": false,
+    "label": "Model Card Ontology",
+    "pattern": "^MCRO:\\d+$",
+    "placeholder": "0000027",
+    "resources": [
+      {
+        "name": "MCRO via OLS",
+        "deprecated": false,
+        "description": "ontology modeling the model card report for machine learning model assests",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/mcro",
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/mcro/classes?obo_id=MCRO:{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mcro"
+  },
+  {
+    "deprecated": false,
     "label": "ModelDB",
     "pattern": "^\\d+$",
     "placeholder": "45539",
@@ -10216,8 +10794,8 @@
   {
     "deprecated": false,
     "label": "ModelDB concept",
-    "pattern": "\\d+",
-    "placeholder": "3639",
+    "pattern": "^\\d+$",
+    "placeholder": "226812",
     "resources": [
       {
         "name": "Yale University",
@@ -10225,8 +10803,8 @@
         "description": "Organization information obtained from ROR API using ROR ID 'https://ror.org/03v76x132' with Wikidata IDs [Q56612637,Q49112], and ISNI IDs [0000000419368710]",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://www.yale.edu",
-        "urlPattern": "https://senselab.med.yale.edu/ModelDB/ModelList?id={$id}"
+        "resourceHomeUrl": "https://modeldb.science/",
+        "urlPattern": "https://modeldb.science/{$id}"
       }
     ],
     "type": "other",
@@ -10292,7 +10870,7 @@
   {
     "deprecated": false,
     "label": "MolMeDB",
-    "pattern": "^[m,M]{2}[0-9]{5}[0-9]*$",
+    "pattern": "^[Mm]{2}[0-9]{5,}(\\.[0-9]+)?$",
     "placeholder": "MM00040",
     "resources": [
       {
@@ -10307,6 +10885,25 @@
     ],
     "type": "other",
     "value": "molmedb"
+  },
+  {
+    "deprecated": false,
+    "label": "Mondo Disease Ontology",
+    "pattern": "^\\d{7}$",
+    "placeholder": "0004994",
+    "resources": [
+      {
+        "name": "Monarch Initiative",
+        "deprecated": false,
+        "description": "The Monarch Initiative is an international consortium that leads key global standards and semantic data integration technologies. Monarch is made possible thanks to a diverse and dedicated team of biologists, scientists, and programmers from various schools and institutes:\nUniversity of North Carolina, University of Colorado, Lawrence Berkeley National Laboratory, Charite, The Jackson Laboratory, European Bioinformatics Institute, Queen Mary University of London, Johns Hopkins University, Consultants, C-Path, Renaissance Computing Institute, Scientific Advisory Board, Alumni Members, Alumni Groups",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://monarchinitiative.org",
+        "urlPattern": "http://purl.obolibrary.org/obo/MONDO_{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "mondo"
   },
   {
     "deprecated": false,
@@ -10489,8 +11086,8 @@
         "description": "MycoBrowser leprae at Global Health Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://mycobrowser.epfl.ch/leprosy.html",
-        "urlPattern": "http://mycobrowser.epfl.ch/leprosysearch.php?gene+name={$id}"
+        "resourceHomeUrl": "https://mycobrowser.epfl.ch/",
+        "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
     "type": "other",
@@ -10508,8 +11105,8 @@
         "description": "MycoBrowser marinum at Global Health Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://mycobrowser.epfl.ch/marinolist.html",
-        "urlPattern": "http://mycobrowser.epfl.ch/marinosearch.php?gene+name={$id}"
+        "resourceHomeUrl": "https://mycobrowser.epfl.ch",
+        "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
     "type": "other",
@@ -10527,8 +11124,8 @@
         "description": "MycoBrowser smegmatis at Global Health Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://mycobrowser.epfl.ch/smegmalist.html",
-        "urlPattern": "http://mycobrowser.epfl.ch/smegmasearch.php?gene+name={$id}"
+        "resourceHomeUrl": "https://mycobrowser.epfl.ch",
+        "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
     "type": "other",
@@ -10547,7 +11144,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://tuberculist.epfl.ch/",
-        "urlPattern": "http://tuberculist.epfl.ch/quicksearch.php?gene+name={$id}"
+        "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
     "type": "other",
@@ -10574,6 +11171,25 @@
   },
   {
     "deprecated": false,
+    "label": "NanostarDB",
+    "pattern": "^[A-Z]{2,}(\\d{2}|__)[sm]\\d{3}$",
+    "placeholder": "LDM24s001",
+    "resources": [
+      {
+        "name": "NanostarDB",
+        "deprecated": false,
+        "description": "NanostarDB at Di Michele group at Department of Chemical Engineering and Biotechnology at University of Cambridge.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://nanostardb.org",
+        "urlPattern": "https://nanostardb.org/nanostar/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "nanostar"
+  },
+  {
+    "deprecated": false,
     "label": "NAPP",
     "pattern": "^\\d+$",
     "placeholder": "351",
@@ -10584,8 +11200,8 @@
         "description": "NAPP at CNRS",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://napp.u-psud.fr/",
-        "urlPattern": "http://rna.igmors.u-psud.fr/NAPP/Niveau2.php?specie={$id}"
+        "resourceHomeUrl": "http://rssf.i2bc.paris-saclay.fr/NAPP/index.php",
+        "urlPattern": "http://rssf.i2bc.paris-saclay.fr/NAPP/Niveau2.php?specie={$id}"
       }
     ],
     "type": "other",
@@ -10661,7 +11277,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://nbn-resolving.org/resolve_urn.htm",
-        "urlPattern": "http://nbn-resolving.org/resolver?identifier={$id}&verb=redirect"
+        "urlPattern": "http://nbn-resolving.org/{$id}"
       }
     ],
     "type": "other",
@@ -10670,7 +11286,7 @@
   {
     "deprecated": false,
     "label": "National Drug Code",
-    "pattern": "^\\d+\\-\\d+\\-\\d+",
+    "pattern": "^\\d+\\-\\d+\\-\\d+$",
     "placeholder": "0002-1975-61",
     "resources": [
       {
@@ -10679,8 +11295,8 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://ndc.bio2rdf.org/fct",
-        "urlPattern": "http://ndc.bio2rdf.org/describe/?url=http://bio2rdf.org/ndc:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org",
+        "urlPattern": "http://bio2rdf.org/ndc:{$id}"
       },
       {
         "name": "National Drug Code at Food and Drug Administration",
@@ -10764,8 +11380,8 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://ncbigene.bio2rdf.org/fct",
-        "urlPattern": "http://ncbigene.bio2rdf.org/describe/?url=http://bio2rdf.org/ncbigene:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org",
+        "urlPattern": "http://bio2rdf.org/ncbigene:{$id}"
       },
       {
         "name": "Entrez Gene (NCBI)",
@@ -10783,7 +11399,7 @@
   {
     "deprecated": false,
     "label": "NCBI Protein",
-    "pattern": "^(\\w+\\d+(\\.\\d+)?)|(NP_\\d+)$",
+    "pattern": "^\\w+_?\\d+(.\\d+)?$",
     "placeholder": "CAA71118.1",
     "resources": [
       {
@@ -10802,26 +11418,7 @@
   {
     "deprecated": false,
     "label": "NCI Data Commons Framework Services",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
-    "placeholder": "81944ba1-81d0-436e-8552-33d77a27834b",
-    "resources": [
-      {
-        "name": "NCI Data Commons Framework Services",
-        "deprecated": false,
-        "description": "DRS server that follows the Gen3 implementation. Gen3 is a GA4GH compliant open source platform for developing framework services and data commons. Data commons accelerate and democratize the process of scientific discovery, especially over large or complex datasets. Gen3 is maintained by the Center for Translational Data Science at the University of Chicago. https://gen3.org",
-        "official": true,
-        "protectedUrls": false,
-        "resourceHomeUrl": "https://nci-crdc.datacommons.io/",
-        "urlPattern": "https://nci-crdc.datacommons.io/ga4gh/drs/v1/objects/{$id}"
-      }
-    ],
-    "type": "other",
-    "value": "dg.4dfc"
-  },
-  {
-    "deprecated": false,
-    "label": "NCI Data Commons Framework Services",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "81944ba1-81d0-436e-8552-33d77a27834b",
     "resources": [
       {
@@ -10839,6 +11436,25 @@
   },
   {
     "deprecated": false,
+    "label": "NCI Data Commons Framework Services",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+    "placeholder": "81944ba1-81d0-436e-8552-33d77a27834b",
+    "resources": [
+      {
+        "name": "NCI Data Commons Framework Services",
+        "deprecated": false,
+        "description": "DRS server that follows the Gen3 implementation. Gen3 is a GA4GH compliant open source platform for developing framework services and data commons. Data commons accelerate and democratize the process of scientific discovery, especially over large or complex datasets. Gen3 is maintained by the Center for Translational Data Science at the University of Chicago. https://gen3.org",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://nci-crdc.datacommons.io/",
+        "urlPattern": "https://nci-crdc.datacommons.io/ga4gh/drs/v1/objects/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "dg.4dfc"
+  },
+  {
+    "deprecated": true,
     "label": "NCI Pathway Interaction Database: Pathway",
     "pattern": "^\\w+$",
     "placeholder": "pi3kcipathway",
@@ -10915,8 +11531,8 @@
         "description": "NeuroLex Neuroscience Lexicon",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.neurolex.org/wiki/Main_Page",
-        "urlPattern": "http://www.neurolex.org/wiki/{$id}"
+        "resourceHomeUrl": "https://scicrunch.org/scicrunch/interlex/dashboard",
+        "urlPattern": "https://scicrunch.org/scicrunch/interlex/search?q={$id}"
       },
       {
         "name": "NeuroLex through NCBO's BioPortal",
@@ -10951,7 +11567,7 @@
     "value": "neuromorpho"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "NeuronDB",
     "pattern": "^\\d+$",
     "placeholder": "265",
@@ -10972,7 +11588,7 @@
   {
     "deprecated": false,
     "label": "Neuroscience Multi-Omic BRAIN Initiative Data",
-    "pattern": "[a-z]{3}-[a-km-z0-9]{7}",
+    "pattern": "^[a-z]{3}-[a-km-z0-9]{7}$",
     "placeholder": "smp-m3w9hbe",
     "resources": [
       {
@@ -11048,7 +11664,7 @@
   {
     "deprecated": false,
     "label": "nextProt",
-    "pattern": "^NX_\\w+",
+    "pattern": "^NX_\\w+$",
     "placeholder": "NX_O00165",
     "resources": [
       {
@@ -11067,7 +11683,7 @@
   {
     "deprecated": false,
     "label": "NHLBI BioData Catalyst",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "0129cb63-1cc7-4151-b119-5e3ba3a8eb07",
     "resources": [
       {
@@ -11084,7 +11700,7 @@
     "value": "dg.712c"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "NIAEST",
     "pattern": "^\\w\\d{4}\\w\\d{2}(\\-[35])?$",
     "placeholder": "J0705A10",
@@ -11105,7 +11721,7 @@
   {
     "deprecated": false,
     "label": "NIDDK IBD Genetics Consortium Portal",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "00083977-d4d7-4593-a216-2b9c931b8b03",
     "resources": [
       {
@@ -11179,7 +11795,7 @@
     "value": "nmrshiftdb2"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "NONCODE v3",
     "pattern": "^\\d+$",
     "placeholder": "377550",
@@ -11198,7 +11814,7 @@
     "value": "noncodev3"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "NONCODE v4 Gene",
     "pattern": "^NONHSAG\\d{5}$",
     "placeholder": "NONHSAG00001",
@@ -11217,7 +11833,7 @@
     "value": "noncodev4.gene"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "NONCODE v4 Transcript",
     "pattern": "^NONHSAT\\d{6}$",
     "placeholder": "NONHSAT000001",
@@ -11247,8 +11863,8 @@
         "description": "NORINE at Computer Science Laboratory of Lille",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://bioinfo.lifl.fr/norine/",
-        "urlPattern": "http://bioinfo.lifl.fr/norine/result.jsp?ID={$id}"
+        "resourceHomeUrl": "https://bioinfo.cristal.univ-lille.fr/norine/",
+        "urlPattern": "https://bioinfo.cristal.univ-lille.fr/norine/result.jsp?ID={$id}"
       }
     ],
     "type": "other",
@@ -11267,7 +11883,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/nmrcv",
-        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/nmrcv/terms?short_form=NMR:{$id}"
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/nmrcv/terms?curie=NMR:{$id}"
       }
     ],
     "type": "other",
@@ -11324,7 +11940,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.ddbj.nig.ac.jp/",
-        "urlPattern": "http://getentry.ddbj.nig.ac.jp/getentry?database=ddbj&accession_number={$id}"
+        "urlPattern": "https://getentry.ddbj.nig.ac.jp/getentry?database=ddbj&accession_number={$id}"
       },
       {
         "name": "INSDC through European Nucleotide Archive (ENA)",
@@ -11370,11 +11986,30 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://opencitations.net",
-        "urlPattern": "https://w3id.org/oc/oci/{$id}"
+        "urlPattern": "https://opencitations.net/index/ci/{$id}"
       }
     ],
     "type": "other",
     "value": "oci"
+  },
+  {
+    "deprecated": false,
+    "label": "ODAM Data explorer",
+    "pattern": "^[A-Za-z][A-Za-z0-9]+$",
+    "placeholder": "frim1",
+    "resources": [
+      {
+        "name": "Biologie du Fruit et Pathologie",
+        "deprecated": false,
+        "description": "Organization is a partnership between INRAE [Divisions of Biology and Plant Breeding (BAP) and Plant Health and Environment (SPE)] and the University of Bordeauxis.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://eng-bfp.bordeaux-aquitaine.hub.inrae.fr/",
+        "urlPattern": "https://pmb-bordeaux.fr/dataexplorer/?ds={$id}"
+      }
+    ],
+    "type": "other",
+    "value": "odam.explorer"
   },
   {
     "deprecated": false,
@@ -11388,8 +12023,8 @@
         "description": "Odor Molecules DataBase at Yale University School of Medicine",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://senselab.med.yale.edu/OdorDB",
-        "urlPattern": "http://senselab.med.yale.edu/OdorDB/Data/{$id}/?db=5"
+        "resourceHomeUrl": "https://ordb.biotech.ttu.edu/OdorDB",
+        "urlPattern": "https://ordb.biotech.ttu.edu/OdorDB/Data/{$id}"
       }
     ],
     "type": "other",
@@ -11407,8 +12042,8 @@
         "description": "OID Repository",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.oid-info.com/introduction.htm",
-        "urlPattern": "http://www.oid-info.com/cgi-bin/display?oid={$id}&submit=Display&action=display"
+        "resourceHomeUrl": "https://oid-base.com",
+        "urlPattern": "https://oid-base.com/cgi-bin/display?a=display&oid={$id}"
       }
     ],
     "type": "other",
@@ -11427,7 +12062,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://senselab.med.yale.edu/OrDB/",
-        "urlPattern": "http://senselab.med.yale.edu/ORDB/Data/{$id}"
+        "urlPattern": "https://ordb.biotech.ttu.edu/ORDB/Data/{$id}"
       }
     ],
     "type": "other",
@@ -11455,8 +12090,8 @@
   {
     "deprecated": false,
     "label": "OMA HOGs",
-    "pattern": "^HOG:[0-9]{7}(\\.[0-9a-z.]+)?(_[0-9]+)?$",
-    "placeholder": "0459895",
+    "pattern": "^HOG:[0-9A-Z._]+$",
+    "placeholder": "HOG:E0666575",
     "resources": [
       {
         "name": "ETH Zurich",
@@ -11465,7 +12100,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://omabrowser.org",
-        "urlPattern": "https://omabrowser.org/oma/hog/resolve/HOG:{$id}/"
+        "urlPattern": "https://omabrowser.org/oma/hog/{$id}/"
       }
     ],
     "type": "other",
@@ -11483,8 +12118,8 @@
         "description": "OMA Protein through OMA browser at ETH Zurich",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://omabrowser.org/cgi-bin/gateway.pl",
-        "urlPattern": "https://omabrowser.org/cgi-bin/gateway.pl?f=DisplayEntry&p1={$id}"
+        "resourceHomeUrl": "https://omabrowser.org/oma/home/",
+        "urlPattern": "https://omabrowser.org/oma/vps/{$id}"
       }
     ],
     "type": "other",
@@ -11502,8 +12137,8 @@
         "description": "OMIA at University of Sydney",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://omia.angis.org.au/",
-        "urlPattern": "http://omia.angis.org.au/{$id}/"
+        "resourceHomeUrl": "https://www.omia.org/home/",
+        "urlPattern": "https://www.omia.org/OMIA{$id}"
       }
     ],
     "type": "other",
@@ -11578,7 +12213,7 @@
   {
     "deprecated": false,
     "label": "Ontology Concept Identifiers",
-    "pattern": "ocid:[0-9]{12}",
+    "pattern": "^ocid:[0-9]{12}$",
     "placeholder": "190000021540",
     "resources": [
       {
@@ -11606,7 +12241,7 @@
   {
     "deprecated": false,
     "label": "Ontology for Biomedical Investigations",
-    "pattern": "(^OBI:\\d{7}$)|(^OBI_\\d{7}$)",
+    "pattern": "^OBI_\\d{7}$",
     "placeholder": "OBI_0000070",
     "resources": [
       {
@@ -11616,7 +12251,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/obi",
-        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/obi/terms?obo_id={$id}"
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/obi/terms?short_form={$id}"
       },
       {
         "name": "OBI through Ontobee",
@@ -11634,11 +12269,30 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://bioportal.bioontology.org/ontologies/OBI",
-        "urlPattern": "http://purl.bioontology.org/ontology/OBI/{$id}"
+        "urlPattern": "https://bioportal.bioontology.org/ontologies/OBI?p=classes&conceptid=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2F{$id}"
       }
     ],
     "type": "other",
     "value": "obi"
+  },
+  {
+    "deprecated": false,
+    "label": "Ontology for Parasite Lifecycle",
+    "pattern": "^OPL:\\d+$",
+    "placeholder": "0000134",
+    "resources": [
+      {
+        "name": "OPL via OLS",
+        "deprecated": false,
+        "description": "The Ontology for Parasite Lifecycle (OPL) models the life cycle stage details of various parasites, including Trypanosoma sp., Leishmania major, and Plasmodium sp., etc",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/opl",
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/opl/classes?obo_id=OPL:{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "opl"
   },
   {
     "deprecated": false,
@@ -11842,8 +12496,8 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://orphanet.bio2rdf.org/fct",
-        "urlPattern": "http://orphanet.bio2rdf.org/describe/?url=http://bio2rdf.org/orphanet:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org/",
+        "urlPattern": "http://bio2rdf.org/orphanet:{$id}"
       },
       {
         "name": "Orphanet at Inserm",
@@ -11862,7 +12516,7 @@
     "deprecated": false,
     "label": "Orphanet Rare Disease Ontology",
     "pattern": "^Orphanet(_|:)C?\\d+$",
-    "placeholder": "Orphanet_C023",
+    "placeholder": "Orphanet_C022",
     "resources": [
       {
         "name": "ORDO via OLS",
@@ -11871,7 +12525,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/ordo",
-        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ordo/terms?short_form={$id}"
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ordo/terms/http%253A%252F%252Fwww.orpha.net%252FORDO%252F{$id}"
       }
     ],
     "type": "other",
@@ -12155,8 +12809,8 @@
         "description": "PASS2 at National centre for Biological Sciences (India)",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://caps.ncbs.res.in/pass2/",
-        "urlPattern": "http://caps.ncbs.res.in/cgi-bin/pass2//show_sf.py?sf_id={$id}"
+        "resourceHomeUrl": "https://caps.ncbs.res.in/pass2.8",
+        "urlPattern": "https://caps.ncbs.res.in/pass2.8/?q=superfamily/{$id}"
       }
     ],
     "type": "other",
@@ -12285,7 +12939,7 @@
     "value": "paxdb.protein"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Pazar Transcription Factor",
     "pattern": "^TF\\w+$",
     "placeholder": "TF0001053",
@@ -12306,7 +12960,7 @@
   {
     "deprecated": false,
     "label": "Pennsieve",
-    "pattern": "N:package:[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}",
+    "pattern": "^N:package:[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$",
     "placeholder": "N:package:e3243db3-7986-488e-9a10-c7a0bfdcfe8a",
     "resources": [
       {
@@ -12321,6 +12975,25 @@
     ],
     "type": "other",
     "value": "ps"
+  },
+  {
+    "deprecated": false,
+    "label": "PepBank",
+    "pattern": "^PEP-\\d{6}$",
+    "placeholder": "PEP-000060",
+    "resources": [
+      {
+        "name": "PepBank",
+        "deprecated": false,
+        "description": "PepBank resolves each peptide ID to its record page with studies, results and trials.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://pepbank.io",
+        "urlPattern": "https://pepbank.io/p/{$id}/studies"
+      }
+    ],
+    "type": "other",
+    "value": "pepbankio"
   },
   {
     "deprecated": false,
@@ -12372,8 +13045,8 @@
         "description": "Peroxibase at University of Geneva",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://peroxibase.toulouse.inra.fr/",
-        "urlPattern": "http://peroxibase.toulouse.inra.fr/browse/process/view_perox.php?id={$id}"
+        "resourceHomeUrl": "https://peroxibase.toulouse.inra.fr/",
+        "urlPattern": "https://redoxibase.toulouse.inrae.fr/display_perox/view_perox/{$id}"
       }
     ],
     "type": "other",
@@ -12513,7 +13186,7 @@
     "value": "phosphopoint.kinase"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "PhosphoPoint Phosphoprotein",
     "pattern": "^\\w+$",
     "placeholder": "AURKA",
@@ -12657,8 +13330,8 @@
         "description": "Protein Interaction Network Analysis (PINA) at Garvan Institute",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://cbg.garvan.unsw.edu.au/pina/",
-        "urlPattern": "http://cbg.garvan.unsw.edu.au/pina/interactome.oneP.do?ac={$id}&showExtend=null"
+        "resourceHomeUrl": "https://omics.bjcancer.org/pina/",
+        "urlPattern": "https://omics.bjcancer.org/pina/quickSearch.action?keyword={$id}"
       }
     ],
     "type": "other",
@@ -12797,6 +13470,25 @@
   },
   {
     "deprecated": false,
+    "label": "Plant Reactome",
+    "pattern": "^R-[A-Z]{3}-\\d+(-\\d+)?(\\.\\d+)?$",
+    "placeholder": "R-ACH-1120024",
+    "resources": [
+      {
+        "name": "Plant Reactome via Gramene",
+        "deprecated": false,
+        "description": "Gramene is an online, open source, curated resource for plant comparative genomics and pathway analysis designed to support researchers working in plant genomics, breeding, evolutionary biology, system biology, and metabolic engineering.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.gramene.org",
+        "urlPattern": "https://plantreactome.gramene.org/content/detail/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "plant_reactome"
+  },
+  {
+    "deprecated": false,
     "label": "Plant Transcription Factor Database",
     "pattern": "^[A-Z][a-z]{2}_([A-Za-z]{3}[0-9]{6})|([A-Za-z0-9\\._\\-#]*)$",
     "placeholder": "Ath_AT1G01030.1",
@@ -12836,7 +13528,7 @@
   {
     "deprecated": false,
     "label": "PMC International",
-    "pattern": "PMC\\d+",
+    "pattern": "^PMC\\d+$",
     "placeholder": "PMC3084216",
     "resources": [
       {
@@ -12862,7 +13554,7 @@
     "value": "pmc"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "PMP",
     "pattern": "^([A-N,R-Z][0-9][A-Z][A-Z, 0-9][A-Z, 0-9][0-9])|([O,P,Q][0-9][A-Z, 0-9][A-Z, 0-9][A-Z, 0-9][0-9])$",
     "placeholder": "Q0VCA6",
@@ -12883,7 +13575,7 @@
   {
     "deprecated": false,
     "label": "Pocketome",
-    "pattern": "^[A-Za-z_0-9]+",
+    "pattern": "^[A-Za-z_0-9]+$",
     "placeholder": "1433C_TOBAC_1_252",
     "resources": [
       {
@@ -12957,7 +13649,7 @@
     "value": "pombase"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "PRIDE",
     "pattern": "^\\d+$",
     "placeholder": "1",
@@ -12978,7 +13670,7 @@
   {
     "deprecated": false,
     "label": "PRIDE Project",
-    "pattern": "^P(X|R)D\\d{6}$",
+    "pattern": "^P(X|R|A)D\\d{6}$",
     "placeholder": "PXD000440",
     "resources": [
       {
@@ -13004,7 +13696,7 @@
     "value": "pride.project"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "PRINTS",
     "pattern": "^PR\\d{5}$",
     "placeholder": "PR00001",
@@ -13035,14 +13727,14 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ebi.ac.uk/ols4/ontologies/probonto",
-        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/probonto/terms?short_form={$id}"
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/probonto/terms/http%253A%252F%252Fwww.probonto.org%252Fontology%2523{$id}"
       }
     ],
     "type": "other",
     "value": "probonto"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ProDom",
     "pattern": "^PD\\d+$",
     "placeholder": "PD10000",
@@ -13080,7 +13772,7 @@
     "value": "pgx"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ProGlycProt",
     "pattern": "^[A-Z]C\\d{1,3}$",
     "placeholder": "AC119",
@@ -13213,7 +13905,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.wwpdb.org/",
-        "urlPattern": "https://www.wwpdb.org/pdb?id={$id}"
+        "urlPattern": "https://www.wwpdb.org/pdb?id=pdb_0000{$id}"
       }
     ],
     "type": "other",
@@ -13240,8 +13932,8 @@
         "description": "PDB Ligand at RCSB",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.pdb.org/",
-        "urlPattern": "http://www.rcsb.org/pdb/ligand/ligandsummary.do?hetId={$id}"
+        "resourceHomeUrl": "http://www.rcsb.org",
+        "urlPattern": "http://www.rcsb.org/ligand/{$id}"
       }
     ],
     "type": "other",
@@ -13288,7 +13980,7 @@
   {
     "deprecated": false,
     "label": "Protein Model Database",
-    "pattern": "^PM\\d{7}",
+    "pattern": "^PM\\d{7}$",
     "placeholder": "PM0012345",
     "resources": [
       {
@@ -13307,7 +13999,7 @@
   {
     "deprecated": false,
     "label": "Protein Modification Ontology",
-    "pattern": "^MOD:\\d{5}",
+    "pattern": "^MOD:\\d{5}$",
     "placeholder": "00001",
     "resources": [
       {
@@ -13317,7 +14009,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://bioportal.bioontology.org/ontologies/PSIMOD",
-        "urlPattern": "http://bioportal.bioontology.org/ontologies/1041?p=terms&conceptid=MOD:{$id}"
+        "urlPattern": "http://bioportal.bioontology.org/ontologies/PSIMOD/MOD:{$id}"
       },
       {
         "name": "Protein modifications ontology via the Ontology Lookup Service (OLS)",
@@ -13345,7 +14037,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://proconsortium.org/",
-        "urlPattern": "https://proconsortium.org/app/entry/PR:{$id}"
+        "urlPattern": "https://proconsortium.org/cgi-bin/entry_pro?id=PR:{$id}"
       },
       {
         "name": "Protein Ontology through BioPortal",
@@ -13427,7 +14119,7 @@
     "value": "proteomicsdb.protein"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ProtoNet Cluster",
     "pattern": "^\\d+$",
     "placeholder": "4349895",
@@ -13446,7 +14138,7 @@
     "value": "protonet.cluster"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ProtoNet ProteinCard",
     "pattern": "^\\d+$",
     "placeholder": "16941567",
@@ -13590,7 +14282,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.hubmed.org/",
-        "urlPattern": "http://www.hubmed.org/display.cgi?uids={$id}"
+        "urlPattern": "https://www.hubmed.org/?term={$id}"
       },
       {
         "name": "NCBI PubMed",
@@ -13599,11 +14291,11 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ncbi.nlm.nih.gov/PubMed/",
-        "urlPattern": "https://www.ncbi.nlm.nih.gov/pubmed/{$id}"
+        "urlPattern": "https://pubmed.ncbi.nlm.nih.gov/{$id}/"
       },
       {
         "name": "PubMed through Linkedlife data",
-        "deprecated": false,
+        "deprecated": true,
         "description": "PubMed through Linkedlife data",
         "official": false,
         "protectedUrls": false,
@@ -13655,7 +14347,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://rapdb.dna.affrc.go.jp/",
-        "urlPattern": "https://rapdb.dna.affrc.go.jp/viewer/gbrowse_details/irgsp1?name={$id}"
+        "urlPattern": "https://rapdb.dna.affrc.go.jp/locus/?name={$id}"
       }
     ],
     "type": "other",
@@ -13768,7 +14460,7 @@
   {
     "deprecated": false,
     "label": "Reactome",
-    "pattern": "(^R-[A-Z]{3}-\\d+(-\\d+)?(\\.\\d+)?$)|(^REACT_\\d+(\\.\\d+)?$)",
+    "pattern": "^(R-[A-Z]{3}-\\d+(-\\d+)?(\\.\\d+)?)|(REACT_\\d+(\\.\\d+)?)$",
     "placeholder": "R-HSA-201451",
     "resources": [
       {
@@ -13909,6 +14601,25 @@
   },
   {
     "deprecated": false,
+    "label": "Research Activity Identifier",
+    "pattern": "^102?\\.\\d+\\/.+$",
+    "placeholder": "10.26259/0e59e9a5",
+    "resources": [
+      {
+        "name": "Australian Research Data Commons",
+        "deprecated": false,
+        "description": "The ARDC is Australia's leading research data infrastructure facility. It facilitates programs and partnerships that provide the research community and industry access to nationally significant, data-intensive digital research infrastructure, platforms, skills and collections of high-quality data. The ARDC also supports researchers and their organisations with digital research services, most of which are either available to all or to merit-based researchers at no cost",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://ardc.edu.au/",
+        "urlPattern": "https://raid.org/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "raid"
+  },
+  {
+    "deprecated": false,
     "label": "RESID",
     "pattern": "^AA\\d{4}$",
     "placeholder": "AA0001",
@@ -13919,8 +14630,8 @@
         "description": "RESID at Georgetown University",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://pir0.georgetown.edu/resid/",
-        "urlPattern": "http://pir0.georgetown.edu/cgi-bin/resid?id={$id}"
+        "resourceHomeUrl": "https://proteininformationresource.org/resid/",
+        "urlPattern": "https://proteininformationresource.org/cgi-bin/resid?id={$id}"
       }
     ],
     "type": "other",
@@ -14096,7 +14807,7 @@
       {
         "name": "RISM Digital Center",
         "deprecated": false,
-        "description": "Organization information obtained from ROR API using ROR ID 'https://ror.org/01kk1vy78' with no Wikidata information, and no ISNI information",
+        "description": "RISM Digital Center",
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://rism.digital/",
@@ -14118,8 +14829,8 @@
         "description": "RNA Modification Database at University of Utah",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://rna-mdb.cas.albany.edu/RNAmods/rnaover.htm",
-        "urlPattern": "http://mods.rna.albany.edu/mods/modifications/view/{$id}"
+        "resourceHomeUrl": "http://rna.rega.kuleuven.be/rnamods/",
+        "urlPattern": "http://rna.rega.kuleuven.be/rnamods/rnashow.pl?{$id}"
       }
     ],
     "type": "other",
@@ -14204,7 +14915,7 @@
   {
     "deprecated": false,
     "label": "runBioSimulations",
-    "pattern": "[0-9a-z]{24,24}",
+    "pattern": "^[0-9a-z]{24,24}$",
     "placeholder": "5fde96bdc5f1aa9ff0cce18a",
     "resources": [
       {
@@ -14373,7 +15084,7 @@
     "value": "biomodels.vocabulary"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "ScerTF",
     "pattern": "^\\w+$",
     "placeholder": "RSC3",
@@ -14427,7 +15138,7 @@
       },
       {
         "name": "SCOP at MRC",
-        "deprecated": false,
+        "deprecated": true,
         "description": "SCOP at MRC",
         "official": false,
         "protectedUrls": false,
@@ -14515,7 +15226,7 @@
     "value": "seed.reaction"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "SEED Subsystem",
     "pattern": "^\\w+$",
     "placeholder": "Biotin_biosynthesis",
@@ -14638,8 +15349,8 @@
         "description": "Bio2RDF",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://sgd.bio2rdf.org/fct",
-        "urlPattern": "http://sgd.bio2rdf.org/describe/?url=http://bio2rdf.org/sgd:{$id}"
+        "resourceHomeUrl": "http://bio2rdf.org",
+        "urlPattern": "http://bio2rdf.org/sgd:{$id}"
       },
       {
         "name": "SGD",
@@ -14711,9 +15422,9 @@
     "value": "sider.effect"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Signaling Gateway",
-    "pattern": "A\\d{6}$",
+    "pattern": "^A\\d{6}$",
     "placeholder": "A001094",
     "resources": [
       {
@@ -14787,7 +15498,7 @@
     "value": "sisu"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "SitEx",
     "pattern": "^\\d+$",
     "placeholder": "1000",
@@ -14855,8 +15566,8 @@
         "description": "SNOMED-CT at The National Pathology Exchange",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://www.snomedbrowser.com/",
-        "urlPattern": "http://www.snomedbrowser.com/Codes/Details/{$id}"
+        "resourceHomeUrl": "https://browser.ihtsdotools.org/",
+        "urlPattern": "https://browser.ihtsdotools.org/?perspective=full&conceptId1={$id}"
       }
     ],
     "type": "other",
@@ -14932,11 +15643,30 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://soybase.org/",
-        "urlPattern": "http://www.soybase.org/sbt/search/search_results.php?category=SNP&search_term={$id}"
+        "urlPattern": "https://legacy.soybase.org/sbt/search/search_results.php?category=SNP&search_term={$id}"
       }
     ],
     "type": "other",
     "value": "soybase"
+  },
+  {
+    "deprecated": false,
+    "label": "SPARC DRS",
+    "pattern": "(?:[a-zA-Z]+\\/)?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+    "placeholder": "package/8ca67504-3167-4cc8-ba74-98137bb7cd0a",
+    "resources": [
+      {
+        "name": "FAIR Data Informatics Laboratory",
+        "deprecated": false,
+        "description": "The FAIR Data Informatics Lab at UCSD is a leader in developing and providing novel informatics infrastructure and tools for making data FAIR: Findable, Accessible, Interoperable and Reusable.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.fdilab.org",
+        "urlPattern": "https://services.scicrunch.io/sparc/drs/v1/package/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "sparc.drs"
   },
   {
     "deprecated": false,
@@ -14960,7 +15690,7 @@
   {
     "deprecated": false,
     "label": "Spectral Database for Organic Compounds",
-    "pattern": "\\d+$",
+    "pattern": "^\\d+$",
     "placeholder": "4544",
     "resources": [
       {
@@ -14969,8 +15699,8 @@
         "description": "SDBS at AIST",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://riodb01.ibase.aist.go.jp/sdbs/cgi-bin/direct_frame_top.cgi",
-        "urlPattern": "http://riodb01.ibase.aist.go.jp/sdbs/cgi-bin/cre_frame_disp.cgi?sdbsno={$id}"
+        "resourceHomeUrl": "https://sdbs.db.aist.go.jp",
+        "urlPattern": "https://sdbs.db.aist.go.jp/CompoundView.aspx?sdbsno={$id}"
       }
     ],
     "type": "other",
@@ -15015,7 +15745,7 @@
     "value": "splash"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "STAP",
     "pattern": "^[0-9][A-Za-z0-9]{3}$",
     "placeholder": "1a24",
@@ -15032,6 +15762,25 @@
     ],
     "type": "other",
     "value": "stap"
+  },
+  {
+    "deprecated": false,
+    "label": "Statistical Ontology",
+    "pattern": "^STATO:\\d+$",
+    "placeholder": "0000138",
+    "resources": [
+      {
+        "name": "European Bioinformatics Institute",
+        "deprecated": false,
+        "description": "At EMBL-EBI, we make the world’s public biological data freely available to the scientific community via a range of services and tools, perform basic research and provide professional training in bioinformatics. \nWe are part of the European Molecular Biology Laboratory (EMBL), an international, innovative and interdisciplinary research organisation funded by 26 member states and two associate member states.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk",
+        "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/stato/classes?obo_id=STATO:{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "stato"
   },
   {
     "deprecated": false,
@@ -15074,7 +15823,7 @@
   {
     "deprecated": false,
     "label": "Stress Knowledge Map",
-    "pattern": "^rx[0-9]{5}$",
+    "pattern": "^(rx|fc)[0-9]{5}$",
     "placeholder": "rx00408",
     "resources": [
       {
@@ -15084,7 +15833,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "http://www.nib.si/eng/",
-        "urlPattern": "https://skm.nib.si/api/pss/reactions?reaction_id={$id}&return_field=summary"
+        "urlPattern": "https://skm.nib.si/search/identifiers/{$id}"
       }
     ],
     "type": "other",
@@ -15103,7 +15852,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://string.embl.de/",
-        "urlPattern": "http://string.embl.de/interactions/{$id}"
+        "urlPattern": "https://string.embl.de/cgi/network?identifier={$id}"
       },
       {
         "name": "STRING Mirror at Heidelberg",
@@ -15112,7 +15861,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://string-db.org/",
-        "urlPattern": "http://string-db.org/interactions/{$id}"
+        "urlPattern": "https://string-db.org/cgi/network?identifier={$id}"
       }
     ],
     "type": "other",
@@ -15138,7 +15887,7 @@
     "value": "pmap.substratedb"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "SubtiList",
     "pattern": "^BG\\d+$",
     "placeholder": "BG11523",
@@ -15272,6 +16021,25 @@
   },
   {
     "deprecated": false,
+    "label": "Synapse Data Repository",
+    "pattern": "^[0-9]*\\.*[0-9]*$",
+    "placeholder": "41455251.1",
+    "resources": [
+      {
+        "name": "Sage Bionetworks",
+        "deprecated": false,
+        "description": "Sage Bionetworks is a trusted leader in data sharing and reuse, enabling a rapid acceleration in biomedical discoveries and the transformation of medicine.",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://sagebionetworks.org",
+        "urlPattern": "https://repo-prod.prod.sagebase.org/ga4gh/drs/v1/objects/syn{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "synapse"
+  },
+  {
+    "deprecated": false,
     "label": "Systems Biology Ontology",
     "pattern": "^SBO:\\d{7}$",
     "placeholder": "0000262",
@@ -15292,7 +16060,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://bioportal.bioontology.org/ontologies/SBO",
-        "urlPattern": "http://purl.bioontology.org/ontology/SBO/SBO:{$id}"
+        "urlPattern": "http://purl.bioontology.org/ontology/SBO/SBO_{$id}"
       },
       {
         "name": "SBO through OLS",
@@ -15357,8 +16125,8 @@
         "description": "The Arabidopsis Information Resource (TAIR) collects information and maintains a database of genetic and molecular biology data for Arabidopsis thaliana, a widely used model plant.",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "https://www.arabidopsis.org/index.jsp",
-        "urlPattern": "https://www.arabidopsis.org/servlets/TairObject?type=locus&name={$id}"
+        "resourceHomeUrl": "https://www.arabidopsis.org/",
+        "urlPattern": "https://www.arabidopsis.org/locus?name={$id}"
       }
     ],
     "type": "other",
@@ -15376,8 +16144,8 @@
         "description": "The Arabidopsis Information Resource (TAIR) Locus",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://arabidopsis.org/index.jsp",
-        "urlPattern": "http://www.arabidopsis.org/servlets/TairObject?accession=Locus:{$id}"
+        "resourceHomeUrl": "http://arabidopsis.org/",
+        "urlPattern": "https://www.arabidopsis.org/locus?accession={$id}"
       }
     ],
     "type": "other",
@@ -15405,7 +16173,7 @@
   {
     "deprecated": false,
     "label": "TarBase",
-    "pattern": "^[a-z]{3}\\-(mir|let|lin)\\-\\w+(\\-\\w+\\-\\w+)?",
+    "pattern": "^[a-z]{3}\\-(mir|let|lin)\\-\\w+(\\-\\w+\\-\\w+)?$",
     "placeholder": "hsa-let-7a-2-3p",
     "resources": [
       {
@@ -15461,7 +16229,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.ncbi.nlm.nih.gov/Taxonomy/",
-        "urlPattern": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id={$id}"
+        "urlPattern": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/{$id}"
       },
       {
         "name": "NCBI Taxonomy through OLS",
@@ -15535,7 +16303,7 @@
   {
     "deprecated": false,
     "label": "The AnVIL",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "6f2f1d6c-c5b5-4171-8b5f-9b1ac8c8a8ca",
     "resources": [
       {
@@ -15573,7 +16341,7 @@
   {
     "deprecated": false,
     "label": "the FAIR Cookbook",
-    "pattern": "^FCB\\d{3}",
+    "pattern": "^FCB\\d{3}$",
     "placeholder": "FCB005",
     "resources": [
       {
@@ -15592,7 +16360,7 @@
   {
     "deprecated": false,
     "label": "The HEAL platform",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "022911d6-af91-4b02-8f96-9107c77c98b8",
     "resources": [
       {
@@ -15744,7 +16512,7 @@
   {
     "deprecated": false,
     "label": "TranSyT",
-    "pattern": "T[A-Z]\\d{7}",
+    "pattern": "^T[A-Z]\\d{7}$",
     "placeholder": "TR0000001",
     "resources": [
       {
@@ -15780,7 +16548,7 @@
     "value": "tol"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "TreeBASE",
     "pattern": "^TB[1,2]?:[A-Z][a-z]?\\d+$",
     "placeholder": "TB2:S1000",
@@ -15858,7 +16626,7 @@
   {
     "deprecated": false,
     "label": "TriTrypDB",
-    "pattern": "^\\w+(\\.)?\\w+(\\.)?\\w+",
+    "pattern": "^\\w+(\\.)?\\w+(\\.)?\\w+$",
     "placeholder": "Tb927.8.620",
     "resources": [
       {
@@ -15877,8 +16645,8 @@
   {
     "deprecated": false,
     "label": "TTD Drug",
-    "pattern": "^DAP\\d+$",
-    "placeholder": "DAP000773",
+    "pattern": "^\\w+$",
+    "placeholder": "D0N5OV",
     "resources": [
       {
         "name": "Therapeutic Target Database Drug",
@@ -15886,8 +16654,8 @@
         "description": "Therapeutic Target Database Drug",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://bidd.nus.edu.sg/group/ttd/ttd.asp",
-        "urlPattern": "http://bidd.nus.edu.sg/group/TTD/ZFTTDDRUG.asp?ID={$id}"
+        "resourceHomeUrl": "https://db.idrblab.net/ttd",
+        "urlPattern": "https://db.idrblab.net/ttd/data/drug/details/{$id}"
       }
     ],
     "type": "other",
@@ -15896,8 +16664,8 @@
   {
     "deprecated": false,
     "label": "TTD Target",
-    "pattern": "^TTDS\\d+$",
-    "placeholder": "TTDS00056",
+    "pattern": "^t\\d+$",
+    "placeholder": "t59328",
     "resources": [
       {
         "name": "Therapeutic Target Database Target",
@@ -15905,8 +16673,8 @@
         "description": "Therapeutic Target Database Target",
         "official": false,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://bidd.nus.edu.sg/group/ttd/ttd.asp",
-        "urlPattern": "http://bidd.nus.edu.sg/group/TTD/ZFTTDDetail.asp?ID={$id}"
+        "resourceHomeUrl": "https://db.idrblab.net/ttd",
+        "urlPattern": "https://db.idrblab.net/ttd/data/target/details/{$id}"
       }
     ],
     "type": "other",
@@ -15941,7 +16709,7 @@
     "value": "uberon"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "uBio NameBank",
     "pattern": "^\\d+$",
     "placeholder": "2555646",
@@ -16057,7 +16825,7 @@
   {
     "deprecated": false,
     "label": "UMCCR AGHA Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "0aa770b4-66b3-4009-9f02-852236b0544f",
     "resources": [
       {
@@ -16080,10 +16848,19 @@
     "placeholder": "C0021390",
     "resources": [
       {
-        "name": "Unified Medical Language System at LinkedLifeData",
+        "name": "National Library of Medicine",
         "deprecated": false,
+        "description": "The National Library of Medicine (NLM), on the campus of the National Institutes of Health in Bethesda, Maryland, has been a center of information innovation since its founding in 1836. The world’s largest biomedical library, NLM maintains and makes available a vast print collection and produces electronic information resources on a wide range of topics that are searched billions of times each year by millions of people around the globe. It also supports and conducts research, development, and training in biomedical informatics and health information technology. In addition, the Library coordinates an 8,000+ member Network of the National Library of Medicine that promotes and provides access to health information in communities across the United States.",
+        "official": false,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.nlm.nih.gov/",
+        "urlPattern": "https://uts.nlm.nih.gov/uts/umls/concept/{$id}"
+      },
+      {
+        "name": "Unified Medical Language System at LinkedLifeData",
+        "deprecated": true,
         "description": "Unified Medical Language System at LinkedLifeData",
-        "official": true,
+        "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://linkedlifedata.com/",
         "urlPattern": "http://linkedlifedata.com/resource/umls/id/{$id}"
@@ -16093,7 +16870,7 @@
     "value": "umls"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "UniGene",
     "pattern": "^\\d+$",
     "placeholder": "4900",
@@ -16119,7 +16896,7 @@
     "resources": [
       {
         "name": "UNII at U.S. Food and Drug Administration",
-        "deprecated": false,
+        "deprecated": true,
         "description": "UNII at U.S. Food and Drug Administration",
         "official": false,
         "protectedUrls": false,
@@ -16175,7 +16952,7 @@
       },
       {
         "name": "UniProt Archive (UniParc)",
-        "deprecated": false,
+        "deprecated": true,
         "description": "UniProt Archive (UniParc)",
         "official": false,
         "protectedUrls": false,
@@ -16283,7 +17060,7 @@
   {
     "deprecated": false,
     "label": "UniProt Knowledgebase",
-    "pattern": "^([A-N,R-Z][0-9]([A-Z][A-Z, 0-9][A-Z, 0-9][0-9]){1,2})|([O,P,Q][0-9][A-Z, 0-9][A-Z, 0-9][A-Z, 0-9][0-9])(\\.\\d+)?$",
+    "pattern": "^([A-N,R-Z][0-9]([A-Z][A-Z, 0-9][A-Z, 0-9][0-9]){1,2})|([O,P,Q][0-9][A-Z, 0-9][A-Z, 0-9][A-Z, 0-9][0-9])(\\.\\d+)?(-\\d+)?(#PRO_\\d+)?$",
     "placeholder": "P0DP23",
     "resources": [
       {
@@ -16302,7 +17079,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.uniprot.org/",
-        "urlPattern": "https://purl.uniprot.org/uniprot/{$id}"
+        "urlPattern": "http://purl.uniprot.org/uniprot/{$id}"
       }
     ],
     "type": "other",
@@ -16328,7 +17105,7 @@
     "value": "uniref"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "UniSTS",
     "pattern": "^\\d+$",
     "placeholder": "456789",
@@ -16349,7 +17126,7 @@
   {
     "deprecated": false,
     "label": "Unit Ontology",
-    "pattern": "^UO:\\d{7}?",
+    "pattern": "^UO:\\d{7}?$",
     "placeholder": "0000080",
     "resources": [
       {
@@ -16359,7 +17136,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://bioportal.bioontology.org/ontologies/UO",
-        "urlPattern": "http://purl.bioontology.org/ontology/UO/UO:{$id}"
+        "urlPattern": "https://bioportal.bioontology.org/ontologies/UO/?p=classes&conceptid=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FUO_{$id}"
       },
       {
         "name": "Unit Ontology via Ontology Lookup Service",
@@ -16396,8 +17173,8 @@
   {
     "deprecated": false,
     "label": "Universal Spectrum Identifier",
-    "pattern": "^mzspec:.+$",
-    "placeholder": "PXD002255::ES_XP_Ubi_97H_HCD_349:scan:9617:LAEIYVNSSFYK/2",
+    "pattern": "^mzspec:(PDX|USI|PXD)[0-9]{6}:[^:]+:(scan|index|nativeId):[0-9]+(:.*)?$",
+    "placeholder": "PXD002255:ES_XP_Ubi_97H_HCD_349:scan:9617:LAEIYVNSSFYK/2",
     "resources": [
       {
         "name": "Institute for Systems Biology, Seattle, USA",
@@ -16407,6 +17184,15 @@
         "protectedUrls": false,
         "resourceHomeUrl": "http://proteomecentral.proteomexchange.org/",
         "urlPattern": "http://proteomecentral.proteomexchange.org/usi/?usi=mzspec:{$id}"
+      },
+      {
+        "name": "PRIDE",
+        "deprecated": false,
+        "description": "PRIDE is a database of PRoteomics IDEntifications. It contains protein and peptide identifications (including details of post-translational modifications) together with the mass spectrometric evidence supporting these identifications. PRIDE acts as a repository for mass spectrometry data, specifically the fragment ion spectra used to identify peptide sequences.",
+        "official": false,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://www.ebi.ac.uk/pride",
+        "urlPattern": "https://www.ebi.ac.uk/pride/archive/usi?usi=mzspec:{$id}"
       },
       {
         "name": "Universal Spectrum Identifier through Peptide Atlas",
@@ -16452,7 +17238,7 @@
   {
     "deprecated": false,
     "label": "UTRdb",
-    "pattern": "([3-5][A-Z])\\w+[^A-Z][0-9]",
+    "pattern": "^([3-5][A-Z])\\w+[^A-Z][0-9]$",
     "placeholder": "5UTR_107_ENST00000517291.2",
     "resources": [
       {
@@ -16471,7 +17257,7 @@
   {
     "deprecated": false,
     "label": "VA Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "00990747-f66a-4b1e-a6d2-3f08c5c1461f",
     "resources": [
       {
@@ -16514,7 +17300,7 @@
     "resources": [
       {
         "name": "VariO at Lund University",
-        "deprecated": false,
+        "deprecated": true,
         "description": "VariO at Lund University",
         "official": false,
         "protectedUrls": false,
@@ -16528,11 +17314,11 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://bioportal.bioontology.org/ontologies/VARIO",
-        "urlPattern": "http://purl.bioontology.org/ontology/VARIO/VariO:{$id}"
+        "urlPattern": "https://purl.bioontology.org/ontology/VARIO?conceptid=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FVariO_{$id}"
       },
       {
         "name": "VariO through OLS",
-        "deprecated": false,
+        "deprecated": true,
         "description": "VariO through OLS",
         "official": false,
         "protectedUrls": false,
@@ -16563,7 +17349,7 @@
     "value": "vbase2"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "VBRC",
     "pattern": "^\\d+$",
     "placeholder": "35742",
@@ -16622,7 +17408,7 @@
   {
     "deprecated": false,
     "label": "VegBank",
-    "pattern": "^VB\\.[A-Za-z][A-Za-z]\\..*$",
+    "pattern": "^((VB\\.)?(?i:ds|cc|ob|pc|to|py)\\..*|doi:10\\.82902\\/.*)$",
     "placeholder": "VB.Ob.3736.GRSM125",
     "resources": [
       {
@@ -16631,8 +17417,8 @@
         "description": "VegBank is the vegetation plot database of the Ecological Society of America's Panel on Vegetation Classification.",
         "official": true,
         "protectedUrls": false,
-        "resourceHomeUrl": "http://vegbank.org/",
-        "urlPattern": "http://vegbank.org/cite/{$id}"
+        "resourceHomeUrl": "https://vegbank.org/",
+        "urlPattern": "https://vegbank.org/cite/{$id}"
       }
     ],
     "type": "other",
@@ -16641,7 +17427,7 @@
   {
     "deprecated": false,
     "label": "Veterans Precision Oncology Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "000bf826-73ba-4685-aa6c-3e0971a2f260",
     "resources": [
       {
@@ -16660,7 +17446,7 @@
   {
     "deprecated": true,
     "label": "Veterans Precision Oncology Data Commons",
-    "pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}",
+    "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
     "placeholder": "000bf826-73ba-4685-aa6c-3e0971a2f260",
     "resources": [
       {
@@ -16831,8 +17617,8 @@
   {
     "deprecated": false,
     "label": "VMH Gene",
-    "pattern": "^[0-9]+\\.[0-9]+",
-    "placeholder": "8639.1",
+    "pattern": "^[a-zA-Z0-9_\\(\\_\\)\\[\\]]+$",
+    "placeholder": "AOC3",
     "resources": [
       {
         "name": "VMH Gene",
@@ -16841,7 +17627,7 @@
         "official": true,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.vmh.life/",
-        "urlPattern": "https://www.vmh.life/#gene/{$id}"
+        "urlPattern": "https://www.vmh.life/gene/{$id}"
       }
     ],
     "type": "other",
@@ -16850,7 +17636,7 @@
   {
     "deprecated": false,
     "label": "VMH metabolite",
-    "pattern": "[a-zA-Z0-9_\\(\\_\\)\\[\\]]+",
+    "pattern": "^[a-zA-Z0-9_\\(\\_\\)\\[\\]]+$",
     "placeholder": "h2o",
     "resources": [
       {
@@ -16860,7 +17646,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.vmh.life/",
-        "urlPattern": "https://www.vmh.life/#metabolite/{$id}"
+        "urlPattern": "https://www.vmh.life/metabolite/{$id}"
       }
     ],
     "type": "other",
@@ -16869,7 +17655,7 @@
   {
     "deprecated": false,
     "label": "VMH reaction",
-    "pattern": "[a-zA-Z0-9_\\(\\_\\)\\[\\]]+",
+    "pattern": "^[a-zA-Z0-9_\\(\\_\\)\\[\\]]+$",
     "placeholder": "HEX1",
     "resources": [
       {
@@ -16879,7 +17665,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "https://www.vmh.life/",
-        "urlPattern": "https://www.vmh.life/#reaction/{$id}"
+        "urlPattern": "https://www.vmh.life/reaction/{$id}"
       }
     ],
     "type": "other",
@@ -16926,7 +17712,7 @@
   {
     "deprecated": false,
     "label": "WikiPathways",
-    "pattern": "WP\\d{1,5}(\\_r\\d+)?$",
+    "pattern": "^WP\\d{1,5}(\\_r\\d+)?$",
     "placeholder": "WP100",
     "resources": [
       {
@@ -16982,7 +17768,7 @@
   {
     "deprecated": false,
     "label": "Worfdb",
-    "pattern": "^\\w+(\\.\\d+)?",
+    "pattern": "^\\w+(\\.\\d+)?$",
     "placeholder": "T01B6.1",
     "resources": [
       {
@@ -16992,7 +17778,7 @@
         "official": false,
         "protectedUrls": false,
         "resourceHomeUrl": "http://worfdb.dfci.harvard.edu/",
-        "urlPattern": "http://worfdb.dfci.harvard.edu/index.php?search_type=name&page=showresultrc&race_query={$id}"
+        "urlPattern": "http://worfdb.dfci.harvard.edu/html/index.php?search_type=name&page=showresultrc&race_query={$id}"
       }
     ],
     "type": "other",
@@ -17113,6 +17899,25 @@
   },
   {
     "deprecated": false,
+    "label": "xfid",
+    "pattern": "^XF[A-Z0-9]{8}$",
+    "placeholder": "XFI5ICTDJ4",
+    "resources": [
+      {
+        "name": "XframeworkID Registry",
+        "deprecated": false,
+        "description": "Primary resolver for XFID identifiers. Resolves each XFID to its permanent document record page with full metadata (issuer, document type, publication year, SHA-256 verification hashes, source-URL health, version history, related documents and ISINs). A public JSON API is available at https://xframework.id/api/registry/{$id} (OpenAPI spec at https://xframework.id/openapi.json).",
+        "official": true,
+        "protectedUrls": false,
+        "resourceHomeUrl": "https://xframework.id",
+        "urlPattern": "https://xframework.id/{$id}"
+      }
+    ],
+    "type": "other",
+    "value": "xfid"
+  },
+  {
+    "deprecated": true,
     "label": "YDPM",
     "pattern": "^Y[A-Z]{2}\\d+[CW]$",
     "placeholder": "YAL001C",
@@ -17131,7 +17936,7 @@
     "value": "ydpm"
   },
   {
-    "deprecated": false,
+    "deprecated": true,
     "label": "Yeast Intron Database v3",
     "pattern": "^[A-Z0-9]+$",
     "placeholder": "SNR17A",

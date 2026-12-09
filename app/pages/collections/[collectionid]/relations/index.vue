@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { FormError, FormErrorEvent } from "#ui/types";
 
-import PREFIX_JSON from "@/assets/json/prefix.json";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 
@@ -20,11 +19,6 @@ const { collectionid } = route.params as {
 
 const createForm = useTemplateRef("createForm");
 
-const identifierTypeOptions = PREFIX_JSON.map((i) => ({
-  label: i.label,
-  placeholder: i.placeholder,
-  value: i.value,
-}));
 const relationTypeOptions = RELATION_TYPE_JSON.map((i) => ({
   label: i.label,
   value: i.value,
@@ -280,12 +274,6 @@ const getResourceTypeName = (resourceType: string) => {
   return resource?.label || resourceType;
 };
 
-const getIdentifierTypeName = (identifierType: string) => {
-  const option = identifierTypeOptions.find((r) => r.value === identifierType);
-
-  return option?.label || identifierType;
-};
-
 const getResourceTypeIcon = (resourceType: string | null) =>
   RESOURCE_TYPE_JSON.find((r) => r.value === resourceType)?.icon ||
   "mdi:file-question";
@@ -341,7 +329,7 @@ const onTargetTypeChosen = () => {
 };
 
 const selectedIdentifierType = computed(() =>
-  identifierTypeOptions.find((i) => i.value === form.targetType),
+  findIdentifierType(form.targetType),
 );
 
 const externalTargetPreviewUrl = computed(() => {
@@ -359,6 +347,14 @@ const externalTargetPreviewUrl = computed(() => {
     ? safeHttpUrl(target)
     : `https://identifiers.org/${form.targetType}/${target}`;
 });
+
+// Show where the link lands; the href still goes through identifiers.org
+const externalTargetDisplayUrl = computed(() =>
+  externalTargetPreviewUrl.value
+    ? (getProviderUrl(form.targetType, form.externalTarget.trim()) ??
+      externalTargetPreviewUrl.value)
+    : undefined,
+);
 
 const externalRelationUrl = (relation: AllRelationsItem) =>
   relation.targetType !== "url"
@@ -378,7 +374,7 @@ const relationSentence = computed(() => {
 
     if (identifier) {
       target = form.targetType
-        ? `${getIdentifierTypeName(form.targetType)} ${identifier}`
+        ? `${getIdentifierTypeLabel(form.targetType)} ${identifier}`
         : identifier;
     }
   } else {
@@ -899,12 +895,24 @@ const duplicationRelationExists = computed(() => {
                       <div
                         class="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-(--ui-text-dimmed) *:not-first:before:mr-2 *:not-first:before:content-['·']"
                       >
-                        <span v-if="relation.external">
+                        <span
+                          v-if="relation.external"
+                          class="inline-flex items-center gap-1"
+                        >
                           {{
                             relation.targetType
-                              ? getIdentifierTypeName(relation.targetType)
+                              ? getIdentifierTypeLabel(relation.targetType)
                               : "External"
                           }}
+                          <UBadge
+                            v-if="
+                              isIdentifierTypeDeprecated(relation.targetType)
+                            "
+                            color="warning"
+                            variant="subtle"
+                            size="sm"
+                            label="Deprecated"
+                          />
                         </span>
 
                         <span v-else class="inline-flex items-center gap-1">
@@ -1108,14 +1116,9 @@ const duplicationRelationExists = computed(() => {
                           </span>
                         </template>
 
-                        <USelectMenu
+                        <IdentifierTypeSelect
                           v-model="form.targetType"
-                          value-key="value"
-                          :items="identifierTypeOptions"
                           :disabled="targetLocked"
-                          :search-input="{ placeholder: 'Search types...' }"
-                          placeholder="DOI"
-                          class="w-full"
                           @update:model-value="onTargetTypeChosen"
                         />
                       </UFormField>
@@ -1153,7 +1156,7 @@ const duplicationRelationExists = computed(() => {
                           target="_blank"
                           class="truncate font-mono text-(--ui-primary) hover:underline"
                         >
-                          {{ externalTargetPreviewUrl }}
+                          {{ externalTargetDisplayUrl }}
                         </ULink>
                       </div>
                     </template>

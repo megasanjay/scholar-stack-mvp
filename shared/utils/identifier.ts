@@ -51,6 +51,105 @@ export const isSafeHttpUrl = (value: unknown): value is string => {
 export const safeHttpUrl = (value: unknown): string | undefined =>
   isSafeHttpUrl(value) ? value : undefined;
 
+const matchesType = (identifierType: string, identifier: string) =>
+  identifierType === "url"
+    ? isSafeHttpUrl(identifier)
+    : (getPattern(identifierType)?.test(identifier) ?? false);
+
+const typeLabel = (identifierType: string) =>
+  PREFIX_JSON.find((p) => p.value === identifierType)?.label ?? identifierType;
+
+/**
+ * A valid example identifier for a type, from the registry's sample ID.
+ * For types whose identifiers carry their prefix (pattern ^CHEBI:\\d+$) the
+ * registry lists the sample without it (36927), so put it back when that makes
+ * the sample match. prefix.json itself stays exactly as identifiers.org has it.
+ * @returns the example, or undefined if the sample cannot be made to match
+ */
+const exampleIdentifier = (identifierType: string): string | undefined => {
+  const prefix = PREFIX_JSON.find((p) => p.value === identifierType);
+
+  if (!prefix) {
+    return undefined;
+  }
+
+  const { pattern, placeholder } = prefix;
+
+  if (matchesType(identifierType, placeholder)) {
+    return placeholder;
+  }
+
+  // The prefix as the pattern spells it, e.g. "VariO" in ^VariO:\\d+$
+  const patternPrefix = /^\^\(?([\w.]+):/.exec(pattern)?.[1];
+
+  return [patternPrefix, identifierType, identifierType.toUpperCase()]
+    .filter((p) => p !== undefined)
+    .map((p) => `${p}:${placeholder}`)
+    .find((candidate) => matchesType(identifierType, candidate));
+};
+
+/**
+ * Explain why an identifier does not match its type, and how to fix it when
+ * the mistake is a common one (a pasted link, a wrong type, stray spaces,
+ * capitalisation, a missing or extra prefix).
+ */
+const formatError = (identifierType: string, identifier: string): string => {
+  const label = typeLabel(identifierType);
+  const trimmed = identifier.trim();
+
+  if (trimmed !== identifier && matchesType(identifierType, trimmed)) {
+    return "Remove the spaces before or after the identifier";
+  }
+
+  const detected = detectIdentifier(trimmed);
+
+  if (detected?.identifierType === identifierType) {
+    return `Enter only the ${label}, not the link: ${detected.identifier}`;
+  }
+
+  if (detected && detected.identifierType !== "url") {
+    const detectedLabel = typeLabel(detected.identifierType);
+
+    return `This matches the ${detectedLabel} format, not ${label}. Change the type to ${detectedLabel}`;
+  }
+
+  for (const variant of [trimmed.toUpperCase(), trimmed.toLowerCase()]) {
+    if (variant !== trimmed && matchesType(identifierType, variant)) {
+      return `Check the capitalisation: ${variant}`;
+    }
+  }
+
+  const example = exampleIdentifier(identifierType);
+
+  // Types like ChEBI expect the prefix as part of the identifier (CHEBI:36927)
+  const examplePrefix = example?.match(/^([\w.]+):/)?.[1];
+
+  if (examplePrefix) {
+    const withPrefix = `${examplePrefix}:${trimmed}`;
+
+    if (matchesType(identifierType, withPrefix)) {
+      return `Add the "${examplePrefix}:" prefix: ${withPrefix}`;
+    }
+  }
+
+  const typePrefix = `${identifierType}:`;
+
+  if (trimmed.toLowerCase().startsWith(typePrefix)) {
+    const withoutPrefix = trimmed.slice(typePrefix.length);
+
+    if (matchesType(identifierType, withoutPrefix)) {
+      return `Leave out the "${trimmed.slice(0, typePrefix.length)}" prefix: ${withoutPrefix}`;
+    }
+  }
+
+  const problem =
+    detected?.identifierType === "url"
+      ? `Enter the ${label} itself, not a web address, or change the type to URL`
+      : `This is not a valid ${label}`;
+
+  return example ? `${problem}. Example: ${example}` : problem;
+};
+
 /**
  * Validate an identifier (or external relation target) against its type.
  * `url` values must be http(s) URLs; every other type must be listed in
@@ -71,17 +170,13 @@ export const validateIdentifier = (
       : "URL must be a full http:// or https:// address";
   }
 
-  const pattern = getPattern(identifierType);
-
-  if (!pattern) {
+  if (!getPattern(identifierType)) {
     return "Unknown identifier type";
   }
 
-  if (!pattern.test(identifier)) {
-    return "Identifier is not in the correct format";
-  }
-
-  return null;
+  return matchesType(identifierType, identifier)
+    ? null
+    : formatError(identifierType, identifier);
 };
 
 // Resolver URLs people commonly paste instead of the bare identifier
@@ -115,7 +210,7 @@ export const detectIdentifier = (
   for (const { identifierType, pattern } of RESOLVER_URLS) {
     const identifier = trimmed.match(pattern)?.[1];
 
-    if (identifier && !validateIdentifier(identifierType, identifier)) {
+    if (identifier && matchesType(identifierType, identifier)) {
       return { identifier, identifierType };
     }
   }

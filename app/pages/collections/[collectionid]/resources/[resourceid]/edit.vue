@@ -3,7 +3,6 @@ import type { FormSubmitEvent, FormError } from "#ui/types";
 
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import RESOURCE_SUB_TYPE_JSON from "@/assets/json/resource-sub-type.json";
-import PREFIX_JSON from "@/assets/json/prefix.json";
 
 definePageMeta({
   name: "resource:edit",
@@ -91,10 +90,6 @@ const state = reactive({
 
 const resourceTypeOptions = RESOURCE_TYPE_JSON;
 const resourceSubTypeOptions = RESOURCE_SUB_TYPE_JSON;
-const identifierTypeOptions = PREFIX_JSON.map((i) => ({
-  ...i,
-  type: "item" as const,
-}));
 
 const { data: resource, error } = await useFetch(
   `/api/collections/${collectionid}/resource/${resourceid}`,
@@ -175,7 +170,7 @@ const selectedResourceType = computed(
 );
 
 const selectedIdentifierType = computed(() =>
-  identifierTypeOptions.find((i) => i.value === state.identifierType),
+  findIdentifierType(state.identifierType),
 );
 
 const identifierPreviewUrl = computed(() => {
@@ -191,6 +186,14 @@ const identifierPreviewUrl = computed(() => {
     ? safeHttpUrl(state.identifier)
     : `https://identifiers.org/${state.identifierType}/${state.identifier}`;
 });
+
+// Show where the link lands; the href still goes through identifiers.org
+const identifierDisplayUrl = computed(() =>
+  identifierPreviewUrl.value
+    ? (getProviderUrl(state.identifierType, state.identifier) ??
+      identifierPreviewUrl.value)
+    : undefined,
+);
 
 const initialState = ref(JSON.stringify(state));
 
@@ -413,14 +416,9 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     required
                     class="sm:col-span-1"
                   >
-                    <USelectMenu
+                    <IdentifierTypeSelect
                       v-model="state.identifierType"
-                      value-key="value"
-                      :items="identifierTypeOptions"
-                      :search-input="{ placeholder: 'Search types...' }"
-                      placeholder="DOI"
                       :disabled="isClone || disableEditing"
-                      class="w-full"
                       size="lg"
                     />
                   </UFormField>
@@ -459,7 +457,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     target="_blank"
                     class="truncate font-mono text-(--ui-primary) hover:underline"
                   >
-                    {{ identifierPreviewUrl }}
+                    {{ identifierDisplayUrl }}
                   </ULink>
                 </div>
               </div>

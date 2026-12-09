@@ -2,7 +2,6 @@
 import type { DropdownMenuItem } from "@nuxt/ui";
 import type { FormSubmitEvent, FormError } from "#ui/types";
 import { useClipboard } from "@vueuse/core";
-import PREFIX_JSON from "@/assets/json/prefix.json";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import RESOURCE_SUBTYPE_JSON from "@/assets/json/resource-sub-type.json";
@@ -100,15 +99,13 @@ const resourceSubType = computed(
     )?.label,
 );
 
-const identifierType = computed(() => {
-  const type = resource.value?.identifierType;
+const identifierType = computed(() =>
+  getIdentifierTypeLabel(resource.value?.identifierType),
+);
 
-  if (type === "url") {
-    return "URL";
-  }
-
-  return PREFIX_JSON.find((p) => p.value === type)?.label ?? "Unknown";
-});
+const identifierTypeDeprecated = computed(() =>
+  isIdentifierTypeDeprecated(resource.value?.identifierType),
+);
 
 const buildIdentifierUrl = (type?: string | null, identifier?: string) => {
   if (!type || !identifier) {
@@ -182,6 +179,7 @@ const relations = computed(() => {
         ? undefined
         : `${basePath}/resources/${r.resource.id}`,
     external: false,
+    deprecatedType: false,
     subtitle: selectResourceType(r.resource.resourceType).label,
   }));
 
@@ -194,11 +192,9 @@ const relations = computed(() => {
     title: r.target,
     to: buildIdentifierUrl(r.targetType, r.target),
     external: true,
+    deprecatedType: isIdentifierTypeDeprecated(r.targetType),
     subtitle: [
-      r.targetType === "url"
-        ? "URL"
-        : (PREFIX_JSON.find((p) => p.value === r.targetType)?.label ??
-          r.targetType),
+      getIdentifierTypeLabel(r.targetType),
       r.resourceType ? selectResourceType(r.resourceType).label : null,
     ]
       .filter(Boolean)
@@ -606,6 +602,15 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                         · {{ relation.subtitle }}
                       </template>
                     </span>
+
+                    <UBadge
+                      v-if="relation.deprecatedType"
+                      color="warning"
+                      variant="subtle"
+                      size="sm"
+                      label="Deprecated identifier type"
+                      class="self-start"
+                    />
                   </div>
 
                   <UIcon
@@ -736,6 +741,15 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     <span class="text-(--ui-text-dimmed)">
                       ({{ identifierType }})
                     </span>
+
+                    <UBadge
+                      v-if="identifierTypeDeprecated"
+                      color="warning"
+                      variant="subtle"
+                      size="sm"
+                      label="Deprecated"
+                      class="ml-1"
+                    />
                   </dt>
 
                   <dd class="flex items-start gap-1">
@@ -927,20 +941,14 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
           @submit="onSubmit"
         >
           <UFormField label="Identifier Type" name="identifierType" required>
-            <USelect
-              v-model="state.identifierType"
-              :items="PREFIX_JSON.map((i) => ({ ...i, type: 'item' as const }))"
-              placeholder="DOI"
-              class="w-full"
-            />
+            <IdentifierTypeSelect v-model="state.identifierType" />
           </UFormField>
 
           <UFormField label="Identifier" name="identifier" required>
             <UInput
               v-model="state.identifier"
               :placeholder="
-                PREFIX_JSON.find((i) => i.value === state.identifierType)
-                  ?.placeholder || ''
+                findIdentifierType(state.identifierType)?.placeholder || ''
               "
               class="w-full"
             />
