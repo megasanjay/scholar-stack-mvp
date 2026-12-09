@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { breakpointsTailwind, useBreakpoints } from "@vueuse/core";
+
 definePageMeta({
+  layout: "app-layout",
   middleware: ["auth"],
 });
 
@@ -9,243 +12,202 @@ useSeoMeta({
 
 const toast = useToast();
 
-const items = [
-  {
-    icon: "i-lucide-inbox",
-    label: "Unread Messages",
-    slot: "unread",
-  },
-  {
-    icon: "i-lucide-bell",
-    label: "Archived Notifications",
-    slot: "notifications",
-  },
+const tabs = [
+  { label: "Unread", value: "unread" },
+  { label: "Archived", value: "archived" },
 ];
 
-const { data: notifications, error } = await useFetch("/api/notifications");
+const selectedTab = ref<"unread" | "archived">("unread");
+const selectedId = ref<string | null>(null);
+const busy = ref(false);
 
-if (error.value) {
-  console.log(error.value);
-}
-
-const markAsRead = async (notificationId: string) => {
-  await $fetch(`/api/notifications/${notificationId}`, {
-    body: JSON.stringify({
-      action: "mark-as-read",
-    }),
-    method: "POST",
-  })
-    .then((_result) => {
-      window.location.reload();
-    })
-    .catch((error) => {
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: error.data.statusMessage,
-        icon: "material-symbols:error",
-      });
+const { data: notifications, refresh } = await useFetch("/api/notifications", {
+  onResponseError: () => {
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description: "We couldn't load your notifications",
+      icon: "material-symbols:error",
     });
+  },
+});
+
+const unread = computed<InboxNotification[]>(
+  () => notifications.value?.unreadNotifications ?? [],
+);
+
+const archived = computed<InboxNotification[]>(
+  () => notifications.value?.allNotifications ?? [],
+);
+
+const visibleNotifications = computed(() =>
+  selectedTab.value === "unread" ? unread.value : archived.value,
+);
+
+// Look in both lists: marking one as read moves it to the other tab, and the
+// open notification should stay open when that happens
+const selectedNotification = computed(
+  () =>
+    [...unread.value, ...archived.value].find(
+      (n) => n.id === selectedId.value,
+    ) ?? null,
+);
+
+const isPanelOpen = computed({
+  get: () => !!selectedNotification.value,
+  set: (value: boolean) => {
+    if (!value) selectedId.value = null;
+  },
+});
+
+const breakpoints = useBreakpoints(breakpointsTailwind);
+const isMobile = breakpoints.smaller("lg");
+
+const showError = (error: { data?: { statusMessage?: string } }) => {
+  toast.add({
+    title: "Something went wrong",
+    color: "error",
+    description: error.data?.statusMessage,
+    icon: "material-symbols:error",
+  });
 };
 
-const markAsUnread = async (notificationId: string) => {
-  await $fetch(`/api/notifications/${notificationId}`, {
-    body: JSON.stringify({
-      action: "mark-as-unread",
-    }),
-    method: "POST",
-  })
-    .then((_result) => {
-      window.location.reload();
-    })
-    .catch((error) => {
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: error.data.statusMessage,
-        icon: "material-symbols:error",
-      });
+const setRead = async (notification: InboxNotification, read: boolean) => {
+  busy.value = true;
+
+  try {
+    await $fetch(`/api/notifications/${notification.id}`, {
+      body: { action: read ? "mark-as-read" : "mark-as-unread" },
+      method: "POST",
     });
+
+    await refresh();
+  } catch (error) {
+    showError(error as { data?: { statusMessage?: string } });
+  } finally {
+    busy.value = false;
+  }
 };
 
-const deleteNotification = async (notificationId: string) => {
-  await $fetch(`/api/notifications/${notificationId}`, {
-    method: "DELETE",
-  })
-    .then((_result) => {
-      window.location.reload();
-    })
-    .catch((error) => {
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: error.data.statusMessage,
-        icon: "material-symbols:error",
-      });
+const deleteNotification = async (notification: InboxNotification) => {
+  busy.value = true;
+
+  try {
+    await $fetch(`/api/notifications/${notification.id}`, {
+      method: "DELETE",
     });
+
+    selectedId.value = null;
+
+    await refresh();
+  } catch (error) {
+    showError(error as { data?: { statusMessage?: string } });
+  } finally {
+    busy.value = false;
+  }
 };
+
+// Opening an unread notification marks it as read, like a mail client
+watch(selectedNotification, (notification, previous) => {
+  if (notification && !notification.read && notification.id !== previous?.id) {
+    setRead(notification, true);
+  }
+});
+
+// Clear the selection when switching tabs so the detail doesn't point at a
+// notification that isn't in the visible list
+watch(selectedTab, () => {
+  selectedId.value = null;
+});
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
-    <UTabs
-      :items="items"
-      orientation="horizontal"
-      variant="link"
-      class="w-full gap-4"
-      :ui="{ trigger: 'cursor-pointer' }"
+  <UContainer class="px-0 sm:px-0 lg:px-8">
+    <!--
+      Same width as the header contents so the panels line up with the logo
+      and nav (edge to edge on small screens). Fills the space under the app
+      header instead of the whole viewport.
+    -->
+    <UDashboardGroup
+      storage-key="inbox"
+      class="border-default relative inset-auto h-[calc(100dvh-var(--ui-header-height)-1px)] lg:border-x"
     >
-      <template #unread>
-        <UCard
-          v-for="notification in notifications?.unreadNotifications"
-          :key="notification.id"
-          class="mb-3"
+      <UDashboardPanel
+        id="inbox-list"
+        :default-size="30"
+        :min-size="22"
+        :max-size="45"
+        resizable
+        class="min-h-0"
+      >
+        <template #header>
+          <UDashboardNavbar title="Inbox">
+            <template #trailing>
+              <UBadge
+                v-if="unread.length"
+                :label="unread.length"
+                variant="subtle"
+              />
+            </template>
+
+            <template #right>
+              <UTabs
+                v-model="selectedTab"
+                :items="tabs"
+                :content="false"
+                size="xs"
+              />
+            </template>
+          </UDashboardNavbar>
+        </template>
+
+        <template #body>
+          <InboxList
+            v-model="selectedId"
+            :notifications="visibleNotifications"
+            class="-mx-4 -my-4 sm:-mx-6 sm:-my-6"
+          />
+        </template>
+      </UDashboardPanel>
+
+      <template v-if="!isMobile">
+        <InboxNotificationDetail
+          v-if="selectedNotification"
+          :notification="selectedNotification"
+          :busy="busy"
+          @close="selectedId = null"
+          @toggle-read="
+            setRead(selectedNotification, !selectedNotification.read)
+          "
+          @delete="deleteNotification(selectedNotification)"
+        />
+
+        <div
+          v-else
+          class="text-dimmed hidden flex-1 flex-col items-center justify-center gap-2 lg:flex"
         >
-          <template #header>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <Icon
-                  v-if="notification.type === 'info'"
-                  name="heroicons-outline:bell"
-                  size="20"
-                  class="text-blue-500"
-                />
+          <UIcon name="i-lucide-inbox" class="size-24" />
 
-                <Icon
-                  v-else-if="notification.type === 'warning'"
-                  name="material-symbols:warning-rounded"
-                  size="20"
-                  class="text-yellow-500"
-                />
-
-                <Icon
-                  v-else-if="notification.type === 'error'"
-                  name="material-symbols:error"
-                  size="20"
-                  class="text-red-500"
-                />
-
-                <Icon
-                  v-else-if="notification.type === 'success'"
-                  name="material-symbols:check-circle-outline"
-                  size="20"
-                  class="text-green-500"
-                />
-
-                <span class="text-sm font-medium text-gray-900">
-                  {{ notification.title }}
-                </span>
-              </div>
-
-              <time
-                :datetime="$dayjs('2023-01-01').utc().toString()"
-                class="text-sm text-gray-500"
-              >
-                {{ $dayjs(notification.created).fromNow() }}
-              </time>
-            </div>
-          </template>
-
-          <p>
-            {{ notification.body }}
-          </p>
-
-          <template #footer>
-            <div class="flex items-center justify-end gap-2">
-              <UButton
-                label="Mark as read"
-                color="success"
-                icon="i-lucide-check"
-                @click="markAsRead(notification.id)"
-              />
-
-              <UButton
-                label="Delete"
-                color="error"
-                icon="i-lucide-trash"
-                @click="deleteNotification(notification.id)"
-              />
-            </div>
-          </template>
-        </UCard>
+          <span>Select a notification to read it</span>
+        </div>
       </template>
 
-      <template #notifications>
-        <UCard
-          v-for="notification in notifications?.allNotifications"
-          :key="notification.id"
-          class="mb-3"
-        >
-          <template #header>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <Icon
-                  v-if="notification.type === 'info'"
-                  name="heroicons-outline:bell"
-                  size="20"
-                  class="text-blue-500"
-                />
-
-                <Icon
-                  v-else-if="notification.type === 'warning'"
-                  name="material-symbols:warning-rounded"
-                  size="20"
-                  class="text-yellow-500"
-                />
-
-                <Icon
-                  v-else-if="notification.type === 'error'"
-                  name="material-symbols:error"
-                  size="20"
-                  class="text-red-500"
-                />
-
-                <Icon
-                  v-else-if="notification.type === 'success'"
-                  name="material-symbols:check-circle-outline"
-                  size="20"
-                  class="text-green-500"
-                />
-
-                <span class="text-sm font-medium text-gray-900">
-                  {{ notification.title }}
-                </span>
-              </div>
-
-              <time
-                :datetime="$dayjs('2023-01-01').utc().toString()"
-                class="text-sm text-gray-500"
-              >
-                {{
-                  $dayjs(notification.created).format("MMMM D, YYYY - h:mm A")
-                }}
-              </time>
-            </div>
+      <ClientOnly>
+        <USlideover v-if="isMobile" v-model:open="isPanelOpen">
+          <template #content>
+            <InboxNotificationDetail
+              v-if="selectedNotification"
+              :notification="selectedNotification"
+              :busy="busy"
+              @close="selectedId = null"
+              @toggle-read="
+                setRead(selectedNotification, !selectedNotification.read)
+              "
+              @delete="deleteNotification(selectedNotification)"
+            />
           </template>
-
-          <p>
-            {{ notification.body }}
-          </p>
-
-          <template #footer>
-            <div class="flex items-center justify-end gap-2">
-              <UButton
-                label="Mark as unread"
-                color="primary"
-                icon="i-lucide-check"
-                @click="markAsUnread(notification.id)"
-              />
-
-              <UButton
-                label="Delete"
-                color="error"
-                icon="i-lucide-trash"
-                @click="deleteNotification(notification.id)"
-              />
-            </div>
-          </template>
-        </UCard>
-      </template>
-    </UTabs>
-  </div>
+        </USlideover>
+      </ClientOnly>
+    </UDashboardGroup>
+  </UContainer>
 </template>

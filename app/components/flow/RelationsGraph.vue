@@ -1,9 +1,10 @@
 <script lang="ts" setup>
-import { ref, type Ref } from "vue";
+import { nextTick, ref, watch, type Ref } from "vue";
 import {
   Background,
   Controls,
   MiniMap,
+  Panel,
   VueFlow,
   setupVueFlow,
   type Node,
@@ -12,7 +13,25 @@ import {
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 
 // v2: useVueFlow() needs a <VueFlow>/<VueFlowProvider> ancestor, so create and provide the store here
-const { addEdges, getInternalNode, onConnect } = setupVueFlow();
+const { addEdges, fitView, getInternalNode, onConnect } = setupVueFlow();
+
+// The graph can fill the window instead of its slot in the page
+const fullscreen = ref(false);
+
+// The viewport changes size, so re-centre the graph in it
+watch(fullscreen, async () => {
+  await nextTick();
+  fitView();
+});
+
+defineShortcuts({
+  escape: {
+    handler: () => {
+      fullscreen.value = false;
+    },
+    usingInput: true,
+  },
+});
 
 const { layout, previousDirection } = useFlowLayout(getInternalNode);
 
@@ -166,7 +185,9 @@ onConnect((params) => {
     <div>
       <div
         v-if="nodes.length > 0"
-        style="height: 100vh"
+        :class="
+          fullscreen ? 'bg-default fixed inset-0 z-50' : 'relative h-screen'
+        "
         role="application"
         aria-label="Relations Graph"
       >
@@ -183,6 +204,17 @@ onConnect((params) => {
           <MiniMap />
 
           <Controls />
+
+          <Panel position="top-right">
+            <UButton
+              :icon="fullscreen ? 'i-lucide-minimize-2' : 'i-lucide-maximize-2'"
+              :label="fullscreen ? 'Exit full screen' : 'Full screen'"
+              color="neutral"
+              variant="outline"
+              class="bg-default"
+              @click="fullscreen = !fullscreen"
+            />
+          </Panel>
 
           <template #node-custom="nodeProps">
             <!-- Ensure custom nodes are accessible -->

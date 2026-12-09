@@ -21,12 +21,17 @@ const headerItems: NavigationMenuItem[] = [
   },
   {
     icon: "mdi:bell-outline",
+    to: "/inbox",
+    active: route.path.startsWith("/inbox"),
+    "aria-label": "Inbox",
   },
 ];
 </script>
 
 <template>
   <div class="flex items-center gap-3">
+    <AppSearch />
+
     <UNavigationMenu :items="headerItems" />
 
     <UColorModeButton />
