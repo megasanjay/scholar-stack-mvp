@@ -16,52 +16,142 @@ const loading = ref(false);
 const showCreatorDrawer = ref(false);
 const drawerAction = ref<"Add" | "Edit">("Add");
 
+const showRemoveModal = ref(false);
+const creatorToRemove = ref<CollectionCreator | null>(null);
+
 const createForm = useTemplateRef("createForm");
 
 const creators = ref<CollectionCreator[]>([]);
 
+type NameType = "Personal" | "Organizational";
+
+const sampleCreator = (nameType: string) =>
+  nameType === "Organizational" ? mockOrganizationCreator() : mockCreator();
+
+/**
+ * The sample values the add form was last prefilled with. While the form
+ * still holds them, switching between a person and an organization swaps
+ * in a matching sample instead of keeping a person's name on an organization.
+ */
+const lastSample = ref<ReturnType<typeof sampleCreator> | null>(null);
+
 const selectedCreator = ref<CollectionCreator>({
-  ...mockCreator(),
+  ...sampleCreator("Personal"),
   creatorIndex: 0,
-  nameType: "Personal",
 });
 
 const nameTypeOptions = [
-  { label: "Personal", value: "Personal" },
-  { label: "Organizational", value: "Organizational" },
+  {
+    description: "A researcher or other individual",
+    label: "Person",
+    value: "Personal",
+  },
+  {
+    description: "A lab, institution or consortium",
+    label: "Organization",
+    value: "Organizational",
+  },
 ];
 
-const validateForm = (_state: any): FormError[] => {
-  const errors = [];
+interface IdentifierMeta {
+  icon: string;
+  iconClass: string;
+  label: string;
+  pattern: RegExp;
+  placeholder: string;
+  url: (identifier: string) => string;
+}
 
-  if (!selectedCreator.value.nameType)
-    errors.push({ name: "nameType", message: "Required" });
+const IDENTIFIERS: Record<string, IdentifierMeta> = {
+  // Only shown for creators saved before ROR became the only organization ID
+  ISNI: {
+    icon: "academicons:isni",
+    iconClass: "text-[#9d1f20]",
+    label: "ISNI",
+    pattern: /^\d{4} ?\d{4} ?\d{4} ?\d{3}[\dX]$/i,
+    placeholder: "0000 0001 2103 4996",
+    url: (identifier) =>
+      `https://isni.org/isni/${identifier.replace(/ /g, "")}`,
+  },
+  ORCID: {
+    icon: "simple-icons:orcid",
+    iconClass: "text-[#a6ce39]",
+    label: "ORCID",
+    pattern: /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i,
+    placeholder: "0000-0002-1825-0097",
+    url: (identifier) => `https://orcid.org/${identifier}`,
+  },
+  ROR: {
+    icon: "academicons:ror-square",
+    iconClass: "text-[#53baa1]",
+    label: "ROR",
+    pattern: /^0[a-z0-9]{6}\d{2}$/i,
+    placeholder: "05dxps055",
+    url: (identifier) => `https://ror.org/${identifier}`,
+  },
+};
 
-  if (!selectedCreator.value.givenName)
+const identifierMeta = (type?: string | null) =>
+  type ? IDENTIFIERS[type] : undefined;
+
+const identifierUrl = (creator: CollectionCreator) =>
+  identifierMeta(creator.identifierType)?.url(creator.identifier);
+
+/** Strip a pasted URL down to the bare identifier, e.g. https://orcid.org/0000-... */
+const cleanIdentifier = (identifier: string) =>
+  identifier
+    .trim()
+    .replace(/^https?:\/\/(www\.)?(orcid\.org|ror\.org|isni\.org\/isni)\//i, "")
+    .replace(/\/$/, "");
+
+/** People are identified by ORCID, organizations by ROR ID */
+const identifierTypeFor = (nameType: string) =>
+  nameType === "Organizational" ? "ROR" : "ORCID";
+
+const formIdentifier = computed(
+  () => IDENTIFIERS[identifierTypeFor(selectedCreator.value.nameType)]!,
+);
+
+const validateForm = (): FormError[] => {
+  const errors: FormError[] = [];
+  const creator = selectedCreator.value;
+
+  if (!creator.nameType) errors.push({ name: "nameType", message: "Required" });
+
+  if (!creator.givenName?.trim())
     errors.push({ name: "givenName", message: "Required" });
 
-  if (selectedCreator.value.identifierType) {
-    if (!selectedCreator.value.identifier)
-      errors.push({ name: "identifier", message: "Required" });
-  }
+  const meta = formIdentifier.value;
+  const identifier = cleanIdentifier(creator.identifier || "");
 
-  if (selectedCreator.value.identifier) {
-    if (!selectedCreator.value.identifierType)
-      errors.push({ name: "identifierType", message: "Required" });
+  if (identifier && !meta.pattern.test(identifier)) {
+    errors.push({
+      name: "identifier",
+      message: `This doesn't look like a valid ${meta.label}, e.g. ${meta.placeholder}`,
+    });
   }
 
   return errors;
 };
 
-const generateIdentifierTypeOptions = (nameType: string = "Personal") => {
-  if (nameType === "Personal") {
-    return [{ label: "ORCID", value: "ORCID" }];
+const displayName = (creator: CollectionCreator) =>
+  creator.nameType === "Personal" && creator.familyName
+    ? `${creator.givenName} ${creator.familyName}`
+    : creator.givenName;
+
+/** How the creator appears in the citation, e.g. "Freecss, G." */
+const citationName = (creator: CollectionCreator) => {
+  if (creator.nameType !== "Personal" || !creator.familyName) {
+    return creator.givenName;
   }
 
-  return [
-    { label: "ROR", value: "ROR" },
-    { label: "ISNI", value: "ISNI" },
-  ];
+  const initials = creator.givenName
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((part) => `${part.charAt(0).toUpperCase()}.`)
+    .join(" ");
+
+  return `${creator.familyName}, ${initials}`;
 };
 
 const normalizeCreators = (data: CollectionCreators = []) => {
@@ -90,7 +180,7 @@ if (error.value) {
   toast.add({
     title: "Something went wrong",
     color: "error",
-    description: "We couldn't load your workspace details",
+    description: "We couldn't load the creators for this collection",
     icon: "material-symbols:error",
   });
 
@@ -104,38 +194,195 @@ if (data.value) {
 const { collectionPermissionAbility, collectionPermissionGetLoading } =
   await useCollectionPermission(collectionid);
 
-const openAddCreatorDrawer = () => {
-  selectedCreator.value = {
-    affiliation: "",
-    creatorIndex: creators.value.length + 1,
-    creatorName: "",
-    familyName: "",
-    givenName: "",
-    identifier: "",
-    identifierType: "",
-    nameType: "Personal",
-  };
+const canEdit = computed(
+  () =>
+    !collectionPermissionGetLoading.value &&
+    collectionPermissionAbility.value.includes("edit"),
+);
 
+const creatorCounts = computed(() => ({
+  identified: creators.value.filter((c) => c.identifier).length,
+  organizations: creators.value.filter((c) => c.nameType === "Organizational")
+    .length,
+  people: creators.value.filter((c) => c.nameType === "Personal").length,
+}));
+
+const citationPreview = computed(() => {
+  const names = creators.value.map(citationName);
+
+  if (names.length <= 2) return names.join(" & ");
+
+  return `${names.slice(0, -1).join(", ")}, & ${names.at(-1)}`;
+});
+
+type LookupStatus = "idle" | "loading" | "found" | "error";
+
+const lookup = reactive({
+  /** Current affiliations from the ORCID record, to pick from */
+  affiliations: [] as { affiliation: string; identifier: string }[],
+  message: "",
+  status: "idle" as LookupStatus,
+});
+
+let lookupRequest = 0;
+let lookupTimer: ReturnType<typeof setTimeout> | undefined;
+
+const resetLookup = () => {
+  lookupRequest += 1;
+  clearTimeout(lookupTimer);
+  lookup.affiliations = [];
+  lookup.message = "";
+  lookup.status = "idle";
+};
+
+/** Fetch the ORCID or ROR record and fill in the rest of the form */
+const lookupIdentifier = async () => {
+  clearTimeout(lookupTimer);
+
+  const meta = formIdentifier.value;
+  const identifier = cleanIdentifier(selectedCreator.value.identifier || "");
+
+  if (!meta.pattern.test(identifier)) {
+    lookup.status = "error";
+    lookup.message = `Enter a ${meta.label} like ${meta.placeholder}`;
+
+    return;
+  }
+
+  const request = ++lookupRequest;
+  const isPersonal = selectedCreator.value.nameType === "Personal";
+
+  lookup.status = "loading";
+  lookup.message = "";
+  lookup.affiliations = [];
+
+  try {
+    if (isPersonal) {
+      const profile = await $fetch<OrcidProfile>(
+        `/api/utils/orcid/${identifier.toUpperCase()}`,
+      );
+
+      if (request !== lookupRequest) return;
+
+      selectedCreator.value.givenName =
+        profile.givenName || selectedCreator.value.givenName;
+      selectedCreator.value.familyName =
+        profile.familyName || selectedCreator.value.familyName;
+      selectedCreator.value.affiliation =
+        profile.affiliations[0]?.affiliation ?? "";
+
+      lookup.affiliations = profile.affiliations;
+      lookup.message = `Filled in from ORCID: ${[profile.givenName, profile.familyName].filter(Boolean).join(" ")}`;
+    } else {
+      const organization = await $fetch<RorOrganization>(
+        `/api/utils/ror/${identifier.toLowerCase()}`,
+      );
+
+      if (request !== lookupRequest) return;
+
+      selectedCreator.value.givenName = organization.name;
+      selectedCreator.value.affiliation = organization.parent;
+
+      const place = [organization.city, organization.country]
+        .filter(Boolean)
+        .join(", ");
+
+      lookup.message = `Filled in from ROR: ${organization.name}${place ? ` (${place})` : ""}`;
+    }
+
+    selectedCreator.value.identifier = isPersonal
+      ? identifier.toUpperCase()
+      : identifier.toLowerCase();
+
+    // The form now holds real data, so switching type should not swap in a sample
+    lastSample.value = null;
+    lookup.status = "found";
+  } catch (error) {
+    if (request !== lookupRequest) return;
+
+    const statusCode = (error as { statusCode?: number }).statusCode;
+
+    lookup.status = "error";
+    lookup.message =
+      statusCode === 404
+        ? `No ${meta.label} record was found for this ID. Check it, or fill in the details yourself.`
+        : `We couldn't reach ${meta.label} right now. You can still fill in the details yourself.`;
+  }
+};
+
+/** Look up automatically once a complete ID is typed or pasted */
+const onIdentifierInput = () => {
+  resetLookup();
+
+  const identifier = cleanIdentifier(selectedCreator.value.identifier || "");
+
+  if (formIdentifier.value.pattern.test(identifier)) {
+    lookupTimer = setTimeout(lookupIdentifier, 400);
+  }
+};
+
+const fillFormWithSample = (nameType: string) => {
+  const sample = sampleCreator(nameType);
+
+  lastSample.value = sample;
+  resetLookup();
+
+  selectedCreator.value = {
+    ...sample,
+    creatorIndex: creators.value.length,
+  };
+};
+
+const formStillHoldsSample = () => {
+  const sample = lastSample.value;
+  const current = selectedCreator.value;
+
+  return (
+    !!sample &&
+    current.givenName === sample.givenName &&
+    current.familyName === sample.familyName &&
+    current.affiliation === sample.affiliation &&
+    current.identifier === sample.identifier
+  );
+};
+
+/** Called when the user switches between a person and an organization */
+const onNameTypeChange = (value: unknown) => {
+  const nameType = String(value);
+
+  if (nameType === selectedCreator.value.nameType) return;
+
+  if (drawerAction.value === "Add" && formStillHoldsSample()) {
+    fillFormWithSample(nameType);
+
+    return;
+  }
+
+  // An ORCID can't identify an organization, and a ROR can't identify a person
+  resetLookup();
+
+  if (selectedCreator.value.identifierType !== identifierTypeFor(nameType)) {
+    selectedCreator.value.identifier = "";
+  }
+
+  selectedCreator.value.nameType = nameType;
+  selectedCreator.value.identifierType = identifierTypeFor(nameType);
+};
+
+const openAddCreatorDrawer = (nameType: NameType = "Personal") => {
   drawerAction.value = "Add";
+  fillFormWithSample(nameType);
   showCreatorDrawer.value = true;
 };
 
 const openEditCreatorDrawer = (index: number) => {
-  const creator = creators.value[index];
+  const creator = creators.value.find((c) => c.creatorIndex === index);
 
   if (creator) {
-    selectedCreator.value = {
-      affiliation: creator.affiliation,
-      creatorIndex: creator.creatorIndex,
-      creatorName: creator.creatorName,
-      familyName: creator.familyName,
-      givenName: creator.givenName,
-      identifier: creator.identifier,
-      identifierType: creator.identifierType,
-      nameType: creator.nameType,
-    };
-
     drawerAction.value = "Edit";
+    lastSample.value = null;
+    resetLookup();
+    selectedCreator.value = { ...creator };
     showCreatorDrawer.value = true;
   } else {
     toast.add({
@@ -146,17 +393,27 @@ const openEditCreatorDrawer = (index: number) => {
   }
 };
 
-const deleteCreator = (index: number) => {
-  const newCreators = creators.value.filter(
-    (creator) => creator.creatorIndex !== index,
-  );
-
-  creators.value = normalizeCreators(newCreators);
-
-  saveCreators();
+const confirmRemoveCreator = (creator: CollectionCreator) => {
+  creatorToRemove.value = creator;
+  showRemoveModal.value = true;
 };
 
-const saveCreators = async () => {
+const removeCreator = async () => {
+  if (!creatorToRemove.value) return;
+
+  const index = creatorToRemove.value.creatorIndex;
+
+  creators.value = normalizeCreators(
+    creators.value.filter((creator) => creator.creatorIndex !== index),
+  );
+
+  await saveCreators("Creator removed");
+
+  showRemoveModal.value = false;
+  creatorToRemove.value = null;
+};
+
+const saveCreators = async (successMessage = "Creators updated") => {
   const data = creators.value.map((creator, index) => {
     return {
       ...creator,
@@ -169,14 +426,11 @@ const saveCreators = async () => {
 
   await $fetch(`/api/collections/${collectionid}/creators`, {
     body: JSON.stringify(data),
-
     method: "PUT",
   })
-    .then((_response) => {
-      console.log("success");
-
+    .then(() => {
       toast.add({
-        title: "Creators updated successfully",
+        title: successMessage,
         color: "success",
         icon: "material-symbols:check-circle-outline",
       });
@@ -198,39 +452,38 @@ const saveCreators = async () => {
     });
 };
 
-async function onSubmit(_event: FormSubmitEvent<any>) {
+async function onSubmit(_event: FormSubmitEvent<CollectionCreator>) {
+  const isPersonal = selectedCreator.value.nameType === "Personal";
+  const identifier = cleanIdentifier(selectedCreator.value.identifier || "");
+
+  const creator: CollectionCreator = {
+    affiliation: selectedCreator.value.affiliation.trim(),
+    creatorIndex: selectedCreator.value.creatorIndex,
+    creatorName: selectedCreator.value.creatorName,
+    familyName: isPersonal ? selectedCreator.value.familyName.trim() : "",
+    givenName: selectedCreator.value.givenName.trim(),
+    identifier,
+    identifierType: identifier
+      ? identifierTypeFor(selectedCreator.value.nameType)
+      : "",
+    nameType: selectedCreator.value.nameType,
+  };
+
   if (drawerAction.value === "Edit") {
     const index = creators.value.findIndex(
-      (creator) => creator.creatorIndex === selectedCreator.value.creatorIndex,
+      (c) => c.creatorIndex === creator.creatorIndex,
     );
 
     if (index !== -1) {
-      creators.value[index] = {
-        affiliation: selectedCreator.value.affiliation,
-        creatorIndex: selectedCreator.value.creatorIndex,
-        creatorName: selectedCreator.value.creatorName,
-        familyName: selectedCreator.value.familyName,
-        givenName: selectedCreator.value.givenName,
-        identifier: selectedCreator.value.identifier,
-        identifierType: selectedCreator.value.identifierType,
-        nameType: selectedCreator.value.nameType,
-      };
+      creators.value[index] = creator;
     }
-  } else {
-    // add the creator to the list
-    creators.value.push({
-      affiliation: selectedCreator.value.affiliation,
-      creatorIndex: selectedCreator.value.creatorIndex,
-      creatorName: selectedCreator.value.creatorName,
-      familyName: selectedCreator.value.familyName,
-      givenName: selectedCreator.value.givenName,
-      identifier: selectedCreator.value.identifier,
-      identifierType: selectedCreator.value.identifierType,
-      nameType: selectedCreator.value.nameType,
-    });
-  }
 
-  await saveCreators();
+    await saveCreators("Creator updated");
+  } else {
+    creators.value.push(creator);
+
+    await saveCreators("Creator added");
+  }
 }
 
 function onError(event: FormErrorEvent) {
@@ -248,255 +501,576 @@ function onError(event: FormErrorEvent) {
     <UPage>
       <UPageHeader
         title="Creators"
-        description="You can add or remove creators from this collection. The people and/or organizations listed here are also shown on the public catalog page."
+        description="The people and organizations credited for this collection. They are listed in this order on the public catalog page and in its citation."
       >
         <template #links>
           <UButton
             color="primary"
             size="lg"
-            :disabled="
-              loading ||
-              collectionPermissionGetLoading ||
-              !collectionPermissionAbility.includes('edit')
-            "
-            icon="material-symbols:add"
-            :loading="loading"
-            @click="openAddCreatorDrawer"
+            :disabled="loading || !canEdit"
+            icon="i-lucide-user-plus"
+            @click="openAddCreatorDrawer()"
           >
-            Add a Creator
+            Add creator
           </UButton>
         </template>
       </UPageHeader>
 
       <UPageBody>
-        <div>
-          <div class="flex flex-col">
-            <div v-if="creators.length > 0">
-              <ClientOnly>
-                <VueDraggable
-                  v-model="creators"
-                  tag="div"
-                  item-key="creatorIndex"
-                  :animation="200"
-                  handle=".handle"
-                  class="list-group"
-                  @end="saveCreators"
+        <UAlert
+          v-if="!collectionPermissionGetLoading && !canEdit"
+          color="neutral"
+          variant="subtle"
+          icon="i-lucide-lock"
+          title="View only"
+          description="You need editor access to this collection to change its creators."
+          class="mb-6"
+        />
+
+        <UEmpty
+          v-if="creators.length === 0"
+          icon="i-lucide-users"
+          title="No creators yet"
+          description="Add the researchers, labs or institutions who should be credited when this collection is cited."
+          variant="naked"
+          class="rounded-xl border border-dashed border-(--ui-border) py-12"
+          :actions="
+            canEdit
+              ? [
+                  {
+                    icon: 'i-lucide-user-plus',
+                    label: 'Add a person',
+                    onClick: () => openAddCreatorDrawer('Personal'),
+                  },
+                  {
+                    icon: 'i-lucide-building-2',
+                    label: 'Add an organization',
+                    color: 'neutral',
+                    variant: 'outline',
+                    onClick: () => openAddCreatorDrawer('Organizational'),
+                  },
+                ]
+              : []
+          "
+        />
+
+        <div v-else class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <!-- Creator list -->
+          <UCard class="lg:col-span-2" :ui="{ body: 'p-0 sm:p-0' }">
+            <template #header>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h2 class="font-semibold">Creator list</h2>
+
+                  <UBadge
+                    color="neutral"
+                    variant="subtle"
+                    size="sm"
+                    class="tabular-nums"
+                  >
+                    {{ creators.length }}
+                  </UBadge>
+                </div>
+
+                <span
+                  v-if="canEdit && creators.length > 1"
+                  class="flex items-center gap-1 text-xs text-(--ui-text-dimmed)"
                 >
-                  <template #item="{ element }">
+                  <UIcon name="i-lucide-grip-vertical" class="size-3.5" />
+                  Drag to reorder
+                </span>
+              </div>
+            </template>
+
+            <ClientOnly>
+              <VueDraggable
+                v-model="creators"
+                tag="ul"
+                item-key="creatorIndex"
+                :animation="200"
+                :disabled="loading || !canEdit"
+                handle=".handle"
+                ghost-class="opacity-40"
+                class="divide-y divide-(--ui-border)"
+                @end="
+                  (event: { oldIndex?: number; newIndex?: number }) =>
+                    event.oldIndex !== event.newIndex &&
+                    saveCreators('Creator order updated')
+                "
+              >
+                <template #item="{ element, index }">
+                  <li
+                    class="group flex items-center gap-3 bg-(--ui-bg) px-3 py-3 transition-colors hover:bg-(--ui-bg-elevated)/50 sm:px-4"
+                  >
                     <div
-                      class="my-1 flex w-full flex-row items-center justify-start rounded-lg border border-zinc-300 bg-white"
+                      v-if="canEdit"
+                      class="flex shrink-0 items-center text-(--ui-text-dimmed) transition-colors hover:text-(--ui-text)"
+                      :class="{
+                        'handle cursor-grab active:cursor-grabbing': !loading,
+                        'animate-pulse cursor-wait': loading,
+                      }"
+                      aria-label="Drag to reorder"
                     >
-                      <div
-                        class="flex items-center justify-center py-3 pl-3 text-slate-700 transition-all hover:text-slate-500"
-                        :class="{
-                          'handle cursor-move': !loading,
-                          'cursor-wait': loading,
-                          'animate-pulse': loading,
-                        }"
-                      >
-                        <Icon name="icon-park-outline:drag" size="20" />
+                      <UIcon name="i-lucide-grip-vertical" class="size-4" />
+                    </div>
+
+                    <span
+                      class="w-5 shrink-0 text-center text-xs font-medium text-(--ui-text-dimmed) tabular-nums"
+                    >
+                      {{ index + 1 }}
+                    </span>
+
+                    <UAvatar
+                      v-if="element.nameType === 'Personal'"
+                      :alt="displayName(element)"
+                      size="md"
+                      class="shrink-0"
+                    />
+
+                    <div
+                      v-else
+                      class="flex size-8 shrink-0 items-center justify-center rounded-md bg-(--ui-primary)/10"
+                    >
+                      <UIcon
+                        name="i-lucide-building-2"
+                        class="size-4 text-(--ui-primary)"
+                      />
+                    </div>
+
+                    <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <div class="flex min-w-0 items-center gap-2">
+                        <span class="truncate text-sm font-medium">
+                          {{ displayName(element) }}
+                        </span>
+
+                        <UBadge
+                          v-if="element.nameType === 'Organizational'"
+                          color="neutral"
+                          variant="outline"
+                          size="sm"
+                          class="shrink-0"
+                        >
+                          Organization
+                        </UBadge>
                       </div>
 
-                      <USeparator orientation="vertical" class="mx-2 h-5" />
-
-                      <div
-                        class="flex w-full items-center justify-between py-3 pr-3"
+                      <span
+                        class="flex min-w-0 items-center gap-1 text-xs text-(--ui-text-muted)"
                       >
-                        <div class="flex items-center gap-2">
-                          <Icon
-                            v-if="element.nameType === 'Personal'"
-                            name="material-symbols:person"
-                            size="20"
+                        <template v-if="element.affiliation">
+                          <UIcon
+                            name="i-lucide-landmark"
+                            class="size-3 shrink-0"
                           />
 
-                          <Icon
-                            v-if="element.nameType === 'Organizational'"
-                            name="octicon:organization-24"
-                            size="20"
-                          />
-
-                          <span>
-                            {{
-                              element.familyName
-                                ? `${element.familyName}, ${element.givenName}`
-                                : element.givenName
-                            }}
+                          <span class="truncate">
+                            {{ element.affiliation }}
                           </span>
+                        </template>
 
-                          <ULink
-                            v-if="element.identifierType === 'ORCID'"
-                            :to="`https://orcid.org/${element.identifier}`"
-                            target="__blank"
-                            class="flex items-center text-lime-400/80 transition-all hover:text-lime-500"
-                          >
-                            <Icon name="simple-icons:orcid" size="20" />
-                          </ULink>
-
-                          <ULink
-                            v-if="element.identifierType === 'ROR'"
-                            :to="`https://ror.org/${element.identifier}`"
-                            target="__blank"
-                            class="flex items-center text-blue-400/80 transition-all hover:text-blue-500"
-                          >
-                            <Icon name="academicons:ror-square" size="25" />
-                          </ULink>
-
-                          <ULink
-                            v-if="element.identifierType === 'ISNI'"
-                            :to="`https://isni.org/${element.identifier}`"
-                            target="__blank"
-                            class="flex items-center text-blue-400/80 transition-all hover:text-blue-500"
-                          >
-                            <Icon name="academicons:isni" size="25" />
-                          </ULink>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                          <UButton
-                            color="info"
-                            size="sm"
-                            :disabled="
-                              loading ||
-                              collectionPermissionGetLoading ||
-                              !collectionPermissionAbility.includes('edit')
-                            "
-                            icon="material-symbols:edit"
-                            @click="openEditCreatorDrawer(element.creatorIndex)"
-                          >
-                            Edit
-                          </UButton>
-
-                          <UButton
-                            color="error"
-                            size="sm"
-                            :disabled="
-                              loading ||
-                              collectionPermissionGetLoading ||
-                              !collectionPermissionAbility.includes('edit')
-                            "
-                            icon="material-symbols:delete"
-                            @click="deleteCreator(element.creatorIndex)"
-                          >
-                            Remove
-                          </UButton>
-                        </div>
-                      </div>
+                        <span v-else class="text-(--ui-text-dimmed) italic">
+                          No affiliation
+                        </span>
+                      </span>
                     </div>
-                  </template>
-                </VueDraggable>
-              </ClientOnly>
-            </div>
 
-            <div v-else description="No creators added" />
+                    <UTooltip
+                      v-if="identifierMeta(element.identifierType)"
+                      :text="`View on ${identifierMeta(element.identifierType)?.label}`"
+                    >
+                      <ULink
+                        :to="identifierUrl(element)"
+                        target="_blank"
+                        class="hidden shrink-0 items-center gap-1.5 rounded-md border border-(--ui-border) px-2 py-1 font-mono text-xs text-(--ui-text-muted) transition-colors hover:border-(--ui-border-accented) hover:text-(--ui-text) sm:flex"
+                      >
+                        <UIcon
+                          :name="identifierMeta(element.identifierType)!.icon"
+                          class="size-3.5"
+                          :class="
+                            identifierMeta(element.identifierType)!.iconClass
+                          "
+                        />
+                        {{ element.identifier }}
+                      </ULink>
+                    </UTooltip>
 
-            <USlideover
-              v-model:open="showCreatorDrawer"
-              title="Add a Creator"
-              description="A personal or organizational creator can be added."
-              class="gap-4"
-              :ui="{ footer: 'justify-end' }"
-            >
-              <template #body>
-                <UForm
-                  ref="createForm"
-                  :validate="validateForm"
-                  :state="selectedCreator"
-                  class="flex flex-col gap-4"
-                  @submit="onSubmit"
-                  @error="onError"
-                >
-                  <UFormField label="" name="nameType">
-                    <URadioGroup
-                      v-model="selectedCreator.nameType"
-                      orientation="horizontal"
-                      :items="
-                        nameTypeOptions.map((item) => ({
-                          label: item.label,
-                          value: item.value,
-                        }))
-                      "
-                    />
-                  </UFormField>
+                    <div
+                      v-if="canEdit"
+                      class="flex shrink-0 items-center gap-1"
+                    >
+                      <UTooltip text="Edit">
+                        <UButton
+                          color="neutral"
+                          variant="ghost"
+                          size="sm"
+                          icon="i-lucide-pencil"
+                          aria-label="Edit creator"
+                          :disabled="loading"
+                          @click="openEditCreatorDrawer(element.creatorIndex)"
+                        />
+                      </UTooltip>
 
-                  <UFormField
-                    :label="
-                      selectedCreator.nameType === 'Personal'
-                        ? 'Given Name'
-                        : 'Name'
-                    "
-                    name="givenName"
-                  >
-                    <UInput
-                      v-model="selectedCreator.givenName"
-                      placeholder="Ging"
-                    />
-                  </UFormField>
-
-                  <UFormField
-                    v-show="selectedCreator.nameType === 'Personal'"
-                    label="Family Name"
-                    name="familyName"
-                  >
-                    <UInput
-                      v-model="selectedCreator.familyName"
-                      placeholder="Freecss"
-                    />
-                  </UFormField>
-
-                  <UFormField label="Affiliation" name="affiliation">
-                    <UInput
-                      v-model="selectedCreator.affiliation"
-                      placeholder="Hunter Association"
-                    />
-                  </UFormField>
-
-                  <UFormField label="Identifier Type" name="identifierType">
-                    <div class="flex items-center gap-2">
-                      <USelect
-                        v-model="selectedCreator.identifierType as string"
-                        :items="
-                          generateIdentifierTypeOptions(
-                            selectedCreator.nameType,
-                          )
-                        "
-                        placeholder="Select an identifier type"
-                        class="w-full"
-                      />
-
-                      <UButton
-                        icon="ic:baseline-clear"
-                        size="xs"
-                        color="neutral"
-                        variant="ghost"
-                        @click="selectedCreator.identifierType = null"
-                      />
+                      <UTooltip text="Remove">
+                        <UButton
+                          color="error"
+                          variant="ghost"
+                          size="sm"
+                          icon="i-lucide-trash-2"
+                          aria-label="Remove creator"
+                          :disabled="loading"
+                          @click="confirmRemoveCreator(element)"
+                        />
+                      </UTooltip>
                     </div>
-                  </UFormField>
+                  </li>
+                </template>
+              </VueDraggable>
+            </ClientOnly>
+          </UCard>
 
-                  <UFormField label="Identifier" name="identifier">
-                    <UInput
-                      v-model="selectedCreator.identifier"
-                      placeholder="10.1234/abc"
-                    />
-                  </UFormField>
-                </UForm>
+          <!-- Sidebar -->
+          <div class="flex flex-col gap-6">
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Citation preview</h2>
               </template>
 
-              <template #footer>
-                <UButton
-                  color="primary"
-                  size="lg"
-                  :loading="loading"
-                  type="submit"
-                  @click="createForm?.submit()"
-                >
-                  Save Creator
-                </UButton>
+              <p class="text-sm leading-relaxed">
+                <span class="font-medium">{{ citationPreview }}</span>
+
+                <span class="text-(--ui-text-muted)">
+                  (Year). <em>Collection title</em> (Version). Publisher.
+                </span>
+              </p>
+
+              <p class="mt-3 text-xs text-(--ui-text-dimmed)">
+                The first creator is listed first in the citation.
+              </p>
+            </UCard>
+
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Summary</h2>
               </template>
-            </USlideover>
+
+              <dl class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-(--ui-bg-elevated)/60 p-3">
+                  <dt class="text-xs text-(--ui-text-muted)">People</dt>
+
+                  <dd class="text-xl font-semibold tabular-nums">
+                    {{ creatorCounts.people }}
+                  </dd>
+                </div>
+
+                <div class="rounded-lg bg-(--ui-bg-elevated)/60 p-3">
+                  <dt class="text-xs text-(--ui-text-muted)">Orgs</dt>
+
+                  <dd class="text-xl font-semibold tabular-nums">
+                    {{ creatorCounts.organizations }}
+                  </dd>
+                </div>
+
+                <div class="rounded-lg bg-(--ui-bg-elevated)/60 p-3">
+                  <dt class="text-xs text-(--ui-text-muted)">With ID</dt>
+
+                  <dd class="text-xl font-semibold tabular-nums">
+                    {{ creatorCounts.identified }}
+                  </dd>
+                </div>
+              </dl>
+
+              <p
+                v-if="creatorCounts.identified < creators.length"
+                class="mt-3 flex items-start gap-1.5 text-xs text-(--ui-text-muted)"
+              >
+                <UIcon name="i-lucide-info" class="mt-0.5 size-3.5 shrink-0" />
+                Adding an ORCID or ROR ID links each creator to their other work
+                and avoids mix-ups between people with the same name.
+              </p>
+            </UCard>
           </div>
         </div>
       </UPageBody>
     </UPage>
+
+    <!-- Add / edit drawer -->
+    <USlideover
+      v-model:open="showCreatorDrawer"
+      :title="drawerAction === 'Add' ? 'Add a creator' : 'Edit creator'"
+      :description="
+        drawerAction === 'Add'
+          ? 'Credit a person or an organization for this collection.'
+          : 'Update how this creator is credited.'
+      "
+      :dismissible="!loading"
+    >
+      <template #body>
+        <UForm
+          ref="createForm"
+          :validate="validateForm"
+          :state="selectedCreator"
+          class="flex flex-col gap-5"
+          @submit="onSubmit"
+          @error="onError"
+        >
+          <UFormField label="Creator type" name="nameType">
+            <URadioGroup
+              :model-value="selectedCreator.nameType"
+              variant="card"
+              orientation="horizontal"
+              :items="nameTypeOptions"
+              :ui="{ item: 'flex-1' }"
+              @update:model-value="onNameTypeChange"
+            />
+          </UFormField>
+
+          <!-- Identifier: looked up first so it can fill in everything else -->
+          <div
+            class="flex flex-col gap-3 rounded-lg border border-(--ui-border) bg-(--ui-bg-elevated)/40 p-4"
+          >
+            <UFormField
+              :label="
+                selectedCreator.nameType === 'Personal' ? 'ORCID' : 'ROR ID'
+              "
+              name="identifier"
+              hint="Optional"
+              :description="
+                selectedCreator.nameType === 'Personal'
+                  ? 'Enter an ORCID to fill in the name and affiliation.'
+                  : 'Enter a ROR ID to fill in the name and parent institution.'
+              "
+            >
+              <UInput
+                v-model="selectedCreator.identifier"
+                :placeholder="formIdentifier.placeholder"
+                :icon="formIdentifier.icon"
+                :ui="{
+                  leadingIcon: formIdentifier.iconClass,
+                  base: 'pe-24',
+                  trailing: 'pe-1',
+                }"
+                class="w-full font-mono"
+                @update:model-value="onIdentifierInput"
+                @keydown.enter.prevent="lookupIdentifier"
+              >
+                <template #trailing>
+                  <UButton
+                    color="neutral"
+                    variant="soft"
+                    size="xs"
+                    icon="i-lucide-search"
+                    class="font-sans whitespace-nowrap"
+                    :loading="lookup.status === 'loading'"
+                    :disabled="!selectedCreator.identifier"
+                    @click="lookupIdentifier"
+                  >
+                    Look up
+                  </UButton>
+                </template>
+              </UInput>
+            </UFormField>
+
+            <p
+              v-if="lookup.status === 'loading'"
+              class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)"
+            >
+              <UIcon
+                name="i-lucide-loader-circle"
+                class="size-3.5 animate-spin"
+              />
+              Looking up {{ formIdentifier.label }} record…
+            </p>
+
+            <p
+              v-else-if="lookup.status === 'found'"
+              class="flex items-start gap-1.5 text-xs text-(--ui-success)"
+            >
+              <UIcon
+                name="i-lucide-circle-check"
+                class="mt-px size-3.5 shrink-0"
+              />
+              {{ lookup.message }}
+            </p>
+
+            <p
+              v-else-if="lookup.status === 'error'"
+              class="flex items-start gap-1.5 text-xs text-(--ui-warning)"
+            >
+              <UIcon
+                name="i-lucide-triangle-alert"
+                class="mt-px size-3.5 shrink-0"
+              />
+              {{ lookup.message }}
+            </p>
+
+            <p
+              v-else-if="selectedCreator.identifier"
+              class="truncate text-xs text-(--ui-text-dimmed)"
+            >
+              {{
+                formIdentifier.url(cleanIdentifier(selectedCreator.identifier))
+              }}
+            </p>
+
+            <p v-else class="text-xs text-(--ui-text-dimmed)">
+              You can paste the full link.
+            </p>
+          </div>
+
+          <div
+            v-if="selectedCreator.nameType === 'Personal'"
+            class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+          >
+            <UFormField label="Given name" name="givenName" required>
+              <UInput
+                v-model="selectedCreator.givenName"
+                placeholder="Ada"
+                class="w-full"
+              />
+            </UFormField>
+
+            <UFormField label="Family name" name="familyName">
+              <UInput
+                v-model="selectedCreator.familyName"
+                placeholder="Lovelace"
+                class="w-full"
+              />
+            </UFormField>
+          </div>
+
+          <UFormField
+            v-else
+            label="Organization name"
+            name="givenName"
+            required
+          >
+            <UInput
+              v-model="selectedCreator.givenName"
+              placeholder="Northbridge University Data Science Core"
+              class="w-full"
+            />
+          </UFormField>
+
+          <UFormField
+            label="Affiliation"
+            name="affiliation"
+            :hint="
+              selectedCreator.nameType === 'Organizational'
+                ? 'Optional parent institution'
+                : 'Optional'
+            "
+          >
+            <UInput
+              v-model="selectedCreator.affiliation"
+              placeholder="Department of Biomedical Informatics, Northbridge University"
+              icon="i-lucide-landmark"
+              class="w-full"
+            />
+
+            <div
+              v-if="lookup.affiliations.length > 1"
+              class="mt-2 flex flex-wrap items-center gap-1.5"
+            >
+              <span class="text-xs text-(--ui-text-muted)">From ORCID:</span>
+
+              <UButton
+                v-for="option in lookup.affiliations"
+                :key="option.affiliation"
+                size="xs"
+                :color="
+                  selectedCreator.affiliation === option.affiliation
+                    ? 'primary'
+                    : 'neutral'
+                "
+                :variant="
+                  selectedCreator.affiliation === option.affiliation
+                    ? 'soft'
+                    : 'outline'
+                "
+                @click="selectedCreator.affiliation = option.affiliation"
+              >
+                {{ option.affiliation }}
+              </UButton>
+            </div>
+          </UFormField>
+        </UForm>
+      </template>
+
+      <template #footer>
+        <div class="flex w-full items-center justify-between gap-2">
+          <UButton
+            v-if="drawerAction === 'Add'"
+            color="neutral"
+            variant="ghost"
+            icon="i-lucide-shuffle"
+            :disabled="loading"
+            @click="fillFormWithSample(selectedCreator.nameType)"
+          >
+            New sample
+          </UButton>
+
+          <span v-else />
+
+          <div class="flex items-center gap-2">
+            <UButton
+              color="neutral"
+              variant="outline"
+              :disabled="loading"
+              @click="showCreatorDrawer = false"
+            >
+              Cancel
+            </UButton>
+
+            <UButton
+              color="primary"
+              :loading="loading"
+              icon="i-lucide-check"
+              @click="createForm?.submit()"
+            >
+              {{ drawerAction === "Add" ? "Add creator" : "Save changes" }}
+            </UButton>
+          </div>
+        </div>
+      </template>
+    </USlideover>
+
+    <!-- Remove modal -->
+    <UModal
+      v-model:open="showRemoveModal"
+      title="Remove this creator?"
+      :dismissible="!loading"
+    >
+      <template #body>
+        <p class="text-sm text-(--ui-text-muted)">
+          <span class="font-medium text-(--ui-text)">
+            {{ creatorToRemove ? displayName(creatorToRemove) : "" }}
+          </span>
+          will no longer be credited on this collection. You can add them back
+          at any time before the next version is published.
+        </p>
+      </template>
+
+      <template #footer>
+        <div class="flex w-full items-center justify-end gap-2">
+          <UButton
+            color="neutral"
+            variant="outline"
+            :disabled="loading"
+            @click="showRemoveModal = false"
+          >
+            Cancel
+          </UButton>
+
+          <UButton
+            color="error"
+            :loading="loading"
+            icon="i-lucide-trash-2"
+            @click="removeCreator"
+          >
+            Remove creator
+          </UButton>
+        </div>
+      </template>
+    </UModal>
   </UContainer>
 </template>

@@ -61,7 +61,8 @@ const DOMAINS: ResearchDomain[] = [
   },
   {
     project: "Urban Heat and Respiratory Health Cohort",
-    topic: "the effect of extreme heat and air pollution on respiratory health in cities",
+    topic:
+      "the effect of extreme heat and air pollution on respiratory health in cities",
     population: "3,412 residents across six metropolitan areas",
     modalities: [
       "low-cost air quality sensor",
@@ -428,6 +429,26 @@ export const mockOrcid = () => {
 export const mockAffiliation = () =>
   `${pick(RESEARCH_DEPARTMENTS)}, ${pick(INSTITUTIONS)}`;
 
+/**
+ * A well-formed ROR ID: a leading 0, six Crockford base32 characters and a
+ * two digit ISO 7064 Mod 97-10 checksum. It does not resolve to a real
+ * organization.
+ */
+export const mockRor = () => {
+  const alphabet = "0123456789abcdefghjkmnpqrstvwxyz";
+  const body = `0${faker.string.fromCharacters(alphabet, 6)}`;
+
+  let value = 0n;
+
+  for (const char of body) {
+    value = value * 32n + BigInt(alphabet.indexOf(char));
+  }
+
+  const checksum = String(98n - ((value * 100n) % 97n)).padStart(2, "0");
+
+  return `${body}${checksum}`;
+};
+
 /** A personal creator with a name, affiliation and ORCID */
 export const mockCreator = () => {
   const givenName = faker.person.firstName();
@@ -440,6 +461,29 @@ export const mockCreator = () => {
     givenName,
     identifier: mockOrcid(),
     identifierType: "ORCID",
+    nameType: "Personal" as const,
+  };
+};
+
+/** An organizational creator, such as a research lab or consortium, with a ROR ID */
+export const mockOrganizationCreator = () => {
+  const domain = pickDomain();
+  const institution = pick(INSTITUTIONS);
+
+  const name = pick([
+    `${domain.project} Consortium`,
+    `${institution} ${pick(["Data Science Core", "Research Computing Group", "Clinical Research Unit"])}`,
+    institution,
+  ]);
+
+  return {
+    affiliation: name === institution ? "" : institution,
+    creatorName: name,
+    familyName: "",
+    givenName: name,
+    identifier: mockRor(),
+    identifierType: "ROR",
+    nameType: "Organizational" as const,
   };
 };
 
