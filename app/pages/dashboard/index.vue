@@ -11,6 +11,7 @@ useSeoMeta({
 });
 
 const toast = useToast();
+const { user } = useUserSession();
 
 const workspaceStore = useWorkspaceStore();
 
@@ -30,28 +31,57 @@ if (error.value) {
   navigateTo("/");
 }
 
-const personalWorkspace = workspaces.value?.find(
-  (workspace) => workspace.type === "personal",
+// Time-of-day greeting is set on the client: the server's clock and
+// timezone would not match the user's and cause a hydration mismatch
+const greeting = ref("Welcome back");
+
+onMounted(() => {
+  const hour = new Date().getHours();
+
+  if (hour < 12) greeting.value = "Good morning";
+  else if (hour < 18) greeting.value = "Good afternoon";
+  else greeting.value = "Good evening";
+});
+
+const personalWorkspace = computed(() =>
+  workspaces.value?.find((workspace) => workspace.type === "personal"),
+);
+
+const otherWorkspaces = computed(
+  () =>
+    workspaces.value?.filter((workspace) => workspace.type !== "personal") ??
+    [],
 );
 
 const filteredWorkspaces = computed(() => {
-  if (workspaces.value) {
-    // Remove personal workspace if it exists
-    const otherWorkspaces = workspaces.value.filter(
-      (workspace) => workspace.type !== "personal",
-    );
+  const query = filterText.value.trim().toLowerCase();
 
-    if (filterText.value) {
-      return otherWorkspaces.filter((workspace) =>
-        workspace.title.toLowerCase().includes(filterText.value.toLowerCase()),
-      );
-    }
+  if (!query) return otherWorkspaces.value;
 
-    return otherWorkspaces;
-  } else {
-    return [];
-  }
+  return otherWorkspaces.value.filter(
+    (workspace) =>
+      workspace.title.toLowerCase().includes(query) ||
+      workspace.description.toLowerCase().includes(query),
+  );
 });
+
+const totalCollections = computed(
+  () =>
+    workspaces.value?.reduce(
+      (sum, workspace) => sum + workspace.collectionCount,
+      0,
+    ) ?? 0,
+);
+
+const roleColor = (role: string) => {
+  if (role === "owner") return "primary";
+  if (role === "admin") return "info";
+
+  return "neutral";
+};
+
+const pluralize = (count: number, word: string) =>
+  `${count} ${word}${count === 1 ? "" : "s"}`;
 
 workspaceStore.setWorkspaces(workspaces.value || []);
 </script>
@@ -59,92 +89,221 @@ workspaceStore.setWorkspaces(workspaces.value || []);
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader title="Dashboard">
+      <UPageHeader
+        :title="`${greeting}${user?.givenName ? `, ${user.givenName}` : ''}`"
+        :description="`You have ${pluralize(workspaces?.length ?? 0, 'workspace')} and ${pluralize(totalCollections, 'collection')}.`"
+      >
         <template #links>
           <UButton
             color="primary"
             icon="mdi:plus"
             @click="workspaceStore.showNewWorkspaceModal"
           >
-            <span class="w-max"> Create a new workspace </span>
+            <span class="w-max"> New workspace </span>
           </UButton>
         </template>
       </UPageHeader>
 
       <UPageBody>
-        <div>
-          <div>
-            <h2 class="text-2xl font-bold">Your personal workspace</h2>
+        <div class="flex flex-col gap-12">
+          <!-- Personal workspace -->
+          <section v-if="personalWorkspace" class="flex flex-col gap-4">
+            <h2
+              class="text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+            >
+              Personal
+            </h2>
 
             <NuxtLink
-              :to="`/dashboard/workspaces/${personalWorkspace?.id}`"
-              class="mt-4 flex w-full items-center justify-between gap-4 rounded-md border border-slate-300 bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-zinc-800"
+              :to="`/dashboard/workspaces/${personalWorkspace.id}`"
+              class="group relative flex flex-col gap-5 overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg) p-6 transition-all hover:border-(--ui-primary)/50 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
             >
-              <div class="flex items-center gap-3">
+              <div class="flex items-center gap-4">
                 <UAvatar
-                  size="sm"
-                  :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${personalWorkspace?.id}`"
-                  class="mt-1"
+                  size="3xl"
+                  :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${personalWorkspace.id}`"
                 />
 
-                <span class="font-medium">
-                  {{ personalWorkspace?.title }}
-                </span>
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl font-semibold">
+                      {{ personalWorkspace.title }}
+                    </span>
+
+                    <UBadge color="warning" variant="subtle" size="sm">
+                      Personal
+                    </UBadge>
+                  </div>
+
+                  <span class="text-sm text-(--ui-text-muted)">
+                    {{
+                      personalWorkspace.description ||
+                      "Your private space for collections only you manage."
+                    }}
+                  </span>
+                </div>
               </div>
 
-              <UBadge
-                v-if="personalWorkspace?.type === 'personal'"
-                color="warning"
-                variant="outline"
-              >
-                Personal
-              </UBadge>
+              <div class="flex items-center gap-6">
+                <div class="flex flex-col">
+                  <span class="text-2xl font-semibold">
+                    {{ personalWorkspace.collectionCount }}
+                  </span>
+
+                  <span class="text-xs text-(--ui-text-muted)">
+                    {{
+                      personalWorkspace.collectionCount === 1
+                        ? "Collection"
+                        : "Collections"
+                    }}
+                  </span>
+                </div>
+
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-5 text-(--ui-text-muted) transition-transform group-hover:translate-x-1 group-hover:text-(--ui-primary)"
+                />
+              </div>
             </NuxtLink>
-          </div>
+          </section>
 
-          <USeparator class="pt-10" />
+          <!-- Team workspaces -->
+          <section class="flex flex-col gap-4">
+            <div
+              class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <h2
+                class="text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+              >
+                Team workspaces
+                <span
+                  v-if="otherWorkspaces.length"
+                  class="ml-1 text-(--ui-text-dimmed)"
+                >
+                  ({{ otherWorkspaces.length }})
+                </span>
+              </h2>
 
-          <div class="flex flex-col gap-5 py-5">
-            <h2 class="text-2xl font-bold">Your other workspaces</h2>
+              <UInput
+                v-if="otherWorkspaces.length"
+                v-model="filterText"
+                placeholder="Filter workspaces..."
+                icon="iconamoon:search-duotone"
+                type="search"
+                class="w-full sm:w-72"
+              />
+            </div>
 
-            <UInput
-              v-model="filterText"
-              placeholder="Filter..."
-              icon="iconamoon:search-duotone"
-              size="lg"
-              type="search"
-            />
-
-            <div class="grid grid-cols-1 gap-5">
+            <div
+              v-if="filteredWorkspaces.length"
+              class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+            >
               <NuxtLink
                 v-for="workspace in filteredWorkspaces"
                 :key="workspace.id"
                 :to="`/dashboard/workspaces/${workspace.id}`"
-                class="flex w-full flex-col gap-3 rounded-md border border-slate-300 bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-zinc-800"
+                class="group flex flex-col gap-4 rounded-xl border border-(--ui-border) bg-(--ui-bg) p-5 transition-all hover:-translate-y-0.5 hover:border-(--ui-primary)/50 hover:shadow-lg"
               >
-                <div class="flex w-full items-start justify-start gap-2">
+                <div class="flex items-start justify-between gap-3">
                   <UAvatar
-                    size="md"
+                    size="xl"
                     :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${workspace.id}`"
-                    class="mt-1"
                   />
 
-                  <div class="flex w-full flex-col gap-1">
-                    <span class="font-medium">
-                      {{ workspace.title }}
-                    </span>
+                  <UBadge
+                    :color="roleColor(workspace.role)"
+                    variant="subtle"
+                    size="sm"
+                    class="capitalize"
+                  >
+                    {{ workspace.role }}
+                  </UBadge>
+                </div>
 
-                    <span class="text-sm">
-                      {{ workspace.description }}
-                    </span>
-                  </div>
+                <div class="flex flex-1 flex-col gap-1">
+                  <span
+                    class="font-semibold transition-colors group-hover:text-(--ui-primary)"
+                  >
+                    {{ workspace.title }}
+                  </span>
+
+                  <p class="line-clamp-2 text-sm text-(--ui-text-muted)">
+                    {{ workspace.description || "No description provided." }}
+                  </p>
+                </div>
+
+                <div
+                  class="flex items-center gap-4 border-t border-(--ui-border) pt-4 text-xs text-(--ui-text-muted)"
+                >
+                  <span class="flex items-center gap-1">
+                    <UIcon name="i-lucide-library" class="size-4" />
+                    {{ pluralize(workspace.collectionCount, "collection") }}
+                  </span>
+
+                  <span class="flex items-center gap-1">
+                    <UIcon name="i-lucide-users" class="size-4" />
+                    {{ pluralize(workspace.memberCount, "member") }}
+                  </span>
+
+                  <span class="ml-auto">
+                    {{ $dayjs(workspace.updated).fromNow() }}
+                  </span>
                 </div>
               </NuxtLink>
             </div>
-          </div>
 
-          <ModalNewWorkspace />
+            <!-- No results for the current filter -->
+            <div
+              v-else-if="otherWorkspaces.length"
+              class="flex flex-col items-center gap-2 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-10"
+            >
+              <UIcon
+                name="i-lucide-search-x"
+                class="size-8 text-(--ui-text-dimmed)"
+              />
+
+              <p class="font-medium">No workspaces match "{{ filterText }}"</p>
+
+              <UButton variant="link" size="sm" @click="filterText = ''">
+                Clear filter
+              </UButton>
+            </div>
+
+            <!-- No team workspaces at all -->
+            <div
+              v-else
+              class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-12 text-center"
+            >
+              <div
+                class="flex size-12 items-center justify-center rounded-full bg-(--ui-primary)/10"
+              >
+                <UIcon
+                  name="i-lucide-users"
+                  class="size-6 text-(--ui-primary)"
+                />
+              </div>
+
+              <p class="text-lg font-medium">No team workspaces yet</p>
+
+              <p class="max-w-sm text-sm text-(--ui-text-muted)">
+                Create a workspace to organize collections and work on them
+                with your team.
+              </p>
+
+              <UButton
+                color="primary"
+                variant="soft"
+                icon="mdi:plus"
+                class="mt-2"
+                @click="workspaceStore.showNewWorkspaceModal"
+              >
+                Create a workspace
+              </UButton>
+            </div>
+          </section>
         </div>
+
+        <ModalNewWorkspace />
       </UPageBody>
     </UPage>
   </UContainer>
