@@ -22,6 +22,7 @@ export default defineEventHandler(async (event) => {
 
   return {
     errors: validationResults.errors || [],
+    nextVersion: await collectionNextVersionName(collectionId),
     statusCode: 200,
     valid: validationResults.valid || false,
   };

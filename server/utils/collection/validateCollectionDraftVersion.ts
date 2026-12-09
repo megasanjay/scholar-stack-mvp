@@ -197,7 +197,7 @@ export default defineEventHandler(async (event) => {
 
       if (!sourceResource?.versionLabel) {
         resourcesWithErrors.push({
-          id: relation.id,
+          id: sourceResource?.id,
           title: sourceResource?.title || "Unknown resource",
           message:
             "If a relation of `Is New Version Of`, `Is Previous Version Of` or `Is Version Of` is provided, then a `Version` must be provided for the source resource",
@@ -230,7 +230,7 @@ export default defineEventHandler(async (event) => {
 
       if (mirrorRelation) {
         resourcesWithErrors.push({
-          id: relation.id,
+          id: sourceResource?.id,
           title: sourceResource?.title || "Unknown resource",
           message: "Mirror relation found",
         });

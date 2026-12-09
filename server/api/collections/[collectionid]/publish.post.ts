@@ -1,5 +1,3 @@
-import calver from "calver";
-
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);
   await collectionMinAdminPermission(event);
@@ -55,28 +53,13 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      // get the last published version
-      const lastPublishedVersion = await tx.version.findFirst({
-        orderBy: {
-          publishedOn: "desc",
-        },
-        where: {
-          collectionId,
-          published: true,
-        },
-      });
-
       /**
        * Claim the draft first. A concurrent publish of the same draft waits on
        * this row lock, then matches no rows and rolls back.
        */
       const claimed = await tx.version.updateMany({
         data: {
-          name: `${calver.inc(
-            "yyyy.ww.minor",
-            lastPublishedVersion?.name || "",
-            "calendar.minor",
-          )}`,
+          name: await collectionNextVersionName(collectionId, tx),
           published: true,
           publishedOn: new Date(), // todo: update this as a utc datetime
         },
