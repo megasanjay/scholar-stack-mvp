@@ -2,7 +2,7 @@
 import type { NavigationMenuItem } from "@nuxt/ui";
 
 const route = useRoute();
-const { clear } = useUserSession();
+const { loggedIn: isLoggedIn } = useUserSession();
 
 const footerItems: NavigationMenuItem[] = [
   {
@@ -10,64 +10,98 @@ const footerItems: NavigationMenuItem[] = [
   },
 ];
 
-const headerItems: NavigationMenuItem[] = [
+const headerItems = computed<NavigationMenuItem[]>(() => [
   {
     label: "Catalog",
+    icon: "i-lucide-library",
     to: "/view",
     active: route.path.startsWith("/view"),
   },
   {
-    label: "GitHub",
-    to: "https://github.com/fairdataihub/sciconnect",
-    target: "_blank",
+    label: "Docs",
+    icon: "i-lucide-book-open",
+    to: "/docs",
   },
-];
+  {
+    label: "Feedback",
+    icon: "i-lucide-message-square",
+    to: "/feedback",
+  },
+]);
 
-const logout = async () => {
-  clear();
-  await navigateTo("/login");
-};
+// The mobile menu also carries the Dashboard link, which the bar hides on
+// small screens
+const mobileItems = computed<NavigationMenuItem[]>(() => [
+  ...(isLoggedIn.value
+    ? [
+        {
+          label: "Dashboard",
+          icon: "i-lucide-layout-dashboard",
+          to: "/dashboard",
+        },
+      ]
+    : []),
+  ...headerItems.value,
+]);
 </script>
 
 <template>
   <div>
     <UHeader>
       <template #left>
-        <NuxtLink to="/">
+        <NuxtLink to="/" aria-label="Home">
           <AppLogo class="h-6 w-auto" />
         </NuxtLink>
       </template>
 
-      <UNavigationMenu :items="headerItems" />
-
       <template #right>
-        <AuthState v-slot="{ loggedIn }">
-          <div v-if="loggedIn" class="flex items-center justify-center gap-3">
+        <div class="flex items-center gap-1.5">
+          <UNavigationMenu
+            :items="headerItems"
+            color="neutral"
+            class="hidden lg:flex"
+          />
+
+          <USeparator orientation="vertical" class="mx-1 hidden h-5 lg:block" />
+
+          <AuthState v-slot="{ loggedIn }">
             <UButton
-              to="/dashboard"
+              v-if="loggedIn"
               label="Dashboard"
+              icon="i-lucide-layout-dashboard"
+              to="/dashboard"
+              color="neutral"
               variant="ghost"
-              size="lg"
+              class="hidden sm:inline-flex"
             />
+          </AuthState>
 
-            <UButton color="neutral" variant="outline" @click="logout">
-              Logout
-            </UButton>
-          </div>
+          <UTooltip text="GitHub">
+            <UButton
+              icon="i-simple-icons-github"
+              to="https://github.com/fairdataihub/sciconnect"
+              target="_blank"
+              color="neutral"
+              variant="ghost"
+              aria-label="GitHub"
+              class="hidden sm:inline-flex"
+            />
+          </UTooltip>
 
-          <div v-else class="flex items-center justify-center gap-3">
-            <UButton to="/login" color="neutral" variant="outline">
-              Sign in
-            </UButton>
+          <UColorModeButton />
 
-            <UButton to="/signup" color="neutral">
-              <template #trailing>
-                <Icon name="i-heroicons-arrow-right-20-solid" size="20" />
-              </template>
-              Sign up
-            </UButton>
-          </div>
-        </AuthState>
+          <USeparator orientation="vertical" class="mx-1 hidden h-5 sm:block" />
+
+          <AppProfileDropdown />
+        </div>
+      </template>
+
+      <template #body>
+        <UNavigationMenu
+          :items="mobileItems"
+          orientation="vertical"
+          class="-mx-2.5"
+        />
       </template>
     </UHeader>
 

@@ -223,43 +223,36 @@ const navigateToResource = (resourceid: string) => {
   );
 };
 
+const avatarFor = (seed: string | number | undefined) => ({
+  src: entityAvatarUrl(seed),
+  size: "xs" as const,
+});
+
 const workspaceItems = computed<DropdownMenuItem[][]>(() => [
   [
+    { type: "label", label: "Workspaces" },
     {
       label: "My Personal Workspace",
       id: personalWorkspace.value?.id || "",
-      avatar: {
-        src: entityAvatarUrl(personalWorkspace.value?.id),
-        class: "rounded-md bg-transparent",
-      },
-      // to: `/workspaces/${personalWorkspace.value?.id || ""}`,
+      avatar: avatarFor(personalWorkspace.value?.id),
       onSelect: () => {
         navigateToWorkspace(personalWorkspace.value?.id || "");
       },
     },
+    ...allOtherWorkspaces.value.map((workspace: Workspace) => ({
+      id: workspace.id,
+      label: workspace.title,
+      avatar: avatarFor(workspace.id),
+      onSelect: () => {
+        navigateToWorkspace(workspace.id);
+      },
+    })),
   ],
-  ...(allOtherWorkspaces.value.length
-    ? [
-        allOtherWorkspaces.value.map((workspace: Workspace) => ({
-          id: workspace.id,
-          label: workspace.title,
-          avatar: {
-            src: entityAvatarUrl(workspace.id),
-            class: "rounded-md bg-transparent",
-          },
-          // to: `/workspaces/${workspace.id}`,
-          onSelect: () => {
-            navigateToWorkspace(workspace.id);
-          },
-        })),
-      ]
-    : []),
   [
     {
-      label: "Create a new workspace",
-      // to: "/workspaces/new",
+      label: "New workspace",
+      icon: "i-lucide-plus",
       onSelect: createNewWorkspace,
-      icon: "ph:plus-circle-bold",
     },
   ],
 ]);
@@ -267,233 +260,124 @@ const workspaceItems = computed<DropdownMenuItem[][]>(() => [
 const collectionItems = computed<DropdownMenuItem[][]>(() => [
   ...(allCollections.value.length
     ? [
-        allCollections.value.map((collection: Collection) => ({
-          id: collection.id,
-          label: collection.title,
-          avatar: {
-            src: entityAvatarUrl(collection.id),
-            class: "rounded-md bg-transparent",
-          },
-          onSelect: () => {
-            navigateToCollection(collection.id);
-          },
-        })),
+        [
+          { type: "label" as const, label: "Collections" },
+          ...allCollections.value.map((collection: Collection) => ({
+            id: collection.id,
+            label: collection.title,
+            avatar: avatarFor(collection.id),
+            onSelect: () => {
+              navigateToCollection(collection.id);
+            },
+          })),
+        ],
       ]
     : []),
   [
     {
-      label: "Create a new collection",
+      label: "New collection",
+      icon: "i-lucide-plus",
       onSelect: createNewCollection,
-      icon: "ph:plus-circle-bold",
     },
   ],
 ]);
 
-const resourceItems = computed<DropdownMenuItem[][]>(() => [
-  ...(allResources.value.length
+const resourceItems = computed<DropdownMenuItem[][]>(() =>
+  allResources.value.length
     ? [
-        allResources.value.map((resource: ResourceType) => ({
-          id: resource.id,
-          label: resource.title || "Untitled resource",
-          avatar: {
-            src: entityAvatarUrl(resource.id),
-            class: "rounded-md bg-transparent",
-          },
-          onSelect: () => {
-            navigateToResource(resource.id);
-          },
-        })),
+        [
+          { type: "label", label: "Resources" },
+          ...allResources.value.map((resource: ResourceType) => ({
+            id: resource.id,
+            label: resource.title || "Untitled resource",
+            avatar: avatarFor(resource.id),
+            onSelect: () => {
+              navigateToResource(resource.id);
+            },
+          })),
+        ],
       ]
-    : []),
-]);
+    : [],
+);
 </script>
 
 <template>
-  <div class="flex min-w-0 items-center">
+  <div class="flex min-w-0 items-center gap-0.5">
     <!-- Logo -->
     <NuxtLink
       to="/dashboard"
-      class="hover:bg-elevated flex shrink-0 items-center rounded-md p-1.5 transition-colors"
-      aria-label="Dashboard"
+      class="hover:bg-elevated/70 flex shrink-0 items-center gap-2 rounded-lg px-1.5 py-1 transition-colors"
+      aria-label="SciConnect dashboard"
     >
       <AppLogoIcon class="size-5" />
+
+      <span
+        class="text-highlighted hidden text-base font-bold tracking-tight md:inline"
+      >
+        SciConnect
+      </span>
     </NuxtLink>
 
     <!-- Workspace -->
     <TransitionFade>
-      <div
+      <HeaderBreadcrumbItem
         v-if="route.params.workspaceid || route.params.collectionid"
-        class="flex min-w-0 items-center"
-      >
-        <span class="text-dimmed mx-1 text-lg font-light select-none">/</span>
-
-        <USkeleton
-          v-if="workspaceStore.getLoading && !currentWorkspace"
-          class="h-6 w-28"
-        />
-
-        <div v-else class="flex min-w-0 items-center">
-          <NuxtLink
-            :to="`/workspaces/${currentWorkspace?.id}`"
-            class="hover:bg-elevated flex min-w-0 items-center gap-2 rounded-md px-2 py-1 transition-colors"
-          >
-            <UAvatar
-              :src="entityAvatarUrl(currentWorkspace?.id)"
-              size="2xs"
-              class="shrink-0 rounded-[25%] bg-transparent"
-            />
-
-            <span
-              class="text-highlighted max-w-40 truncate text-sm font-medium"
-            >
-              {{ currentWorkspace?.title }}
-            </span>
-          </NuxtLink>
-
-          <UDropdownMenu
-            :items="workspaceItems"
-            :content="{ align: 'start' }"
-            :ui="{ content: 'w-max min-w-56' }"
-          >
-            <UButton
-              icon="i-lucide-chevrons-up-down"
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              class="text-muted"
-              aria-label="Switch workspace"
-            />
-
-            <template #item-trailing="{ item }">
-              <UIcon
-                v-if="item.id === currentWorkspace?.id"
-                name="i-lucide-check"
-                class="text-primary size-4"
-              />
-            </template>
-          </UDropdownMenu>
-        </div>
-      </div>
+        :to="`/workspaces/${currentWorkspace?.id}`"
+        :avatar-seed="currentWorkspace?.id"
+        :title="currentWorkspace?.title"
+        :items="workspaceItems"
+        :current-id="currentWorkspace?.id"
+        :loading="workspaceStore.getLoading && !currentWorkspace"
+        :current="!route.params.collectionid"
+        switch-label="Switch workspace"
+      />
     </TransitionFade>
 
     <!-- Collection -->
     <TransitionFade>
-      <div v-if="route.params.collectionid" class="flex min-w-0 items-center">
-        <span class="text-dimmed mx-1 text-lg font-light select-none">/</span>
-
-        <USkeleton
-          v-if="collectionStore.getLoading && !currentCollection"
-          class="h-6 w-28"
-        />
-
-        <div v-else class="flex min-w-0 items-center">
-          <NuxtLink
-            :to="`/collections/${selectedCollection}`"
-            class="hover:bg-elevated flex min-w-0 items-center gap-2 rounded-md px-2 py-1 transition-colors"
-          >
-            <UAvatar
-              :src="entityAvatarUrl(selectedCollection)"
-              size="2xs"
-              class="shrink-0 rounded-[25%] bg-transparent"
-            />
-
-            <span
-              class="text-highlighted max-w-40 truncate text-sm font-medium"
-            >
-              {{ currentCollection?.title }}
-            </span>
-          </NuxtLink>
-
-          <UDropdownMenu
-            :items="collectionItems"
-            :content="{ align: 'start' }"
-            :ui="{ content: 'w-max min-w-56' }"
-          >
-            <UButton
-              icon="i-lucide-chevrons-up-down"
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              class="text-muted"
-              aria-label="Switch collection"
-            />
-
-            <template #item-trailing="{ item }">
-              <UIcon
-                v-if="item.id === currentCollection?.id"
-                name="i-lucide-check"
-                class="text-primary size-4"
-              />
-            </template>
-          </UDropdownMenu>
-        </div>
-      </div>
+      <HeaderBreadcrumbItem
+        v-if="route.params.collectionid"
+        :to="`/collections/${selectedCollection}`"
+        :avatar-seed="selectedCollection"
+        :title="currentCollection?.title"
+        :items="collectionItems"
+        :current-id="currentCollection?.id"
+        :loading="collectionStore.getLoading && !currentCollection"
+        :current="!route.params.resourceid"
+        switch-label="Switch collection"
+      />
     </TransitionFade>
 
     <!-- Resource -->
     <TransitionFade>
-      <div v-if="route.params.resourceid" class="flex min-w-0 items-center">
-        <span class="text-dimmed mx-1 text-lg font-light select-none">/</span>
+      <HeaderBreadcrumbItem
+        v-if="route.params.resourceid"
+        :to="`/collections/${selectedCollection}/resources/${selectedResource}`"
+        :avatar-seed="selectedResource"
+        :title="currentResource?.title"
+        :items="resourceItems"
+        :current-id="currentResource?.id"
+        :loading="resourceStore.getLoading && !currentResource"
+        current
+        switch-label="Switch resource"
+      >
+        <span
+          v-if="currentResource?.title"
+          class="text-highlighted max-w-28 truncate text-sm font-semibold sm:max-w-52"
+        >
+          {{ currentResource.title }}
+        </span>
 
-        <USkeleton
-          v-if="resourceStore.getLoading && !currentResource"
-          class="h-6 w-28"
-        />
-
-        <div v-else class="flex min-w-0 items-center">
-          <NuxtLink
-            :to="`/collections/${selectedCollection}/resources/${selectedResource}`"
-            class="hover:bg-elevated flex min-w-0 items-center gap-2 rounded-md px-2 py-1 transition-colors"
-          >
-            <UAvatar
-              :src="entityAvatarUrl(selectedResource)"
-              size="2xs"
-              class="shrink-0 rounded-[25%] bg-transparent"
-            />
-
-            <span
-              v-if="currentResource?.title"
-              class="text-highlighted max-w-40 truncate text-sm font-medium"
-            >
-              {{ currentResource.title }}
-            </span>
-
-            <UBadge
-              v-else
-              color="success"
-              size="sm"
-              variant="subtle"
-              class="pointer-events-none"
-            >
-              New
-            </UBadge>
-          </NuxtLink>
-
-          <UDropdownMenu
-            v-if="resourceItems.length"
-            :items="resourceItems"
-            :content="{ align: 'start' }"
-            :ui="{ content: 'w-max min-w-56 max-h-80' }"
-          >
-            <UButton
-              icon="i-lucide-chevrons-up-down"
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              class="text-muted"
-              aria-label="Switch resource"
-            />
-
-            <template #item-trailing="{ item }">
-              <UIcon
-                v-if="item.id === currentResource?.id"
-                name="i-lucide-check"
-                class="text-primary size-4"
-              />
-            </template>
-          </UDropdownMenu>
-        </div>
-      </div>
+        <UBadge
+          v-else
+          color="success"
+          size="sm"
+          variant="subtle"
+          class="pointer-events-none"
+        >
+          New
+        </UBadge>
+      </HeaderBreadcrumbItem>
     </TransitionFade>
 
     <ModalNewWorkspace />

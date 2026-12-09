@@ -667,7 +667,10 @@ const citation = computed(() => {
             variant="link"
             class="mt-10 w-full gap-6"
             :ui="{
-              list: 'overflow-x-auto',
+              // The link indicator sits 1px below the list by default, which
+              // makes the scrolling list overflow vertically
+              list: 'overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+              indicator: 'bottom-0',
               trigger: 'cursor-pointer shrink-0',
             }"
           >

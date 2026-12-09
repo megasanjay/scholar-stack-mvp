@@ -78,19 +78,16 @@ const rightNavItems = computed<NavigationMenuItem[]>(() => [
 </script>
 
 <template>
-  <div class="flex items-center justify-between gap-4 overflow-x-auto">
+  <div
+    class="flex [scrollbar-width:none] items-center justify-between gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden"
+  >
     <UNavigationMenu
       :items="leftNavItems"
       highlight
       color="neutral"
-      class="z-0 -mb-px"
+      class="z-0"
     />
 
-    <UNavigationMenu
-      :items="rightNavItems"
-      highlight
-      color="neutral"
-      class="-mb-px"
-    />
+    <UNavigationMenu :items="rightNavItems" highlight color="neutral" />
   </div>
 </template>
