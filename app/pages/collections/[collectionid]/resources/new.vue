@@ -31,6 +31,11 @@ const validateForm = (): FormError[] => {
 
   if (!state.description) {
     errrors.push({ name: "description", message: "Description is required" });
+  } else if (state.description.length > MAX_RESOURCE_DESCRIPTION_LENGTH) {
+    errrors.push({
+      name: "description",
+      message: `Description must be ${MAX_RESOURCE_DESCRIPTION_LENGTH} characters or fewer`,
+    });
   }
 
   if (!state.identifier) {
@@ -127,7 +132,7 @@ const identifierDisplayUrl = computed(() =>
     : undefined,
 );
 
-const DESCRIPTION_LIMIT = 1000;
+const DESCRIPTION_LIMIT = MAX_RESOURCE_DESCRIPTION_LENGTH;
 
 async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const body = {

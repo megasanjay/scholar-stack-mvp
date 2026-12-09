@@ -50,7 +50,7 @@ if (resource.value && "action" in resource.value) {
       title: "Resource marked for deletion",
       color: "error",
       description:
-        "You will need to undelete this resource before you can view it",
+        "Restore it from the resources list before you can view or edit it",
       icon: "i-lucide-circle-alert",
     });
 

@@ -44,7 +44,7 @@ async function createDraft(
     const draftVersion = await db.version.create({
       data: {
         name: "Draft",
-        changelog: mockChangelog(),
+        changelog: "",
         collectionId,
         collectionTitle: title,
         collectionDescription: description,
@@ -78,7 +78,7 @@ async function createDraft(
     const draftVersion = await db.version.create({
       data: {
         name: "Draft",
-        changelog: mockChangelog(),
+        changelog: "",
         collectionId,
         creators: latestVersion.creators || "[]",
         collectionTitle: title,

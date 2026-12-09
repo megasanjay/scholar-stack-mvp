@@ -18,3 +18,7 @@ export const isValidResourceSubType = (
   type?: string | null,
   subType?: string | null,
 ) => findResourceSubType(subType)?.parentType === type;
+
+/** True when the type is one of the DataCite types we offer */
+export const isValidResourceType = (type?: string | null) =>
+  !!findResourceType(type);

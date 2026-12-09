@@ -15,7 +15,11 @@ export default defineEventHandler(async (event) => {
 
   const collectionAdmins = await prisma.collectionAccess.findMany({
     include: { user: true },
-    where: { collectionId, role: "admin" },
+    where: {
+      collectionId,
+      role: "admin",
+      user: { WorkspaceMember: { some: { workspaceId: workspaceid } } },
+    },
   });
 
   for (const collectionAdmin of collectionAdmins) {
@@ -85,7 +89,11 @@ export default defineEventHandler(async (event) => {
 
   const collectionEditors = await prisma.collectionAccess.findMany({
     include: { user: true },
-    where: { collectionId, role: "editor" },
+    where: {
+      collectionId,
+      role: "editor",
+      user: { WorkspaceMember: { some: { workspaceId: workspaceid } } },
+    },
   });
 
   for (const collectionEditor of collectionEditors) {

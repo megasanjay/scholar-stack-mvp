@@ -59,6 +59,8 @@ export default defineEventHandler(async (event) => {
        */
       const claimed = await tx.version.updateMany({
         data: {
+          // Never publish the sample text older drafts were seeded with
+          ...(isMockChangelog(draftVersion.changelog) ? { changelog: "" } : {}),
           name: await collectionNextVersionName(collectionId, tx),
           published: true,
           publishedOn: new Date(), // todo: update this as a utc datetime

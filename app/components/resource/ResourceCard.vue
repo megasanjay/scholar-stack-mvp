@@ -31,7 +31,44 @@ const resourceType = computed(
     },
 );
 
+const emit = defineEmits<{ restored: [] }>();
+
+const toast = useToast();
+
 const isDeleted = computed(() => props.resource.action === "delete");
+
+const restoreLoading = ref(false);
+
+const restoreResource = async () => {
+  restoreLoading.value = true;
+
+  try {
+    await $fetch(
+      `/api/collections/${props.collectionid}/resources/${props.resource.id}`,
+      { method: "PATCH" },
+    );
+
+    toast.add({
+      title: "Resource restored",
+      color: "success",
+      description: "The resource will stay in the next version",
+      icon: "i-lucide-circle-check",
+    });
+
+    emit("restored");
+  } catch (error) {
+    console.error(error);
+
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description: "We couldn't restore the resource",
+      icon: "i-lucide-circle-alert",
+    });
+  } finally {
+    restoreLoading.value = false;
+  }
+};
 
 const detailPath = computed(
   () => `/collections/${props.collectionid}/resources/${props.resource.id}`,
@@ -159,6 +196,18 @@ const status = computed(() => {
         aria-label="Edit resource"
         :to="`${detailPath}/edit`"
       />
+
+      <UButton
+        v-if="canEdit && isDeleted"
+        size="sm"
+        color="neutral"
+        variant="outline"
+        icon="i-lucide-undo-2"
+        :loading="restoreLoading"
+        @click="restoreResource"
+      >
+        Restore
+      </UButton>
 
       <UIcon
         v-if="!isDeleted"

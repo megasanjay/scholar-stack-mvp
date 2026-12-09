@@ -13,8 +13,8 @@ export default defineEventHandler(async (event) => {
   const bodySchema = z
     .object({
       title: z.string().min(1),
-      description: z.string().max(350),
-      type: z.string(),
+      description: z.string().max(MAX_DESCRIPTION_LENGTH),
+      type: z.string().refine(isValidCollectionType),
     })
     .strict();
 

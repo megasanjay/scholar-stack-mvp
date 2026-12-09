@@ -11,7 +11,12 @@ export default async function collectionTeamUserIds(
   const [collectionMembers, workspaceAdmins] = await Promise.all([
     prisma.collectionAccess.findMany({
       select: { userId: true },
-      where: { collectionId, role: { in: ["admin", "editor"] } },
+      where: {
+        collectionId,
+        role: { in: ["admin", "editor"] },
+        // A role only counts while the user is still in the workspace
+        user: { WorkspaceMember: { some: { workspaceId } } },
+      },
     }),
     prisma.workspaceMember.findMany({
       select: { userId: true },

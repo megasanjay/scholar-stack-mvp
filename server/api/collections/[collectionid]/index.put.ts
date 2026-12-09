@@ -7,8 +7,8 @@ export default defineEventHandler(async (event) => {
   const bodySchema = z
     .object({
       title: z.string().min(1),
-      description: z.string().max(350),
-      type: z.string(),
+      description: z.string().max(MAX_DESCRIPTION_LENGTH),
+      type: z.string().refine(isValidCollectionType),
       subjectIdentifier: z.string().trim().max(200).default(""),
       keywords: z.array(z.string().trim().min(1).max(100)).max(25).default([]),
       license: z.string().trim().max(100).default(""),

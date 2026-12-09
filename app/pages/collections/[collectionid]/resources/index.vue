@@ -13,7 +13,11 @@ const { collectionid } = route.params as {
   collectionid: string;
 };
 
-const { data: collection, error } = await useFetch<CollectionGETAPIResponse>(
+const {
+  data: collection,
+  error,
+  refresh,
+} = await useFetch<CollectionGETAPIResponse>(
   `/api/collections/${collectionid}`,
   {},
 );
@@ -479,6 +483,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                   :resource="resource"
                   :collectionid="collectionid"
                   :can-edit="canAddResource"
+                  @restored="refresh()"
                 />
               </li>
             </ul>
@@ -516,6 +521,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                       :collectionid="collectionid"
                       :can-edit="canAddResource"
                       :show-type="false"
+                      @restored="refresh()"
                     />
                   </li>
                 </ul>

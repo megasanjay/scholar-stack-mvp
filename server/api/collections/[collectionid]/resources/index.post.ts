@@ -13,11 +13,11 @@ export default defineEventHandler(async (event) => {
   const bodySchema = z
     .object({
       title: z.string().min(1),
-      description: z.string().max(350),
+      description: z.string().max(MAX_RESOURCE_DESCRIPTION_LENGTH),
       identifier: z.string().min(1),
       identifierType: z.string().min(1),
       resourceSubType: z.string().optional(),
-      resourceType: z.string().min(1),
+      resourceType: z.string().refine(isValidResourceType),
       versionLabel: z.string().optional(),
     })
     .strict()

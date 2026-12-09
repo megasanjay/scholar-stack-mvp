@@ -6,7 +6,8 @@ export default defineEventHandler(async (event) => {
 
   const bodySchema = z
     .object({
-      changelog: z.string().min(1),
+      // Empty clears it: a changelog is recommended, not required
+      changelog: z.string(),
     })
     .strict();
 
@@ -29,8 +30,6 @@ export default defineEventHandler(async (event) => {
       statusCode: 400,
     });
   }
-
-  await collectionMinEditorPermission(event);
 
   const { collectionid } = event.context.params as { collectionid: string };
   const { workspaceId: workspaceid } = await collectionContext(event);

@@ -495,7 +495,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
               <p class="text-sm text-(--ui-text-muted)">
                 People who already have a SciConnect account are added right
-                away. Everyone else gets an email invitation to sign up.
+                away. Everyone else joins when they sign up with that email
+                address. We don't email them yet, so let them know yourself.
               </p>
             </div>
 

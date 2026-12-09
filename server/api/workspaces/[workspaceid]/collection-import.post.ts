@@ -202,9 +202,48 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Validate identifiers and external targets before creating anything.
+  // Check identifiers, types and lengths before creating anything.
   // Drafts may be exported with an empty identifier, so only non-empty values are checked.
-  const identifierErrors: string[] = [];
+  const importErrors: string[] = [];
+
+  if (type && !isValidCollectionType(type)) {
+    importErrors.push(`Collection type "${type}" is not recognized`);
+  }
+
+  if (description.length > MAX_DESCRIPTION_LENGTH) {
+    importErrors.push(
+      `The collection description is longer than ${MAX_DESCRIPTION_LENGTH} characters`,
+    );
+  }
+
+  for (const resource of resources) {
+    if (resource.resourceType && !isValidResourceType(resource.resourceType)) {
+      importErrors.push(
+        `Resource "${resource.title}": type "${resource.resourceType}" is not recognized`,
+      );
+    }
+
+    if ((resource.description ?? "").length > MAX_RESOURCE_DESCRIPTION_LENGTH) {
+      importErrors.push(
+        `Resource "${resource.title}": description is longer than ${MAX_RESOURCE_DESCRIPTION_LENGTH} characters`,
+      );
+    }
+  }
+
+  for (const relation of [
+    ...(relations?.internal ?? []),
+    ...(relations?.external ?? []),
+  ]) {
+    if (!isValidRelationType(relation.type)) {
+      importErrors.push(`Relation type "${relation.type}" is not recognized`);
+    }
+
+    if (relation.resourceType && !isValidResourceType(relation.resourceType)) {
+      importErrors.push(
+        `Relation target type "${relation.resourceType}" is not recognized`,
+      );
+    }
+  }
 
   for (const resource of resources) {
     if (!resource.identifier && !resource.identifierType) {
@@ -217,7 +256,7 @@ export default defineEventHandler(async (event) => {
     );
 
     if (error) {
-      identifierErrors.push(`Resource "${resource.title}": ${error}`);
+      importErrors.push(`Resource "${resource.title}": ${error}`);
     }
   }
 
@@ -229,15 +268,19 @@ export default defineEventHandler(async (event) => {
     const error = validateIdentifier(relation.targetType, relation.target);
 
     if (error) {
-      identifierErrors.push(`External relation target: ${error}`);
+      importErrors.push(`External relation target: ${error}`);
     }
   }
 
-  if (identifierErrors.length > 0) {
+  if (importErrors.length > 0) {
+    // The import page shows the status message, so lead with a real problem
+    const more = importErrors.length - 1;
+
     throw createError({
-      data: { errors: identifierErrors },
+      data: { errors: importErrors },
       statusCode: 400,
-      statusMessage: "Invalid identifiers in import file",
+      statusMessage:
+        more > 0 ? `${importErrors[0]} (and ${more} more)` : importErrors[0],
     });
   }
 
@@ -321,7 +364,7 @@ export default defineEventHandler(async (event) => {
             description: resourceData.description || "",
             identifier: resourceData.identifier,
             identifierType: resourceData.identifierType,
-            resourceType: resourceData.resourceType || "other",
+            resourceType: resourceData.resourceType || "Other",
             // Imports may carry retired or mismatched sub types; drop those
             resourceSubType: isValidResourceSubType(
               resourceData.resourceType,

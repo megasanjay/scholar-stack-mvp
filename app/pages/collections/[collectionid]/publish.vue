@@ -211,8 +211,8 @@ const releaseBadge = computed(() => {
 
 const hasChangelog = computed(() => !!version.value?.changelog?.trim());
 
-// New drafts are seeded with placeholder text, so if it's still there the
-// changelog hasn't been written for this version yet
+// Older drafts were seeded with sample text. If it's still there the
+// changelog hasn't been written, and publishing will leave it out
 const isChangelogUnchanged = computed(
   () => hasChangelog.value && isMockChangelog(version.value?.changelog ?? ""),
 );
@@ -531,12 +531,8 @@ const publishCollection = async () => {
                 color="warning"
                 variant="subtle"
                 icon="i-lucide-triangle-alert"
-                :title="
-                  collection?.hasPublishedVersion
-                    ? 'Changelog not updated since the previous release'
-                    : 'Changelog not updated since this draft was created'
-                "
-                description="Update it to describe what changed in this version before publishing."
+                title="The changelog is still sample text"
+                description="This is sample text and won't be published. Write what changed in this version, or the version will go out without a changelog."
                 class="mb-4"
               />
 
@@ -752,7 +748,7 @@ const publishCollection = async () => {
                     <span class="block text-xs text-(--ui-text-dimmed)">
                       {{
                         isChangelogUnchanged
-                          ? "Recommended · not updated since the last release"
+                          ? "Recommended · still sample text"
                           : "Recommended"
                       }}
                     </span>

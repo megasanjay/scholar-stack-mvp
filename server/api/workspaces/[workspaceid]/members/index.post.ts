@@ -116,6 +116,15 @@ export default defineEventHandler(async (event) => {
 
   // Create a new member and let them know
   await prisma.$transaction(async (tx) => {
+    // Start from no collection roles, even if rows were left over from an
+    // earlier membership
+    await tx.collectionAccess.deleteMany({
+      where: {
+        Collection: { workspaceId: workspaceid },
+        userId: userExists.id,
+      },
+    });
+
     await tx.workspaceMember.create({
       data: {
         role: "member",

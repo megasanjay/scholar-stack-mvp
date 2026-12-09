@@ -17,8 +17,8 @@ export default defineEventHandler(async (event) => {
 
   const workspaceIds = memberships.map((m) => m.workspace.id);
 
-  // Same rule as collectionMinViewerPermission: workspace members see every
-  // collection in the workspace, others need a role on the collection itself
+  // Same rule as collectionMinViewerPermission: only members of a workspace
+  // can see its collections. A collection role alone grants nothing.
   const collections = await prisma.collection.findMany({
     orderBy: { updated: "desc" },
     select: {
@@ -44,16 +44,7 @@ export default defineEventHandler(async (event) => {
       },
       workspaceId: true,
     },
-    where: {
-      OR: [
-        { workspaceId: { in: workspaceIds } },
-        {
-          CollectionAccess: {
-            some: { role: { in: ["admin", "editor", "viewer"] }, userId },
-          },
-        },
-      ],
-    },
+    where: { workspaceId: { in: workspaceIds } },
   });
 
   // Collections the user hid from their dashboard stay out of search too

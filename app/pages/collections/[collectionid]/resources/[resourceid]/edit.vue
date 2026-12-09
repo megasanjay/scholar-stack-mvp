@@ -31,6 +31,11 @@ const validateForm = (): FormError[] => {
 
   if (!state.description) {
     errrors.push({ name: "description", message: "Description is required" });
+  } else if (state.description.length > MAX_RESOURCE_DESCRIPTION_LENGTH) {
+    errrors.push({
+      name: "description",
+      message: `Description must be ${MAX_RESOURCE_DESCRIPTION_LENGTH} characters or fewer`,
+    });
   }
 
   if (!state.identifier) {
@@ -114,7 +119,7 @@ if (resource.value && "action" in resource.value) {
       title: "Resource marked for deletion",
       color: "error",
       description:
-        "You will need to undelete this resource before you can view it",
+        "Restore it from the resources list before you can view or edit it",
       icon: "i-lucide-circle-alert",
     });
 
@@ -216,7 +221,7 @@ const initialState = ref(JSON.stringify(state));
 
 const isDirty = computed(() => JSON.stringify(state) !== initialState.value);
 
-const DESCRIPTION_LIMIT = 1000;
+const DESCRIPTION_LIMIT = MAX_RESOURCE_DESCRIPTION_LENGTH;
 
 async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const b = {

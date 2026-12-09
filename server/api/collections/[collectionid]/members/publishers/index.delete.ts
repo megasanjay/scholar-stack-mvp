@@ -70,43 +70,39 @@ export default defineEventHandler(async (event) => {
     },
   });
 
+  // Only an admin can be demoted. Anything else would quietly grant a
+  // viewer, or someone without a role, edit access
+  if (collectionRoleRecord?.role !== "admin") {
+    throw createError({
+      message: "The user is not an admin of the collection",
+      statusCode: 400,
+    });
+  }
+
   const collectionTitle = await latestCollectionTitle(collectionId);
 
   await prisma.$transaction(async (tx) => {
-    if (!collectionRoleRecord) {
-      await tx.collectionAccess.create({
-        data: {
+    await tx.collectionAccess.update({
+      data: {
+        role: "editor",
+      },
+      where: {
+        userId_collectionId: {
           collectionId,
-          role: "editor",
           userId: userid,
         },
-      });
-    } else {
-      await tx.collectionAccess.update({
-        data: {
-          role: "editor",
-        },
-        where: {
-          userId_collectionId: {
-            collectionId,
-            userId: userid,
-          },
-        },
-      });
-    }
+      },
+    });
 
-    // Only tell users whose role actually went down
-    if (collectionRoleRecord?.role === "admin") {
-      await tx.notification.create({
-        data: {
-          title: "Collection admin access removed",
-          body: `You are no longer an admin of "${collectionTitle}". You can still edit it.`,
-          type: "warning",
-          url: `/collections/${collectionId}`,
-          userId: userid,
-        },
-      });
-    }
+    await tx.notification.create({
+      data: {
+        title: "Collection admin access removed",
+        body: `You are no longer an admin of "${collectionTitle}". You can still edit it.`,
+        type: "warning",
+        url: `/collections/${collectionId}`,
+        userId: userid,
+      },
+    });
   });
 
   return {

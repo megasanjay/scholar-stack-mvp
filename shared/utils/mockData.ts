@@ -1,4 +1,5 @@
 import { faker } from "@faker-js/faker";
+import { MAX_DESCRIPTION_LENGTH } from "./limits";
 
 /**
  * Mock data for prefilling forms during development.
@@ -232,40 +233,12 @@ const GITHUB_ORGS = [
   "pacificcrest-ml",
 ];
 
-const CHANGELOG_ADDED = [
-  "Added the second wave of participant data",
-  "Added a data dictionary describing every variable",
-  "Added a Jupyter notebook reproducing the main figures",
-  "Added the trained model weights",
-  "Added a preprint describing the study protocol",
-  "Added links to the cleaned dataset on Zenodo",
-];
-
-const CHANGELOG_CHANGED = [
-  "Updated the README with installation instructions",
-  "Renamed several variables to follow the project naming conventions",
-  "Updated the analysis code to the latest release",
-  "Moved the raw imaging files to a separate resource",
-  "Clarified the license for the derived data",
-];
-
-const CHANGELOG_FIXED = [
-  "Fixed incorrect units for the temperature variables",
-  "Fixed a broken link to the supplementary material",
-  "Corrected the affiliation for one of the creators",
-  "Removed duplicate participant records",
-  "Fixed timestamps that were recorded in the wrong time zone",
-];
-
 const pick = <T>(items: readonly T[]): T => faker.helpers.arrayElement(items);
 
 const pickDomain = (): ResearchDomain => pick(DOMAINS);
 
 const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
-
-/** The API rejects collection and resource descriptions longer than this */
-export const MAX_DESCRIPTION_LENGTH = 350;
 
 /** Drops trailing sentences until the text fits within `max` characters */
 const fitSentences = (text: string, max = MAX_DESCRIPTION_LENGTH) => {
@@ -550,43 +523,4 @@ export const mockCollectionDetails = (collectionType: string) => {
     subjectIdentifier,
     websiteUrl,
   };
-};
-
-/** A markdown changelog for a new collection version */
-export const mockChangelog = () => {
-  const section = (heading: string, items: string[]) =>
-    `### ${heading}\n\n${faker.helpers
-      .arrayElements(items, { max: 3, min: 1 })
-      .map((item) => `- ${item}`)
-      .join("\n")}`;
-
-  return [
-    section("Added", CHANGELOG_ADDED),
-    section("Changed", CHANGELOG_CHANGED),
-    section("Fixed", CHANGELOG_FIXED),
-  ].join("\n\n");
-};
-
-const MOCK_CHANGELOG_LINES = new Set([
-  "Added",
-  "Changed",
-  "Fixed",
-  ...CHANGELOG_ADDED,
-  ...CHANGELOG_CHANGED,
-  ...CHANGELOG_FIXED,
-]);
-
-/**
- * Whether a changelog is still the sample text from `mockChangelog`.
- * Heading and list markers are ignored, since the editor may rewrite them.
- */
-export const isMockChangelog = (changelog: string) => {
-  const lines = changelog
-    .split("\n")
-    .map((line) => line.replace(/^\s*(#+|[-*+])\s*/, "").trim())
-    .filter(Boolean);
-
-  return (
-    lines.length > 0 && lines.every((line) => MOCK_CHANGELOG_LINES.has(line))
-  );
 };

@@ -120,6 +120,16 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    // Collection roles only mean something inside the workspace, so drop them
+    // too. Left behind, they would surface the collections in search and come
+    // back if the user is ever re-added.
+    await tx.collectionAccess.deleteMany({
+      where: {
+        Collection: { workspaceId: workspaceid },
+        userId: userid,
+      },
+    });
+
     // No need to tell users who left on their own
     if (userid !== loggedInUserId) {
       await tx.notification.create({

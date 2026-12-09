@@ -54,8 +54,8 @@ export default defineEventHandler(async (event) => {
     return sendRedirect(event, "/login");
   }
 
-  // Create the user and their personal workspace together, so a failure can't
-  // leave a user without a personal workspace
+  // Create the user, their personal workspace and any workspace memberships
+  // they were invited to together, so a failure can't leave a half-made user
   await prisma.$transaction(async (tx) => {
     const newUser = await tx.user.create({
       data: {
@@ -79,6 +79,8 @@ export default defineEventHandler(async (event) => {
         },
       },
     });
+
+    await redeemWorkspaceInvites(tx, newUser);
   });
 
   return sendRedirect(event, "/login");

@@ -6,11 +6,11 @@ export default defineEventHandler(async (event) => {
   const bodySchema = z
     .object({
       title: z.string().min(1),
-      description: z.string(),
+      description: z.string().max(MAX_RESOURCE_DESCRIPTION_LENGTH),
       identifier: z.string().min(1),
       identifierType: z.string().min(1),
       resourceSubType: z.string().optional(),
-      resourceType: z.string().min(1),
+      resourceType: z.string().refine(isValidResourceType),
       versionLabel: z.string(),
     })
     .strict()
@@ -98,6 +98,15 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 404,
       statusMessage: "Resource not found",
+    });
+  }
+
+  // Edits to a resource marked for deletion would vanish at publish
+  if (resource.action === "delete") {
+    throw createError({
+      statusCode: 400,
+      statusMessage:
+        "Resource is marked for deletion. Restore the resource to edit it",
     });
   }
 

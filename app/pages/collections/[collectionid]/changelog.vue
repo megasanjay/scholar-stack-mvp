@@ -82,7 +82,7 @@ const saveLoading = ref(false);
 
 const isEmpty = computed(() => changelog.value.trim() === "");
 
-// New drafts are seeded with placeholder text, so if it's still there the
+// Older drafts were seeded with sample text, so if it's still there the
 // changelog hasn't been written for this version yet
 const isChangelogUnchanged = computed(() => isMockChangelog(changelog.value));
 
@@ -95,7 +95,7 @@ const wordCount = computed(
 );
 
 const saveChangelog = async () => {
-  if (!canEdit.value || isEmpty.value || saveLoading.value) return;
+  if (!canEdit.value || !isDirty.value || saveLoading.value) return;
 
   saveLoading.value = true;
 
@@ -445,7 +445,7 @@ const insertContent = (markdown: string) => {
                 color="primary"
                 icon="i-lucide-save"
                 :loading="saveLoading"
-                :disabled="!canEdit || !isDirty || isEmpty"
+                :disabled="!canEdit || !isDirty"
                 @click="saveChangelog"
               >
                 Save changelog
@@ -471,12 +471,8 @@ const insertContent = (markdown: string) => {
           color="warning"
           variant="subtle"
           icon="i-lucide-triangle-alert"
-          :title="
-            data?.hasPublishedVersion
-              ? 'No changes detected since the previous release'
-              : 'No changes detected since this draft was created'
-          "
-          description="Update the changelog to describe what changed in this version before publishing."
+          title="The changelog is still sample text"
+          description="Sample text won't be published. Describe what changed in this version, or the version will go out without a changelog."
           :actions="
             canEdit && canAutogenerate
               ? [
