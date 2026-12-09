@@ -37,6 +37,7 @@ export default defineEventHandler(async (event) => {
     return {
       ...version,
       stars: starsByCollection.get(version.collectionId) ?? 0,
+      views: fakeViewCount(version.collectionId),
     };
   });
 

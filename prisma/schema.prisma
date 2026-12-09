@@ -315,19 +315,6 @@ model ExternalRelation {
     @@index([sourceId])
 }
 
-model Analytics {
-    id Int @id @default(autoincrement())
-
-    identifier String
-    type       String // collection, version, link, etc
-
-    event String @default("") // view, click, etc
-
-    created DateTime @default(now())
-
-    @@index([identifier, created])
-}
-
 model Starred {
     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
     userId String

@@ -36,9 +36,6 @@ const truncateTables = async () => {
   console.log("Truncating table Resource...");
   await prisma.$executeRaw`TRUNCATE TABLE "Resource" RESTART IDENTITY CASCADE`;
 
-  console.log("Truncating table Analytics...");
-  await prisma.$executeRaw`TRUNCATE TABLE "Analytics" RESTART IDENTITY CASCADE`;
-
   console.log("Truncating table Notification...");
   await prisma.$executeRaw`TRUNCATE TABLE "Notification" RESTART IDENTITY CASCADE`;
 

@@ -1662,7 +1662,23 @@ const citation = computed(() => {
 
                 <!-- Impact -->
                 <template #impact>
-                  <DiscoverImpactCloud />
+                  <div class="flex flex-col gap-4">
+                    <DiscoverImpactCloud />
+
+                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                      <UCard>
+                        <DiscoverCollectionViewsChart
+                          :collection-identifier="collectionId || 0"
+                        />
+                      </UCard>
+
+                      <UCard>
+                        <DiscoverVersionResolutionsChart
+                          :version-identifier="data?.id || 0"
+                        />
+                      </UCard>
+                    </div>
+                  </div>
                 </template>
               </UTabs>
             </div>

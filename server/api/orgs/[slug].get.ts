@@ -63,7 +63,7 @@ export default defineEventHandler(
           imageUrl: collection.imageUrl,
           publishedOn: version.publishedOn?.toISOString() ?? "",
           versionName: version.name,
-          views: collection.views,
+          views: fakeViewCount(collection.id),
         };
       }),
       description: workspace.description,

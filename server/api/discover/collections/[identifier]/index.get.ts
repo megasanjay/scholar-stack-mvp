@@ -78,6 +78,6 @@ export default defineEventHandler(async (event) => {
       allVersions.length > 1 ? allVersions[0].id === version.id : true,
     stars,
     Versions: allVersions,
-    views: version.views,
+    views: fakeViewCount(version.collectionId),
   };
 });

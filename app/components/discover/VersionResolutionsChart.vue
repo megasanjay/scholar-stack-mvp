@@ -6,73 +6,29 @@ const props = defineProps({
   },
 });
 
-const toast = useToast();
+// Placeholder data until a real analytics tool is wired in.
+// Offset the seed so a version doesn't mirror the collection with the same id.
+const data = computed(() => fakeHourlySeries(props.versionIdentifier + 7919));
 
-const pending = ref(true);
-
-const chartOptions = ref({
-  chart: {
-    id: "version-resolutions-chart",
-  },
-  xaxis: {
-    categories: ["loading..."],
-  },
-});
-
-const series = ref([
-  {
-    name: "Views",
-    data: [0],
-  },
-]);
-
-onMounted(() => {
-  fetchChartData();
-});
-
-const fetchChartData = async () => {
-  pending.value = true;
-  await $fetch(
-    `/api/discover/collections/${props.versionIdentifier}/resolutions`,
-    {},
-  )
-    .then((data) => {
-      chartOptions.value = {
-        chart: {
-          id: "version-resolutions-chart",
-        },
-        xaxis: {
-          categories: data.xAxis,
-        },
-      };
-      series.value[0].data = data.yAxis;
-    })
-    .catch((error) => {
-      console.error(error);
-
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "We couldn't load your version resolutions",
-        icon: "material-symbols:error",
-      });
-    })
-    .finally(() => {
-      pending.value = false;
-    });
-};
+const { options, series } = useHourlyBarChart(data, "Views");
 </script>
 
 <template>
-  <div>
-    <div class="flex items-center">
-      <Icon name="ion:eye-sharp" size="25" />
+  <div class="flex flex-col gap-3">
+    <div>
+      <h3 class="text-base font-semibold text-(--ui-text-highlighted)">
+        Version views
+      </h3>
 
-      <h2 class="py-2">Version Views</h2>
+      <p class="text-sm text-(--ui-text-muted)">Last 24 hours · sample data</p>
     </div>
 
     <ClientOnly>
-      <apexchart type="bar" :options="chartOptions" :series="series" />
+      <apexchart type="bar" height="220" :options="options" :series="series" />
+
+      <template #fallback>
+        <div class="h-[220px]" />
+      </template>
     </ClientOnly>
   </div>
 </template>
