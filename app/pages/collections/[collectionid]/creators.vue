@@ -181,7 +181,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load the creators for this collection",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   navigateTo(`/collections/${collectionid}`);
@@ -388,7 +388,7 @@ const openEditCreatorDrawer = (index: number) => {
     toast.add({
       title: "Something went wrong",
       color: "error",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   }
 };
@@ -432,7 +432,7 @@ const saveCreators = async (successMessage = "Creators updated") => {
       toast.add({
         title: successMessage,
         color: "success",
-        icon: "material-symbols:check-circle-outline",
+        icon: "i-lucide-circle-check",
       });
 
       creators.value = normalizeCreators(data);
@@ -444,7 +444,7 @@ const saveCreators = async (successMessage = "Creators updated") => {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

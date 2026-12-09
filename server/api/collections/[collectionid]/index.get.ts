@@ -59,6 +59,14 @@ export default defineEventHandler(async (event) => {
   // has unpublished changes as soon as it has a draft.
   let hasUnpublishedChanges = false;
 
+  // Which versioned details differ from the last published version. Empty
+  // before the first publish, when everything is new
+  let changedDetails: CollectionDetailField[] = [];
+
+  // Relations added, updated or removed in the draft, by action. Each internal
+  // relation is stored twice (once as its mirror), so only originals count
+  const changedRelations: Record<string, number> = {};
+
   if (draft && !publishedVersion) {
     hasUnpublishedChanges = true;
   } else if (draft && publishedVersion) {
@@ -71,26 +79,57 @@ export default defineEventHandler(async (event) => {
     };
 
     const [internalRelationEdits, externalRelationEdits] = await Promise.all([
-      prisma.internalRelation.count({ where: editedFilter }),
-      prisma.externalRelation.count({ where: editedFilter }),
+      prisma.internalRelation.groupBy({
+        _count: { _all: true },
+        by: ["action", "mirror"],
+        where: editedFilter,
+      }),
+      prisma.externalRelation.groupBy({
+        _count: { _all: true },
+        by: ["action"],
+        where: editedFilter,
+      }),
     ]);
 
+    for (const row of [
+      ...internalRelationEdits.filter((row) => !row.mirror),
+      ...externalRelationEdits,
+    ]) {
+      if (!row.action) continue;
+
+      changedRelations[row.action] =
+        (changedRelations[row.action] ?? 0) + row._count._all;
+    }
+
+    const sameJson = (a: unknown, b: unknown) =>
+      JSON.stringify(a) === JSON.stringify(b);
+
+    const detailChecks: Record<CollectionDetailField, boolean> = {
+      title: draft.collectionTitle !== publishedVersion.collectionTitle,
+      description:
+        draft.collectionDescription !== publishedVersion.collectionDescription,
+      creators: !sameJson(draft.creators, publishedVersion.creators),
+      keywords: !sameJson(draft.keywords, publishedVersion.keywords),
+      license: draft.license !== publishedVersion.license,
+      websiteUrl: draft.websiteUrl !== publishedVersion.websiteUrl,
+      dates:
+        draft.startDate?.getTime() !== publishedVersion.startDate?.getTime() ||
+        draft.endDate?.getTime() !== publishedVersion.endDate?.getTime(),
+      fundingReferences: !sameJson(
+        draft.fundingReferences,
+        publishedVersion.fundingReferences,
+      ),
+    };
+
+    changedDetails = (
+      Object.keys(detailChecks) as CollectionDetailField[]
+    ).filter((field) => detailChecks[field]);
+
     hasUnpublishedChanges =
-      draft.collectionTitle !== publishedVersion.collectionTitle ||
-      draft.collectionDescription !== publishedVersion.collectionDescription ||
-      JSON.stringify(draft.creators) !==
-        JSON.stringify(publishedVersion.creators) ||
-      JSON.stringify(draft.keywords) !==
-        JSON.stringify(publishedVersion.keywords) ||
-      draft.license !== publishedVersion.license ||
-      draft.websiteUrl !== publishedVersion.websiteUrl ||
-      draft.startDate?.getTime() !== publishedVersion.startDate?.getTime() ||
-      draft.endDate?.getTime() !== publishedVersion.endDate?.getTime() ||
-      JSON.stringify(draft.fundingReferences) !==
-        JSON.stringify(publishedVersion.fundingReferences) ||
+      changedDetails.length > 0 ||
       draft.Resource.some((resource) => isEdited(resource.action)) ||
-      internalRelationEdits > 0 ||
-      externalRelationEdits > 0;
+      internalRelationEdits.length > 0 ||
+      externalRelationEdits.length > 0;
   }
 
   return {
@@ -109,6 +148,8 @@ export default defineEventHandler(async (event) => {
     websiteUrl: latestVersion?.websiteUrl ?? "",
     hasPublishedVersion: !!publishedVersion,
     hasUnpublishedChanges,
+    changedDetails,
+    changedRelations,
     imageUrl: collection.imageUrl,
     private: collection.private,
     resources,

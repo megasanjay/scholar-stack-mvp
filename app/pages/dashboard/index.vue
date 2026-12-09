@@ -25,7 +25,7 @@ if (error.value) {
   toast.add({
     title: "Something went wrong",
     color: "error",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   navigateTo("/");

@@ -25,7 +25,7 @@ if (collectionError.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your collection",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   await navigateTo("/dashboard");
@@ -190,6 +190,13 @@ const resourceCount = computed(
     ).length,
 );
 
+const changedDetails = computed(() =>
+  (collection.value?.changedDetails ?? []).map((field) => ({
+    field,
+    label: collectionDetailLabel(field, collection.value?.type),
+  })),
+);
+
 const releaseBadge = computed(() => {
   if (!collection.value?.hasPublishedVersion) {
     return { color: "primary" as const, label: "First release" };
@@ -245,7 +252,7 @@ const publishCollection = async () => {
       title: "Collection published",
       color: "success",
       description: "Your collection has been published",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     // A full page load clears the stores so the overview fetches fresh data
@@ -259,7 +266,7 @@ const publishCollection = async () => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't publish your collection",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   }
 };
@@ -642,6 +649,31 @@ const publishCollection = async () => {
                     {{ CHANGE_META[action].label }}
                   </span>
                 </div>
+              </div>
+
+              <!-- Collection details changed since the last release -->
+              <div
+                v-if="collection?.hasPublishedVersion"
+                class="mt-4 flex flex-col gap-2 text-sm"
+              >
+                <h3 class="text-(--ui-text-muted)">Collection details</h3>
+
+                <ul v-if="changedDetails.length" class="flex flex-wrap gap-1.5">
+                  <li v-for="detail in changedDetails" :key="detail.field">
+                    <UBadge
+                      color="warning"
+                      variant="subtle"
+                      size="sm"
+                      :icon="CHANGE_META.update.icon"
+                    >
+                      {{ detail.label }}
+                    </UBadge>
+                  </li>
+                </ul>
+
+                <p v-else class="text-(--ui-text-dimmed)">
+                  No changes since the last release
+                </p>
               </div>
             </UCard>
 

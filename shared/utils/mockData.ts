@@ -487,6 +487,71 @@ export const mockOrganizationCreator = () => {
   };
 };
 
+const FUNDERS = [
+  "Northbridge Foundation for Health Research",
+  "National Council for Biomedical Science",
+  "Halvorsen Family Trust",
+  "Pacific Crest Science Fund",
+  "Westhaven Institute for Environmental Studies",
+];
+
+const MOCK_LICENSES = ["CC-BY-4.0", "CC0-1.0", "MIT", "Apache-2.0"];
+
+/** "2025-03-01" for a date input, from a Date */
+const toDateValue = (date: Date) => date.toISOString().slice(0, 10);
+
+/**
+ * The optional descriptive fields on a collection's settings page, for a
+ * collection of the given type. The subject identifier is an ORCID for a
+ * person, a ROR ID for an organization, and empty otherwise. The project runs
+ * from a few years back to a few years ahead so it reads as active.
+ */
+export const mockCollectionDetails = (collectionType: string) => {
+  const domain = pickDomain();
+  const slug = slugify(domain.project).split("-").slice(0, 4).join("-");
+
+  const keywords = faker.helpers.arrayElements(
+    [...domain.modalities, ...domain.methods],
+    { max: 6, min: 4 },
+  );
+
+  const subjectIdentifier =
+    collectionType === "person"
+      ? mockOrcid()
+      : collectionType === "organization"
+        ? mockRor()
+        : "";
+
+  const websiteUrl =
+    collectionType === "person"
+      ? `https://www.example.edu/people/${slugify(faker.person.lastName())}`
+      : collectionType === "organization"
+        ? `https://www.example.org/${slugify(pick(INSTITUTIONS))}`
+        : `https://${slug}.example.org`;
+
+  const fundingReferences = faker.helpers
+    .arrayElements(FUNDERS, { max: 2, min: 1 })
+    .map((funderName, index) => ({
+      awardNumber: `${pick(["R01", "U24", "OT2", "P30"])}${faker.string.alpha({ casing: "upper", length: 2 })}${faker.string.numeric(6)}`,
+      awardTitle:
+        index === 0
+          ? capitalize(domain.topic)
+          : `Data infrastructure for the ${domain.project}`,
+      funderIdentifier: `https://ror.org/${mockRor()}`,
+      funderName,
+    }));
+
+  return {
+    endDate: toDateValue(faker.date.soon({ days: 365 * 3 })),
+    fundingReferences,
+    keywords,
+    license: pick(MOCK_LICENSES),
+    startDate: toDateValue(faker.date.past({ years: 4 })),
+    subjectIdentifier,
+    websiteUrl,
+  };
+};
+
 /** A markdown changelog for a new collection version */
 export const mockChangelog = () => {
   const section = (heading: string, items: string[]) =>

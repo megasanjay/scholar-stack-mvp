@@ -33,7 +33,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your collection details",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   await navigateTo("/dashboard");
@@ -213,7 +213,30 @@ const savedState = (): Schema => ({
   ),
 });
 
-const state = reactive<Schema>(savedState());
+/**
+ * Saved values, with any empty optional field filled from mock data so every
+ * field can be previewed. Saving keeps the mocks; Reset goes back to the saved
+ * values
+ */
+const initialState = (): Schema => {
+  const saved = savedState();
+  const mock = mockCollectionDetails(saved.type);
+
+  return {
+    ...saved,
+    subjectIdentifier: saved.subjectIdentifier || mock.subjectIdentifier,
+    keywords: saved.keywords.length ? saved.keywords : mock.keywords,
+    license: saved.license || mock.license,
+    websiteUrl: saved.websiteUrl || mock.websiteUrl,
+    startDate: saved.startDate || mock.startDate,
+    endDate: saved.endDate || mock.endDate,
+    fundingReferences: saved.fundingReferences.length
+      ? saved.fundingReferences
+      : mock.fundingReferences,
+  };
+};
+
+const state = reactive<Schema>(initialState());
 
 const typeFields = computed(() => TYPE_FIELDS[state.type] ?? {});
 
@@ -419,7 +442,7 @@ const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
       title: "Collection updated",
       color: "success",
       description: "Your changes have been saved to the draft version.",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
   } catch (err) {
     console.error(err);
@@ -428,7 +451,7 @@ const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't update your collection details",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     saveLoading.value = false;
@@ -466,7 +489,7 @@ const resetDraftVersion = async () => {
       description: hasPublishedVersion.value
         ? "The draft now matches the last published version."
         : "The draft has been cleared.",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
   } catch (err) {
     console.error(err);
@@ -475,7 +498,7 @@ const resetDraftVersion = async () => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't reset the draft version",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     resetLoading.value = false;
@@ -535,7 +558,7 @@ const moveCollection = async () => {
       title: "Collection moved",
       color: "success",
       description: `This collection now lives in ${moveTargetTitle.value}`,
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     moveModalOpen.value = false;
@@ -551,7 +574,7 @@ const moveCollection = async () => {
       description:
         (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
         "We couldn't move your collection",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     moveLoading.value = false;
@@ -577,7 +600,7 @@ const hideCollection = async () => {
       color: "success",
       description:
         "You can bring it back from the workspace's hidden collections settings.",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     await navigateTo(`/workspaces/${collection.value?.workspaceId}`);
@@ -588,7 +611,7 @@ const hideCollection = async () => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't hide your collection",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     hideLoading.value = false;
@@ -624,7 +647,7 @@ const deleteCollection = async () => {
       title: "Collection deleted",
       color: "success",
       description: "Your collection has been permanently deleted.",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     await navigateTo(`/workspaces/${collection.value?.workspaceId}`);
@@ -637,7 +660,7 @@ const deleteCollection = async () => {
       description:
         (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
         "We couldn't delete your collection",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     deleteLoading.value = false;

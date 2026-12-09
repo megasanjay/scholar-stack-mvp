@@ -29,7 +29,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your changelog",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   await navigateTo("/dashboard");
@@ -112,7 +112,7 @@ const saveChangelog = async () => {
       title: "Changelog saved",
       color: "success",
       description: "We've saved your changelog",
-      icon: "material-symbols:check-bold",
+      icon: "i-lucide-circle-check",
     });
   } catch (error) {
     console.log(error);
@@ -121,7 +121,7 @@ const saveChangelog = async () => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't save your changelog",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     saveLoading.value = false;
@@ -358,6 +358,32 @@ Describe what's new in this version and why it matters.
 
 - `;
 
+/* -------------------------------------------------------------------------- */
+/*                                Autogenerate                                */
+/* -------------------------------------------------------------------------- */
+
+const canAutogenerate = computed(
+  () => !!data.value && hasDetectedChanges(data.value),
+);
+
+/** Replace the changelog with one written from the detected changes */
+const autogenerateChangelog = () => {
+  if (!data.value || !canEdit.value) return;
+
+  // Placeholder text can go without asking; real writing can't
+  if (
+    !isEmpty.value &&
+    !isChangelogUnchanged.value &&
+    !window.confirm(
+      "Replace the current changelog with one generated from the detected changes?",
+    )
+  ) {
+    return;
+  }
+
+  changelog.value = generateChangelog(data.value);
+};
+
 const insertContent = (markdown: string) => {
   changelog.value = isEmpty.value
     ? markdown
@@ -392,6 +418,25 @@ const insertContent = (markdown: string) => {
                 <UIcon name="i-lucide-cloud-check" class="size-4" />
                 Saved {{ $dayjs(lastSaved).fromNow() }}
               </span>
+            </UTooltip>
+
+            <UTooltip
+              :text="
+                canAutogenerate
+                  ? 'Write a changelog from the changes detected since the previous release'
+                  : 'No changes detected since the previous release'
+              "
+            >
+              <UButton
+                size="lg"
+                color="neutral"
+                variant="outline"
+                icon="i-lucide-wand-sparkles"
+                :disabled="!canEdit || !canAutogenerate"
+                @click="autogenerateChangelog"
+              >
+                Autogenerate
+              </UButton>
             </UTooltip>
 
             <UTooltip :kbds="['meta', 'S']" text="Save">
@@ -432,6 +477,19 @@ const insertContent = (markdown: string) => {
               : 'No changes detected since this draft was created'
           "
           description="Update the changelog to describe what changed in this version before publishing."
+          :actions="
+            canEdit && canAutogenerate
+              ? [
+                  {
+                    label: 'Autogenerate from changes',
+                    icon: 'i-lucide-wand-sparkles',
+                    color: 'warning',
+                    variant: 'solid',
+                    onClick: autogenerateChangelog,
+                  },
+                ]
+              : undefined
+          "
           class="mb-6"
         />
 
@@ -499,12 +557,12 @@ const insertContent = (markdown: string) => {
                   </UButton>
 
                   <UButton
-                    v-if="changedResources.length"
+                    v-if="canAutogenerate"
                     color="neutral"
                     variant="outline"
                     size="sm"
-                    icon="i-lucide-sparkles"
-                    @click="insertContent(draftFromChanges)"
+                    icon="i-lucide-wand-sparkles"
+                    @click="autogenerateChangelog"
                   >
                     This draft's changes
                   </UButton>

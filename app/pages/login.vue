@@ -53,7 +53,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Login successful",
         color: "success",
         description: "You can now access your account",
-        icon: "material-symbols:check-circle-outline",
+        icon: "i-lucide-circle-check",
       });
 
       window.location.href = "/dashboard";
@@ -65,7 +65,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Error logging in",
         color: "error",
         description: error.data.statusMessage,
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

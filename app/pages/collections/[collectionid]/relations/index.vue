@@ -150,7 +150,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your relations",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   navigateTo(`/collections/${collectionid}`);
@@ -213,7 +213,7 @@ const getSourceResourceList = async () => {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't load the resources in this collection",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {
@@ -237,7 +237,7 @@ const getTargetResourceList = async () => {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't load the resources in this collection",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {
@@ -446,7 +446,7 @@ const openEditRelationDrawer = (id: string) => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't load your relation",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
 
     return;
@@ -502,7 +502,7 @@ const deleteRelation = async (relationid: string) => {
           title: "Relation marked for deletion",
           color: "success",
           description: "Your relation has been marked for deletion",
-          icon: "material-symbols:check-circle",
+          icon: "i-lucide-circle-check",
         });
       } else {
         allRelations.value = allRelations.value.filter(
@@ -513,7 +513,7 @@ const deleteRelation = async (relationid: string) => {
           title: "Relation deleted",
           color: "success",
           description: "Your relation has been deleted",
-          icon: "material-symbols:check-circle",
+          icon: "i-lucide-circle-check",
         });
       }
     })
@@ -524,7 +524,7 @@ const deleteRelation = async (relationid: string) => {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't delete your relation",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {
@@ -566,7 +566,7 @@ const saveRelation = async () => {
         title: "Relation added",
         color: "success",
         description: "Your relation has been added",
-        icon: "material-symbols:check-circle",
+        icon: "i-lucide-circle-check",
       });
     } else {
       const response = await $fetch(
@@ -594,7 +594,7 @@ const saveRelation = async () => {
         title: "Relation updated",
         color: "success",
         description: "Your relation has been updated",
-        icon: "material-symbols:check-circle",
+        icon: "i-lucide-circle-check",
       });
     }
 
@@ -609,7 +609,7 @@ const saveRelation = async () => {
         drawerAction.value === "Add"
           ? "We couldn't add your relation"
           : "We couldn't update your relation",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     savingRelation.value = false;
@@ -646,7 +646,7 @@ const restoreRelation = async (relationid: string) => {
         title: "Relation restored",
         color: "success",
         description: "Your relation has been restored",
-        icon: "material-symbols:check-circle",
+        icon: "i-lucide-circle-check",
       });
     })
     .catch((error) => {
@@ -656,7 +656,7 @@ const restoreRelation = async (relationid: string) => {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't restore your relation",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

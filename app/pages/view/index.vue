@@ -44,7 +44,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load the catalog",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 }
 
@@ -190,6 +190,27 @@ const creatorLine = (creators: unknown) => {
                 >
                   {{ item.collectionDescription }}
                 </p>
+
+                <ul
+                  v-if="item.keywords?.length"
+                  class="flex flex-wrap items-center gap-1.5"
+                >
+                  <li
+                    v-for="keyword in item.keywords.slice(0, 4)"
+                    :key="keyword"
+                  >
+                    <UBadge color="neutral" variant="soft" size="sm">
+                      {{ keyword }}
+                    </UBadge>
+                  </li>
+
+                  <li
+                    v-if="item.keywords.length > 4"
+                    class="text-xs text-(--ui-text-muted)"
+                  >
+                    +{{ item.keywords.length - 4 }} more
+                  </li>
+                </ul>
 
                 <div
                   class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-(--ui-text-muted)"

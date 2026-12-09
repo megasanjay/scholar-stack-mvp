@@ -73,7 +73,7 @@ const fetchAllWorkspaces = async (workspaceid: string) => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't load your workspaces",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   }
 
@@ -108,7 +108,7 @@ const fetchAllCollections = async (
       title: "Something went wrong",
       color: "error",
       description: "We couldn't load your collections",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   }
 
@@ -144,7 +144,7 @@ const fetchAllResources = async (
       title: "Something went wrong",
       color: "error",
       description: "We couldn't load your resources",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   }
 

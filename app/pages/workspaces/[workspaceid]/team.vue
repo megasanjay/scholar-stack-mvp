@@ -56,7 +56,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your workspace details",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 }
 
@@ -232,7 +232,7 @@ const manageMember = async (key: string) => {
             title: "Left workspace",
             color: "success",
             description: "You've left this workspace",
-            icon: "material-symbols:check-bold",
+            icon: "i-lucide-circle-check",
           });
 
           await navigateTo("/workspaces");
@@ -241,7 +241,7 @@ const manageMember = async (key: string) => {
             title: "Member removed",
             color: "success",
             description: "We've removed this member from your workspace",
-            icon: "material-symbols:check-bold",
+            icon: "i-lucide-circle-check",
           });
 
           await refreshMembers();
@@ -253,7 +253,7 @@ const manageMember = async (key: string) => {
           title: "Something went wrong",
           color: "error",
           description: "We couldn't remove this member from your workspace",
-          icon: "material-symbols:error",
+          icon: "i-lucide-circle-alert",
         });
       })
       .finally(() => {
@@ -277,7 +277,7 @@ const manageMember = async (key: string) => {
           title: "Member promoted",
           color: "success",
           description: "We've promoted this member to an administrator",
-          icon: "material-symbols:check-bold",
+          icon: "i-lucide-circle-check",
         });
 
         await refreshMembers();
@@ -289,7 +289,7 @@ const manageMember = async (key: string) => {
           title: "Something went wrong",
           color: "error",
           description: "We couldn't promote this member to an administrator",
-          icon: "material-symbols:error",
+          icon: "i-lucide-circle-alert",
         });
       })
       .finally(() => {
@@ -312,7 +312,7 @@ const manageMember = async (key: string) => {
           title: "Administrator role removed",
           color: "success",
           description: "We've removed the administrator role from this member",
-          icon: "material-symbols:check-bold",
+          icon: "i-lucide-circle-check",
         });
 
         await refreshMembers();
@@ -325,7 +325,7 @@ const manageMember = async (key: string) => {
           color: "error",
           description:
             "We couldn't remove the administrator role from this member",
-          icon: "material-symbols:error",
+          icon: "i-lucide-circle-alert",
         });
       })
       .finally(() => {
@@ -347,7 +347,7 @@ const cancelInvitation = async (memberId: string) => {
         title: "Invitation cancelled",
         color: "success",
         description: "We've cancelled the invitation for this user",
-        icon: "material-symbols:check-bold",
+        icon: "i-lucide-circle-check",
       });
 
       await refreshMembers();
@@ -359,7 +359,7 @@ const cancelInvitation = async (memberId: string) => {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't cancel the invitation for this user",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {
@@ -385,7 +385,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         color: "success",
         description:
           "We've sent an invitation for this user to join your workspace",
-        icon: "material-symbols:check-bold",
+        icon: "i-lucide-circle-check",
       });
 
       state.user = "";
@@ -399,7 +399,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't invite this user to your workspace",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

@@ -36,7 +36,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your resource",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   await navigateTo(`${basePath}/resources`);
@@ -51,7 +51,7 @@ if (resource.value && "action" in resource.value) {
       color: "error",
       description:
         "You will need to undelete this resource before you can view it",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
 
     await navigateTo(`${basePath}/resources`);
@@ -274,7 +274,7 @@ const removeResource = async () => {
         title: "Resource deleted!",
         color: "success",
         description: "Your resource has been deleted",
-        icon: "material-symbols:check-circle",
+        icon: "i-lucide-circle-check",
       });
 
       navigateTo(`${basePath}/resources`);
@@ -286,7 +286,7 @@ const removeResource = async () => {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't delete your resource",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {
@@ -451,7 +451,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         description: body.replaceCurrent
           ? "The new version replaces the current one in this collection"
           : "A new version of your resource has been created",
-        icon: "material-symbols:check-circle",
+        icon: "i-lucide-circle-check",
       });
 
       navigateTo(`${basePath}/resources/${response.resourceId}`);
@@ -465,7 +465,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         description:
           error?.data?.statusMessage ||
           "We couldn't create a new version of your resource",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

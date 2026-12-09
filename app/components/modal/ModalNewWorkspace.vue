@@ -53,7 +53,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Workspace created",
         color: "success",
         description: "You can now access your workspace",
-        icon: "material-symbols:check-circle-outline",
+        icon: "i-lucide-circle-check",
       });
 
       navigateTo(`/workspaces/${res.workspace.id}`);
@@ -65,7 +65,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Something went wrong",
         color: "error",
         description: err.data.statusMessage,
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
 
       console.error(err);

@@ -7,6 +7,10 @@ interface CollectionGETAPIResponse {
   hasPublishedVersion: boolean;
   /** The draft differs from the last published version (always true before the first publish) */
   hasUnpublishedChanges: boolean;
+  /** Versioned details the draft changed since the last published version */
+  changedDetails: CollectionDetailField[];
+  /** Relations the draft changed since the last published version, by action (create, update, delete) */
+  changedRelations: Record<string, number>;
   imageUrl: string;
   private: boolean;
   workspaceId: string;
@@ -24,6 +28,17 @@ interface CollectionGETAPIResponse {
   resources: ResourceType[];
   version: Version | null;
 }
+
+/** A versioned collection detail that a draft can change */
+type CollectionDetailField =
+  | "title"
+  | "description"
+  | "creators"
+  | "keywords"
+  | "license"
+  | "websiteUrl"
+  | "dates"
+  | "fundingReferences";
 
 /** DataCite fundingReference */
 interface FundingReference {

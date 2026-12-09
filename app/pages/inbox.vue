@@ -27,7 +27,7 @@ const { data: notifications, refresh } = await useFetch("/api/notifications", {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't load your notifications",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   },
 });
@@ -68,7 +68,7 @@ const showError = (error: { data?: { statusMessage?: string } }) => {
     title: "Something went wrong",
     color: "error",
     description: error.data?.statusMessage,
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 };
 

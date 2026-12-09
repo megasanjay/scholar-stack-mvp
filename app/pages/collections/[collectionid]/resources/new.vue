@@ -153,7 +153,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         title: "Success",
         color: "success",
         description: "We created a new resource",
-        icon: "material-symbols:check-circle-outline",
+        icon: "i-lucide-circle-check",
       });
 
       // navigate to resources page
@@ -168,7 +168,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't create a new resource",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

@@ -100,7 +100,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your resource",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   navigateTo(`/collections/${collectionid}`);
@@ -115,7 +115,7 @@ if (resource.value && "action" in resource.value) {
       color: "error",
       description:
         "You will need to undelete this resource before you can view it",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
 
     navigateTo(`/collections/${collectionid}/resources`);
@@ -243,7 +243,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         title: "Success",
         color: "success",
         description: "Your resource has been updated",
-        icon: "material-symbols:check-circle-outline",
+        icon: "i-lucide-circle-check",
       });
 
       // navigate to the resource
@@ -256,7 +256,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         title: "Something went wrong",
         color: "error",
         description: "We couldn't save your resource",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

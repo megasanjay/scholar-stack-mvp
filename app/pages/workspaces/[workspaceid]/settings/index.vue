@@ -32,7 +32,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your workspace details",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   await navigateTo("/dashboard");
@@ -107,7 +107,7 @@ const updateWorkspaceDetails = async (event: FormSubmitEvent<Schema>) => {
       title: "Workspace updated",
       color: "success",
       description: "Your changes have been saved.",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
   } catch (err) {
     console.error(err);
@@ -116,7 +116,7 @@ const updateWorkspaceDetails = async (event: FormSubmitEvent<Schema>) => {
       title: "Something went wrong",
       color: "error",
       description: "We couldn't update your workspace details",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     saveLoading.value = false;
@@ -150,7 +150,7 @@ const importCollection = async () => {
       title: "Invalid file type",
       color: "error",
       description: "Please select a collection export (.json) file",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
 
     return;
@@ -168,7 +168,7 @@ const importCollection = async () => {
         title: "Invalid JSON file",
         color: "error",
         description: "The file does not contain valid JSON",
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
 
       return;
@@ -187,7 +187,7 @@ const importCollection = async () => {
       title: "Collection imported",
       color: "success",
       description: "Taking you to your new collection…",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     importFile.value = null;
@@ -205,7 +205,7 @@ const importCollection = async () => {
       title: "Import failed",
       color: "error",
       description: errorMessage,
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     importLoading.value = false;
@@ -233,7 +233,7 @@ const deleteWorkspace = () => {
     title: "Not implemented",
     color: "error",
     description: "Deleting workspaces isn't available yet",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   deleteModalOpen.value = false;

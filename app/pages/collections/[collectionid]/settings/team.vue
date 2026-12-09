@@ -22,7 +22,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load the team for this collection",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 }
 
@@ -174,7 +174,7 @@ const changeMemberRole = async (
       title: messages.title,
       color: "success",
       description: messages.success,
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     await Promise.all([refreshMembers(), refreshViewers()]);
@@ -188,7 +188,7 @@ const changeMemberRole = async (
       description:
         (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
         messages.failure,
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     permissionChangeLoading.value = "";
@@ -333,7 +333,7 @@ const addEditor = async () => {
       title: "Editor added",
       color: "success",
       description: "They can now edit this collection.",
-      icon: "material-symbols:check-circle-outline",
+      icon: "i-lucide-circle-check",
     });
 
     userToInvite.value = undefined;
@@ -348,7 +348,7 @@ const addEditor = async () => {
       description:
         (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
         "We couldn't add this editor",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     inviteLoading.value = false;

@@ -79,7 +79,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Account created successfully",
         color: "success",
         description: "You can now login",
-        icon: "material-symbols:check-circle-outline",
+        icon: "i-lucide-circle-check",
       });
       await navigateTo("/login");
     })
@@ -89,7 +89,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         title: "Error creating account",
         color: "error",
         description: error.data.statusMessage,
-        icon: "material-symbols:error",
+        icon: "i-lucide-circle-alert",
       });
     })
     .finally(() => {

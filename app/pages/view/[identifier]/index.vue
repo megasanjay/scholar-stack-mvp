@@ -5,6 +5,7 @@ import type { TabsItem } from "@nuxt/ui";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
+import LICENSE_JSON from "@/assets/json/license.json";
 
 definePageMeta({ layout: "public" });
 
@@ -31,13 +32,22 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load the collection",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 }
 
 useSeoMeta({
   title: () => data.value?.collectionTitle || "Collection",
   description: () => data.value?.collectionDescription?.slice(0, 160),
+});
+
+useHead({
+  meta: [
+    {
+      name: "keywords",
+      content: () => data.value?.keywords?.join(", ") || undefined,
+    },
+  ],
 });
 
 const collectionId = computed(() => data.value?.collection.id);
@@ -152,6 +162,17 @@ interface LayoutConfig {
   /** List people (ORCID resources) under Members instead of with the outputs */
   peopleAsMembers: boolean;
   descriptionHeading?: string;
+  /** What the collection is about, linked from the header */
+  subject?: "orcid" | "ror";
+  keywordsLabel: string;
+  websiteLabel: string;
+  /**
+   * Descriptive fields this type uses; mirrors the settings form, which keeps
+   * values a type leaves out so switching back doesn't lose them
+   */
+  showDates: boolean;
+  showFunding: boolean;
+  showLicense: boolean;
 }
 
 /**
@@ -167,6 +188,12 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     showCitation: false,
     showOutputSummary: true,
     peopleAsMembers: true,
+    subject: "ror",
+    keywordsLabel: "Research areas",
+    websiteLabel: "Website",
+    showDates: false,
+    showFunding: false,
+    showLicense: false,
     tabs: ["resources", "members", "relations", "impact", "versions", "links"],
   },
   other: {
@@ -175,6 +202,11 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     showCitation: true,
     showOutputSummary: false,
     peopleAsMembers: false,
+    keywordsLabel: "Keywords",
+    websiteLabel: "Website",
+    showDates: false,
+    showFunding: true,
+    showLicense: true,
     tabs: [
       "resources",
       "relations",
@@ -191,6 +223,12 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     showCitation: false,
     showOutputSummary: true,
     peopleAsMembers: false,
+    subject: "orcid",
+    keywordsLabel: "Research interests",
+    websiteLabel: "Homepage",
+    showDates: false,
+    showFunding: false,
+    showLicense: false,
     tabs: ["resources", "impact", "versions", "links"],
   },
   project: {
@@ -199,6 +237,11 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     showCitation: true,
     showOutputSummary: false,
     peopleAsMembers: false,
+    keywordsLabel: "Keywords",
+    websiteLabel: "Project website",
+    showDates: true,
+    showFunding: true,
+    showLicense: true,
     tabs: [
       "resources",
       "relations",
@@ -250,6 +293,143 @@ const orcidUrl = (creator?: CollectionCreator) =>
   creator?.identifier && creator.identifierType?.toLowerCase() === "orcid"
     ? `https://orcid.org/${creator.identifier}`
     : undefined;
+
+/* -------------------------------------------------------------------------- */
+/*                             Descriptive details                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Who or what the collection is about: its own ORCID or ROR ID when set. A
+ * person without one falls back to their first creator's ORCID
+ */
+const subject = computed(() => {
+  const kind = layoutConfig.value.subject;
+  const collection = data.value?.collection;
+
+  if (!kind) return undefined;
+
+  if (
+    collection?.subjectIdentifier &&
+    collection.subjectIdentifierType === kind
+  ) {
+    return {
+      identifier: collection.subjectIdentifier,
+      url: `https://${kind === "orcid" ? "orcid.org" : "ror.org"}/${collection.subjectIdentifier}`,
+    };
+  }
+
+  if (kind === "orcid" && orcidUrl(person.value)) {
+    return {
+      identifier: person.value!.identifier!,
+      url: orcidUrl(person.value)!,
+    };
+  }
+
+  return undefined;
+});
+
+const keywords = computed(() => data.value?.keywords ?? []);
+
+const website = computed(() => {
+  const url = safeHttpUrl(data.value?.websiteUrl);
+
+  if (!url) return undefined;
+
+  const { hostname, pathname } = new URL(url);
+
+  return {
+    display: `${hostname.replace(/^www\./, "")}${pathname === "/" ? "" : pathname}`,
+    url,
+  };
+});
+
+const license = computed(() => {
+  const id = data.value?.license;
+
+  if (!layoutConfig.value.showLicense || !id) return undefined;
+
+  const known = LICENSE_JSON.find((option) => option.value === id);
+
+  return {
+    id,
+    label: known?.label ?? id,
+    description: known?.description,
+    url: `https://spdx.org/licenses/${encodeURIComponent(id)}.html`,
+  };
+});
+
+/** Dates are stored as calendar days at midnight UTC: read the day as written */
+const calendarDay = (value?: string | Date | null) =>
+  value
+    ? $dayjs((value instanceof Date ? value.toISOString() : value).slice(0, 10))
+    : undefined;
+
+const projectPeriod = computed(() => {
+  if (!layoutConfig.value.showDates) return undefined;
+
+  const start = calendarDay(data.value?.startDate);
+  const end = calendarDay(data.value?.endDate);
+
+  if (!start && !end) return undefined;
+
+  const today = $dayjs().startOf("day");
+
+  const status = start?.isAfter(today)
+    ? { label: "Upcoming", color: "info" as const }
+    : end?.isBefore(today)
+      ? { label: "Completed", color: "neutral" as const }
+      : { label: "Active", color: "success" as const };
+
+  const format = (day: ReturnType<typeof $dayjs>) => day.format("MMM YYYY");
+
+  const label = start
+    ? `${format(start)} – ${end ? format(end) : "Present"}`
+    : `Until ${format(end!)}`;
+
+  const tooltip = [
+    start && `Started ${start.format("MMMM D, YYYY")}`,
+    end
+      ? `${end.isBefore(today) ? "Ended" : "Ends"} ${end.format("MMMM D, YYYY")}`
+      : "No end date set",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  return { label, status, tooltip };
+});
+
+const fundingReferences = computed(() =>
+  layoutConfig.value.showFunding && Array.isArray(data.value?.fundingReferences)
+    ? (data.value.fundingReferences as unknown as FundingReference[])
+    : [],
+);
+
+/** Where a funder identifier resolves to, if anywhere */
+const funderUrl = (funding: FundingReference) => {
+  const id = funding.funderIdentifier?.trim();
+
+  if (!id) return undefined;
+
+  if (safeHttpUrl(id)) return id;
+
+  if (funding.funderIdentifierType === "ROR") return `https://ror.org/${id}`;
+
+  if (funding.funderIdentifierType === "Crossref Funder ID") {
+    return `https://doi.org/${id.startsWith("10.13039/") ? id : `10.13039/${id}`}`;
+  }
+
+  return undefined;
+};
+
+const hasDetails = computed(
+  () =>
+    !!(
+      website.value ||
+      license.value ||
+      projectPeriod.value ||
+      (layoutConfig.value.subject === "ror" && subject.value)
+    ),
+);
 
 /** A resource that points at a person rather than a piece of work */
 const isPersonResource = (resource: { identifierType: string }) =>
@@ -525,7 +705,7 @@ const toggleStar = async () => {
       description: starring
         ? "We couldn't star this collection"
         : "We couldn't unstar this collection",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
   } finally {
     starLoading.value = false;
@@ -545,7 +725,7 @@ const copyToClipboard = async (text: string, what = "Link") => {
     toast.add({
       title: "Copying isn't supported in this browser",
       color: "error",
-      icon: "material-symbols:error",
+      icon: "i-lucide-circle-alert",
     });
 
     return;
@@ -557,7 +737,7 @@ const copyToClipboard = async (text: string, what = "Link") => {
     title: `${what} copied`,
     description: text,
     color: "success",
-    icon: "material-symbols:check-circle",
+    icon: "i-lucide-circle-check",
   });
 };
 
@@ -588,7 +768,14 @@ const exportCollection = () => {
     changelog: data.value.changelog,
     creators: data.value.creators,
     description: data.value.collectionDescription,
+    endDate: data.value.endDate,
+    fundingReferences: data.value.fundingReferences,
     imageUrl: data.value.collection.imageUrl,
+    keywords: data.value.keywords,
+    license: data.value.license,
+    startDate: data.value.startDate,
+    subjectIdentifier: data.value.collection.subjectIdentifier,
+    subjectIdentifierType: data.value.collection.subjectIdentifierType,
     relations: {
       external: externalRelations.value.map((relation) => ({
         resourceType: relation.resourceType,
@@ -616,6 +803,7 @@ const exportCollection = () => {
     })),
     type: data.value.collection.type,
     version: data.value.name,
+    websiteUrl: data.value.websiteUrl,
   };
 
   const blob = new Blob([JSON.stringify(exportData, null, 2)], {
@@ -883,13 +1071,28 @@ const citation = computed(() => {
                   </span>
 
                   <ULink
-                    v-if="orcidUrl(person)"
-                    :to="orcidUrl(person)"
+                    v-if="subject"
+                    :to="subject.url"
                     target="_blank"
                     class="flex items-center gap-2 font-mono text-xs"
                   >
                     <UIcon name="i-simple-icons-orcid" class="size-4" />
-                    {{ person?.identifier }}
+                    {{ subject.identifier }}
+                  </ULink>
+
+                  <ULink
+                    v-if="website"
+                    :to="website.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex min-w-0 items-center gap-2"
+                  >
+                    <UIcon
+                      name="i-lucide-globe"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
+                    <span class="truncate">{{ website.display }}</span>
                   </ULink>
                 </div>
 
@@ -936,6 +1139,83 @@ const citation = computed(() => {
                     >
                   </li>
                 </ul>
+
+                <!-- At-a-glance details: website, ROR, project period, license -->
+                <div
+                  v-if="layout !== 'person' && hasDetails"
+                  class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-(--ui-text-toned)"
+                >
+                  <ULink
+                    v-if="website"
+                    :to="website.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex min-w-0 items-center gap-1.5"
+                  >
+                    <UIcon
+                      name="i-lucide-globe"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
+                    <span class="max-w-72 truncate">{{ website.display }}</span>
+                  </ULink>
+
+                  <UTooltip
+                    v-if="layoutConfig.subject === 'ror' && subject"
+                    text="Research Organization Registry ID"
+                  >
+                    <ULink
+                      :to="subject.url"
+                      target="_blank"
+                      class="flex items-center gap-1.5 font-mono text-xs"
+                    >
+                      <UIcon
+                        name="i-lucide-building-2"
+                        class="size-4 shrink-0 text-(--ui-text-muted)"
+                      />
+                      ROR {{ subject.identifier }}
+                    </ULink>
+                  </UTooltip>
+
+                  <UTooltip v-if="projectPeriod" :text="projectPeriod.tooltip">
+                    <span class="flex items-center gap-1.5">
+                      <UIcon
+                        name="i-lucide-calendar-range"
+                        class="size-4 shrink-0 text-(--ui-text-muted)"
+                      />
+                      {{ projectPeriod.label }}
+                      <UBadge
+                        :color="projectPeriod.status.color"
+                        variant="subtle"
+                        size="sm"
+                      >
+                        {{ projectPeriod.status.label }}
+                      </UBadge>
+                    </span>
+                  </UTooltip>
+
+                  <UTooltip
+                    v-if="license"
+                    :text="
+                      license.description
+                        ? `${license.description} · ${license.id}`
+                        : license.id
+                    "
+                  >
+                    <ULink
+                      :to="license.url"
+                      target="_blank"
+                      rel="noopener"
+                      class="flex items-center gap-1.5"
+                    >
+                      <UIcon
+                        name="i-lucide-scale"
+                        class="size-4 shrink-0 text-(--ui-text-muted)"
+                      />
+                      {{ license.label }}
+                    </ULink>
+                  </UTooltip>
+                </div>
               </div>
 
               <!-- Actions -->
@@ -1013,6 +1293,83 @@ const citation = computed(() => {
                   No description provided.
                 </p>
               </div>
+
+              <!-- Keywords / research interests / research areas -->
+              <section v-if="keywords.length" class="mt-6 max-w-4xl">
+                <h2
+                  class="mb-2 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                >
+                  {{ layoutConfig.keywordsLabel }}
+                </h2>
+
+                <ul class="flex flex-wrap gap-2">
+                  <li v-for="keyword in keywords" :key="keyword">
+                    <UBadge color="neutral" variant="soft">
+                      {{ keyword }}
+                    </UBadge>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- Funding -->
+              <section v-if="fundingReferences.length" class="mt-8 max-w-4xl">
+                <h2
+                  class="mb-3 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                >
+                  Funding
+                </h2>
+
+                <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <li
+                    v-for="(funding, index) in fundingReferences"
+                    :key="`${funding.funderName}-${funding.awardNumber}-${index}`"
+                    class="flex items-start gap-3 rounded-lg border border-(--ui-border) p-4"
+                  >
+                    <div
+                      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated)"
+                    >
+                      <UIcon
+                        name="i-lucide-landmark"
+                        class="size-4.5 text-(--ui-text-toned)"
+                      />
+                    </div>
+
+                    <div class="flex min-w-0 flex-col gap-1">
+                      <ULink
+                        v-if="funderUrl(funding)"
+                        :to="funderUrl(funding)"
+                        target="_blank"
+                        rel="noopener"
+                        class="font-semibold text-(--ui-text-highlighted) hover:text-(--ui-primary)"
+                      >
+                        {{ funding.funderName }}
+                      </ULink>
+
+                      <span
+                        v-else
+                        class="font-semibold text-(--ui-text-highlighted)"
+                      >
+                        {{ funding.funderName }}
+                      </span>
+
+                      <span
+                        v-if="funding.awardTitle"
+                        class="line-clamp-2 text-sm text-(--ui-text-toned)"
+                      >
+                        {{ funding.awardTitle }}
+                      </span>
+
+                      <span
+                        v-if="funding.awardNumber"
+                        class="flex items-center gap-1.5 font-mono text-xs text-(--ui-text-muted)"
+                      >
+                        <UIcon name="i-lucide-hash" class="size-3.5" />
+                        {{ funding.awardNumber }}
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+              </section>
 
               <!-- Output summary: what kinds of work this person or group makes -->
               <ul

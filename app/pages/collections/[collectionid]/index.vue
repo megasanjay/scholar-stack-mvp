@@ -26,7 +26,7 @@ if (error.value) {
     title: "Something went wrong",
     color: "error",
     description: "We couldn't load your collection",
-    icon: "material-symbols:error",
+    icon: "i-lucide-circle-alert",
   });
 
   await navigateTo("/dashboard");
