@@ -3,13 +3,16 @@ import { createId } from "@paralleldrive/cuid2";
 
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);
+  await collectionMinEditorPermission(event);
 
   const bodySchema = z
     .object({
       cloneRelations: z.boolean(),
-      identifier: z.string().min(1),
+      identifier: z.string().trim().min(1),
       identifierType: z.string().min(1),
-      versionLabel: z.string().min(1),
+      // Mark the current version for removal from the collection
+      replaceCurrent: z.boolean(),
+      versionLabel: z.string().trim().min(1),
     })
     .strict();
 
@@ -44,8 +47,6 @@ export default defineEventHandler(async (event) => {
       statusCode: 400,
     });
   }
-
-  await collectionMinEditorPermission(event);
 
   const { collectionid, resourceid } = event.context.params as {
     collectionid: string;
@@ -105,78 +106,119 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const { cloneRelations, identifier, identifierType, versionLabel } =
-    parsedBody.data;
+  // A resource marked for deletion can't get a new version
+  if (resource.action === "delete") {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "Resource is marked for deletion",
+    });
+  }
+
+  const {
+    cloneRelations,
+    identifier,
+    identifierType,
+    replaceCurrent,
+    versionLabel,
+  } = parsedBody.data;
+
+  if (
+    identifierType === resource.identifierType &&
+    identifier === resource.identifier
+  ) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "A new version needs a different identifier",
+    });
+  }
+
+  if (versionLabel === resource.versionLabel) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "A new version needs a different version label",
+    });
+  }
 
   // The new version starts its own canonical lineage: canonicalId = its own id
   const newResourceId = createId();
 
-  // Add the new resource to the collection version
-  const newResource = await prisma.resource.create({
-    data: {
-      id: newResourceId,
-      title: resource.title,
-      action: "create",
-      canonicalId: newResourceId,
-      description: resource.description,
-      identifier,
-      identifierType,
-      lineageId: resource.canonicalId,
-      resourceSubType: resource.resourceSubType,
-      resourceType: resource.resourceType,
-      versionId: version.id,
-      versionLabel: versionLabel || "",
-    },
+  // Relations this resource points to, skipping any marked for deletion.
+  // Relations other resources point to this one stay on the current version.
+  const internalRelations = cloneRelations
+    ? version.InternalRelation.filter(
+        (relation) =>
+          relation.sourceId === resource.id && relation.action !== "delete",
+      )
+    : [];
+
+  const externalRelations = cloneRelations
+    ? version.ExternalRelation.filter(
+        (relation) =>
+          relation.sourceId === resource.id && relation.action !== "delete",
+      )
+    : [];
+
+  // Create the resource and its relations together so a failure leaves nothing half made
+  const newResource = await prisma.$transaction(async (tx) => {
+    const created = await tx.resource.create({
+      data: {
+        id: newResourceId,
+        title: resource.title,
+        action: "create",
+        canonicalId: newResourceId,
+        description: resource.description,
+        identifier,
+        identifierType,
+        lineageId: resource.canonicalId,
+        resourceSubType: resource.resourceSubType,
+        resourceType: resource.resourceType,
+        versionId: version.id,
+        versionLabel,
+      },
+    });
+
+    if (internalRelations.length > 0) {
+      await tx.internalRelation.createMany({
+        data: internalRelations.map((relation) => ({
+          action: "create",
+          mirror: relation.mirror,
+          originalRelationId: null,
+          resourceType: relation.resourceType,
+          sourceId: created.id,
+          targetId: relation.targetId,
+          type: relation.type,
+          versionId: version.id,
+        })),
+      });
+    }
+
+    if (externalRelations.length > 0) {
+      await tx.externalRelation.createMany({
+        data: externalRelations.map((relation) => ({
+          action: "create",
+          originalRelationId: null,
+          resourceType: relation.resourceType,
+          sourceId: created.id,
+          target: relation.target,
+          targetType: relation.targetType,
+          type: relation.type,
+          versionId: version.id,
+        })),
+      });
+    }
+
+    // The current version is carried over from a published version (new
+    // resources are rejected above), so it is marked for deletion rather
+    // than removed. Relations pointing to it are left as they are.
+    if (replaceCurrent) {
+      await tx.resource.update({
+        data: { action: "delete" },
+        where: { id: resource.id },
+      });
+    }
+
+    return created;
   });
-
-  if (cloneRelations) {
-    // Get all the resources in the latest version
-    const InternalRelations = version.InternalRelation;
-    const InternalRelationsForResource = InternalRelations.filter(
-      (relation) => {
-        return relation.sourceId === resource.id;
-      },
-    );
-
-    // Clone the internal relations
-    await prisma.internalRelation.createMany({
-      data: InternalRelationsForResource.map((internalRelation) => {
-        return {
-          action: "create",
-          mirror: internalRelation.mirror,
-          originalRelationId: null,
-          resourceType: internalRelation.resourceType,
-          sourceId: newResource.id,
-          targetId: internalRelation.targetId,
-          type: internalRelation.type,
-          versionId: version.id,
-        };
-      }),
-    });
-
-    const ExternalRelations = version.ExternalRelation;
-    const ExternalRelationsForResource = ExternalRelations.filter(
-      (relation) => {
-        return relation.sourceId === resource.id;
-      },
-    );
-
-    // Clone the external relations
-    await prisma.externalRelation.createMany({
-      data: ExternalRelationsForResource.map((externalRelation) => {
-        return {
-          action: "create",
-          originalRelationId: null,
-          resourceType: externalRelation.resourceType,
-          sourceId: newResource.id,
-          target: externalRelation.target,
-          targetType: externalRelation.targetType,
-          type: externalRelation.type,
-          versionId: version.id,
-        };
-      }),
-    });
-  }
 
   await touchCollection(collectionId);
 

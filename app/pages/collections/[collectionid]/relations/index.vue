@@ -196,7 +196,7 @@ const getSourceResourceList = async () => {
   sourceResourceListLoadingIndicator.value = true;
 
   await $fetch<RelationResourceOption[]>(
-    `/api/collections/${collectionid}/resources/source`,
+    `/api/collections/${collectionid}/relation-sources`,
   )
     .then((response) => {
       // Deleted resources and ones left over from an old version can't

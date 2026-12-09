@@ -62,7 +62,11 @@ const validateForm = (): FormError[] => {
     });
   }
 
-  if (!state.versionLabel && resource.value?.versionLabelIsRequired) {
+  if (
+    !state.versionLabel &&
+    resource.value?.versionLabelIsRequired &&
+    !isCarriedOver.value
+  ) {
     errrors.push({
       name: "versionLabel",
       message:
@@ -148,12 +152,15 @@ const disableEditing = computed(() => {
 
 const basePath = `/collections/${collectionid}`;
 
-const isClone = computed(
+// A resource carried over from a published version keeps the identifier and
+// version label it was published with. Changing them means creating a new
+// version of the resource instead.
+const isCarriedOver = computed(
   () =>
     !!(
       resource.value &&
       "action" in resource.value &&
-      resource.value.action === "clone"
+      resource.value.action !== "create"
     ),
 );
 
@@ -412,11 +419,11 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
 
               <div class="flex flex-col gap-5">
                 <UAlert
-                  v-if="isClone"
+                  v-if="isCarriedOver"
                   color="info"
                   variant="subtle"
                   icon="i-lucide-info"
-                  description="This resource was carried over from a previous version, so its identifier can't be changed. Create a new resource to link to a different identifier."
+                  description="This resource was carried over from a published version, so its identifier and version label can't be changed. Use Create new version on the resource page to give it a new identifier."
                 />
 
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -428,7 +435,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                   >
                     <IdentifierTypeSelect
                       v-model="state.identifierType"
-                      :disabled="isClone || disableEditing"
+                      :disabled="isCarriedOver || disableEditing"
                       size="lg"
                       @update:model-value="onIdentifierTypeChosen"
                     />
@@ -443,7 +450,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     <UInput
                       v-model="state.identifier"
                       :placeholder="selectedIdentifierType?.placeholder || ''"
-                      :disabled="isClone || disableEditing"
+                      :disabled="isCarriedOver || disableEditing"
                       class="w-full font-mono"
                       size="lg"
                     />
@@ -507,14 +514,17 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                 name="versionLabel"
                 :required="resource?.versionLabelIsRequired"
                 :help="
-                  resource?.versionLabelIsRequired
-                    ? 'Required to track changes to this resource across collection versions.'
-                    : 'Recommended to track changes to this resource across collection versions.'
+                  isCarriedOver
+                    ? 'Fixed for a published resource. Create a new version to change it.'
+                    : resource?.versionLabelIsRequired
+                      ? 'Required to track changes to this resource across collection versions.'
+                      : 'Recommended to track changes to this resource across collection versions.'
                 "
               >
                 <UInput
                   v-model="state.versionLabel"
                   placeholder="v1.0.0"
+                  :disabled="isCarriedOver || disableEditing"
                   icon="i-lucide-tag"
                   class="w-full"
                   size="lg"

@@ -101,10 +101,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  if (resource.action === "clone") {
-    resource.action = "update";
-  }
-
   const {
     title,
     description,
@@ -114,6 +110,26 @@ export default defineEventHandler(async (event) => {
     resourceType,
     versionLabel,
   } = parsedBody.data;
+
+  // A resource carried over from a published version keeps the identifier
+  // and version label it was published with. Changing them means creating a
+  // new version of the resource instead.
+  if (
+    resource.action !== "create" &&
+    (identifier !== resource.identifier ||
+      identifierType !== resource.identifierType ||
+      (versionLabel || null) !== (resource.versionLabel || null))
+  ) {
+    throw createError({
+      statusCode: 400,
+      statusMessage:
+        "The identifier and version label of a published resource can't be changed. Create a new version instead.",
+    });
+  }
+
+  if (resource.action === "clone") {
+    resource.action = "update";
+  }
 
   const updatedResource = await prisma.resource.update({
     data: {

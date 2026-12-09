@@ -235,13 +235,14 @@ const technicalIds = computed(() => [
 ]);
 
 const moreActions = computed<DropdownMenuItem[][]>(() => [
-  ...(resource.value?.action === "clone"
+  // Resources carried over from a published version can get a new version
+  ...(resource.value?.action === "clone" || resource.value?.action === "update"
     ? [
         [
           {
             icon: "material-symbols:conversion-path",
             label: "Create new version",
-            onSelect: () => (newResourceVersionModalIsOpen.value = true),
+            onSelect: openNewVersionModal,
           },
         ],
       ]
@@ -293,16 +294,84 @@ const removeResource = async () => {
     });
 };
 
-const state = reactive({
-  cloneRelations: false,
+// Relations the server copies to the new version: outgoing ones that are not
+// marked for deletion. Incoming relations stay on this version.
+const clonableRelationCount = computed(() => {
+  const internal = (resource.value?.relations.internal ?? []).filter(
+    (r) => r.direction === "outgoing",
+  ).length;
+
+  return internal + (resource.value?.relations.external.length ?? 0);
+});
+
+// Relations other resources in the collection point to this one with. They
+// stay with this version, since they were made about it.
+const incomingRelationCount = computed(
+  () =>
+    (resource.value?.relations.internal ?? []).filter(
+      (r) => r.direction === "incoming",
+    ).length,
+);
+
+type NewVersionMode = "replace" | "keep";
+
+const newVersionModeItems = [
+  {
+    description:
+      "Remove the current version from this collection version. It stays in earlier published versions and is linked as the previous version.",
+    label: "Replace the current version",
+    value: "replace",
+  },
+  {
+    description:
+      "Both versions are listed in the collection, for example when work depends on each one separately.",
+    label: "Keep both in the collection",
+    value: "keep",
+  },
+];
+
+const newVersionDefaults = () => ({
+  cloneRelations: clonableRelationCount.value > 0,
+  mode: "replace" as NewVersionMode,
   ...mockIdentifier(),
   versionLabel: mockVersionLabel(),
 });
 
+const state = reactive(newVersionDefaults());
+
+// Start from a clean form each time the modal opens
+const openNewVersionModal = () => {
+  Object.assign(state, newVersionDefaults());
+  newResourceVersionModalIsOpen.value = true;
+};
+
+const newIdentifierPreviewUrl = computed(() => {
+  if (!state.identifierType || !state.identifier) {
+    return undefined;
+  }
+
+  if (validateIdentifier(state.identifierType, state.identifier)) {
+    return undefined;
+  }
+
+  return buildIdentifierUrl(state.identifierType, state.identifier);
+});
+
+// Show where the link lands; the href still goes through identifiers.org
+const newIdentifierDisplayUrl = computed(() =>
+  newIdentifierPreviewUrl.value
+    ? (getProviderUrl(state.identifierType, state.identifier) ??
+      newIdentifierPreviewUrl.value)
+    : undefined,
+);
+
 const validateForm = (): FormError[] => {
   const errors = [];
 
-  if (!state.identifier) {
+  const identifier = state.identifier.trim();
+  const versionLabel = state.versionLabel.trim();
+
+  if (!identifier) {
     errors.push({ name: "identifier", message: "Identifier is required" });
   }
 
@@ -313,21 +382,34 @@ const validateForm = (): FormError[] => {
     });
   }
 
-  if (state.identifierType && state.identifier) {
+  if (state.identifierType && identifier) {
     const identifierError = validateIdentifier(
       state.identifierType,
-      state.identifier,
+      identifier,
     );
 
     if (identifierError) {
       errors.push({ name: "identifier", message: identifierError });
+    } else if (
+      state.identifierType === resource.value?.identifierType &&
+      identifier === resource.value?.identifier
+    ) {
+      errors.push({
+        name: "identifier",
+        message: "A new version needs a different identifier",
+      });
     }
   }
 
-  if (!state.versionLabel) {
+  if (!versionLabel) {
     errors.push({
       name: "versionLabel",
       message: "Version label is required",
+    });
+  } else if (versionLabel === resource.value?.versionLabel) {
+    errors.push({
+      name: "versionLabel",
+      message: "A new version needs a different version label",
     });
   }
 
@@ -346,10 +428,12 @@ const onIdentifierTypeChosen = () => {
 
 async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const body = {
-    cloneRelations: event.data.cloneRelations || false,
-    identifier: event.data.identifier || "",
-    identifierType: event.data.identifierType || "",
-    versionLabel: event.data.versionLabel,
+    cloneRelations:
+      clonableRelationCount.value > 0 && event.data.cloneRelations,
+    identifier: event.data.identifier.trim(),
+    identifierType: event.data.identifierType,
+    replaceCurrent: event.data.mode === "replace",
+    versionLabel: event.data.versionLabel.trim(),
   };
 
   newResourceVersionLoadingIndicator.value = true;
@@ -364,7 +448,9 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
       toast.add({
         title: "Success",
         color: "success",
-        description: "A new version of your resource has been created",
+        description: body.replaceCurrent
+          ? "The new version replaces the current one in this collection"
+          : "A new version of your resource has been created",
         icon: "material-symbols:check-circle",
       });
 
@@ -376,7 +462,9 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        description: "We couldn't create a new version of your resource",
+        description:
+          error?.data?.statusMessage ||
+          "We couldn't create a new version of your resource",
         icon: "material-symbols:error",
       });
     })
@@ -660,7 +748,15 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
 
                   <span class="text-(--ui-text-muted)">Newer version</span>
 
+                  <span
+                    v-if="next.action === 'delete'"
+                    class="min-w-0 truncate font-medium text-(--ui-text-muted)"
+                  >
+                    {{ next.title || "Untitled resource" }}
+                  </span>
+
                   <ULink
+                    v-else
                     :to="`${basePath}/resources/${next.id}`"
                     class="min-w-0 truncate font-medium hover:text-(--ui-primary) hover:underline"
                   >
@@ -674,6 +770,15 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     size="sm"
                   >
                     {{ next.versionLabel }}
+                  </UBadge>
+
+                  <UBadge
+                    v-if="next.action === 'delete'"
+                    color="error"
+                    variant="subtle"
+                    size="sm"
+                  >
+                    Removed
                   </UBadge>
                 </li>
 
@@ -710,7 +815,15 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
 
                   <span class="text-(--ui-text-muted)">Previous version</span>
 
+                  <span
+                    v-if="lineage.previousVersion.action === 'delete'"
+                    class="min-w-0 truncate font-medium text-(--ui-text-muted)"
+                  >
+                    {{ lineage.previousVersion.title || "Untitled resource" }}
+                  </span>
+
                   <ULink
+                    v-else
                     :to="`${basePath}/resources/${lineage.previousVersion.id}`"
                     class="min-w-0 truncate font-medium hover:text-(--ui-primary) hover:underline"
                   >
@@ -724,6 +837,15 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     size="sm"
                   >
                     {{ lineage.previousVersion.versionLabel }}
+                  </UBadge>
+
+                  <UBadge
+                    v-if="lineage.previousVersion.action === 'delete'"
+                    color="error"
+                    variant="subtle"
+                    size="sm"
+                  >
+                    Removed
                   </UBadge>
                 </li>
               </ol>
@@ -937,7 +1059,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
     <UModal
       v-model:open="newResourceVersionModalIsOpen"
       title="Create a new version"
-      description="Provide a new unique identifier and version label for this resource."
+      description="The new version keeps this resource's title, description and type. Give it its own identifier and version label."
       :dismissible="!newResourceVersionLoadingIndicator"
     >
       <template #body>
@@ -945,30 +1067,99 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
           ref="createNewVersionForm"
           :state="state"
           :validate="validateForm"
-          class="flex flex-col gap-4"
+          :disabled="newResourceVersionLoadingIndicator"
+          class="flex flex-col gap-5"
           @submit="onSubmit"
         >
-          <UFormField label="Identifier Type" name="identifierType" required>
-            <IdentifierTypeSelect
-              v-model="state.identifierType"
-              @update:model-value="onIdentifierTypeChosen"
-            />
-          </UFormField>
+          <!-- The version being superseded -->
+          <div
+            v-if="resource"
+            class="flex min-w-0 flex-col gap-1 rounded-md border border-(--ui-border) bg-(--ui-bg-elevated)/50 px-3 py-2 text-sm"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="text-xs font-medium text-(--ui-text-muted) uppercase"
+              >
+                Current version
+              </span>
 
-          <UFormField label="Identifier" name="identifier" required>
-            <UInput
-              v-model="state.identifier"
-              :placeholder="
-                findIdentifierType(state.identifierType)?.placeholder || ''
-              "
-              class="w-full"
+              <UBadge
+                v-if="resource.versionLabel"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                icon="i-lucide-tag"
+              >
+                {{ resource.versionLabel }}
+              </UBadge>
+            </div>
+
+            <p class="truncate font-medium">
+              {{ resource.title || "Untitled resource" }}
+            </p>
+
+            <p class="truncate font-mono text-xs text-(--ui-text-muted)">
+              {{ identifierType }} · {{ resource.identifier }}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <UFormField
+              label="Identifier type"
+              name="identifierType"
+              required
+              class="sm:col-span-1"
+            >
+              <IdentifierTypeSelect
+                v-model="state.identifierType"
+                @update:model-value="onIdentifierTypeChosen"
+              />
+            </UFormField>
+
+            <UFormField
+              label="New identifier"
+              name="identifier"
+              required
+              class="sm:col-span-2"
+            >
+              <UInput
+                v-model="state.identifier"
+                :placeholder="
+                  findIdentifierType(state.identifierType)?.placeholder || ''
+                "
+                class="w-full font-mono"
+              />
+            </UFormField>
+          </div>
+
+          <div
+            v-if="newIdentifierPreviewUrl"
+            class="-mt-2 flex min-w-0 items-center gap-2 rounded-md bg-(--ui-bg-elevated) px-3 py-2 text-sm"
+          >
+            <UIcon
+              name="i-lucide-link"
+              class="size-4 shrink-0 text-(--ui-text-muted)"
             />
-          </UFormField>
+
+            <span class="shrink-0 text-(--ui-text-muted)">Resolves to</span>
+
+            <ULink
+              :to="newIdentifierPreviewUrl"
+              target="_blank"
+              class="truncate font-mono text-(--ui-primary) hover:underline"
+            >
+              {{ newIdentifierDisplayUrl }}
+            </ULink>
+          </div>
 
           <UFormField
-            label="Version"
+            label="Version label"
             name="versionLabel"
-            help="Adding a version label will allow you to keep track of changes to your resource."
+            :help="
+              resource?.versionLabel
+                ? `The current version is ${resource.versionLabel}.`
+                : 'Helps people tell this version apart from earlier ones.'
+            "
             required
           >
             <UInput
@@ -981,8 +1172,34 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
           <UFormField name="cloneRelations">
             <UCheckbox
               v-model="state.cloneRelations"
-              label="Clone existing relations"
-              description="We will automatically create any required relations for you."
+              :disabled="clonableRelationCount === 0"
+              :label="
+                clonableRelationCount === 0
+                  ? 'No relations to copy'
+                  : `Copy ${clonableRelationCount} ${clonableRelationCount === 1 ? 'relation' : 'relations'} to the new version`
+              "
+              description="Relations from this resource to others are copied to the new version."
+            />
+          </UFormField>
+
+          <UFormField
+            label="Current version"
+            name="mode"
+            :ui="{ container: 'flex flex-col gap-3' }"
+          >
+            <URadioGroup
+              v-model="state.mode"
+              :items="newVersionModeItems"
+              variant="card"
+              size="sm"
+            />
+
+            <UAlert
+              v-if="state.mode === 'replace' && incomingRelationCount > 0"
+              color="warning"
+              variant="subtle"
+              icon="i-lucide-triangle-alert"
+              :description="`${incomingRelationCount} ${incomingRelationCount === 1 ? 'resource points' : 'resources point'} to the current version. Those relations stay with it, since they were made about that version.`"
             />
           </UFormField>
         </UForm>
