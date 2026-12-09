@@ -95,6 +95,16 @@ const selectedIdentifierType = computed(() =>
   findIdentifierType(state.identifierType),
 );
 
+// Re-check the identifier against the newly chosen type
+const onIdentifierTypeChosen = () => {
+  if (state.identifier) {
+    createForm.value?.validate({
+      name: ["identifier", "identifierType"],
+      silent: true,
+    });
+  }
+};
+
 const identifierPreviewUrl = computed(() => {
   if (!state.identifierType || !state.identifier) {
     return undefined;
@@ -331,6 +341,7 @@ const disableEditing = computed(() => {
                       v-model="state.identifierType"
                       :disabled="disableEditing"
                       size="lg"
+                      @update:model-value="onIdentifierTypeChosen"
                     />
                   </UFormField>
 

@@ -334,6 +334,16 @@ const validateForm = (): FormError[] => {
   return errors;
 };
 
+// Re-check the identifier against the newly chosen type
+const onIdentifierTypeChosen = () => {
+  if (state.identifier) {
+    createNewVersionForm.value?.validate({
+      name: ["identifier", "identifierType"],
+      silent: true,
+    });
+  }
+};
+
 async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const body = {
     cloneRelations: event.data.cloneRelations || false,
@@ -756,7 +766,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     </ULink>
 
                     <span v-else class="min-w-0 font-mono text-xs break-all">
-                      {{ resource.identifier || "—" }}
+                      {{ resource.identifier || "-" }}
                     </span>
 
                     <UTooltip
@@ -800,14 +810,14 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     {{ resourceSubType.label }}
                   </dd>
 
-                  <dd v-else class="font-medium">—</dd>
+                  <dd v-else class="font-medium">-</dd>
                 </div>
 
                 <div class="flex items-center justify-between gap-4">
                   <dt class="text-(--ui-text-muted)">Version</dt>
 
                   <dd class="font-medium">
-                    {{ resource.versionLabel || "—" }}
+                    {{ resource.versionLabel || "-" }}
                   </dd>
                 </div>
 
@@ -859,7 +869,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                       <span
                         class="min-w-0 font-mono break-all text-(--ui-text-toned)"
                       >
-                        {{ item.value || "—" }}
+                        {{ item.value || "-" }}
                       </span>
 
                       <UButton
@@ -939,7 +949,10 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
           @submit="onSubmit"
         >
           <UFormField label="Identifier Type" name="identifierType" required>
-            <IdentifierTypeSelect v-model="state.identifierType" />
+            <IdentifierTypeSelect
+              v-model="state.identifierType"
+              @update:model-value="onIdentifierTypeChosen"
+            />
           </UFormField>
 
           <UFormField label="Identifier" name="identifier" required>

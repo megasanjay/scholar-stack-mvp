@@ -276,7 +276,7 @@ const getResourceTypeName = (resourceType: string) => {
 
 const getResourceTypeIcon = (resourceType: string | null) =>
   RESOURCE_TYPE_JSON.find((r) => r.value === resourceType)?.icon ||
-  "mdi:file-question";
+  "i-lucide-file-question";
 
 const getRelationStatus = (action: string | null) => {
   switch (action) {
@@ -326,6 +326,14 @@ watch(
 const onTargetTypeChosen = () => {
   targetTypeChosenByUser.value = true;
   detectedTargetType.value = null;
+
+  // Re-check the identifier against the newly chosen type
+  if (form.externalTarget.trim()) {
+    createForm.value?.validate({
+      name: ["externalTarget", "targetType"],
+      silent: true,
+    });
+  }
 };
 
 const selectedIdentifierType = computed(() =>
@@ -1006,18 +1014,12 @@ const duplicationRelationExists = computed(() => {
                     placeholder="Choose a resource in this collection"
                     class="w-full"
                   >
-                    <template #item-label="{ item }">
-                      <span class="flex items-center gap-2">
-                        <UBadge
-                          v-if="item.versionLabel"
-                          color="info"
-                          size="xs"
-                          variant="subtle"
-                        >
-                          {{ item.versionLabel }}
-                        </UBadge>
-
-                        {{ item.label }}
+                    <template #item-trailing="{ item }">
+                      <span
+                        v-if="item.versionLabel"
+                        class="shrink-0 font-mono text-xs text-(--ui-text-muted) tabular-nums"
+                      >
+                        {{ item.versionLabel }}
                       </span>
                     </template>
                   </USelectMenu>
@@ -1074,18 +1076,12 @@ const duplicationRelationExists = computed(() => {
                         placeholder="Choose a resource in this collection"
                         class="w-full"
                       >
-                        <template #item-label="{ item }">
-                          <span class="flex items-center gap-2">
-                            <UBadge
-                              v-if="item.versionLabel"
-                              color="info"
-                              size="xs"
-                              variant="subtle"
-                            >
-                              {{ item.versionLabel }}
-                            </UBadge>
-
-                            {{ item.label }}
+                        <template #item-trailing="{ item }">
+                          <span
+                            v-if="item.versionLabel"
+                            class="shrink-0 font-mono text-xs text-(--ui-text-muted) tabular-nums"
+                          >
+                            {{ item.versionLabel }}
                           </span>
                         </template>
                       </USelectMenu>
@@ -1132,6 +1128,11 @@ const duplicationRelationExists = computed(() => {
                           v-model="form.resourceType"
                           value-key="value"
                           :items="resourceTypeOptions"
+                          :icon="
+                            form.resourceType
+                              ? getResourceTypeIcon(form.resourceType)
+                              : undefined
+                          "
                           :search-input="{ placeholder: 'Search types...' }"
                           placeholder="Journal Article"
                           class="w-full"
@@ -1164,43 +1165,77 @@ const duplicationRelationExists = computed(() => {
                 </div>
 
                 <div
-                  class="rounded-lg border border-(--ui-border) bg-(--ui-bg-elevated)/50 px-4 py-3 text-sm"
+                  class="rounded-lg border border-(--ui-border) bg-(--ui-bg-elevated)/50 p-4"
                 >
-                  <p class="mb-1 text-xs font-medium text-(--ui-text-muted)">
+                  <p
+                    class="mb-3 text-xs font-medium tracking-wide text-(--ui-text-muted) uppercase"
+                  >
                     This relation reads as
                   </p>
 
-                  <p class="break-words">
+                  <div
+                    class="flex items-start gap-2.5 rounded-md border border-(--ui-border) bg-(--ui-bg) px-3 py-2"
+                  >
+                    <UIcon
+                      name="i-lucide-file-text"
+                      class="mt-0.5 size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
                     <span
                       :class="
                         relationSentence.source
-                          ? 'text-(--ui-primary)'
-                          : 'text-(--ui-text-dimmed)'
+                          ? 'font-medium text-(--ui-text-highlighted)'
+                          : 'text-(--ui-text-dimmed) italic'
                       "
+                      class="text-sm break-words"
                     >
-                      {{ relationSentence.source || "Resource" }}
+                      {{ relationSentence.source || "Select a resource" }}
                     </span>
-                    {{ " " }}
+                  </div>
+
+                  <div class="flex items-center gap-2.5 py-1.5 pl-3.5">
+                    <div class="flex flex-col items-center">
+                      <div class="h-2 w-px bg-(--ui-border-accented)" />
+
+                      <UIcon
+                        name="i-lucide-arrow-down"
+                        class="size-3.5 text-(--ui-text-dimmed)"
+                      />
+                    </div>
+
                     <span
                       :class="
                         relationSentence.verb
-                          ? 'font-bold'
-                          : 'text-(--ui-text-dimmed)'
+                          ? 'bg-(--ui-primary)/10 text-(--ui-primary)'
+                          : 'bg-(--ui-bg-accented) text-(--ui-text-dimmed) italic'
                       "
+                      class="rounded-full px-2.5 py-0.5 text-xs font-semibold"
                     >
                       {{ relationSentence.verb || "relates to" }}
                     </span>
-                    {{ " " }}
+                  </div>
+
+                  <div
+                    class="flex items-start gap-2.5 rounded-md border border-(--ui-border) bg-(--ui-bg) px-3 py-2"
+                  >
+                    <UIcon
+                      name="i-lucide-file-text"
+                      class="mt-0.5 size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
                     <span
                       :class="
                         relationSentence.target
-                          ? 'text-(--ui-primary)'
-                          : 'text-(--ui-text-dimmed)'
+                          ? 'font-medium text-(--ui-text-highlighted)'
+                          : 'text-(--ui-text-dimmed) italic'
                       "
+                      class="text-sm break-words"
                     >
-                      {{ relationSentence.target || "related resource" }}
+                      {{
+                        relationSentence.target || "Select a related resource"
+                      }}
                     </span>
-                  </p>
+                  </div>
                 </div>
 
                 <UAlert

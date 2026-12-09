@@ -289,7 +289,7 @@ const deleteWorkspace = () => {
 
             <span class="flex items-center gap-1.5 capitalize">
               <UIcon name="i-lucide-shield" class="size-4" />
-              {{ permission?.permission ?? "—" }}
+              {{ permission?.permission ?? "-" }}
             </span>
 
             <ULink

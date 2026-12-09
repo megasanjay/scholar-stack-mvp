@@ -411,7 +411,7 @@ const deleteCollection = async () => {
 
             <span class="flex items-center gap-1.5 capitalize">
               <UIcon name="i-lucide-shield" class="size-4" />
-              {{ collectionPermission || "—" }}
+              {{ collectionPermission || "-" }}
             </span>
 
             <span class="flex items-center gap-1.5">

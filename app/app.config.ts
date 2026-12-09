@@ -27,6 +27,14 @@ export default defineAppConfig({
         root: "w-full",
       },
     },
+    selectMenu: {
+      slots: {
+        // A little wider than a narrow trigger; long labels wrap rather than
+        // truncate (text-clip replaces the default `truncate` via tailwind-merge)
+        content: "w-(--reka-combobox-trigger-width) min-w-72",
+        itemLabel: "text-clip whitespace-normal",
+      },
+    },
     textarea: {
       slots: {
         root: "w-full",
