@@ -1,14 +1,17 @@
 import dagre from "@dagrejs/dagre";
-import { Position, useVueFlow } from "@vue-flow/core";
+import { Position, type VueFlowInstance } from "@xyflow/vue";
 import { ref } from "vue";
 
 /**
  * Composable to run the layout algorithm on the graph.
  * It uses the `dagre` library to calculate the layout of the nodes and edges.
+ *
+ * Takes `getInternalNode` from the flow instance (`setupVueFlow()` / `useVueFlow()`)
+ * because `useVueFlow()` only works below a `<VueFlow>` or `<VueFlowProvider>`.
  */
-export function useFlowLayout() {
-  const { findNode } = useVueFlow();
-
+export function useFlowLayout(
+  getInternalNode: VueFlowInstance["getInternalNode"],
+) {
   const graph = ref(new dagre.graphlib.Graph());
 
   const previousDirection = ref("TB");
@@ -35,12 +38,12 @@ export function useFlowLayout() {
     previousDirection.value = direction;
 
     for (const node of nodes) {
-      // if you need width+height of nodes for your layout, you can use the dimensions property of the internal node (`GraphNode` type)
-      const graphNode = findNode(node.id);
+      // measured width+height live on the internal node (`InternalNode` type)
+      const internalNode = getInternalNode(node.id);
 
       dagreGraph.setNode(node.id, {
-        height: graphNode?.dimensions.height || 50,
-        width: graphNode?.dimensions.width || 150,
+        height: internalNode?.measured.height || 50,
+        width: internalNode?.measured.width || 150,
       });
     }
 

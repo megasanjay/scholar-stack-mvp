@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { Handle, Position } from "@xyflow/vue";
+
 const props = defineProps({
   id: {
     required: true,
@@ -11,6 +13,15 @@ const props = defineProps({
   label: {
     required: true,
     type: String,
+  },
+  // set by useFlowLayout (Bottom/Top for TB, Right/Left for LR)
+  sourcePosition: {
+    default: Position.Bottom,
+    type: String as PropType<Position>,
+  },
+  targetPosition: {
+    default: Position.Top,
+    type: String as PropType<Position>,
   },
   versionLabel: {
     required: true,
@@ -70,9 +81,14 @@ const navigateToResource = () => {
     }"
     @dblclick="navigateToResource()"
   >
+    <!-- v2 attaches edges to handles; without them edges have nothing to connect to -->
+    <Handle type="target" :position="targetPosition" />
+
     <span class="text-center text-xs">
       {{ label }}
       <span v-if="versionLabel" class="text-[8px]"> {{ versionLabel }} </span>
     </span>
+
+    <Handle type="source" :position="sourcePosition" />
   </div>
 </template>

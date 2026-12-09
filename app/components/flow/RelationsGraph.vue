@@ -1,14 +1,20 @@
 <script lang="ts" setup>
 import { ref, type Ref } from "vue";
-import { Background } from "@vue-flow/background";
-import { Controls } from "@vue-flow/controls";
-import { MiniMap } from "@vue-flow/minimap";
-import { VueFlow, useVueFlow, type Node, type Edge } from "@vue-flow/core";
+import {
+  Background,
+  Controls,
+  MiniMap,
+  VueFlow,
+  setupVueFlow,
+  type Node,
+  type Edge,
+} from "@xyflow/vue";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 
-const { addEdges, onConnect } = useVueFlow();
+// v2: useVueFlow() needs a <VueFlow>/<VueFlowProvider> ancestor, so create and provide the store here
+const { addEdges, getInternalNode, onConnect } = setupVueFlow();
 
-const { layout, previousDirection } = useFlowLayout();
+const { layout, previousDirection } = useFlowLayout(getInternalNode);
 
 const props = defineProps<{
   relations: CatalogRelations;
@@ -169,10 +175,10 @@ onConnect((params) => {
         <VueFlow
           v-model:nodes="nodes"
           v-model:edges="edges"
-          fit-view-on-init
+          fit-view
           aria-roledescription="interactive node graph"
         >
-          <Background pattern-color="#aaa" :gap="15" />
+          <Background color="#aaa" :gap="15" />
 
           <MiniMap />
 

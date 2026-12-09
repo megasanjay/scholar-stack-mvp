@@ -1,5 +1,9 @@
+/* xyflow layer must sit after Tailwind's base and before utilities */
+@layer theme, base, xyflow, components, utilities;
+
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import "@xyflow/vue/style.css";
 @plugin "@tailwindcss/typography";
 
 :root {
