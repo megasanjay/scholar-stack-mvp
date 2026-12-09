@@ -1,6 +1,15 @@
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 
-const prisma = new PrismaClient();
+try {
+  process.loadEnvFile();
+} catch {
+  // No .env file: rely on the environment.
+}
+
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+});
 
 const truncateTables = async () => {
   console.log("Truncating tables...");

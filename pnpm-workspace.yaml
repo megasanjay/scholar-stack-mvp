@@ -1,0 +1,11 @@
+allowBuilds:
+  '@prisma/engines': true
+  bcrypt: true
+  core-js-pure: false
+  esbuild: true
+  prisma: true
+  sqlite3: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - eslint-config-prettier@10.2.0
+  - postgres@4.3.0
