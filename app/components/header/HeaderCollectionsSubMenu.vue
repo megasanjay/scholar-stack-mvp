@@ -5,22 +5,6 @@ const route = useRoute();
 
 const { collectionid } = route.params as { collectionid: string };
 
-const { data: collection, error } = await useFetch<CollectionGETAPIResponse>(
-  `/api/collections/${collectionid}`,
-  {
-    lazy: true,
-    server: false,
-  },
-);
-
-if (error.value) {
-  console.error(error.value);
-}
-
-const isDraftVersion = computed(
-  () => !!collection.value?.version && !collection.value.version.published,
-);
-
 const basePath = `/collections/${collectionid}`;
 
 const isActive = (path: string) => route.path.startsWith(`${basePath}${path}`);
@@ -64,9 +48,6 @@ const rightNavItems = computed<NavigationMenuItem[]>(() => [
     to: `${basePath}/publish`,
     icon: "i-lucide-rocket",
     active: isActive("/publish"),
-    badge: isDraftVersion.value
-      ? { label: "Draft", color: "warning", variant: "subtle", size: "sm" }
-      : undefined,
   },
   {
     label: "Settings",

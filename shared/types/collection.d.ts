@@ -5,6 +5,8 @@ interface CollectionGETAPIResponse {
   updated: string;
   description: string;
   hasPublishedVersion: boolean;
+  /** The draft differs from the last published version (always true before the first publish) */
+  hasUnpublishedChanges: boolean;
   imageUrl: string;
   private: boolean;
   workspaceId: string;

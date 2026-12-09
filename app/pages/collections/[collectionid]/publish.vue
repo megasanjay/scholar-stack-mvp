@@ -190,6 +190,18 @@ const resourceCount = computed(
     ).length,
 );
 
+const releaseBadge = computed(() => {
+  if (!collection.value?.hasPublishedVersion) {
+    return { color: "primary" as const, label: "First release" };
+  }
+
+  if (collection.value.hasUnpublishedChanges) {
+    return { color: "warning" as const, label: "Unpublished changes" };
+  }
+
+  return { color: "neutral" as const, label: "No changes" };
+});
+
 const hasChangelog = computed(() => !!version.value?.changelog?.trim());
 
 /* -------------------------------------------------------------------------- */
@@ -529,8 +541,12 @@ const publishCollection = async () => {
                 <div class="flex items-center justify-between gap-2">
                   <h2 class="font-semibold">Release summary</h2>
 
-                  <UBadge color="warning" variant="subtle" size="sm">
-                    Draft
+                  <UBadge
+                    :color="releaseBadge.color"
+                    variant="subtle"
+                    size="sm"
+                  >
+                    {{ releaseBadge.label }}
                   </UBadge>
                 </div>
               </template>

@@ -54,11 +54,25 @@ const canManageWorkspace = computed(
 
 const isWorkspaceOwner = computed(() => workspacePermission.value === "owner");
 
-const hasDraft = computed(() => collection.value?.version?.published === false);
+const hasUnpublishedChanges = computed(
+  () => !!collection.value?.hasUnpublishedChanges,
+);
 
 const hasPublishedVersion = computed(
   () => !!collection.value?.hasPublishedVersion,
 );
+
+const statusBadge = computed(() => {
+  if (!hasPublishedVersion.value) {
+    return { color: "neutral" as const, label: "Not published" };
+  }
+
+  if (hasUnpublishedChanges.value) {
+    return { color: "warning" as const, label: "Unpublished changes" };
+  }
+
+  return { color: "success" as const, label: "Published" };
+});
 
 const typeMeta = computed(() =>
   collectionTypeOptions.find(
@@ -384,12 +398,12 @@ const deleteCollection = async () => {
             </span>
 
             <UBadge
-              :color="hasDraft ? 'warning' : 'success'"
+              :color="statusBadge.color"
               variant="subtle"
               size="sm"
               class="shrink-0"
             >
-              {{ hasDraft ? "Draft" : "Published" }}
+              {{ statusBadge.label }}
             </UBadge>
           </div>
 
@@ -578,9 +592,9 @@ const deleteCollection = async () => {
             <span class="font-medium">Reset draft</span>
 
             <p class="text-sm text-(--ui-text-muted)">
-              <template v-if="!hasDraft">
-                There is no draft to reset. The latest version is already
-                published.
+              <template v-if="!hasUnpublishedChanges">
+                There is nothing to reset. The draft matches the last published
+                version.
               </template>
 
               <template v-else-if="hasPublishedVersion">
@@ -605,7 +619,7 @@ const deleteCollection = async () => {
               variant="soft"
               icon="i-lucide-rotate-ccw"
               class="shrink-0"
-              :disabled="!isAdmin || !hasDraft"
+              :disabled="!isAdmin || !hasUnpublishedChanges"
             >
               Reset draft
             </UButton>

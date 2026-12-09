@@ -35,9 +35,49 @@ export default defineEventHandler(async (event) => {
 
   // Settings needs this to know whether delete and reset are possible
   const publishedVersion = await prisma.version.findFirst({
-    select: { id: true },
+    orderBy: { created: "desc" },
+    select: {
+      id: true,
+      collectionDescription: true,
+      collectionTitle: true,
+      creators: true,
+    },
     where: { collectionId, published: true },
   });
+
+  const draft = version[0] && !version[0].published ? version[0] : null;
+
+  // A draft has unpublished changes if it differs from the last published
+  // version. Drafts start as clones (action "clone"), so any other action on a
+  // resource or relation is an edit. A collection that was never published
+  // has unpublished changes as soon as it has a draft.
+  let hasUnpublishedChanges = false;
+
+  if (draft && !publishedVersion) {
+    hasUnpublishedChanges = true;
+  } else if (draft && publishedVersion) {
+    const isEdited = (action: string | null) =>
+      action !== null && action !== "clone";
+
+    const editedFilter = {
+      versionId: draft.id,
+      action: { not: "clone" },
+    };
+
+    const [internalRelationEdits, externalRelationEdits] = await Promise.all([
+      prisma.internalRelation.count({ where: editedFilter }),
+      prisma.externalRelation.count({ where: editedFilter }),
+    ]);
+
+    hasUnpublishedChanges =
+      draft.collectionTitle !== publishedVersion.collectionTitle ||
+      draft.collectionDescription !== publishedVersion.collectionDescription ||
+      JSON.stringify(draft.creators) !==
+        JSON.stringify(publishedVersion.creators) ||
+      draft.Resource.some((resource) => isEdited(resource.action)) ||
+      internalRelationEdits > 0 ||
+      externalRelationEdits > 0;
+  }
 
   return {
     id: collection.id,
@@ -45,6 +85,7 @@ export default defineEventHandler(async (event) => {
     created: collection.created,
     description: version.length > 0 ? version[0].collectionDescription : "",
     hasPublishedVersion: !!publishedVersion,
+    hasUnpublishedChanges,
     imageUrl: collection.imageUrl,
     private: collection.private,
     resources,
