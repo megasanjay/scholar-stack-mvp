@@ -120,7 +120,7 @@ const copyToClipboard = (input: string) => {
                 size="xs"
                 @click="
                   copyToClipboard(
-                    `https://sciconnect.io/view/${collectionIdentifier}`,
+                    `https://sciconnect.io/view/c${collectionIdentifier}`,
                   )
                 "
               />
@@ -155,13 +155,17 @@ const copyToClipboard = (input: string) => {
               >
                 Version {{ version.name }}
               </NuxtLink>
+
+              <UBadge color="neutral" variant="subtle" size="sm">
+                v{{ version.id }}
+              </UBadge>
             </div>
 
             <time
               class="text-sm"
               :class="{
                 'text-stone-900': version.id === selectedVersionIdentifier,
-                'text-stone-5 0': version.id !== selectedVersionIdentifier,
+                'text-stone-500': version.id !== selectedVersionIdentifier,
               }"
               :datetime="convertToStandardDate(version.publishedOn as string)"
             >

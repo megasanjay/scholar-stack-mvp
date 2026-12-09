@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { nanoid } from "nanoid";
 
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);
@@ -34,11 +33,8 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const workspaceId = nanoid();
-
   const workspace = await prisma.workspace.create({
     data: {
-      id: workspaceId,
       title: parsedBody.data.title,
       description: parsedBody.data.description,
       // Personal workspaces are only created at signup

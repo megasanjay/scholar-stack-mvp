@@ -29,12 +29,9 @@ if (error.value) {
 const unhideCollection = async (collectionId: number) => {
   loadingId.value = collectionId;
 
-  await $fetch(
-    `/api/workspaces/${workspaceid}/collections/${collectionId}/unhide`,
-    {
-      method: "PUT",
-    },
-  )
+  await $fetch(`/api/collections/${collectionId}/unhide`, {
+    method: "PUT",
+  })
     .then(() => {
       toast.add({
         title: "Collection unhidden",
@@ -43,9 +40,7 @@ const unhideCollection = async (collectionId: number) => {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(
-        `/dashboard/workspaces/${workspaceid}/collections/${collectionId}`,
-      );
+      navigateTo(`/dashboard/collections/${collectionId}`);
     })
     .catch((error) => {
       console.error(error);

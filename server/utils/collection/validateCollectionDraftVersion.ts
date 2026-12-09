@@ -2,10 +2,7 @@ import { z } from "zod";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 
 export default defineEventHandler(async (event) => {
-  const { collectionid } = event.context.params as {
-    collectionid: string;
-    workspaceid: string;
-  };
+  const { collectionid } = event.context.params as { collectionid: string };
 
   const collectionId = parseInt(collectionid);
 

@@ -124,7 +124,6 @@ const fetchAllCollections = async (
 };
 
 const fetchAllResources = async (
-  workspaceid: string,
   collectionid: number,
   resourceid: string = "",
 ) => {
@@ -132,7 +131,7 @@ const fetchAllResources = async (
   resourceStore.getLoading = true;
 
   const { data: collection, error } = await useFetch(
-    `/api/workspaces/${workspaceid}/collections/${collectionid}`,
+    `/api/collections/${collectionid}`,
     {},
   );
 
@@ -160,32 +159,40 @@ const fetchAllResources = async (
   }
 };
 
+const selectWorkspace = (workspaceid: string) => {
+  selectedWorkspace.value = workspaceid;
+  fetchAllWorkspaces(workspaceid);
+};
+
 // watch for route changes and update selected workspace
 watchEffect(() => {
-  const workspaceid = route.params.workspaceid;
-  const collectionid = route.params.collectionid;
-  const resourceid = route.params.resourceid;
+  const workspaceid = route.params.workspaceid as string | undefined;
+  const collectionid = route.params.collectionid as string | undefined;
+  const resourceid = route.params.resourceid as string | undefined;
 
   if (workspaceid) {
-    selectedWorkspace.value = workspaceid as string;
-    fetchAllWorkspaces(workspaceid as string);
+    selectWorkspace(workspaceid);
   }
 
   if (collectionid) {
-    selectedCollection.value = parseInt(collectionid as string);
-    fetchAllCollections(
-      workspaceid as string,
-      parseInt(collectionid as string),
-    );
+    const id = parseInt(collectionid);
+
+    selectedCollection.value = id;
+
+    // Collection URLs don't include the workspace, so ask which one it's in
+    $fetch(`/api/collections/${id}/permissions`)
+      .then(({ workspaceId }) => {
+        selectWorkspace(workspaceId);
+        fetchAllCollections(workspaceId, id);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }
 
-  if (resourceid) {
-    selectedResource.value = resourceid as string;
-    fetchAllResources(
-      workspaceid as string,
-      parseInt(collectionid as string),
-      resourceid as string,
-    );
+  if (collectionid && resourceid) {
+    selectedResource.value = resourceid;
+    fetchAllResources(parseInt(collectionid), resourceid);
   }
 });
 
@@ -200,11 +207,9 @@ const createNewWorkspace = () => {
 };
 
 const navigateToCollection = (collectionid: number) => {
-  navigateTo(
-    `/dashboard/workspaces/${selectedWorkspace.value}/collections/${collectionid}`,
-  );
+  navigateTo(`/dashboard/collections/${collectionid}`);
 
-  fetchAllResources(selectedWorkspace.value, collectionid);
+  fetchAllResources(collectionid);
 };
 
 const createNewCollection = () => {
@@ -213,7 +218,7 @@ const createNewCollection = () => {
 
 const navigateToResource = (resourceid: string) => {
   navigateTo(
-    `/dashboard/workspaces/${selectedWorkspace.value}/collections/${selectedCollection.value}/resources/${resourceid}`,
+    `/dashboard/collections/${selectedCollection.value}/resources/${resourceid}`,
   );
 };
 
@@ -305,7 +310,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
     <!-- First / -->
     <TransitionFade>
       <UIcon
-        v-if="route.params.workspaceid"
+        v-if="route.params.workspaceid || route.params.collectionid"
         name="heroicons:slash-16-solid"
         class="h-6 w-6 text-gray-200"
       />
@@ -378,9 +383,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
         class="flex items-center justify-start gap-2"
       >
         <ContainerFlex align="center">
-          <NuxtLink
-            :to="`/dashboard/workspaces/${currentWorkspace?.id}/collections/${selectedCollection}`"
-          >
+          <NuxtLink :to="`/dashboard/collections/${selectedCollection}`">
             <TransitionFade>
               <div
                 v-if="collectionStore.getLoading"
@@ -439,7 +442,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
       >
         <ContainerFlex align="center">
           <NuxtLink
-            :to="`/dashboard/workspaces/${currentWorkspace?.id}/collections/${selectedCollection}/resources/${selectedResource}`"
+            :to="`/dashboard/collections/${selectedCollection}/resources/${selectedResource}`"
           >
             <TransitionFade>
               <div
@@ -495,6 +498,9 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
 
     <ModalNewWorkspace />
 
-    <ModalNewCollection v-if="route.params.collectionid" />
+    <ModalNewCollection
+      v-if="route.params.collectionid"
+      :workspaceid="selectedWorkspace"
+    />
   </div>
 </template>

@@ -12,7 +12,7 @@ const {
   error,
   pending,
 } = await useFetch<CollectionGETAPIResponse>(
-  `/api/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}`,
+  `/api/collections/${route.params.collectionid}`,
   {
     lazy: true,
     server: false,
@@ -36,44 +36,43 @@ const isDraftVersion = computed(() => {
 const leftNavItems: NavigationMenuItem[] = [
   {
     label: "Overview",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}`,
+    to: `/dashboard/collections/${route.params.collectionid}`,
     icon: "material-symbols:overview-key-outline-rounded",
     active:
-      route.path ===
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}`
+      route.path === `/dashboard/collections/${route.params.collectionid}`
         ? true
         : false,
   },
   {
     label: "Resources",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/resources`,
+    to: `/dashboard/collections/${route.params.collectionid}/resources`,
     icon: "cil:list",
     active: route.path.startsWith(
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/resources`,
+      `/dashboard/collections/${route.params.collectionid}/resources`,
     ),
   },
   {
     label: "Relations",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/relations`,
+    to: `/dashboard/collections/${route.params.collectionid}/relations`,
     icon: "icon-park-twotone:connection-point-two",
     active: route.path.startsWith(
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/relations`,
+      `/dashboard/collections/${route.params.collectionid}/relations`,
     ),
   },
   {
     label: "Creators",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/creators`,
+    to: `/dashboard/collections/${route.params.collectionid}/creators`,
     icon: "mdi:people",
     active: route.path.startsWith(
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/creators`,
+      `/dashboard/collections/${route.params.collectionid}/creators`,
     ),
   },
   {
     label: "Changelog",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/changelog`,
+    to: `/dashboard/collections/${route.params.collectionid}/changelog`,
     icon: "mdi:history",
     active: route.path.startsWith(
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/changelog`,
+      `/dashboard/collections/${route.params.collectionid}/changelog`,
     ),
   },
 ];
@@ -81,18 +80,18 @@ const leftNavItems: NavigationMenuItem[] = [
 const rightNavItems: NavigationMenuItem[] = [
   {
     label: "Publish",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/publish`,
+    to: `/dashboard/collections/${route.params.collectionid}/publish`,
     icon: "entypo:publish",
     active: route.path.startsWith(
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/publish`,
+      `/dashboard/collections/${route.params.collectionid}/publish`,
     ),
   },
   {
     label: "Settings",
-    to: `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/settings`,
+    to: `/dashboard/collections/${route.params.collectionid}/settings`,
     icon: "material-symbols:settings-outline",
     active: route.path.startsWith(
-      `/dashboard/workspaces/${route.params.workspaceid}/collections/${route.params.collectionid}/settings`,
+      `/dashboard/collections/${route.params.collectionid}/settings`,
     ),
   },
 ];

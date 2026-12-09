@@ -4,10 +4,7 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
-  const { workspaceid } = event.context.params as {
-    collectionid: string;
-    workspaceid: string;
-  };
+  const { workspaceId: workspaceid } = await collectionContext(event);
 
   // Check if the collection exists in the workspace
   const collectionId = await collectionExists(event);

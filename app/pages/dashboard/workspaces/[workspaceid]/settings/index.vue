@@ -174,9 +174,7 @@ const importCollection = async () => {
     selectedFile.value = null;
 
     // Navigate to the imported collection
-    navigateTo(
-      `/dashboard/workspaces/${workspaceid}/collections/${response.collectionId}`,
-    );
+    navigateTo(`/dashboard/collections/${response.collectionId}`);
   } catch (err: unknown) {
     console.error(err);
 

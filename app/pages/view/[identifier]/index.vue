@@ -724,6 +724,11 @@ const recordClick = (resourceId: string) => {
                 <h3 class="text-lg font-semibold">Collection Links</h3>
               </div>
 
+              <p class="text-sm text-gray-600 dark:text-gray-400">
+                These always point to the latest published version of
+                <span class="font-semibold">{{ data?.collectionTitle }}</span>.
+              </p>
+
               <div
                 class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/50"
               >
@@ -825,6 +830,21 @@ const recordClick = (resourceId: string) => {
 
                 <h3 class="text-lg font-semibold">Version Links</h3>
               </div>
+
+              <!-- v{id} is a database id, not a version number, so name the
+                   version and its collection next to it -->
+              <p class="text-sm text-gray-600 dark:text-gray-400">
+                These always point to version
+                <span class="font-semibold">{{ data?.name }}</span>
+                of
+                <span class="font-semibold">{{ data?.collectionTitle }}</span>
+
+                (<NuxtLink
+                  :to="`/view/c${data?.collection.id}`"
+                  class="text-sky-500 hover:text-sky-400"
+                  >c{{ data?.collection.id }}</NuxtLink
+                >), even after newer versions are published.
+              </p>
 
               <div
                 class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/50"

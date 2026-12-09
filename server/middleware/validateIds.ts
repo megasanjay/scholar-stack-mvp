@@ -15,12 +15,10 @@ const notFound = () =>
 export default defineEventHandler((event) => {
   const { pathname } = getRequestURL(event);
 
-  // /api/workspaces/:workspaceid/collections/:collectionid/...
-  const workspaceMatch = pathname.match(
-    /^\/api\/workspaces\/[^/]+\/collections\/([^/]+)(\/|$)/,
-  );
+  // /api/collections/:collectionid/...
+  const collectionMatch = pathname.match(/^\/api\/collections\/([^/]+)(\/|$)/);
 
-  if (workspaceMatch && !isValidId(workspaceMatch[1] ?? "")) {
+  if (collectionMatch && !isValidId(collectionMatch[1] ?? "")) {
     throw notFound();
   }
 

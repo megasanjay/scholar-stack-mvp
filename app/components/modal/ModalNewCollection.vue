@@ -12,7 +12,17 @@ const route = useRoute();
 
 const collectionStore = useCollectionStore();
 
-const { workspaceid } = route.params as { workspaceid: string };
+// Collection pages have no workspace in their URL, so they pass it in
+const props = defineProps({
+  workspaceid: {
+    default: "",
+    type: String,
+  },
+});
+
+const workspaceid = computed(
+  () => props.workspaceid || (route.params.workspaceid as string),
+);
 
 const collectionTypeOptions = COLLECTION_TYPE_JSON;
 
@@ -43,7 +53,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
   loading.value = true;
 
-  await $fetch(`/api/workspaces/${workspaceid}/collections`, {
+  await $fetch(`/api/workspaces/${workspaceid.value}/collections`, {
     body,
     method: "POST",
   })
@@ -59,9 +69,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(
-        `/dashboard/workspaces/${workspaceid}/collections/${res.collectionId}`,
-      );
+      navigateTo(`/dashboard/collections/${res.collectionId}`);
     })
     .catch((err) => {
       loading.value = false;
