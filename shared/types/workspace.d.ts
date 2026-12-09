@@ -25,6 +25,8 @@ interface APIResponseWorkspace {
   collections: APIResponseWorkspaceCollectionItem[];
 
   hiddenCollectionsCount: number;
+
+  memberCount: number;
 }
 
 interface Workspace {

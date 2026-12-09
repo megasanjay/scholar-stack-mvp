@@ -113,6 +113,8 @@ model Invite {
     updated DateTime @updatedAt
 
     @@id([emailAddress, workspaceId])
+    // Pending invitations for a workspace (the primary key leads with email)
+    @@index([workspaceId])
 }
 
 model CollectionAccess {
@@ -186,7 +188,11 @@ model Version {
 
     // At most one unpublished draft per collection is enforced in code
     // (collectionNewVersion): Prisma can't express a partial unique index
-    @@index([collectionId, published])
+    // Latest version of a collection (the open draft)
+    @@index([collectionId, created])
+    // Published-version counts and latest published version; the
+    // (collectionId, published) prefix also serves draft lookups
+    @@index([collectionId, published, created])
 }
 
 model Resource {

@@ -42,20 +42,11 @@ const navItems: NavigationMenuItem[] = [
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader :ui="{ root: 'border-b-0' }">
-        <template #title>
-          <div class="flex flex-col gap-0.5">
-            <span>Collection settings</span>
-
-            <span class="text-sm font-normal text-(--ui-text-muted)">
-              Manage details and access for
-              <span class="font-medium text-(--ui-text)">
-                {{ collection?.title || "this collection" }}
-              </span>
-            </span>
-          </div>
-        </template>
-      </UPageHeader>
+      <UPageHeader
+        title="Settings"
+        description="Manage details and access for this collection."
+        :ui="{ root: 'border-b-0' }"
+      />
 
       <UPageBody>
         <div class="flex flex-col gap-8 md:flex-row md:items-start">

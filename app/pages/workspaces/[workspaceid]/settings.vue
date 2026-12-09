@@ -40,38 +40,11 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader :ui="{ root: 'border-b-0' }">
-        <template #headline>
-          <NuxtLink
-            :to="`/workspaces/${workspaceid}`"
-            class="flex items-center gap-1 text-sm font-normal text-(--ui-text-muted) transition-colors hover:text-(--ui-text)"
-          >
-            <UIcon name="i-lucide-arrow-left" class="size-4" />
-            Back to {{ workspace?.title || "workspace" }}
-          </NuxtLink>
-        </template>
-
-        <template #title>
-          <div class="flex items-center gap-4">
-            <UAvatar
-              size="2xl"
-              class="rounded-squircle bg-transparent"
-              :src="entityAvatarUrl(workspace?.id)"
-            />
-
-            <div class="flex flex-col gap-0.5">
-              <span>Workspace settings</span>
-
-              <span class="text-sm font-normal text-(--ui-text-muted)">
-                Manage details and collections for
-                <span class="font-medium text-(--ui-text)">
-                  {{ workspace?.title }}
-                </span>
-              </span>
-            </div>
-          </div>
-        </template>
-      </UPageHeader>
+      <UPageHeader
+        title="Settings"
+        description="Manage details and collections for this workspace."
+        :ui="{ root: 'border-b-0' }"
+      />
 
       <UPageBody>
         <div class="flex flex-col gap-8 md:flex-row md:items-start">

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { z } from "zod";
 import type { FormSubmitEvent } from "#ui/types";
-import { UInput, USeparator } from "#components";
 
 definePageMeta({
   layout: "app-layout",
@@ -13,12 +12,21 @@ const { user } = useUserSession();
 const toast = useToast();
 const route = useRoute();
 
-const workspaceStore = useWorkspaceStore();
+const { workspaceid } = route.params as { workspaceid: string };
 
-const createForm = useTemplateRef("createForm");
+const { data: workspace } = await useFetch(`/api/workspaces/${workspaceid}`, {
+  key: `workspace-${workspaceid}`,
+});
+
+useSeoMeta({
+  title: () =>
+    workspace.value?.title ? `Team · ${workspace.value.title}` : "Team",
+});
+
+const personalWorkspace = computed(() => workspace.value?.type === "personal");
 
 const schema = z.object({
-  user: z.string().min(1, "Username is required"),
+  user: z.email("Enter a valid email address"),
 });
 
 type Schema = z.output<typeof schema>;
@@ -32,45 +40,14 @@ const inviteLoading = ref(false);
 
 const selectedMember = ref<string | null>(null);
 
-const { workspaceid } = route.params as { workspaceid: string };
+const activeTab = ref("members");
+const filterText = ref("");
 
-const currentWorkspace = computed(() => {
-  const allWorkspaces = workspaceStore.workspaces;
-
-  return allWorkspaces.find(
-    (workspace: Workspace) => workspace.id === workspaceid,
-  );
-});
-
-useSeoMeta({
-  title: () =>
-    currentWorkspace.value?.title
-      ? `Team · ${currentWorkspace.value.title}`
-      : "Team",
-});
-
-const personalWorkspace = computed(() => {
-  return currentWorkspace.value?.type === "personal";
-});
-
-const tabItems = [
-  {
-    icon: "mdi:users",
-    label: "Team Members",
-    slot: "teamMembers",
-  },
-  {
-    disabled: personalWorkspace.value,
-    icon: "i-lucide-inbox",
-    label: "Pending Invitations",
-    slot: "pendingInvitations",
-  },
-];
-
-const { data: members, error } = await useFetch(
-  `/api/workspaces/${workspaceid}/members`,
-  {},
-);
+const {
+  data: members,
+  error,
+  refresh: refreshMembers,
+} = await useFetch(`/api/workspaces/${workspaceid}/members`, {});
 
 if (error.value) {
   console.log(error.value);
@@ -86,6 +63,77 @@ if (error.value) {
 const { workspacePermission, workspacePermissionGetLoading } =
   await useWorkspacePermission(workspaceid);
 
+const canManage = computed(
+  () =>
+    workspacePermission.value === "owner" ||
+    workspacePermission.value === "admin",
+);
+
+const canInvite = computed(() => !personalWorkspace.value && canManage.value);
+
+const roleOrder: Record<string, number> = { admin: 1, member: 2, owner: 0 };
+
+const memberList = computed(() =>
+  [...(members.value?.members ?? [])].sort(
+    (a, b) =>
+      (roleOrder[a.role] ?? 3) - (roleOrder[b.role] ?? 3) ||
+      (a.name || "").localeCompare(b.name || ""),
+  ),
+);
+
+const invitationList = computed(() => members.value?.invitedMembers ?? []);
+
+const adminCount = computed(
+  () =>
+    memberList.value.filter((m) => m.role === "admin" || m.role === "owner")
+      .length,
+);
+
+const matchesFilter = (...values: (string | null | undefined)[]) => {
+  const query = filterText.value.trim().toLowerCase();
+
+  if (!query) {
+    return true;
+  }
+
+  return values.some((value) => value?.toLowerCase().includes(query));
+};
+
+const filteredMembers = computed(() =>
+  memberList.value.filter((member) =>
+    matchesFilter(member.name, member.emailAddress, member.role),
+  ),
+);
+
+const filteredInvitations = computed(() =>
+  invitationList.value.filter((invite) => matchesFilter(invite.id)),
+);
+
+const tabItems = computed(() => [
+  {
+    badge: memberList.value.length,
+    icon: "i-lucide-users",
+    label: "Members",
+    value: "members",
+  },
+  {
+    badge: invitationList.value.length,
+    disabled: personalWorkspace.value,
+    icon: "i-lucide-mail",
+    label: "Pending invitations",
+    value: "invitations",
+  },
+]);
+
+const roleMeta: Record<
+  string,
+  { color: "primary" | "info" | "neutral"; icon: string; label: string }
+> = {
+  admin: { color: "info", icon: "i-lucide-shield", label: "Admin" },
+  member: { color: "neutral", icon: "i-lucide-user", label: "Member" },
+  owner: { color: "primary", icon: "i-lucide-crown", label: "Owner" },
+};
+
 const generateManageOptions = (memberId: string) => {
   // me
   const currentMember = members.value?.members.find(
@@ -93,39 +141,36 @@ const generateManageOptions = (memberId: string) => {
   );
 
   // target member
-  const selectedMember = members.value?.members.find(
+  const targetMember = members.value?.members.find(
     (member) => member.id === memberId,
   );
 
-  if (!selectedMember || !currentMember) {
+  if (!targetMember || !currentMember) {
     return [];
   }
 
   return [
-    ...((workspacePermission.value === "owner" ||
-      workspacePermission.value === "admin") &&
-    selectedMember.role === "member"
+    ...(canManage.value && targetMember.role === "member"
       ? [
           {
             disabled:
               members.value?.members.length === 1 ||
               user.value?.id === memberId,
-            icon: "i-lucide-user-plus",
+            icon: "i-lucide-shield-plus",
             key: "makeWorkspaceAdmin",
-            label: "Assign as Administrator",
+            label: "Make administrator",
             onSelect: () => {
               manageMember("makeWorkspaceAdmin");
             },
           },
         ]
       : []),
-    ...(selectedMember.role === "admin" &&
-    selectedMember.id !== currentMember.id
+    ...(targetMember.role === "admin" && targetMember.id !== currentMember.id
       ? [
           {
-            icon: "i-lucide-user-minus",
+            icon: "i-lucide-shield-minus",
             key: "removeAdministrator",
-            label: "Remove Administrator Role",
+            label: "Remove administrator",
             onSelect: () => {
               manageMember("removeAdministrator");
             },
@@ -133,26 +178,28 @@ const generateManageOptions = (memberId: string) => {
         ]
       : []),
 
-    ...(selectedMember.id === currentMember.id
+    ...(targetMember.id === currentMember.id
       ? [
           {
+            color: "error" as const,
             disabled: currentMember.role === "owner",
-            icon: "i-lucide-user-minus",
+            icon: "i-lucide-log-out",
             key: "leaveWorkspace",
-            label: "Leave Workspace",
+            label: "Leave workspace",
             onSelect: () => {
               manageMember("leaveWorkspace");
             },
           },
         ]
       : []),
-    ...(selectedMember.id !== currentMember.id
+    ...(targetMember.id !== currentMember.id
       ? [
           {
-            disabled: selectedMember.role !== "member",
+            color: "error" as const,
+            disabled: targetMember.role !== "member",
             icon: "i-lucide-user-minus",
             key: "removeMember",
-            label: "Remove from Workspace",
+            label: "Remove from workspace",
             onSelect: () => {
               manageMember("removeMember");
             },
@@ -197,7 +244,7 @@ const manageMember = async (key: string) => {
             icon: "material-symbols:check-bold",
           });
 
-          window.location.reload();
+          await refreshMembers();
         }
       })
       .catch((err) => {
@@ -225,7 +272,7 @@ const manageMember = async (key: string) => {
 
       method: "POST",
     })
-      .then(() => {
+      .then(async () => {
         toast.add({
           title: "Member promoted",
           color: "success",
@@ -233,7 +280,7 @@ const manageMember = async (key: string) => {
           icon: "material-symbols:check-bold",
         });
 
-        window.location.reload();
+        await refreshMembers();
       })
       .catch((err) => {
         console.log(err);
@@ -260,7 +307,7 @@ const manageMember = async (key: string) => {
 
       method: "DELETE",
     })
-      .then(() => {
+      .then(async () => {
         toast.add({
           title: "Administrator role removed",
           color: "success",
@@ -268,7 +315,7 @@ const manageMember = async (key: string) => {
           icon: "material-symbols:check-bold",
         });
 
-        window.location.reload();
+        await refreshMembers();
       })
       .catch((err) => {
         console.log(err);
@@ -284,8 +331,6 @@ const manageMember = async (key: string) => {
       .finally(() => {
         permissionChangeLoading.value = "";
       });
-  } else if (key === "leaveWorkspace") {
-    console.log("Leave Workspace");
   }
 };
 
@@ -297,7 +342,7 @@ const cancelInvitation = async (memberId: string) => {
 
     method: "DELETE",
   })
-    .then(() => {
+    .then(async () => {
       toast.add({
         title: "Invitation cancelled",
         color: "success",
@@ -305,7 +350,7 @@ const cancelInvitation = async (memberId: string) => {
         icon: "material-symbols:check-bold",
       });
 
-      window.location.reload();
+      await refreshMembers();
     })
     .catch((err) => {
       console.log(err);
@@ -334,11 +379,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
     method: "POST",
   })
-    .then(() => {
-      inviteLoading.value = false;
-
+    .then(async () => {
       toast.add({
-        title: "Member invited",
+        title: "Invitation sent",
         color: "success",
         description:
           "We've sent an invitation for this user to join your workspace",
@@ -346,6 +389,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       });
 
       state.user = "";
+
+      await refreshMembers();
     })
     .catch((err) => {
       console.log(err);
@@ -368,239 +413,318 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <UPage>
       <UPageHeader
         title="Team"
-        description="Invite your team members to collaborate on your workspace and projects."
+        description="Invite people and manage who can collaborate in this workspace."
         :ui="{ root: 'border-b-0' }"
       />
 
       <UPageBody>
-        <div class="flex flex-col">
-          <div class="flex flex-col rounded-lg border border-zinc-300">
-            <div class="rounded-lg bg-white p-6">
-              <div class="flex items-center justify-between">
-                <h3 class="text-base font-medium">
-                  Invite new members to your workspace
-                </h3>
-              </div>
-
-              <USeparator class="my-4" />
-
-              <UForm
-                ref="createForm"
-                :schema="schema"
-                :state="state"
-                @submit="onSubmit"
+        <div class="flex flex-col gap-8">
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4">
+            <div
+              class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
+            >
+              <span
+                class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)"
               >
-                <UFormField label="Email Address" name="user">
-                  <UInput
-                    v-model="state.user"
-                    placeholder="hi@sciconnect.io"
-                    size="lg"
-                    :disabled="
-                      personalWorkspace ||
-                      inviteLoading ||
-                      workspacePermissionGetLoading ||
-                      (workspacePermission !== 'owner' &&
-                        workspacePermission !== 'admin')
-                    "
-                  />
-                </UFormField>
-              </UForm>
+                <UIcon name="i-lucide-users" class="size-3.5" />
+                Members
+              </span>
+
+              <span class="text-2xl font-semibold">
+                {{ memberList.length }}
+              </span>
             </div>
 
             <div
-              class="flex items-center justify-between rounded-lg bg-slate-50 px-6 py-3"
+              class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
             >
-              <p
-                v-if="personalWorkspace"
-                class="text-sm font-medium text-red-400"
+              <span
+                class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)"
               >
-                You cannot invite members to your personal workspace.
-              </p>
+                <UIcon name="i-lucide-shield" class="size-3.5" />
+                Owners &amp; admins
+              </span>
 
-              <p v-else class="text-sm font-medium text-stone-500">
-                An invited user who already has an account on SciConnect will be
-                automatically added to your workspace.
+              <span class="text-2xl font-semibold">{{ adminCount }}</span>
+            </div>
+
+            <div
+              class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
+            >
+              <span
+                class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)"
+              >
+                <UIcon name="i-lucide-mail" class="size-3.5" />
+                Pending invites
+              </span>
+
+              <span class="text-2xl font-semibold">
+                {{ invitationList.length }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Invite -->
+          <UAlert
+            v-if="personalWorkspace"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-lock"
+            title="This is your personal workspace"
+            description="Personal workspaces are private to you. Create an organization workspace to collaborate with others."
+          />
+
+          <UForm
+            v-else
+            :schema="schema"
+            :state="state"
+            :disabled="!canInvite"
+            class="overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+            @submit="onSubmit"
+          >
+            <div class="flex flex-col gap-1 px-6 pt-5">
+              <h2 class="text-lg font-semibold">Invite a teammate</h2>
+
+              <p class="text-sm text-(--ui-text-muted)">
+                People who already have a SciConnect account are added right
+                away. Everyone else gets an email invitation to sign up.
               </p>
+            </div>
+
+            <div class="flex flex-col gap-3 p-6 sm:flex-row sm:items-start">
+              <UFormField name="user" class="flex-1">
+                <UInput
+                  v-model="state.user"
+                  type="email"
+                  icon="i-lucide-at-sign"
+                  placeholder="colleague@university.edu"
+                  autocomplete="off"
+                  size="lg"
+                  class="w-full"
+                  :disabled="!canInvite || inviteLoading"
+                />
+              </UFormField>
 
               <UButton
+                type="submit"
                 color="primary"
-                icon="mingcute:invite-fill"
+                icon="i-lucide-send"
                 size="lg"
+                class="shrink-0 justify-center"
                 :loading="inviteLoading || workspacePermissionGetLoading"
-                :disabled="
-                  personalWorkspace ||
-                  (workspacePermission !== 'owner' &&
-                    workspacePermission !== 'admin')
-                "
-                @click="createForm?.submit()"
+                :disabled="!canInvite"
               >
                 Send invite
               </UButton>
             </div>
-          </div>
 
-          <div class="py-6">
-            <UTabs
-              :items="tabItems"
-              orientation="horizontal"
-              variant="link"
-              class="w-full gap-4"
-              :ui="{ trigger: 'cursor-pointer' }"
+            <div
+              v-if="!workspacePermissionGetLoading && !canManage"
+              class="flex items-center gap-1.5 border-t border-(--ui-border) bg-(--ui-bg-muted) px-6 py-3 text-sm text-(--ui-text-muted)"
             >
-              <template #teamMembers>
-                <div class="flex flex-col">
-                  <div
-                    class="flex items-center justify-between gap-4 pt-2 pb-4"
-                  >
-                    <UInput
-                      placeholder="Filter..."
-                      icon="iconamoon:search-duotone"
+              <UIcon name="i-lucide-lock" class="size-4" />
+              Only owners and administrators can invite new members.
+            </div>
+          </UForm>
+
+          <!-- Members / invitations -->
+          <section class="flex flex-col gap-4">
+            <div
+              class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <UTabs
+                v-model="activeTab"
+                :items="tabItems"
+                :content="false"
+                size="sm"
+                variant="pill"
+                color="neutral"
+                class="w-full sm:w-auto"
+              />
+
+              <UInput
+                v-model="filterText"
+                :placeholder="
+                  activeTab === 'members'
+                    ? 'Search members...'
+                    : 'Search invitations...'
+                "
+                icon="iconamoon:search-duotone"
+                type="search"
+                class="w-full sm:w-64"
+              />
+            </div>
+
+            <!-- Members -->
+            <template v-if="activeTab === 'members'">
+              <ul
+                v-if="filteredMembers.length"
+                class="divide-y divide-(--ui-border) overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+              >
+                <li
+                  v-for="member in filteredMembers"
+                  :key="member.id"
+                  class="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-(--ui-bg-muted)/50"
+                >
+                  <div class="flex min-w-0 items-center gap-3">
+                    <UAvatar
                       size="lg"
-                      type="search"
+                      class="shrink-0"
+                      :src="personAvatarUrl(member.id)"
                     />
-                  </div>
 
-                  <div
-                    v-for="member in members?.members"
-                    :key="member.id"
-                    class="-mt-[1px] flex items-center justify-between rounded-md border border-slate-200 bg-white p-5"
-                  >
-                    <div class="flex items-center gap-3">
-                      <UAvatar
-                        size="lg"
-                        class="shrink-0"
-                        :src="personAvatarUrl(member.id)"
-                      />
+                    <div class="flex min-w-0 flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="truncate font-medium">
+                          {{ member.name?.trim() || "Anonymous user" }}
+                        </span>
 
-                      <div class="flex flex-col">
-                        <p class="font-bold">
-                          {{
-                            user?.id === member.id
-                              ? "Me"
-                              : member.name || "Anonymous User"
-                          }}
-                        </p>
-
-                        <p class="text-sm text-slate-600">
-                          {{ member.emailAddress }}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div class="relative flex items-center gap-6">
-                      <UBadge
-                        v-if="member.role === 'admin'"
-                        color="info"
-                        variant="soft"
-                      >
-                        Administrator
-                      </UBadge>
-
-                      <UBadge
-                        v-if="member.role === 'owner'"
-                        color="info"
-                        variant="soft"
-                      >
-                        Owner
-                      </UBadge>
-
-                      <USeparator
-                        v-if="member.role !== 'member'"
-                        orientation="vertical"
-                        class="h-5"
-                      />
-
-                      <UDropdownMenu
-                        :items="generateManageOptions(member.id)"
-                        :content="{
-                          align: 'end',
-                          side: 'bottom',
-                          sideOffset: 8,
-                        }"
-                        :ui="{
-                          content: 'w-48',
-                        }"
-                      >
-                        <UButton
-                          icon="iconamoon:menu-kebab-vertical-bold"
+                        <UBadge
+                          v-if="user?.id === member.id"
                           color="neutral"
-                          :disabled="
-                            personalWorkspace ||
-                            (member.id !== user?.id &&
-                              workspacePermission !== 'owner' &&
-                              workspacePermission !== 'admin')
-                          "
-                          :loading="
-                            workspacePermissionGetLoading ||
-                            permissionChangeLoading === member.id
-                          "
-                          variant="ghost"
-                          @click="selectedMember = member.id"
-                        />
-                      </UDropdownMenu>
-                    </div>
-                  </div>
-                </div>
-              </template>
-
-              <template #pendingInvitations>
-                <div class="flex flex-col">
-                  <div
-                    class="flex items-center justify-between gap-4 pt-2 pb-4"
-                  >
-                    <UInput
-                      placeholder="Filter..."
-                      icon="iconamoon:search-duotone"
-                      size="lg"
-                      type="search"
-                    />
-                  </div>
-
-                  <div
-                    v-for="member in members?.invitedMembers"
-                    :key="member.id"
-                    class="flex items-center justify-between border border-slate-200 bg-white p-5"
-                  >
-                    <div class="flex items-center gap-3">
-                      <UAvatar
-                        size="lg"
-                        class="shrink-0"
-                        :src="personAvatarUrl(member.id)"
-                      />
-
-                      <div class="flex flex-col">
-                        <p class="font-bold">{{ member.id }}</p>
-
-                        <p class="text-sm text-slate-600">
-                          Invited on
-                          {{ $dayjs(member.created).format("MMMM DD, YYYY") }}
-                        </p>
+                          variant="outline"
+                          size="sm"
+                          class="shrink-0"
+                        >
+                          You
+                        </UBadge>
                       </div>
-                    </div>
 
-                    <div class="relative flex items-center gap-6">
+                      <span class="truncate text-sm text-(--ui-text-muted)">
+                        {{ member.emailAddress }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="flex shrink-0 items-center gap-4">
+                    <span
+                      class="hidden text-xs text-(--ui-text-dimmed) md:inline"
+                    >
+                      Joined {{ $dayjs(member.created).format("MMM D, YYYY") }}
+                    </span>
+
+                    <UBadge
+                      :color="roleMeta[member.role]?.color ?? 'neutral'"
+                      :icon="roleMeta[member.role]?.icon"
+                      variant="subtle"
+                      class="w-24 justify-center"
+                    >
+                      {{ roleMeta[member.role]?.label ?? member.role }}
+                    </UBadge>
+
+                    <UDropdownMenu
+                      :items="generateManageOptions(member.id)"
+                      :content="{
+                        align: 'end',
+                        side: 'bottom',
+                        sideOffset: 8,
+                      }"
+                      :ui="{
+                        content: 'w-52',
+                      }"
+                    >
                       <UButton
-                        v-if="
-                          workspacePermission === 'owner' ||
-                          workspacePermission === 'admin'
+                        icon="i-lucide-ellipsis-vertical"
+                        color="neutral"
+                        variant="ghost"
+                        aria-label="Manage member"
+                        :disabled="
+                          personalWorkspace ||
+                          (member.id !== user?.id && !canManage)
                         "
-                        color="error"
-                        :disabled="personalWorkspace"
                         :loading="
                           workspacePermissionGetLoading ||
                           permissionChangeLoading === member.id
                         "
-                        icon="hugeicons:user-remove-01"
-                        @click="cancelInvitation(member.id)"
-                      >
-                        Cancel Invitation
-                      </UButton>
+                        @click="selectedMember = member.id"
+                      />
+                    </UDropdownMenu>
+                  </div>
+                </li>
+              </ul>
+
+              <UEmpty
+                v-else
+                icon="i-lucide-search-x"
+                title="No members found"
+                :description="`Nobody matches “${filterText}”.`"
+                variant="naked"
+                class="rounded-xl border border-dashed border-(--ui-border) py-12"
+              />
+            </template>
+
+            <!-- Invitations -->
+            <template v-else>
+              <ul
+                v-if="filteredInvitations.length"
+                class="divide-y divide-(--ui-border) overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+              >
+                <li
+                  v-for="invite in filteredInvitations"
+                  :key="invite.id"
+                  class="flex items-center justify-between gap-4 px-5 py-4"
+                >
+                  <div class="flex min-w-0 items-center gap-3">
+                    <div
+                      class="flex size-10 shrink-0 items-center justify-center rounded-full border border-dashed border-(--ui-border-accented) text-(--ui-text-muted)"
+                    >
+                      <UIcon name="i-lucide-mail" class="size-5" />
+                    </div>
+
+                    <div class="flex min-w-0 flex-col">
+                      <span class="truncate font-medium">{{ invite.id }}</span>
+
+                      <span class="text-sm text-(--ui-text-muted)">
+                        Invited {{ $dayjs(invite.created).fromNow() }}
+                        <span class="text-(--ui-text-dimmed)">
+                          · {{ $dayjs(invite.created).format("MMM D, YYYY") }}
+                        </span>
+                      </span>
                     </div>
                   </div>
-                </div>
-              </template>
-            </UTabs>
-          </div>
+
+                  <div class="flex shrink-0 items-center gap-3">
+                    <UBadge
+                      color="warning"
+                      variant="subtle"
+                      icon="i-lucide-clock"
+                      class="hidden sm:inline-flex"
+                    >
+                      Pending
+                    </UBadge>
+
+                    <UButton
+                      v-if="canManage"
+                      color="error"
+                      variant="ghost"
+                      icon="i-lucide-x"
+                      :disabled="personalWorkspace"
+                      :loading="permissionChangeLoading === invite.id"
+                      @click="cancelInvitation(invite.id)"
+                    >
+                      Revoke
+                    </UButton>
+                  </div>
+                </li>
+              </ul>
+
+              <UEmpty
+                v-else
+                :icon="filterText ? 'i-lucide-search-x' : 'i-lucide-mail-check'"
+                :title="
+                  filterText ? 'No invitations found' : 'No pending invitations'
+                "
+                :description="
+                  filterText
+                    ? `Nobody matches “${filterText}”.`
+                    : 'Invitations you send will show up here until they are accepted.'
+                "
+                variant="naked"
+                class="rounded-xl border border-dashed border-(--ui-border) py-12"
+              />
+            </template>
+          </section>
         </div>
       </UPageBody>
     </UPage>

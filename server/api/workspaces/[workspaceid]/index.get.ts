@@ -9,6 +9,7 @@ export default defineEventHandler(async (event) => {
   const { workspaceid } = event.context.params as { workspaceid: string };
 
   const workspace = await prisma.workspace.findUnique({
+    include: { _count: { select: { WorkspaceMember: true } } },
     where: { id: workspaceid },
   });
 
@@ -98,6 +99,7 @@ export default defineEventHandler(async (event) => {
     })),
     description: workspace.description,
     hiddenCollectionsCount: hiddenCollections.length || 0,
+    memberCount: workspace._count.WorkspaceMember,
     type: workspace.type,
   };
 
