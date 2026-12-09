@@ -34,134 +34,136 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const draftVersion = await prisma.version.findFirst({
-    include: {
-      ExternalRelation: true,
-      InternalRelation: true,
-      Resource: true,
+  // Run the whole publish in one transaction so a failure can't leave a
+  // published version without a new draft after it
+  await prisma.$transaction(
+    async (tx) => {
+      const draftVersion = await tx.version.findFirst({
+        include: {
+          ExternalRelation: true,
+          InternalRelation: true,
+          Resource: true,
+        },
+        where: {
+          collectionId,
+          published: false,
+        },
+      });
+
+      if (!draftVersion) {
+        throw createError({
+          message: "There is no draft version to publish",
+          statusCode: 404,
+        });
+      }
+
+      // get the last published version
+      const lastPublishedVersion = await tx.version.findFirst({
+        orderBy: {
+          publishedOn: "desc",
+        },
+        where: {
+          collectionId,
+          published: true,
+        },
+      });
+
+      /**
+       * Claim the draft first. A concurrent publish of the same draft waits on
+       * this row lock, then matches no rows and rolls back.
+       */
+      const claimed = await tx.version.updateMany({
+        data: {
+          name: `${calver.inc(
+            "yyyy.ww.minor",
+            lastPublishedVersion?.name || "",
+            "calendar.minor",
+          )}`,
+          published: true,
+          publishedOn: new Date(), // todo: update this as a utc datetime
+        },
+        where: {
+          id: draftVersion.id,
+          published: false,
+        },
+      });
+
+      if (claimed.count !== 1) {
+        throw createError({
+          message: "This version is already being published",
+          statusCode: 409,
+        });
+      }
+
+      /**
+       * * Remove the resources and relations marked for deletion
+       * * Clear the draft actions on the rest of the resources
+       */
+
+      const resources = draftVersion.Resource;
+
+      await tx.resource.deleteMany({
+        where: {
+          id: {
+            in: resources
+              .filter((resource) => resource.action === "delete")
+              .map((resource) => resource.id),
+          },
+        },
+      });
+
+      await tx.resource.updateMany({
+        data: {
+          action: null,
+          originalResourceId: null,
+        },
+        where: {
+          id: {
+            in: resources
+              .filter((resource) =>
+                ["update", "clone", "create"].includes(resource.action ?? ""),
+              )
+              .map((resource) => resource.id),
+          },
+        },
+      });
+
+      await tx.externalRelation.deleteMany({
+        where: {
+          id: {
+            in: draftVersion.ExternalRelation.filter(
+              (relation) => relation.action === "delete",
+            ).map((relation) => relation.id),
+          },
+        },
+      });
+
+      await tx.internalRelation.deleteMany({
+        where: {
+          id: {
+            in: draftVersion.InternalRelation.filter(
+              (relation) => relation.action === "delete",
+            ).map((relation) => relation.id),
+          },
+        },
+      });
+
+      const { statusCode } = await collectionNewVersion(
+        collectionId,
+        draftVersion.collectionTitle,
+        draftVersion.collectionDescription,
+        tx,
+      );
+
+      if (statusCode !== 201) {
+        throw createError({
+          message: "Failed to create collection version",
+          statusCode: 500,
+        });
+      }
     },
-    where: {
-      collectionId,
-      published: false,
-    },
-  });
-
-  if (!draftVersion) {
-    throw createError({
-      message: "There is no draft version to publish",
-      statusCode: 404,
-    });
-  }
-
-  // get the last published version
-  const lastPublishedVersion = await prisma.version.findFirst({
-    orderBy: {
-      publishedOn: "desc",
-    },
-    where: {
-      collectionId,
-      published: true,
-    },
-  });
-
-  /**
-   * ! Start the publish process
-   *
-   * * Create a new version
-   * * Map the staging resources to resources in the new version
-   * * Map the staging external relations to external relations in the new version
-   * * Map the staging internal relations to internal relations in the new version
-   */
-
-  const resources = draftVersion.Resource;
-
-  // Remove the deleted resources from the resources array
-  const deletedResources = resources.filter(
-    (resource) => resource.action === "delete",
+    { timeout: 30_000 },
   );
-
-  await prisma.resource.deleteMany({
-    where: {
-      id: {
-        in: deletedResources.map((resource) => resource.id),
-      },
-    },
-  });
-
-  // Clean up the rest of the resources
-  const updatedResources = [
-    ...resources.filter((resource) => resource.action === "update"),
-    ...resources.filter((resource) => resource.action === "clone"),
-    ...resources.filter((resource) => resource.action === "create"),
-  ];
-
-  await prisma.resource.updateMany({
-    data: {
-      action: null,
-      originalResourceId: null,
-    },
-    where: {
-      id: {
-        in: updatedResources.map((resource) => resource.id),
-      },
-    },
-  });
-
-  // Remove all deleted external relations
-  const externalRelations = draftVersion.ExternalRelation;
-
-  await prisma.externalRelation.deleteMany({
-    where: {
-      id: {
-        in: externalRelations
-          .filter((relation) => relation.action === "delete")
-          .map((relation) => relation.id),
-      },
-    },
-  });
-
-  // Remove all deleted internal relations
-  const internalRelations = draftVersion.InternalRelation;
-
-  await prisma.internalRelation.deleteMany({
-    where: {
-      id: {
-        in: internalRelations
-          .filter((relation) => relation.action === "delete")
-          .map((relation) => relation.id),
-      },
-    },
-  });
-
-  // publish the the version
-  await prisma.version.update({
-    data: {
-      name: `${calver.inc(
-        "yyyy.ww.minor",
-        lastPublishedVersion?.name || "",
-        "calendar.minor",
-      )}`,
-      collectionId,
-      published: true,
-      publishedOn: new Date(), // todo: update this as a utc datetime
-    },
-    where: {
-      id: draftVersion.id,
-    },
-  });
-
-  const { statusCode } = await collectionNewVersion(
-    collectionId,
-    draftVersion.collectionTitle,
-    draftVersion.collectionDescription,
-  );
-
-  if (statusCode !== 201) {
-    throw createError({
-      message: "Failed to create collection version",
-      statusCode: 500,
-    });
-  }
 
   return {
     statusCode: 201,

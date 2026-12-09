@@ -43,20 +43,10 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const collectionAccessEntry = await prisma.collectionAccess.findFirst({
-    where: { collectionId, userId },
-  });
-
-  if (!collectionAccessEntry) {
-    // create a new collection access entry with the
-  }
-
-  const collectionAccessGetTransaction = prisma.collectionAccess.findFirst({
-    where: { collectionId, userId },
-  });
-
-  const collectionAccessUpdateTransaction = prisma.collectionAccess.update({
-    data: { hidden: true },
+  // Members without a collection role get a viewer row to hold the flag
+  await prisma.collectionAccess.upsert({
+    create: { collectionId, hidden: true, role: "viewer", userId },
+    update: { hidden: true },
     where: {
       userId_collectionId: {
         collectionId,
@@ -64,11 +54,6 @@ export default defineEventHandler(async (event) => {
       },
     },
   });
-
-  await prisma.$transaction([
-    collectionAccessGetTransaction,
-    collectionAccessUpdateTransaction,
-  ]);
 
   return {
     message: "Collection hidden",

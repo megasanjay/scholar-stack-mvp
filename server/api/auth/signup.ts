@@ -2,8 +2,8 @@ import { z } from "zod";
 
 const signupSchema = z.object({
   emailAddress: emailSchema,
-  familyName: z.string(),
-  givenName: z.string(),
+  familyName: z.string().trim().min(1),
+  givenName: z.string().trim().min(1),
   password: z.string().min(8),
 });
 
@@ -49,45 +49,34 @@ export default defineEventHandler(async (event) => {
     return sendRedirect(event, "/login");
   }
 
-  const newUser = await prisma.user.create({
-    data: {
-      emailAddress: body.data.emailAddress,
-      familyName: body.data.familyName,
-      givenName: body.data.givenName,
-      password: hashedPassword,
-    },
-  });
-
-  if (!newUser) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Error creating user",
+  // Create the user and their personal workspace together, so a failure can't
+  // leave a user without a personal workspace
+  await prisma.$transaction(async (tx) => {
+    const newUser = await tx.user.create({
+      data: {
+        emailAddress: body.data.emailAddress,
+        familyName: body.data.familyName,
+        givenName: body.data.givenName,
+        password: hashedPassword,
+      },
     });
-  }
 
-  // Create a personal workspace for the user
-  const workspace = await prisma.workspace.create({
-    data: {
-      title: "My Personal Workspace",
-      description: `Personal workspace for ${body.data.givenName} ${body.data.familyName}`,
-      personal: true,
-      type: "personal",
-      WorkspaceMember: {
-        create: {
-          admin: false,
-          owner: true,
-          userId: newUser.id,
+    await tx.workspace.create({
+      data: {
+        title: "My Personal Workspace",
+        description: `Personal workspace for ${body.data.givenName} ${body.data.familyName}`,
+        personal: true,
+        type: "personal",
+        WorkspaceMember: {
+          create: {
+            admin: false,
+            owner: true,
+            userId: newUser.id,
+          },
         },
       },
-    },
-  });
-
-  if (!workspace) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Error creating workspace",
     });
-  }
+  });
 
   return sendRedirect(event, "/login");
 });

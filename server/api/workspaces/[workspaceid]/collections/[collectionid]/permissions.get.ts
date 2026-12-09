@@ -4,52 +4,35 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
-  await collectionExists(event);
+  // Requires workspace membership and checks the collection is in the workspace
+  const collectionId = await collectionExists(event);
 
-  const { collectionid, workspaceid } = event.context.params as {
-    collectionid: string;
+  const { workspaceid } = event.context.params as {
     workspaceid: string;
   };
 
-  const collectionId = parseInt(collectionid);
+  // Workspace admins and owners have admin rights on every collection
+  const { permission: workspaceRole } = await workspacePermission(
+    workspaceid,
+    userId,
+  );
+
+  if (workspaceRole === "admin" || workspaceRole === "owner") {
+    return { permission: "admin", statusCode: 200 };
+  }
 
   const collectionAccess = await prisma.collectionAccess.findFirst({
     where: { collectionId, userId },
   });
 
-  if (!collectionAccess) {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "No access to collection",
-    });
-  }
-
-  // collection admins
   if (collectionAccess?.role === "admin") {
     return { permission: "admin", statusCode: 200 };
   }
 
-  const workspaceMember = await prisma.workspaceMember.findFirst({
-    where: { userId, workspaceId: workspaceid },
-  });
-
-  if (!workspaceMember) {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "No access to workspace",
-    });
-  }
-
-  // collection admins
-  if (workspaceMember?.admin || workspaceMember?.owner) {
-    return { permission: "admin", statusCode: 200 };
-  }
-
-  // collection editors
   if (collectionAccess?.role === "editor") {
     return { permission: "editor", statusCode: 200 };
   }
 
-  // collection viewer by default
+  // Every workspace member can view the workspace's collections
   return { permission: "viewer", statusCode: 200 };
 });

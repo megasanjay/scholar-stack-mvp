@@ -8,8 +8,19 @@ export default defineEventHandler(async (event) => {
   const workspaces = await kysely()
     .selectFrom("WorkspaceMember")
     .innerJoin("Workspace", "Workspace.id", "WorkspaceMember.workspaceId")
-    .where("userId", "=", userId)
-    .selectAll()
+    .where("WorkspaceMember.userId", "=", userId)
+    // Explicit columns: both tables have `created` and `updated`
+    .select([
+      "Workspace.id",
+      "Workspace.title",
+      "Workspace.description",
+      "Workspace.personal",
+      "Workspace.type",
+      "Workspace.created",
+      "Workspace.updated",
+      "WorkspaceMember.owner",
+      "WorkspaceMember.admin",
+    ])
     .execute();
 
   // const workspaces = await prisma.workspaceMember.findMany({

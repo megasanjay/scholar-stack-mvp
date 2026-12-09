@@ -3,6 +3,15 @@ export default defineEventHandler(async (event) => {
 
   const collectionId = parseInt(identifier);
 
+  // Analytics are only public for public collections
+  const collection = await prisma.collection.findUnique({
+    where: { id: collectionId, private: false },
+  });
+
+  if (!collection) {
+    throw createError({ message: "Collection not found", statusCode: 404 });
+  }
+
   // Get all the views for the collection
   // going to limit this to the last 24 hours
   const views = await prisma.analytics.findMany({

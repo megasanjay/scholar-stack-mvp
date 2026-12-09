@@ -25,8 +25,6 @@ export default defineEventHandler(async (event) => {
   const parsedBody = bodySchema.safeParse(body);
 
   if (!parsedBody.success) {
-    console.log(parsedBody.error);
-
     throw createError({
       message: "The provided parameters are invalid",
       statusCode: 400,
@@ -74,7 +72,8 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  if (existingMember) {
+  // A viewer row only stores the user's hidden flag, so it can be upgraded
+  if (existingMember && existingMember.role !== "viewer") {
     throw createError({
       message:
         "The user already has editor or admin permissions for the collection",
@@ -82,12 +81,19 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Create a new collection access record
-  const editorAccess = await prisma.collectionAccess.create({
-    data: {
+  // Create or upgrade the collection access record
+  const editorAccess = await prisma.collectionAccess.upsert({
+    create: {
       collectionId,
       role: "editor",
       userId: userid,
+    },
+    update: { role: "editor" },
+    where: {
+      userId_collectionId: {
+        collectionId,
+        userId: userid,
+      },
     },
   });
 

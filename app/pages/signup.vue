@@ -23,8 +23,8 @@ const showPassword = ref(false);
 
 const schema = z.object({
   emailAddress: z.email(),
-  familyName: z.string(),
-  givenName: z.string(),
+  familyName: z.string().trim().min(1, "Family name is required"),
+  givenName: z.string().trim().min(1, "Given name is required"),
   password: z.string().min(8, "Must be at least 8 characters"),
 });
 

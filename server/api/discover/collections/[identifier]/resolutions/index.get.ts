@@ -3,6 +3,15 @@ export default defineEventHandler(async (event) => {
 
   const versionId = parseInt(identifier);
 
+  // Analytics are only public for published versions of public collections
+  const version = await prisma.version.findUnique({
+    where: { id: versionId, collection: { private: false }, published: true },
+  });
+
+  if (!version) {
+    throw createError({ message: "Version not found", statusCode: 404 });
+  }
+
   // Get all the resolutions for the version
   // going to limit this to the last 24 hours
   const views = await prisma.analytics.findMany({

@@ -3,7 +3,12 @@ const pageSize = 10;
 export default defineEventHandler(async (event) => {
   const { page } = getQuery(event);
 
-  const parsedPage = page ? parseInt(page as unknown as string, 10) : 0;
+  // Fall back to the first page for missing, non-numeric or negative values
+  const requestedPage = Number.parseInt(String(page ?? "0"), 10);
+  const parsedPage =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 0;
 
   const publishedVersions = await prisma.version.findMany({
     include: { collection: true },
@@ -13,18 +18,27 @@ export default defineEventHandler(async (event) => {
     where: { collection: { private: false }, published: true },
   });
 
-  const response = publishedVersions.map((version) => {
-    return { ...version, stars: 0 };
+  // Count stars for every collection on the page in one query
+  const starCounts = await prisma.starred.groupBy({
+    _count: { _all: true },
+    by: ["collectionId"],
+    where: {
+      collectionId: {
+        in: publishedVersions.map((version) => version.collectionId),
+      },
+    },
   });
 
-  // This needs to go on dragonflydb
-  for (const version of response) {
-    const starCount = await prisma.starred.count({
-      where: { collectionId: version.collection.id },
-    });
+  const starsByCollection = new Map(
+    starCounts.map((row) => [row.collectionId, row._count._all]),
+  );
 
-    version.stars = starCount;
-  }
+  const response = publishedVersions.map((version) => {
+    return {
+      ...version,
+      stars: starsByCollection.get(version.collectionId) ?? 0,
+    };
+  });
 
   // Get the total number of published collections
   const total = await prisma.version.count({

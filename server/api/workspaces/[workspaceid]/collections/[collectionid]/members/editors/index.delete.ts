@@ -26,8 +26,6 @@ export default defineEventHandler(async (event) => {
   const parsedBody = bodySchema.safeParse(body);
 
   if (!parsedBody.success) {
-    console.log(parsedBody.error);
-
     throw createError({
       message: "The provided parameters are invalid",
       statusCode: 400,
@@ -45,6 +43,7 @@ export default defineEventHandler(async (event) => {
 
   if (userid === loggedInUserId) {
     // The user is trying to remove themselves from the collection
+    await collectionExists(event);
 
     // Check if the user is a workspace admin
     const workspaceAdmin = await prisma.workspaceMember.findFirst({
@@ -101,27 +100,28 @@ export default defineEventHandler(async (event) => {
       message: "The user is not a member of the collection",
       statusCode: 400,
     });
-  } else {
-    await prisma.collectionAccess.delete({
-      where: {
-        userId_collectionId: {
-          collectionId,
-          userId: userid,
-        },
-      },
-    });
+  }
 
-    // await prisma.collectionAccess.update({
-    //   data: {
-    //     role: "viewer",
-    //   },
-    //   where: {
-    //     user_id_collection_id: {
-    //       collection_id: collectionid,
-    //       user_id: userid,
-    //     },
-    //   },
-    // });
+  // Admins must be demoted to editor (publishers DELETE) before removal
+  if (collectionRoleRecord.role !== "editor") {
+    throw createError({
+      message: "The user is not an editor of the collection",
+      statusCode: 400,
+    });
+  }
+
+  const where = {
+    userId_collectionId: {
+      collectionId,
+      userId: userid,
+    },
+  };
+
+  // Keep the row as a viewer row if it still holds the user's hidden flag
+  if (collectionRoleRecord.hidden) {
+    await prisma.collectionAccess.update({ data: { role: "viewer" }, where });
+  } else {
+    await prisma.collectionAccess.delete({ where });
   }
 
   return {

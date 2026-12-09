@@ -24,10 +24,11 @@ export default defineEventHandler(async (event) => {
           where: { published: true },
         },
       },
-      where: { id: collectionId },
+      where: { id: collectionId, private: false },
     });
 
-    if (!collection) {
+    // Private collections and collections with nothing published are not public
+    if (!collection || collection.Version.length === 0) {
       throw createError({ message: "Collection not found", statusCode: 404 });
     }
 
@@ -57,6 +58,10 @@ export default defineEventHandler(async (event) => {
     },
   });
 
+  const stars = await prisma.starred.count({
+    where: { collectionId: version.collectionId },
+  });
+
   await prisma.collection.update({
     data: { views: { increment: 1 } },
     where: { id: version.collectionId },
@@ -71,7 +76,7 @@ export default defineEventHandler(async (event) => {
     ...version,
     isLatestVersion:
       allVersions.length > 1 ? allVersions[0].id === version.id : true,
-    stars: Math.floor(Math.random() * 500),
+    stars,
     Versions: allVersions,
     views: version.views,
   };

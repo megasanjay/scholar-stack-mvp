@@ -113,7 +113,6 @@ export default defineEventHandler(async (event) => {
 
   if (relation.originalRelationId) {
     // This would mean the relation is a clone
-    // Only update the resource type and relation type
 
     const originalRelation = await prisma.internalRelation.findUnique({
       where: { id: relation.originalRelationId },
@@ -131,25 +130,22 @@ export default defineEventHandler(async (event) => {
      * * If it has, add the update action
      * * If it hasn't, add the clone action
      */
-    if (originalRelation.type !== type) {
-      await prisma.internalRelation.update({
-        data: {
-          action: "update",
-          resourceType: targetResource.resourceType,
-          type,
-        },
-        where: { id: relationid },
-      });
-    } else {
-      await prisma.internalRelation.update({
-        data: {
-          action: "clone",
-          resourceType: targetResource.resourceType,
-          type,
-        },
-        where: { id: relationid },
-      });
-    }
+    // The draft's resources are copies, so the target is unchanged only if
+    // the chosen resource is the copy of the original relation's target
+    const targetChanged =
+      targetResource.originalResourceId !== originalRelation.targetId;
+
+    const changed = targetChanged || originalRelation.type !== type;
+
+    await prisma.internalRelation.update({
+      data: {
+        action: changed ? "update" : "clone",
+        resourceType: targetResource.resourceType,
+        targetId: target,
+        type,
+      },
+      where: { id: relationid },
+    });
   } else {
     // This would mean the relation is a new relation
     await prisma.internalRelation.update({

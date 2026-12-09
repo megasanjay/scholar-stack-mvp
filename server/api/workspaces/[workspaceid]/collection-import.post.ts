@@ -57,7 +57,21 @@ export default defineEventHandler(async (event) => {
       version: z.string().optional(),
       changelog: z.string().optional(),
       creators: z.array(creatorSchema).optional(),
-      imageUrl: z.string().optional(),
+      // Only https images, so imports can't embed data: URIs or http
+      // tracking pixels
+      imageUrl: z
+        .string()
+        .refine(
+          (value) => {
+            try {
+              return new URL(value).protocol === "https:";
+            } catch {
+              return false;
+            }
+          },
+          { message: "imageUrl must be an https URL" },
+        )
+        .optional(),
       resources: z.array(
         z.object({
           id: z.string(),
@@ -102,7 +116,6 @@ export default defineEventHandler(async (event) => {
   const parsedImportData = importSchema.safeParse(importData);
 
   if (!parsedImportData.success) {
-    console.log(parsedImportData.error);
     throw createError({
       statusCode: 400,
       statusMessage: "Invalid import file format",
@@ -160,137 +173,141 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Create the collection
-  const collection = await prisma.collection.create({
-    data: {
-      CollectionAccess: {
-        create: {
-          role: "admin",
-          userId,
-        },
-      },
-      imageUrl:
-        imageUrl || `https://api.dicebear.com/9.x/shapes/svg?seed=${nanoid()}`,
-      type: type || "other",
-      workspaceId: workspaceid,
-    },
-  });
-
-  if (!collection) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to create collection",
-    });
-  }
-
-  // Create the version
-  const creatorsJson = creators
-    ? (creators as Prisma.JsonArray)
-    : ([] as Prisma.JsonArray);
-
-  const version = await prisma.version.create({
-    data: {
-      collectionId: collection.id,
-      collectionTitle: title,
-      collectionDescription: description || "",
-      name: versionName || "Draft",
-      changelog: changelog || "",
-      creators: creatorsJson,
-      published: false,
-    },
-  });
-
-  if (!version) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to create version",
-    });
-  }
-
-  // Create resources and map old IDs to new IDs
-  const resourceIdMap: Record<string, string> = {};
-
-  for (const resourceData of resources) {
-    const newResourceId = createId();
-
-    const resource = await prisma.resource.create({
-      data: {
-        id: newResourceId,
-        title: resourceData.title,
-        description: resourceData.description || "",
-        identifier: resourceData.identifier,
-        identifierType: resourceData.identifierType,
-        resourceType: resourceData.resourceType || "other",
-        resourceSubType: resourceData.resourceSubType || null,
-        versionLabel: resourceData.versionLabel || null,
-        action: "create",
-        canonicalId: newResourceId, // Will be updated after creation
-        versionId: version.id,
-      },
-    });
-
-    // Update canonicalId to match the resource id
-    await prisma.resource.update({
-      data: {
-        canonicalId: resource.id,
-      },
-      where: { id: resource.id },
-    });
-
-    // Map old ID to new ID
-    resourceIdMap[resourceData.id] = resource.id;
-  }
-
-  // Create internal relations
-  if (relations?.internal) {
-    for (const relationData of relations.internal) {
-      const newSourceId = resourceIdMap[relationData.sourceId];
-      const newTargetId = resourceIdMap[relationData.targetId];
-
-      if (!newSourceId || !newTargetId) {
-        console.warn(
-          "Skipping internal relation: source or target resource not found",
-        );
-        continue;
-      }
-
-      await prisma.internalRelation.create({
+  // Import everything in one transaction so a failure can't leave a
+  // half-imported collection
+  const collection = await prisma.$transaction(
+    async (tx) => {
+      // Create the collection
+      const created = await tx.collection.create({
         data: {
-          sourceId: newSourceId,
-          targetId: newTargetId,
-          type: relationData.type,
-          resourceType: relationData.resourceType || null,
-          mirror: relationData.mirror || false,
-          action: "create",
-          versionId: version.id,
+          CollectionAccess: {
+            create: {
+              role: "admin",
+              userId,
+            },
+          },
+          imageUrl:
+            imageUrl ||
+            `https://api.dicebear.com/9.x/shapes/svg?seed=${nanoid()}`,
+          type: type || "other",
+          workspaceId: workspaceid,
         },
       });
-    }
-  }
 
-  // Create external relations
-  if (relations?.external) {
-    for (const relationData of relations.external) {
-      const newSourceId = resourceIdMap[relationData.sourceId];
-
-      if (!newSourceId) {
-        console.warn("Skipping external relation: source resource not found");
-        continue;
+      if (!created) {
+        throw createError({
+          statusCode: 500,
+          statusMessage: "Failed to create collection",
+        });
       }
 
-      await prisma.externalRelation.create({
+      // Create the version
+      const creatorsJson = creators
+        ? (creators as Prisma.JsonArray)
+        : ([] as Prisma.JsonArray);
+
+      const version = await tx.version.create({
         data: {
-          sourceId: newSourceId,
-          target: relationData.target,
-          targetType: relationData.targetType,
-          type: relationData.type,
-          resourceType: relationData.resourceType || null,
-          action: "create",
-          versionId: version.id,
+          collectionId: created.id,
+          collectionTitle: title,
+          collectionDescription: description || "",
+          name: versionName || "Draft",
+          changelog: changelog || "",
+          creators: creatorsJson,
+          published: false,
         },
       });
-    }
-  }
+
+      if (!version) {
+        throw createError({
+          statusCode: 500,
+          statusMessage: "Failed to create version",
+        });
+      }
+
+      // Create resources and map old IDs to new IDs
+      const resourceIdMap: Record<string, string> = {};
+
+      for (const resourceData of resources) {
+        const newResourceId = createId();
+
+        const resource = await tx.resource.create({
+          data: {
+            id: newResourceId,
+            title: resourceData.title,
+            description: resourceData.description || "",
+            identifier: resourceData.identifier,
+            identifierType: resourceData.identifierType,
+            resourceType: resourceData.resourceType || "other",
+            resourceSubType: resourceData.resourceSubType || null,
+            versionLabel: resourceData.versionLabel || null,
+            action: "create",
+            canonicalId: newResourceId,
+            versionId: version.id,
+          },
+        });
+
+        // Map old ID to new ID
+        resourceIdMap[resourceData.id] = resource.id;
+      }
+
+      // Create internal relations
+      if (relations?.internal) {
+        for (const relationData of relations.internal) {
+          const newSourceId = resourceIdMap[relationData.sourceId];
+          const newTargetId = resourceIdMap[relationData.targetId];
+
+          if (!newSourceId || !newTargetId) {
+            console.warn(
+              "Skipping internal relation: source or target resource not found",
+            );
+            continue;
+          }
+
+          await tx.internalRelation.create({
+            data: {
+              sourceId: newSourceId,
+              targetId: newTargetId,
+              type: relationData.type,
+              resourceType: relationData.resourceType || null,
+              mirror: relationData.mirror || false,
+              action: "create",
+              versionId: version.id,
+            },
+          });
+        }
+      }
+
+      // Create external relations
+      if (relations?.external) {
+        for (const relationData of relations.external) {
+          const newSourceId = resourceIdMap[relationData.sourceId];
+
+          if (!newSourceId) {
+            console.warn(
+              "Skipping external relation: source resource not found",
+            );
+            continue;
+          }
+
+          await tx.externalRelation.create({
+            data: {
+              sourceId: newSourceId,
+              target: relationData.target,
+              targetType: relationData.targetType,
+              type: relationData.type,
+              resourceType: relationData.resourceType || null,
+              action: "create",
+              versionId: version.id,
+            },
+          });
+        }
+      }
+
+      return created;
+    },
+    { timeout: 30_000 },
+  );
 
   return {
     collectionId: collection.id,

@@ -1,19 +1,37 @@
 import { faker } from "@faker-js/faker";
+import type { Prisma } from "#shared/generated/client";
+
 /**
  * Create a new unpublished draft version of a collection
  * @param collectionId - The id of the collection to create a new version for
+ * @param tx - Pass the transaction client when called inside a transaction.
+ * Without one, the draft is created in its own transaction.
  */
-
-// TODO: Probably look into using a transaction here
-
 export default async function (
   collectionId: number,
   title: string,
   description: string,
+  tx?: Prisma.TransactionClient,
+) {
+  if (!tx) {
+    return prisma.$transaction(
+      (client) => createDraft(collectionId, title, description, client),
+      { timeout: 30_000 },
+    );
+  }
+
+  return createDraft(collectionId, title, description, tx);
+}
+
+async function createDraft(
+  collectionId: number,
+  title: string,
+  description: string,
+  db: Prisma.TransactionClient,
 ) {
   // get the latest version of the collection
 
-  const latestVersion = await prisma.version.findFirst({
+  const latestVersion = await db.version.findFirst({
     include: {
       ExternalRelation: true,
       InternalRelation: true,
@@ -24,7 +42,7 @@ export default async function (
   });
 
   if (!latestVersion) {
-    const draftVersion = await prisma.version.create({
+    const draftVersion = await db.version.create({
       data: {
         name: "Draft",
         changelog: faker.lorem.paragraphs(3, "\n\n"),
@@ -43,7 +61,7 @@ export default async function (
   // if the latest version is published clone it into a draft version
   if (latestVersion.published) {
     // Check for other unpublished versions - sanity check
-    const unpublishedVersions = await prisma.version.findMany({
+    const unpublishedVersions = await db.version.findMany({
       where: {
         collectionId,
         published: false,
@@ -58,7 +76,7 @@ export default async function (
       });
     }
 
-    const draftVersion = await prisma.version.create({
+    const draftVersion = await db.version.create({
       data: {
         name: "Draft",
         changelog: faker.lorem.paragraphs(3, "\n\n"),
@@ -73,7 +91,7 @@ export default async function (
     const originalResources = latestVersion.Resource;
 
     // Clone the resources
-    await prisma.resource.createMany({
+    await db.resource.createMany({
       data: originalResources.map((resource) => {
         return {
           title: resource.title,
@@ -91,7 +109,7 @@ export default async function (
     });
 
     // Get all the resources in the latest version
-    const clonedResources = await prisma.resource.findMany({
+    const clonedResources = await db.resource.findMany({
       where: {
         versionId: draftVersion.id,
       },
@@ -132,7 +150,7 @@ export default async function (
     const originalExternalRelations = latestVersion.ExternalRelation;
 
     // Clone the external relations
-    await prisma.externalRelation.createMany({
+    await db.externalRelation.createMany({
       data: originalExternalRelations.map((externalRelation) => {
         return {
           action: "clone",
@@ -151,7 +169,7 @@ export default async function (
     const originalInternalRelations = latestVersion.InternalRelation;
 
     // Clone the internal relations
-    await prisma.internalRelation.createMany({
+    await db.internalRelation.createMany({
       data: originalInternalRelations.map((internalRelation) => {
         return {
           action: "clone",
