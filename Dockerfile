@@ -9,11 +9,9 @@ RUN npm install -g pnpm@12.6.0
 
 WORKDIR /app
 
-# prisma.config.ts requires DATABASE_URL to be defined, but `prisma generate`
-# never connects. A placeholder is used so no real credentials are needed at
-# build time.
-ARG DATABASE_URL=postgresql://build:build@localhost:5432/build
-ENV DATABASE_URL=${DATABASE_URL}
+# No DATABASE_URL is needed at build time: `prisma generate` never connects and
+# prisma.config.ts tolerates it being unset. Don't add one as an ARG/ENV, or
+# real credentials could end up in the image config or build cache.
 
 # Copy only necessary files for dependency installation
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc prisma.config.ts ./
@@ -50,8 +48,7 @@ FROM node:26.14.0-alpine
 LABEL maintainer="FAIR Data Innovations Hub <contact@fairdataihub.org>" \
   description="Reimagining the links between scientific research outputs and the people who need them. "
 
-# Busybox is used netcat for waiting for Postgres to be ready
-RUN apk add --no-cache openssl busybox-extras
+RUN apk add --no-cache openssl
 
 ENV NODE_ENV=production
 

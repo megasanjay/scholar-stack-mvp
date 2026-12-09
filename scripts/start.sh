@@ -6,25 +6,24 @@ if [ -z "$DATABASE_URL" ]; then
   exit 1
 fi
 
-# Extract host and port from postgres://user:pass@host:port/db?params
-DB_HOST_PORT=$(echo "$DATABASE_URL" | sed -E 's|^[^:]+://([^@]*@)?([^/?]+).*|\2|')
-DB_HOST=$(echo "$DB_HOST_PORT" | cut -d: -f1)
-DB_PORT=$(echo "$DB_HOST_PORT" | cut -s -d: -f2)
-DB_PORT=${DB_PORT:-5432}
+cd /app
 
-# Wait for Postgres to accept connections
-echo "Waiting for Postgres at $DB_HOST:$DB_PORT..."
+# Wait until Postgres accepts an authenticated session and answers a query.
+# An open TCP port isn't enough: Postgres listens before it's ready ("the
+# database system is starting up"). Prisma connects with the full
+# DATABASE_URL, so any host form (IPv6, sockets, query params) works.
+echo "Waiting for Postgres to accept queries..."
 RETRIES=30
-until nc -z "$DB_HOST" "$DB_PORT"; do
+until DB_ERROR=$(echo "SELECT 1" | ./node_modules/.bin/prisma db execute --stdin 2>&1); do
   RETRIES=$((RETRIES - 1))
   if [ "$RETRIES" -le 0 ]; then
-    echo "Postgres did not become ready in time"
+    echo "Postgres did not become ready in time. Last error:"
+    echo "$DB_ERROR"
     exit 1
   fi
   sleep 2
 done
-
-cd /app
+echo "Postgres is ready"
 
 # This project has no prisma/migrations yet (schema changes use `db push`),
 # so only run migrations once that folder exists.
