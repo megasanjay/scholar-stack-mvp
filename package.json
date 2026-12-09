@@ -45,7 +45,6 @@
     "kysely": "0.29.9",
     "kysely-postgres-js": "5.1.0",
     "marked": "18.4.0",
-    "md-editor-v3": "7.1.2",
     "nanoid": "6.0.2",
     "pinia": "4.1.0",
     "postgres": "4.2.0",

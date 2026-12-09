@@ -1,14 +1,5 @@
 <script setup lang="ts">
-import { config } from "md-editor-v3";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
-
-import TargetBlankExtension from "~/utils/TargetBlankExtension";
-
-config({
-  markdownItConfig(md) {
-    md.use(TargetBlankExtension);
-  },
-});
 
 const toast = useToast();
 
@@ -448,41 +439,6 @@ const updateThumbnail = async (evt: any) => {
         </div>
       </template>
     </CardWithAction>
-
-    <!--
-    <CardWithAction title="Detailed Description">
-      <p class="my-3 text-sm">
-        If you need to provide a detailed description of your collection, you
-        can use this field. This description will be shown instead of the short
-        description in the public catalog page.
-      </p>
-
-      <MdEditor
-        v-model="collectionDetailedDescription"
-        class="mt-0 w-full max-w-screen-md"
-        language="en-US"
-        preview-theme="github"
-        :show-code-row-number="true"
-        :sanitize="sanitize"
-        :max-length="5000"
-      />
-
-      <template #action>
-        <div class="flex items-center justify-end">
-          <UButton
-            color="primary"
-            icon="humbleicons:save"
-            size="lg"
-            :loading="saveLoading"
-            :disabled="collectionDetailedDescription.trim() === ''"
-            @click="updateCollectionDetails"
-          >
-            Save
-          </UButton>
-        </div>
-      </template>
-    </CardWithAction>
-    -->
 
     <CardWithAction title="Collection Type">
       <p class="my-3 text-sm">
