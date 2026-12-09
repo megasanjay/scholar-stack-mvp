@@ -227,3 +227,36 @@ export const detectIdentifier = (
 
   return null;
 };
+
+/** The identifier that names what a collection is about, by collection type */
+export const SUBJECT_IDENTIFIER_TYPES: Record<string, string> = {
+  organization: "ror",
+  person: "orcid",
+};
+
+/**
+ * Normalise a collection's subject identifier (an ORCID for a person, a ROR ID
+ * for an organization). A pasted resolver link is reduced to the bare ID.
+ * @returns null when there is nothing to store (empty, or a type without a
+ * subject identifier), false when the value is not valid for the type
+ */
+export const normalizeSubjectIdentifier = (
+  collectionType: string,
+  value: string,
+): { identifier: string; identifierType: string } | null | false => {
+  const identifierType = SUBJECT_IDENTIFIER_TYPES[collectionType];
+  const trimmed = value.trim();
+
+  if (!identifierType || !trimmed) {
+    return null;
+  }
+
+  const detected = detectIdentifier(trimmed);
+
+  const identifier =
+    detected?.identifierType === identifierType ? detected.identifier : trimmed;
+
+  return validateIdentifier(identifierType, identifier) === null
+    ? { identifier, identifierType }
+    : false;
+};

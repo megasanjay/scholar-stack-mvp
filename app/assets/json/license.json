@@ -1,0 +1,47 @@
+[
+  {
+    "label": "CC BY 4.0",
+    "value": "CC-BY-4.0",
+    "description": "Reuse with attribution"
+  },
+  {
+    "label": "CC0 1.0",
+    "value": "CC0-1.0",
+    "description": "Public domain dedication"
+  },
+  {
+    "label": "CC BY-SA 4.0",
+    "value": "CC-BY-SA-4.0",
+    "description": "Attribution, share alike"
+  },
+  {
+    "label": "CC BY-NC 4.0",
+    "value": "CC-BY-NC-4.0",
+    "description": "Attribution, non-commercial"
+  },
+  {
+    "label": "ODbL 1.0",
+    "value": "ODbL-1.0",
+    "description": "Open Database License"
+  },
+  {
+    "label": "MIT",
+    "value": "MIT",
+    "description": "Permissive software license"
+  },
+  {
+    "label": "Apache 2.0",
+    "value": "Apache-2.0",
+    "description": "Permissive, with a patent grant"
+  },
+  {
+    "label": "BSD 3-Clause",
+    "value": "BSD-3-Clause",
+    "description": "Permissive software license"
+  },
+  {
+    "label": "GPL 3.0",
+    "value": "GPL-3.0-only",
+    "description": "Copyleft software license"
+  }
+]

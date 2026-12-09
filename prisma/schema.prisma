@@ -1,329 +1,345 @@
 generator client {
-    provider        = "prisma-client"
-    previewFeatures = ["strictUndefinedChecks"]
-    output          = "../shared/generated/"
-    engineType      = "client"
+  provider        = "prisma-client"
+  previewFeatures = ["strictUndefinedChecks"]
+  output          = "../shared/generated/"
+  engineType      = "client"
 }
 
 generator kysely {
-    provider = "prisma-kysely"
+  provider = "prisma-kysely"
 
-    output   = "../shared/generated/"
-    fileName = "kysely.ts"
+  output   = "../shared/generated/"
+  fileName = "kysely.ts"
 }
 
 datasource db {
-    provider = "postgresql"
+  provider = "postgresql"
 }
 
 model User {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    givenName  String @default("")
-    familyName String @default("")
+  givenName  String @default("")
+  familyName String @default("")
 
-    affiliation         String @default("")
-    contactEmailAddress String @default("")
-    website             String @default("")
+  affiliation         String @default("")
+  contactEmailAddress String @default("")
+  website             String @default("")
 
-    emailAddress String @unique
-    password     String
+  emailAddress String @unique
+  password     String
 
-    emailVerified                 Boolean   @default(false)
-    emailVerifiedAt               DateTime?
-    emailVerificationToken        String?   @unique
-    emailVerificationTokenExpires DateTime?
+  emailVerified                 Boolean   @default(false)
+  emailVerifiedAt               DateTime?
+  emailVerificationToken        String?   @unique
+  emailVerificationTokenExpires DateTime?
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    Notification     Notification[]
-    WorkspaceMember  WorkspaceMember[]
-    Starred          Starred[]
-    CollectionAccess CollectionAccess[]
+  Notification     Notification[]
+  WorkspaceMember  WorkspaceMember[]
+  Starred          Starred[]
+  CollectionAccess CollectionAccess[]
 }
 
 model Notification {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    title String  @default("")
-    body  String  @default("")
-    type  String  @default("info")
-    url   String  @default("https://sciconnect.io")
-    read  Boolean @default(false)
+  title String  @default("")
+  body  String  @default("")
+  type  String  @default("info")
+  url   String  @default("https://sciconnect.io")
+  read  Boolean @default(false)
 
-    userId String
-    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    @@index([userId])
+  @@index([userId])
 }
 
 model Workspace {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    title       String @default("")
-    description String @default("")
+  title       String @default("")
+  description String @default("")
 
-    type WorkspaceType @default(organization)
+  type WorkspaceType @default(organization)
 
-    // Public vanity handle for the org page at /org/<slug>. Assigned by a
-    // platform admin (scripts/assign-workspace-slug.ts), never self-serve, so
-    // nobody can squat on an institution's name. Organization workspaces only.
-    // Never use it in citable identifiers: those must survive a rename.
-    slug String? @unique
+  // Public vanity handle for the org page at /org/<slug>. Assigned by a
+  // platform admin (scripts/assign-workspace-slug.ts), never self-serve, so
+  // nobody can squat on an institution's name. Organization workspaces only.
+  // Never use it in citable identifiers: those must survive a rename.
+  slug String? @unique
 
-    created               DateTime                @default(now())
-    updated               DateTime                @updatedAt
-    WorkspaceMember       WorkspaceMember[]
-    Invite                Invite[]
-    Collection            Collection[]
-    WorkspaceSlugRedirect WorkspaceSlugRedirect[]
+  created               DateTime                @default(now())
+  updated               DateTime                @updatedAt
+  WorkspaceMember       WorkspaceMember[]
+  Invite                Invite[]
+  Collection            Collection[]
+  WorkspaceSlugRedirect WorkspaceSlugRedirect[]
 }
 
 // Slugs a workspace used to have, so old /org/<slug> links keep redirecting
 // after a rename. A slug here stays reserved for that workspace.
 model WorkspaceSlugRedirect {
-    slug String @id
+  slug String @id
 
-    workspaceId String
-    workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
-    created DateTime @default(now())
+  created DateTime @default(now())
 
-    @@index([workspaceId])
+  @@index([workspaceId])
 }
 
 enum WorkspaceType {
-    personal
-    organization
+  personal
+  organization
 }
 
 enum WorkspaceRole {
-    owner
-    admin
-    member
+  owner
+  admin
+  member
 }
 
 model WorkspaceMember {
-    workspaceId String
-    workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
-    userId String
-    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-    role WorkspaceRole @default(member)
+  role WorkspaceRole @default(member)
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    @@id([userId, workspaceId])
-    @@index([workspaceId])
+  @@id([userId, workspaceId])
+  @@index([workspaceId])
 }
 
 model Invite {
-    emailAddress String
+  emailAddress String
 
-    workspaceId String
-    workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade, onUpdate: Cascade) // allows for custom workspace naming
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade, onUpdate: Cascade) // allows for custom workspace naming
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    @@id([emailAddress, workspaceId])
-    // Pending invitations for a workspace (the primary key leads with email)
-    @@index([workspaceId])
+  @@id([emailAddress, workspaceId])
+  // Pending invitations for a workspace (the primary key leads with email)
+  @@index([workspaceId])
 }
 
 model CollectionAccess {
-    userId String
-    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-    collectionId Int
-    Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  collectionId Int
+  Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-    role   String // admin | editor | viewer
-    hidden Boolean @default(false) // used to hide the collection from the user's dashboard
+  role   String // admin | editor | viewer
+  hidden Boolean @default(false) // used to hide the collection from the user's dashboard
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    @@id([userId, collectionId])
-    @@index([collectionId])
+  @@id([userId, collectionId])
+  @@index([collectionId])
 }
 
 model Collection {
-    id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-    type String @default("other") // project | person | ... | other
+  type String @default("other") // project | person | ... | other
 
-    imageUrl String  @default("https://api.dicebear.com/9.x/shapes/svg")
-    private  Boolean @default(false) // used to hide the collection from public view
+  // Who or what the collection is about: an ORCID for a person, a ROR ID for
+  // an organization. Identity, not description, so it isn't versioned
+  subjectIdentifierType String? // orcid | ror
+  subjectIdentifier     String?
 
-    views Int @default(0)
+  imageUrl String  @default("https://api.dicebear.com/9.x/shapes/svg")
+  private  Boolean @default(false) // used to hide the collection from public view
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  views Int @default(0)
 
-    // Restrict: published collections may carry DOIs, so deleting a workspace
-    // must never take its collections with it
-    workspaceId String
-    Workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    Version          Version[]
-    Starred          Starred[]
-    CollectionAccess CollectionAccess[]
+  // Restrict: published collections may carry DOIs, so deleting a workspace
+  // must never take its collections with it
+  workspaceId String
+  Workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
 
-    @@index([workspaceId])
+  Version          Version[]
+  Starred          Starred[]
+  CollectionAccess CollectionAccess[]
+
+  @@index([workspaceId])
 }
 
 model Version {
-    id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-    collectionTitle       String @default("")
-    collectionDescription String @default("")
+  collectionTitle       String @default("")
+  collectionDescription String @default("")
 
-    collectionId Int
-    collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  collectionId Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-    name      String @default("") // "Draft" until published, then calver: yyyy.ww.minor
-    changelog String @default("")
+  name      String @default("") // "Draft" until published, then calver: yyyy.ww.minor
+  changelog String @default("")
 
-    // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affiliation": "University of California, Berkeley", "identifier": "0000-0002-1825-0097", "identifierType": "orcid"}]
-    creators Json @default("[]")
+  // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affiliation": "University of California, Berkeley", "identifier": "0000-0002-1825-0097", "identifierType": "orcid"}]
+  creators Json @default("[]")
 
-    published   Boolean   @default(false)
-    publishedOn DateTime?
+  // Descriptive metadata, versioned with the title and description. Field
+  // shapes follow DataCite so they can go straight into DOI metadata
+  keywords   String[]  @default([])
+  license    String    @default("") // SPDX identifier, e.g. CC-BY-4.0
+  websiteUrl String    @default("")
+  startDate  DateTime? // project start
+  endDate    DateTime? // project end; unset while the project is ongoing
 
-    views Int @default(0)
+  // [{"funderName": "National Institutes of Health", "funderIdentifier": "https://ror.org/01cwqze88", "funderIdentifierType": "ROR", "awardNumber": "OT2OD032644", "awardTitle": "..."}]
+  fundingReferences Json @default("[]")
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  published   Boolean   @default(false)
+  publishedOn DateTime?
 
-    Resource         Resource[]
-    InternalRelation InternalRelation[]
-    ExternalRelation ExternalRelation[]
+  views Int @default(0)
 
-    // At most one unpublished draft per collection is enforced in code
-    // (collectionNewVersion): Prisma can't express a partial unique index
-    // Latest version of a collection (the open draft)
-    @@index([collectionId, created])
-    // Published-version counts and latest published version; the
-    // (collectionId, published) prefix also serves draft lookups
-    @@index([collectionId, published, created])
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+
+  Resource         Resource[]
+  InternalRelation InternalRelation[]
+  ExternalRelation ExternalRelation[]
+
+  // At most one unpublished draft per collection is enforced in code
+  // (collectionNewVersion): Prisma can't express a partial unique index
+  // Latest version of a collection (the open draft)
+  @@index([collectionId, created])
+  // Published-version counts and latest published version; the
+  // (collectionId, published) prefix also serves draft lookups
+  @@index([collectionId, published, created])
 }
 
 model Resource {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    canonicalId String // stays the same for this resource across collection versions (clones keep it)
-    lineageId   String? // canonicalId of the resource this one is a new version of (e.g. a new dataset release)
+  canonicalId String // stays the same for this resource across collection versions (clones keep it)
+  lineageId   String? // canonicalId of the resource this one is a new version of (e.g. a new dataset release)
 
-    identifierType String // doi, url, ror, orcid, etc (prefix from identifiers.org)
-    identifier     String // the actual identifier (10.1234/abc)
+  identifierType String // doi, url, ror, orcid, etc (prefix from identifiers.org)
+  identifier     String // the actual identifier (10.1234/abc)
 
-    title       String @default("")
-    description String @default("")
+  title       String @default("")
+  description String @default("")
 
-    resourceType    String  @default("other") //article, software etc.. (from datacite)
-    resourceSubType String? // additional inforamtion about the resource type (dataset > clinicalData)
-    versionLabel    String?
+  resourceType    String  @default("other") //article, software etc.. (from datacite)
+  resourceSubType String? // additional inforamtion about the resource type (dataset > clinicalData)
+  versionLabel    String?
 
-    originalResourceId String?
-    originalResource   Resource? @relation("OriginalResourceRelation", fields: [originalResourceId], references: [id])
+  originalResourceId String?
+  originalResource   Resource? @relation("OriginalResourceRelation", fields: [originalResourceId], references: [id])
 
-    action String? // create | update | delete | clone
+  action String? // create | update | delete | clone
 
-    versionId Int
-    version   Version @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  versionId Int
+  version   Version @relation(fields: [versionId], references: [id], onDelete: Cascade)
 
-    clicks Int @default(0)
+  clicks Int @default(0)
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    OriginalResource Resource[] @relation("OriginalResourceRelation")
+  OriginalResource Resource[] @relation("OriginalResourceRelation")
 
-    InternalRelationSource InternalRelation[] @relation("SourceRelation")
-    InternalRelationTarget InternalRelation[] @relation("TargetRelation")
+  InternalRelationSource InternalRelation[] @relation("SourceRelation")
+  InternalRelationTarget InternalRelation[] @relation("TargetRelation")
 
-    ExternalRelationSource ExternalRelation[]
+  ExternalRelationSource ExternalRelation[]
 
-    @@index([versionId])
+  @@index([versionId])
 }
 
 model InternalRelation {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    originalRelation   InternalRelation? @relation("OriginalInternalRelation", fields: [originalRelationId], references: [id])
-    originalRelationId String?
+  originalRelation   InternalRelation? @relation("OriginalInternalRelation", fields: [originalRelationId], references: [id])
+  originalRelationId String?
 
-    sourceId String
-    source   Resource @relation("SourceRelation", fields: [sourceId], references: [id], onDelete: Cascade)
+  sourceId String
+  source   Resource @relation("SourceRelation", fields: [sourceId], references: [id], onDelete: Cascade)
 
-    targetId String
-    target   Resource @relation("TargetRelation", fields: [targetId], references: [id], onDelete: Cascade)
+  targetId String
+  target   Resource @relation("TargetRelation", fields: [targetId], references: [id], onDelete: Cascade)
 
-    type         String // isCitedBy, etc 
-    resourceType String? // Book, Article, etc
+  type         String // isCitedBy, etc 
+  resourceType String? // Book, Article, etc
 
-    action String? // delete
+  action String? // delete
 
-    mirror Boolean @default(false)
+  mirror Boolean @default(false)
 
-    versionId Int?
-    version   Version? @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  versionId Int?
+  version   Version? @relation(fields: [versionId], references: [id], onDelete: Cascade)
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    InternalRelation InternalRelation[] @relation("OriginalInternalRelation")
+  InternalRelation InternalRelation[] @relation("OriginalInternalRelation")
 
-    @@index([versionId])
-    @@index([sourceId])
-    @@index([targetId])
+  @@index([versionId])
+  @@index([sourceId])
+  @@index([targetId])
 }
 
 model ExternalRelation {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    sourceId String
-    source   Resource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  sourceId String
+  source   Resource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
 
-    originalRelation   ExternalRelation? @relation("OriginalExternalRelation", fields: [originalRelationId], references: [id])
-    originalRelationId String?
+  originalRelation   ExternalRelation? @relation("OriginalExternalRelation", fields: [originalRelationId], references: [id])
+  originalRelationId String?
 
-    target     String // the actual identifier (10.1234/abc)
-    targetType String // doi, url, ror, orcid, etc (prefix from identifiers.org)
+  target     String // the actual identifier (10.1234/abc)
+  targetType String // doi, url, ror, orcid, etc (prefix from identifiers.org)
 
-    type         String // isCitedBy, etc 
-    resourceType String? // Book, Article, etc
+  type         String // isCitedBy, etc 
+  resourceType String? // Book, Article, etc
 
-    action String? // delete | clone | ...
+  action String? // delete | clone | ...
 
-    versionId Int?
-    version   Version? @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  versionId Int?
+  version   Version? @relation(fields: [versionId], references: [id], onDelete: Cascade)
 
-    created DateTime @default(now())
-    updated DateTime @updatedAt
+  created DateTime @default(now())
+  updated DateTime @updatedAt
 
-    ExternalRelation ExternalRelation[] @relation("OriginalExternalRelation")
+  ExternalRelation ExternalRelation[] @relation("OriginalExternalRelation")
 
-    @@index([versionId])
-    @@index([sourceId])
+  @@index([versionId])
+  @@index([sourceId])
 }
 
 model Starred {
-    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
 
-    collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
-    collectionId Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  collectionId Int
 
-    created DateTime @default(now())
+  created DateTime @default(now())
 
-    @@id([userId, collectionId])
-    @@index([collectionId])
+  @@id([userId, collectionId])
+  @@index([collectionId])
 }

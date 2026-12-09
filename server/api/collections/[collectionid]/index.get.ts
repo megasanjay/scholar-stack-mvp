@@ -40,6 +40,12 @@ export default defineEventHandler(async (event) => {
       collectionDescription: true,
       collectionTitle: true,
       creators: true,
+      endDate: true,
+      fundingReferences: true,
+      keywords: true,
+      license: true,
+      startDate: true,
+      websiteUrl: true,
     },
     where: { collectionId, published: true },
   });
@@ -74,6 +80,14 @@ export default defineEventHandler(async (event) => {
       draft.collectionDescription !== publishedVersion.collectionDescription ||
       JSON.stringify(draft.creators) !==
         JSON.stringify(publishedVersion.creators) ||
+      JSON.stringify(draft.keywords) !==
+        JSON.stringify(publishedVersion.keywords) ||
+      draft.license !== publishedVersion.license ||
+      draft.websiteUrl !== publishedVersion.websiteUrl ||
+      draft.startDate?.getTime() !== publishedVersion.startDate?.getTime() ||
+      draft.endDate?.getTime() !== publishedVersion.endDate?.getTime() ||
+      JSON.stringify(draft.fundingReferences) !==
+        JSON.stringify(publishedVersion.fundingReferences) ||
       draft.Resource.some((resource) => isEdited(resource.action)) ||
       internalRelationEdits > 0 ||
       externalRelationEdits > 0;
@@ -84,6 +98,15 @@ export default defineEventHandler(async (event) => {
     title: latestVersion?.collectionTitle ?? "",
     created: collection.created,
     description: latestVersion?.collectionDescription ?? "",
+    endDate: latestVersion?.endDate ?? null,
+    fundingReferences: (latestVersion?.fundingReferences ??
+      []) as unknown as FundingReference[],
+    keywords: latestVersion?.keywords ?? [],
+    license: latestVersion?.license ?? "",
+    startDate: latestVersion?.startDate ?? null,
+    subjectIdentifier: collection.subjectIdentifier,
+    subjectIdentifierType: collection.subjectIdentifierType,
+    websiteUrl: latestVersion?.websiteUrl ?? "",
     hasPublishedVersion: !!publishedVersion,
     hasUnpublishedChanges,
     imageUrl: collection.imageUrl,

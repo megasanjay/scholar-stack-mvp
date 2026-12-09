@@ -9,8 +9,42 @@ export default defineEventHandler(async (event) => {
       title: z.string().min(1),
       description: z.string().max(350),
       type: z.string(),
+      subjectIdentifier: z.string().trim().max(200).default(""),
+      keywords: z.array(z.string().trim().min(1).max(100)).max(25).default([]),
+      license: z.string().trim().max(100).default(""),
+      websiteUrl: z
+        .string()
+        .trim()
+        .max(2000)
+        .refine((value) => value === "" || !!safeHttpUrl(value), {
+          message: "Website must be an http(s) URL",
+        })
+        .default(""),
+      startDate: z.iso.date().nullable().default(null),
+      endDate: z.iso.date().nullable().default(null),
+      fundingReferences: z
+        .array(
+          z
+            .object({
+              funderName: z.string().trim().min(1).max(500),
+              funderIdentifier: z.string().trim().max(500).default(""),
+              funderIdentifierType: z
+                .enum(["ROR", "Crossref Funder ID", "Other", ""])
+                .default(""),
+              awardNumber: z.string().trim().max(200).default(""),
+              awardTitle: z.string().trim().max(500).default(""),
+            })
+            .strict(),
+        )
+        .max(25)
+        .default([]),
     })
-    .strict();
+    .strict()
+    .refine(
+      ({ endDate, startDate }) =>
+        !startDate || !endDate || endDate >= startDate,
+      { message: "End date must be on or after the start date" },
+    );
 
   const body = await readBody(event);
 
@@ -61,11 +95,38 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const { title, description, type } = parsedBody.data;
+  const {
+    title,
+    description,
+    type,
+    subjectIdentifier,
+    keywords,
+    license,
+    websiteUrl,
+    startDate,
+    endDate,
+    fundingReferences,
+  } = parsedBody.data;
+
+  // The identifier kind follows the collection type: a person is an ORCID, an
+  // organization a ROR ID. Other types have no subject identifier
+  const subject = normalizeSubjectIdentifier(type, subjectIdentifier);
+
+  if (subject === false) {
+    throw createError({
+      message:
+        type === "person"
+          ? "The ORCID iD is not valid"
+          : "The ROR ID is not valid",
+      statusCode: 400,
+    });
+  }
 
   const updatedCollection = await prisma.collection.update({
     data: {
       type,
+      subjectIdentifier: subject?.identifier ?? null,
+      subjectIdentifierType: subject?.identifierType ?? null,
     },
     where: { id: collectionId },
   });
@@ -82,6 +143,18 @@ export default defineEventHandler(async (event) => {
     data: {
       collectionTitle: title,
       collectionDescription: description,
+      // Dedupe case-insensitively, keeping the first spelling
+      keywords: keywords.filter(
+        (keyword, index) =>
+          keywords.findIndex(
+            (other) => other.toLowerCase() === keyword.toLowerCase(),
+          ) === index,
+      ),
+      license,
+      websiteUrl,
+      startDate: startDate ? new Date(startDate) : null,
+      endDate: endDate ? new Date(endDate) : null,
+      fundingReferences,
     },
     where: { id: latestVersion.id },
   });

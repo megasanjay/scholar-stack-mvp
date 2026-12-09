@@ -641,7 +641,7 @@ const linkGroups = computed(() => [
   {
     title: "This version",
     icon: "i-lucide-tag",
-    description: `Always resolves to version ${data.value?.name}, even after newer versions are published. Use these when citing.`,
+    description: `Always resolves to version ${data.value?.name}, even after newer versions are published.`,
     links: [
       {
         label: "DOI",
@@ -831,6 +831,16 @@ const citation = computed(() => {
                     Latest
                   </UBadge>
 
+                  <UBadge
+                    color="neutral"
+                    variant="subtle"
+                    icon="i-lucide-eye"
+                    class="tabular-nums"
+                  >
+                    {{ displayAbbreviatedNumber(data.views || 0) }}
+                    {{ data.views === 1 ? "view" : "views" }}
+                  </UBadge>
+
                   <UTooltip
                     v-if="data.publishedOn"
                     :text="
@@ -980,24 +990,6 @@ const citation = computed(() => {
                   >
                     Export JSON
                   </UButton>
-                </div>
-
-                <div
-                  class="flex items-center gap-4 text-sm text-(--ui-text-muted) tabular-nums"
-                >
-                  <span class="flex items-center gap-1.5">
-                    <UIcon name="i-lucide-eye" class="size-4" />
-                    {{ displayAbbreviatedNumber(data.views || 0) }}
-                    {{ data.views === 1 ? "view" : "views" }}
-                  </span>
-
-                  <span class="flex items-center gap-1.5">
-                    <UIcon name="i-lucide-layers" class="size-4" />
-                    {{ outputResources.length }}
-                    {{
-                      outputResources.length === 1 ? "resource" : "resources"
-                    }}
-                  </span>
                 </div>
               </div>
             </header>

@@ -4,6 +4,7 @@ import { useClipboard } from "@vueuse/core";
 import type { FormSubmitEvent } from "#ui/types";
 
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
+import LICENSE_JSON from "@/assets/json/license.json";
 
 const toast = useToast();
 
@@ -83,37 +84,306 @@ const typeMeta = computed(() =>
 /**
  * Details form
  */
-const schema = z.object({
-  title: z.string().trim().min(1, "Title is required"),
-  description: z
-    .string()
-    .trim()
-    .max(
-      DESCRIPTION_MAX,
-      `Description must be ${DESCRIPTION_MAX} characters or fewer`,
-    ),
-  type: z.string().min(1, "Select a collection type"),
+const KEYWORDS_MAX = 25;
+
+// Which extra fields each collection type uses. Fields a type leaves out keep
+// their saved values, so switching type back doesn't lose them
+const TYPE_FIELDS: Record<
+  string,
+  { dates?: boolean; funding?: boolean; license?: boolean }
+> = {
+  organization: {},
+  other: { funding: true, license: true },
+  person: {},
+  project: { dates: true, funding: true, license: true },
+};
+
+const SUBJECT_FIELD: Record<
+  string,
+  { help: string; label: string; placeholder: string }
+> = {
+  organization: {
+    help: "The organization's Research Organization Registry ID.",
+    label: "ROR ID",
+    placeholder: "e.g. 03yrm5c26",
+  },
+  person: {
+    help: "Who this collection is about. Pasting the orcid.org link works too.",
+    label: "ORCID iD",
+    placeholder: "e.g. 0000-0002-5355-2576",
+  },
+};
+
+const KEYWORDS_LABEL: Record<string, string> = {
+  organization: "Research areas",
+  person: "Research interests",
+};
+
+const WEBSITE_LABEL: Record<string, string> = {
+  organization: "Website",
+  person: "Homepage",
+  project: "Project website",
+};
+
+const licenseOptions = [
+  { label: "None", value: "", description: "No license given" },
+  ...LICENSE_JSON,
+];
+
+const fundingSchema = z.object({
+  funderName: z.string().trim().min(1, "Funder name is required"),
+  funderIdentifier: z.string().trim(),
+  awardNumber: z.string().trim(),
+  awardTitle: z.string().trim(),
 });
+
+const schema = z
+  .object({
+    title: z.string().trim().min(1, "Title is required"),
+    description: z
+      .string()
+      .trim()
+      .max(
+        DESCRIPTION_MAX,
+        `Description must be ${DESCRIPTION_MAX} characters or fewer`,
+      ),
+    type: z.string().min(1, "Select a collection type"),
+    subjectIdentifier: z.string().trim(),
+    keywords: z
+      .array(z.string())
+      .max(KEYWORDS_MAX, `Add at most ${KEYWORDS_MAX} keywords`),
+    license: z.string(),
+    websiteUrl: z
+      .string()
+      .trim()
+      .refine((value) => value === "" || isSafeHttpUrl(value), {
+        message: "Enter a full http:// or https:// address",
+      }),
+    startDate: z.string(),
+    endDate: z.string(),
+    fundingReferences: z.array(fundingSchema),
+  })
+  .superRefine((value, ctx) => {
+    const identifierType = SUBJECT_IDENTIFIER_TYPES[value.type];
+
+    if (
+      identifierType &&
+      normalizeSubjectIdentifier(value.type, value.subjectIdentifier) === false
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          validateIdentifier(identifierType, value.subjectIdentifier.trim()) ??
+          "This identifier is not valid",
+        path: ["subjectIdentifier"],
+      });
+    }
+
+    if (value.startDate && value.endDate && value.endDate < value.startDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "End date must be on or after the start date",
+        path: ["endDate"],
+      });
+    }
+  });
 
 type Schema = z.output<typeof schema>;
 
-const state = reactive<Schema>({
+/** "2025-03-01T00:00:00.000Z" -> "2025-03-01" for a date input */
+const toDateInput = (value?: string | null) => value?.slice(0, 10) ?? "";
+
+const savedState = (): Schema => ({
   title: collection.value?.title ?? "",
   description: collection.value?.description ?? "",
   type: collection.value?.type ?? "",
+  subjectIdentifier: collection.value?.subjectIdentifier ?? "",
+  keywords: [...(collection.value?.keywords ?? [])],
+  license: collection.value?.license ?? "",
+  websiteUrl: collection.value?.websiteUrl ?? "",
+  startDate: toDateInput(collection.value?.startDate),
+  endDate: toDateInput(collection.value?.endDate),
+  fundingReferences: (collection.value?.fundingReferences ?? []).map(
+    ({ awardNumber, awardTitle, funderIdentifier, funderName }) => ({
+      awardNumber,
+      awardTitle,
+      funderIdentifier,
+      funderName,
+    }),
+  ),
 });
 
-const isDirty = computed(
+const state = reactive<Schema>(savedState());
+
+const typeFields = computed(() => TYPE_FIELDS[state.type] ?? {});
+
+// The type picked in the form, which may not be saved yet
+const selectedTypeLabel = computed(
   () =>
-    state.title.trim() !== (collection.value?.title ?? "") ||
-    state.description.trim() !== (collection.value?.description ?? "") ||
-    state.type !== (collection.value?.type ?? ""),
+    collectionTypeOptions.find((option) => option.value === state.type)
+      ?.label ?? "collection",
 );
+const subjectField = computed(() => SUBJECT_FIELD[state.type]);
+
+/** Trim text fields so stray spaces don't count as a change */
+const comparable = (value: Schema) =>
+  JSON.stringify({
+    ...value,
+    title: value.title.trim(),
+    description: value.description.trim(),
+    subjectIdentifier: value.subjectIdentifier.trim(),
+    websiteUrl: value.websiteUrl.trim(),
+    fundingReferences: value.fundingReferences.map((funding) => ({
+      awardNumber: funding.awardNumber.trim(),
+      awardTitle: funding.awardTitle.trim(),
+      funderIdentifier: funding.funderIdentifier.trim(),
+      funderName: funding.funderName.trim(),
+    })),
+  });
+
+const isDirty = computed(() => comparable(state) !== comparable(savedState()));
 
 const resetForm = () => {
-  state.title = collection.value?.title ?? "";
-  state.description = collection.value?.description ?? "";
-  state.type = collection.value?.type ?? "";
+  Object.assign(state, savedState());
+
+  // The rows were replaced, so their lookups no longer apply
+  for (const lookup of funderLookups.values()) clearTimeout(lookup.timer);
+  funderLookups.clear();
+};
+
+const addFunding = () => {
+  state.fundingReferences.push({
+    awardNumber: "",
+    awardTitle: "",
+    funderIdentifier: "",
+    funderName: "",
+  });
+};
+
+const removeFunding = (index: number) => {
+  const [removed] = state.fundingReferences.splice(index, 1);
+
+  if (removed) resetFunderLookup(removed);
+};
+
+/**
+ * ROR lookup for each funding row. Keyed by the row itself (not its index) so
+ * removing a row doesn't hand its status to the next one
+ */
+type FundingRow = Schema["fundingReferences"][number];
+
+interface FunderLookup {
+  message: string;
+  request: number;
+  status: "idle" | "loading" | "found" | "error";
+  timer?: ReturnType<typeof setTimeout>;
+}
+
+const funderLookups = reactive(new Map<FundingRow, FunderLookup>());
+
+const funderLookup = (funding: FundingRow): FunderLookup => {
+  const key = toRaw(funding);
+
+  if (!funderLookups.has(key)) {
+    funderLookups.set(key, { message: "", request: 0, status: "idle" });
+  }
+
+  return funderLookups.get(key)!;
+};
+
+const IDLE_LOOKUP: FunderLookup = { message: "", request: 0, status: "idle" };
+
+/** Read-only, for the template: rendering must not add map entries */
+const funderLookupState = (funding: FundingRow) =>
+  funderLookups.get(toRaw(funding)) ?? IDLE_LOOKUP;
+
+const resetFunderLookup = (funding: FundingRow) => {
+  const lookup = funderLookup(funding);
+
+  lookup.request += 1;
+  clearTimeout(lookup.timer);
+  lookup.message = "";
+  lookup.status = "idle";
+};
+
+/** A bare ROR ID from an ID or a pasted ror.org link, or null */
+const funderRorId = (value: string) => {
+  const trimmed = value.trim();
+  const detected = detectIdentifier(trimmed);
+  const identifier = (
+    detected?.identifierType === "ror" ? detected.identifier : trimmed
+  ).toLowerCase();
+
+  return validateIdentifier("ror", identifier) === null ? identifier : null;
+};
+
+/** Fetch the funder's ROR record and fill in its name */
+const lookupFunder = async (funding: FundingRow) => {
+  const lookup = funderLookup(funding);
+
+  clearTimeout(lookup.timer);
+
+  const rorId = funderRorId(funding.funderIdentifier);
+
+  if (!rorId) {
+    lookup.status = "error";
+    lookup.message = "Enter a ROR ID like 01cwqze88 or a ror.org link";
+
+    return;
+  }
+
+  const request = ++lookup.request;
+
+  lookup.status = "loading";
+  lookup.message = "";
+
+  try {
+    const organization = await $fetch<RorOrganization>(
+      `/api/utils/ror/${rorId}`,
+    );
+
+    if (request !== lookup.request) return;
+
+    funding.funderName = organization.name;
+    funding.funderIdentifier = `https://ror.org/${rorId}`;
+
+    const place = [organization.city, organization.country]
+      .filter(Boolean)
+      .join(", ");
+
+    lookup.status = "found";
+    lookup.message = `Filled in from ROR: ${organization.name}${place ? ` (${place})` : ""}`;
+  } catch (error) {
+    if (request !== lookup.request) return;
+
+    const statusCode = (error as { statusCode?: number }).statusCode;
+
+    lookup.status = "error";
+    lookup.message =
+      statusCode === 404
+        ? "No ROR record was found for this ID. Check it, or enter the funder name yourself."
+        : "We couldn't reach ROR right now. You can still enter the funder name yourself.";
+  }
+};
+
+/** Look up automatically once a complete ROR ID is typed or pasted */
+const onFunderIdentifierInput = (funding: FundingRow) => {
+  resetFunderLookup(funding);
+
+  if (funderRorId(funding.funderIdentifier)) {
+    funderLookup(funding).timer = setTimeout(() => lookupFunder(funding), 400);
+  }
+};
+
+/** DataCite wants the funder identifier's scheme alongside it */
+const funderIdentifierType = (identifier: string) => {
+  if (!identifier) return "";
+
+  if (/ror\.org\/|^0[a-z0-9]{6}\d{2}$/i.test(identifier)) return "ROR";
+
+  if (/10\.13039\//.test(identifier)) return "Crossref Funder ID";
+
+  return "Other";
 };
 
 const saveLoading = ref(false);
@@ -127,6 +397,16 @@ const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
         title: event.data.title,
         description: event.data.description,
         type: event.data.type,
+        subjectIdentifier: event.data.subjectIdentifier,
+        keywords: event.data.keywords,
+        license: event.data.license,
+        websiteUrl: event.data.websiteUrl,
+        startDate: event.data.startDate || null,
+        endDate: event.data.endDate || null,
+        fundingReferences: event.data.fundingReferences.map((funding) => ({
+          ...funding,
+          funderIdentifierType: funderIdentifierType(funding.funderIdentifier),
+        })),
       },
       method: "PUT",
     });
@@ -485,9 +765,9 @@ const deleteCollection = async () => {
         <h2 class="text-lg font-semibold">Collection details</h2>
 
         <p class="text-sm text-(--ui-text-muted)">
-          These are shown on the public catalog page. Title and description
-          changes are saved to the draft and go live with the next published
-          version.
+          These are shown on the public catalog page. The type and ORCID or ROR
+          ID apply right away; everything else is saved to the draft and goes
+          live with the next published version.
         </p>
       </div>
 
@@ -537,6 +817,252 @@ const deleteCollection = async () => {
             }"
           />
         </UFormField>
+
+        <USeparator />
+
+        <div class="flex flex-col gap-1">
+          <h3 class="font-medium">
+            About this {{ selectedTypeLabel.toLowerCase() }}
+          </h3>
+
+          <p class="text-sm text-(--ui-text-muted)">
+            Optional details for the public page and citation metadata. The
+            fields shown depend on the collection type.
+          </p>
+        </div>
+
+        <UFormField
+          v-if="subjectField"
+          :label="subjectField.label"
+          name="subjectIdentifier"
+          :help="subjectField.help"
+        >
+          <UInput
+            v-model="state.subjectIdentifier"
+            :placeholder="subjectField.placeholder"
+            :icon="
+              state.type === 'person'
+                ? 'i-simple-icons-orcid'
+                : 'i-lucide-building-2'
+            "
+            class="w-full font-mono"
+            size="lg"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="KEYWORDS_LABEL[state.type] || 'Keywords'"
+          name="keywords"
+          :hint="`${state.keywords.length}/${KEYWORDS_MAX}`"
+          help="Press Enter after each one."
+        >
+          <UInputTags
+            v-model="state.keywords"
+            placeholder="e.g. retinal imaging"
+            :max="KEYWORDS_MAX"
+            :max-length="100"
+            class="w-full"
+            size="lg"
+          />
+        </UFormField>
+
+        <UFormField
+          :label="WEBSITE_LABEL[state.type] || 'Website'"
+          name="websiteUrl"
+        >
+          <UInput
+            v-model="state.websiteUrl"
+            type="url"
+            placeholder="https://"
+            icon="i-lucide-globe"
+            class="w-full"
+            size="lg"
+          />
+        </UFormField>
+
+        <div v-if="typeFields.dates" class="grid gap-5 sm:grid-cols-2">
+          <UFormField label="Start date" name="startDate">
+            <UInput
+              v-model="state.startDate"
+              type="date"
+              class="w-full"
+              size="lg"
+            />
+          </UFormField>
+
+          <UFormField
+            label="End date"
+            name="endDate"
+            help="Leave empty while the project is ongoing."
+          >
+            <UInput
+              v-model="state.endDate"
+              type="date"
+              :min="state.startDate || undefined"
+              class="w-full"
+              size="lg"
+            />
+          </UFormField>
+        </div>
+
+        <UFormField
+          v-if="typeFields.license"
+          label="License"
+          name="license"
+          help="The default license for this collection's contents."
+        >
+          <USelectMenu
+            v-model="state.license"
+            :items="licenseOptions"
+            value-key="value"
+            :search-input="{ placeholder: 'Search licenses' }"
+            class="w-full"
+            size="lg"
+          />
+        </UFormField>
+
+        <div v-if="typeFields.funding" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="text-sm font-medium">Funding</span>
+
+              <span class="text-sm text-(--ui-text-muted)">
+                Grants that supported this work.
+              </span>
+            </div>
+
+            <UButton
+              color="neutral"
+              variant="soft"
+              size="sm"
+              icon="i-lucide-plus"
+              @click="addFunding"
+            >
+              Add funder
+            </UButton>
+          </div>
+
+          <div
+            v-for="(funding, index) in state.fundingReferences"
+            :key="index"
+            class="flex flex-col gap-4 rounded-lg border border-(--ui-border) p-4"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <UFormField
+                label="Funder ROR ID"
+                :name="`fundingReferences.${index}.funderIdentifier`"
+                class="sm:col-span-2"
+              >
+                <UInput
+                  v-model="funding.funderIdentifier"
+                  placeholder="e.g. 01cwqze88 or https://ror.org/01cwqze88"
+                  icon="i-lucide-building-2"
+                  :ui="{ base: 'pe-24', trailing: 'pe-1' }"
+                  class="w-full font-mono"
+                  @update:model-value="onFunderIdentifierInput(funding)"
+                  @keydown.enter.prevent="lookupFunder(funding)"
+                >
+                  <template #trailing>
+                    <UButton
+                      color="neutral"
+                      variant="soft"
+                      size="xs"
+                      icon="i-lucide-search"
+                      class="font-sans whitespace-nowrap"
+                      :loading="funderLookupState(funding).status === 'loading'"
+                      :disabled="!funding.funderIdentifier"
+                      @click="lookupFunder(funding)"
+                    >
+                      Look up
+                    </UButton>
+                  </template>
+                </UInput>
+
+                <template #help>
+                  <span
+                    v-if="funderLookupState(funding).status === 'loading'"
+                    class="flex items-center gap-1.5 text-xs"
+                  >
+                    <UIcon
+                      name="i-lucide-loader-circle"
+                      class="size-3.5 animate-spin"
+                    />
+                    Looking up ROR record…
+                  </span>
+
+                  <span
+                    v-else-if="funderLookupState(funding).status === 'found'"
+                    class="flex items-start gap-1.5 text-xs text-(--ui-success)"
+                  >
+                    <UIcon
+                      name="i-lucide-circle-check"
+                      class="mt-px size-3.5 shrink-0"
+                    />
+                    {{ funderLookupState(funding).message }}
+                  </span>
+
+                  <span
+                    v-else-if="funderLookupState(funding).status === 'error'"
+                    class="flex items-start gap-1.5 text-xs text-(--ui-warning)"
+                  >
+                    <UIcon
+                      name="i-lucide-triangle-alert"
+                      class="mt-px size-3.5 shrink-0"
+                    />
+                    {{ funderLookupState(funding).message }}
+                  </span>
+
+                  <span v-else class="text-xs">
+                    Enter the funder's ROR ID to fill in its name. Leave it
+                    empty if the funder isn't in ROR.
+                  </span>
+                </template>
+              </UFormField>
+
+              <UFormField
+                label="Funder name"
+                :name="`fundingReferences.${index}.funderName`"
+                required
+                class="sm:col-span-2"
+              >
+                <UInput
+                  v-model="funding.funderName"
+                  placeholder="e.g. National Institutes of Health"
+                  class="w-full"
+                />
+              </UFormField>
+
+              <UFormField
+                label="Award number"
+                :name="`fundingReferences.${index}.awardNumber`"
+              >
+                <UInput
+                  v-model="funding.awardNumber"
+                  placeholder="e.g. OT2OD032644"
+                  class="w-full font-mono"
+                />
+              </UFormField>
+
+              <UFormField
+                label="Award title"
+                :name="`fundingReferences.${index}.awardTitle`"
+              >
+                <UInput v-model="funding.awardTitle" class="w-full" />
+              </UFormField>
+            </div>
+
+            <UButton
+              color="error"
+              variant="ghost"
+              size="xs"
+              icon="i-lucide-trash-2"
+              class="self-end"
+              @click="removeFunding(index)"
+            >
+              Remove
+            </UButton>
+          </div>
+        </div>
       </div>
 
       <div

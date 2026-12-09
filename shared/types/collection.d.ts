@@ -11,8 +11,27 @@ interface CollectionGETAPIResponse {
   private: boolean;
   workspaceId: string;
   type: string;
+  /** ORCID (person) or ROR ID (organization) of who the collection is about */
+  subjectIdentifier: string | null;
+  subjectIdentifierType: string | null;
+  keywords: string[];
+  /** SPDX license identifier */
+  license: string;
+  websiteUrl: string;
+  startDate: string | null;
+  endDate: string | null;
+  fundingReferences: FundingReference[];
   resources: ResourceType[];
   version: Version | null;
+}
+
+/** DataCite fundingReference */
+interface FundingReference {
+  funderName: string;
+  funderIdentifier: string;
+  funderIdentifierType: "ROR" | "Crossref Funder ID" | "Other" | "";
+  awardNumber: string;
+  awardTitle: string;
 }
 
 interface Collection {

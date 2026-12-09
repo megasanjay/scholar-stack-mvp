@@ -83,6 +83,12 @@ async function createDraft(
         creators: latestVersion.creators || "[]",
         collectionTitle: title,
         collectionDescription: description,
+        endDate: latestVersion.endDate,
+        fundingReferences: latestVersion.fundingReferences || "[]",
+        keywords: latestVersion.keywords,
+        license: latestVersion.license,
+        startDate: latestVersion.startDate,
+        websiteUrl: latestVersion.websiteUrl,
       },
     });
 
