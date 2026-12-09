@@ -8,6 +8,10 @@ export const useWorkspaceStore = defineStore("workspace", () => {
   const workspaces = ref<Workspaces>([]);
   const workspace = ref<Workspace>();
 
+  // Collection URLs don't include the workspace, so the header records which
+  // workspace the open collection is in
+  const currentWorkspaceId = ref("");
+
   const workspacePermissionGetLoading = ref(false);
 
   const workspaceAdmin = ref(false);
@@ -90,6 +94,7 @@ export const useWorkspaceStore = defineStore("workspace", () => {
   };
 
   return {
+    currentWorkspaceId,
     getLoading,
     hideNewWorkspaceModal,
     newWorkspaceModalIsOpen,

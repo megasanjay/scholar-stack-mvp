@@ -63,9 +63,8 @@ const unhideCollection = async (collectionId: number) => {
     <h2 class="text-xl font-medium">Hidden Collections</h2>
 
     <p class="pt-1 pb-6 text-slate-700">
-      These are the collections that you have hidden from your workspace. You
-      can unhide them by going to the collections page and clicking on the
-      `Unhide` button.
+      These are the collections that you have hidden from your workspace. Select
+      `Unhide` to show a collection on your dashboard again.
     </p>
 
     <div class="flex flex-col gap-4 pt-6">

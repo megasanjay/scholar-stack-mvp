@@ -3,13 +3,23 @@ import type { DropdownMenuItem } from "@nuxt/ui";
 
 const { clear, user } = useUserSession();
 const route = useRoute();
+const workspaceStore = useWorkspaceStore();
+
+// The workspace in the URL, or on collection pages the collection's workspace
+const currentWorkspaceId = computed(() => {
+  if (route.params.workspaceid) {
+    return route.params.workspaceid as string;
+  }
+
+  return route.params.collectionid ? workspaceStore.currentWorkspaceId : "";
+});
 
 const logout = async () => {
   clear();
   await navigateTo("/login");
 };
 
-const items = ref<DropdownMenuItem[][]>([
+const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: `${user?.value?.givenName} ${user?.value?.familyName}`,
@@ -49,8 +59,8 @@ const items = ref<DropdownMenuItem[][]>([
     {
       icon: "material-symbols:visibility-off",
       label: "Hidden collections",
-      to: `/dashboard/workspaces/${route.params.workspaceid}/settings/hidden-collections`,
-      disabled: !route.params.workspaceid,
+      to: `/dashboard/workspaces/${currentWorkspaceId.value}/settings/hidden-collections`,
+      disabled: !currentWorkspaceId.value,
     },
   ],
   [

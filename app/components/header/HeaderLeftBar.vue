@@ -161,6 +161,7 @@ const fetchAllResources = async (
 
 const selectWorkspace = (workspaceid: string) => {
   selectedWorkspace.value = workspaceid;
+  workspaceStore.currentWorkspaceId = workspaceid;
   fetchAllWorkspaces(workspaceid);
 };
 
