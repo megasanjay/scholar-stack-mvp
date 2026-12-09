@@ -1,0 +1,24 @@
+# Deleting an account
+
+`DELETE /api/user` calls `deleteUserAccount(userId)` in one transaction, then clears the session. No collection is ever lost: a workspace that would be left with collections and nobody to own them goes to the **ghost** account (`id = "ghost"`, which can't log in, sign up or be invited).
+
+```mermaid
+flowchart TD
+  Start["deleteUserAccount(userId)"] --> G{"userId == ghost?"}
+  G -- yes --> X["400 ghost cannot be deleted"]
+  G -- no --> Loop["For each workspace the user is in"]
+  Loop --> O{"Other members?"}
+  O -- none --> Cols{"Holds collections?"}
+  Cols -- no --> DelWS["Delete the workspace"]
+  Cols -- yes --> Ghost["ensureGhostUser<br/>ghost becomes owner"]
+  O -- yes --> Own{"User is owner and<br/>no other owner?"}
+  Own -- no --> Next["Nothing to do"]
+  Own -- yes --> Adm{"Any admin?"}
+  Adm -- yes --> Promote["Oldest admin becomes owner"]
+  Adm -- no --> Refuse["400 You are the only owner of X.<br/>Make another member an admin first.<br/>(whole transaction rolls back)"]
+  DelWS & Ghost & Next & Promote --> More{"More workspaces?"}
+  More -- yes --> Loop
+  More -- no --> DelUser["Delete User row"]
+  DelUser --> Cascade["Cascades: WorkspaceMember, CollectionAccess,<br/>Starred, Notification, move requests made"]
+  Cascade --> Clear["clearUserSession → /login"]
+```

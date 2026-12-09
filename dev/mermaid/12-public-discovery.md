@@ -1,0 +1,40 @@
+# Public pages and discovery
+
+Anyone can read published versions of collections that aren't `private`. Public identifiers are `c{collectionId}` (latest published version) and `v{versionId}` (a specific version).
+
+```mermaid
+flowchart TD
+  Visitor(("Visitor")) --> ViewIdx["/view<br/>GET /api/discover/collections<br/>(published, not private, newest first)"]
+  Visitor --> ViewOne["/view/:identifier"]
+  Visitor --> Org["/org/:slug<br/>GET /api/orgs/:slug"]
+  Visitor --> Home["/ (landing)<br/>GET /api/discover"]
+
+  ViewOne --> Mid{"validateIds:<br/>c or v + positive int?"}
+  Mid -- no --> N404["404"]
+  Mid -- yes --> Kind{"c or v?"}
+  Kind -- c --> Latest["latest published version<br/>of a non-private collection"]
+  Kind -- v --> Ver["that version, if published<br/>and collection not private"]
+  Latest & Ver --> Load["Load version + resources + relations<br/>+ all published versions + star count"]
+  Load --> Count["views +1 on Collection and Version"]
+  Count --> Page["Collection page:<br/>resources, relations graph (Vue Flow + dagre),<br/>version selector, metrics charts,<br/>DataCite XML / JSON download"]
+
+  Page --> Click["Resource link clicked<br/>POST /api/discover/collections/:versionId/:resourceId<br/>→ Resource.clicks +1"]
+  Page --> Star["Star / unstar (signed in)<br/>POST / DELETE .../star"]
+
+  Org --> Slug{"Workspace with this slug<br/>and type organization?"}
+  Slug -- yes --> OrgPage["Its public, published collections"]
+  Slug -- no --> Redir{"In WorkspaceSlugRedirect?"}
+  Redir -- yes --> Re["{ redirect: currentSlug }<br/>page navigates"]
+  Redir -- no --> O404["404"]
+```
+
+## Signed-in search (command palette)
+
+```mermaid
+flowchart LR
+  K["AppSearch palette"] --> S["GET /api/search"]
+  S --> W["User's workspaces"]
+  S --> C["Collections they can view<br/>(workspace member, or a CollectionAccess row)"]
+  S --> R["Resources in each collection's latest version"]
+  W & C & R --> F["Filtered on the client"]
+```
