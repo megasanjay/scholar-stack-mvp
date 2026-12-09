@@ -11,9 +11,6 @@ export default defineEventHandler(async (event) => {
     .object({
       title: z.string().min(1),
       description: z.string(),
-      type: z
-        .union([z.literal("personal"), z.literal("organization")])
-        .optional(),
     })
     .strict();
 
@@ -37,27 +34,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Check if the user already has a personal workspace
-  if (parsedBody.data.type === "personal") {
-    const personalWorkspace = await prisma.workspace.findFirst({
-      where: {
-        type: "personal",
-        WorkspaceMember: {
-          some: {
-            userId,
-          },
-        },
-      },
-    });
-
-    if (personalWorkspace) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: "You already have a personal workspace",
-      });
-    }
-  }
-
   const workspaceId = nanoid();
 
   const workspace = await prisma.workspace.create({
@@ -65,7 +41,8 @@ export default defineEventHandler(async (event) => {
       id: workspaceId,
       title: parsedBody.data.title,
       description: parsedBody.data.description,
-      type: parsedBody.data.type || "organization",
+      // Personal workspaces are only created at signup
+      type: "organization",
       WorkspaceMember: {
         create: {
           role: "owner",

@@ -145,8 +145,10 @@ model Collection {
     created DateTime @default(now())
     updated DateTime @updatedAt
 
+    // Restrict: published collections may carry DOIs, so deleting a workspace
+    // must never take its collections with it
     workspaceId String
-    Workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+    Workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
 
     Version          Version[]
     Starred          Starred[]

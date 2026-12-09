@@ -24,6 +24,9 @@ const collectionType = ref("");
 const discardVersionModalIsOpen = ref(false);
 
 const discardVersionLoading = ref(false);
+const moveCollectionModalIsOpen = ref(false);
+const moveCollectionLoading = ref(false);
+const moveTargetWorkspaceId = ref<string | undefined>(undefined);
 const thumbnailLoading = ref(false);
 const saveLoading = ref(false);
 
@@ -58,6 +61,75 @@ if (collection.value) {
 
   versionId.value = collection.value.version?.id || 0;
 }
+
+const { data: workspaces } = await useFetch("/api/workspaces", {});
+
+// Only workspaces the user can manage collections in can receive the collection
+const moveTargetOptions = computed(() =>
+  (workspaces.value || [])
+    .filter(
+      (workspace) =>
+        workspace.id !== workspaceid && workspace.role !== "member",
+    )
+    .map((workspace) => ({
+      label:
+        workspace.type === "personal"
+          ? `${workspace.title} (personal)`
+          : workspace.title,
+      value: workspace.id,
+    })),
+);
+
+const moveTargetTitle = computed(
+  () =>
+    moveTargetOptions.value.find(
+      (option) => option.value === moveTargetWorkspaceId.value,
+    )?.label || "",
+);
+
+const moveCollection = async () => {
+  if (!moveTargetWorkspaceId.value) {
+    return;
+  }
+
+  moveCollectionLoading.value = true;
+
+  await $fetch(
+    `/api/workspaces/${workspaceid}/collections/${collectionid}/move`,
+    {
+      body: { workspaceId: moveTargetWorkspaceId.value },
+      method: "POST",
+    },
+  )
+    .then((res) => {
+      toast.add({
+        title: "Success",
+        color: "success",
+        description: `Your collection has been moved to ${moveTargetTitle.value}`,
+        icon: "material-symbols:check-circle-outline",
+      });
+
+      moveCollectionModalIsOpen.value = false;
+
+      navigateTo(
+        `/dashboard/workspaces/${res.workspaceId}/collections/${collectionid}`,
+      );
+    })
+    .catch((err) => {
+      console.error(err);
+
+      toast.add({
+        title: "Something went wrong",
+        color: "error",
+        description:
+          err?.data?.statusMessage || "We couldn't move your collection",
+        icon: "material-symbols:error",
+      });
+    })
+    .finally(() => {
+      moveCollectionLoading.value = false;
+    });
+};
 
 const openDiscardVersionModal = () => {
   discardVersionModalIsOpen.value = true;
@@ -554,6 +626,80 @@ const updateThumbnail = async (evt: any) => {
                       @click="discardDraftVersion"
                     >
                       Reset collection
+                    </UButton>
+                  </div>
+                </template>
+              </UCard>
+            </template>
+          </UModal>
+        </div>
+      </template>
+    </CardWithAction>
+
+    <CardWithAction title="Move collection">
+      <p class="my-3 text-sm">
+        Move this collection to another workspace. Members of that workspace
+        will get access based on their role there. Anyone who is not a member of
+        that workspace will lose access to this collection. You must be an admin
+        or owner of the workspace you are moving to.
+      </p>
+
+      <USelect
+        v-model="moveTargetWorkspaceId"
+        :items="moveTargetOptions"
+        placeholder="Select a workspace"
+        class="w-full"
+        size="lg"
+        :disabled="moveTargetOptions.length === 0"
+      />
+
+      <template #action>
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-sm text-slate-600">
+            <span v-if="moveTargetOptions.length === 0">
+              You are not an admin or owner of any other workspace.
+            </span>
+          </p>
+
+          <UModal v-model:open="moveCollectionModalIsOpen">
+            <UButton
+              color="warning"
+              icon="mdi:folder-move-outline"
+              :disabled="!moveTargetWorkspaceId"
+            >
+              Move
+            </UButton>
+
+            <template #content>
+              <UCard>
+                <h3 class="text-base leading-6 font-semibold text-gray-900">
+                  Move this collection to {{ moveTargetTitle }}?
+                </h3>
+
+                <p class="mt-2 text-sm text-gray-500">
+                  People who are not members of {{ moveTargetTitle }} will lose
+                  access to this collection, and links to its dashboard pages
+                  will change. Published versions stay public.
+                </p>
+
+                <template #footer>
+                  <div class="flex items-center justify-end gap-2">
+                    <UButton
+                      icon="material-symbols:cancel-outline"
+                      color="error"
+                      variant="soft"
+                      @click="moveCollectionModalIsOpen = false"
+                    >
+                      Cancel
+                    </UButton>
+
+                    <UButton
+                      color="warning"
+                      icon="mdi:folder-move-outline"
+                      :loading="moveCollectionLoading"
+                      @click="moveCollection"
+                    >
+                      Move collection
                     </UButton>
                   </div>
                 </template>
