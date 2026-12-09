@@ -22,16 +22,15 @@ export default defineEventHandler(async (event) => {
   }
 
   // get the latest version of the collection
-  const version = await prisma.version.findMany({
+  const latestVersion = await prisma.version.findFirst({
     include: {
       Resource: true,
     },
     orderBy: { created: "desc" },
-    take: 1,
     where: { collectionId },
   });
 
-  const resources = version.length > 0 ? version[0].Resource : [];
+  const resources = latestVersion?.Resource ?? [];
 
   // Settings needs this to know whether delete and reset are possible
   const publishedVersion = await prisma.version.findFirst({
@@ -45,7 +44,8 @@ export default defineEventHandler(async (event) => {
     where: { collectionId, published: true },
   });
 
-  const draft = version[0] && !version[0].published ? version[0] : null;
+  const draft =
+    latestVersion && !latestVersion.published ? latestVersion : null;
 
   // A draft has unpublished changes if it differs from the last published
   // version. Drafts start as clones (action "clone"), so any other action on a
@@ -81,9 +81,9 @@ export default defineEventHandler(async (event) => {
 
   return {
     id: collection.id,
-    title: version.length > 0 ? version[0].collectionTitle : "",
+    title: latestVersion?.collectionTitle ?? "",
     created: collection.created,
-    description: version.length > 0 ? version[0].collectionDescription : "",
+    description: latestVersion?.collectionDescription ?? "",
     hasPublishedVersion: !!publishedVersion,
     hasUnpublishedChanges,
     imageUrl: collection.imageUrl,
@@ -92,17 +92,16 @@ export default defineEventHandler(async (event) => {
     type: collection.type,
     updated: collection.updated,
     workspaceId: collection.workspaceId,
-    version:
-      version.length > 0
-        ? {
-            id: version[0].id,
-            name: version[0].name,
-            changelog: version[0].changelog,
-            created: version[0].created,
-            published: version[0].published,
-            publishedOn: version[0].publishedOn,
-            updated: version[0].updated,
-          }
-        : null,
+    version: latestVersion
+      ? {
+          id: latestVersion.id,
+          name: latestVersion.name,
+          changelog: latestVersion.changelog,
+          created: latestVersion.created,
+          published: latestVersion.published,
+          publishedOn: latestVersion.publishedOn,
+          updated: latestVersion.updated,
+        }
+      : null,
   };
 });

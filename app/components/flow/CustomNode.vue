@@ -46,7 +46,7 @@ const navigateToResource = () => {
   const i = props.identifier;
 
   if (props.identifier) {
-    const identifierType = i.split(":")[0];
+    const identifierType = i.split(":")[0] ?? "";
     const identifier = i.substring(identifierType.length + 1);
 
     if (identifierType === "url") {

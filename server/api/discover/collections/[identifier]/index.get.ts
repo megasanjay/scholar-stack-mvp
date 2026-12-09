@@ -27,12 +27,14 @@ export default defineEventHandler(async (event) => {
       where: { id: collectionId, private: false },
     });
 
+    const latestPublishedVersion = collection?.Version[0];
+
     // Private collections and collections with nothing published are not public
-    if (!collection || collection.Version.length === 0) {
+    if (!latestPublishedVersion) {
       throw createError({ message: "Collection not found", statusCode: 404 });
     }
 
-    versionId = collection.Version[0].id;
+    versionId = latestPublishedVersion.id;
   }
 
   const version = await prisma.version.findUnique({
@@ -75,7 +77,7 @@ export default defineEventHandler(async (event) => {
   return {
     ...version,
     isLatestVersion:
-      allVersions.length > 1 ? allVersions[0].id === version.id : true,
+      allVersions.length > 1 ? allVersions[0]?.id === version.id : true,
     stars,
     Versions: allVersions,
     views: fakeViewCount(version.collectionId),

@@ -17,13 +17,6 @@ export default defineEventHandler(async (event) => {
     where: { collectionId, published: false },
   });
 
-  if (versions.length === 0) {
-    throw createError({
-      message: "There are no unpublished versions of this collection",
-      statusCode: 404,
-    });
-  }
-
   if (versions.length > 1) {
     throw createError({
       message: "There are multiple unpublished versions of this collection",
@@ -32,6 +25,13 @@ export default defineEventHandler(async (event) => {
   }
 
   const version = versions[0];
+
+  if (!version) {
+    throw createError({
+      message: "There are no unpublished versions of this collection",
+      statusCode: 404,
+    });
+  }
 
   const resources = version.Resource;
 

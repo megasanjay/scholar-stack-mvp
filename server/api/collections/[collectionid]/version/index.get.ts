@@ -19,24 +19,22 @@ export default defineEventHandler(async (event) => {
   }
 
   // get the latest version of the collection
-  const version = await prisma.version.findMany({
+  const latestVersion = await prisma.version.findFirst({
     orderBy: { created: "desc" },
-    take: 1,
     where: { collectionId },
   });
 
   return {
-    version:
-      version.length > 0
-        ? {
-            id: version[0].id,
-            name: version[0].name,
-            changelog: version[0].changelog,
-            created: version[0].created,
-            published: version[0].published,
-            publishedOn: version[0].publishedOn,
-            updated: version[0].updated,
-          }
-        : null,
+    version: latestVersion
+      ? {
+          id: latestVersion.id,
+          name: latestVersion.name,
+          changelog: latestVersion.changelog,
+          created: latestVersion.created,
+          published: latestVersion.published,
+          publishedOn: latestVersion.publishedOn,
+          updated: latestVersion.updated,
+        }
+      : null,
   };
 });
