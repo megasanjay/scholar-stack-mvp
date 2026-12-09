@@ -1,11 +1,16 @@
 import { z } from "zod";
 
-const signupSchema = z.object({
-  emailAddress: emailSchema,
-  familyName: z.string().trim().min(1),
-  givenName: z.string().trim().min(1),
-  password: z.string().min(8),
-});
+const signupSchema = z
+  .object({
+    emailAddress: emailSchema,
+    familyName: z.string().trim().min(1),
+    givenName: z.string().trim().min(1),
+    password: newPasswordSchema,
+  })
+  .refine((data) => !passwordContainsPersonalInfo(data.password, data), {
+    message: "Password must not contain your name or email address",
+    path: ["password"],
+  });
 
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const MAX_SIGNUPS_PER_IP = 5;
@@ -23,7 +28,7 @@ export default defineEventHandler(async (event) => {
   if (!body.success) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Missing login credentials",
+      statusMessage: body.error.issues[0]?.message ?? "Invalid signup details",
     });
   }
 

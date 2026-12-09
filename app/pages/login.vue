@@ -28,9 +28,12 @@ const schema = z.object({
 
 type Schema = z.output<typeof schema>;
 
+// Demo credentials are only prefilled in development builds
+const isDev = import.meta.dev;
+
 const state = reactive({
-  emailAddress: "rick@example.com",
-  password: "12345678",
+  emailAddress: isDev ? "marie.curie@sciconnect.io" : "",
+  password: isDev ? "Radium-Polonium-1898!" : "",
 });
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
@@ -72,85 +75,99 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UCard class="w-full max-w-sm bg-white/75 backdrop-blur dark:bg-white/5">
+  <div class="flex flex-col gap-8">
+    <div>
+      <h2 class="text-3xl font-bold tracking-tight">Welcome back</h2>
+
+      <p class="text-muted mt-2">
+        Don't have an account?
+        <NuxtLink
+          to="/signup"
+          class="font-semibold text-blue-600 hover:underline dark:text-cyan-400"
+        >
+          Sign up
+        </NuxtLink>
+      </p>
+    </div>
+
     <UAlert
-      color="warning"
-      variant="outline"
-      title="This platform is currently invite only"
-      description="As we are still in development, we are only allowing invited users to access the platform."
+      color="neutral"
+      variant="subtle"
+      title="Invite only"
+      description="We're still in development and only allowing invited users for now."
       icon="i-lucide-lock"
     />
 
-    <div class="w-full max-w-sm px-4 py-5 sm:p-6">
-      <div class="flex flex-col items-center justify-center">
-        <Icon name="iconoir:lock" :size="40" />
+    <UForm
+      :schema="schema"
+      :state="state"
+      class="flex flex-col gap-5"
+      @submit="onSubmit"
+    >
+      <UFormField label="Email address" name="emailAddress">
+        <UInput
+          v-model="state.emailAddress"
+          type="email"
+          size="xl"
+          icon="i-lucide-mail"
+          placeholder="you@university.edu"
+          autocomplete="email"
+        />
+      </UFormField>
 
-        <h2 class="my-1 text-2xl font-bold">Welcome back</h2>
-
-        <p class="font-medium text-slate-600">
-          Don't have an account?
-          <NuxtLink to="/signup" class="text-primary-500 font-medium">
-            Sign up
-          </NuxtLink>
-        </p>
-      </div>
-
-      <UForm
-        :schema="schema"
-        :state="state"
-        class="mt-6 flex flex-col gap-4"
-        @submit="onSubmit"
-      >
-        <UFormField label="Email Address" name="emailAddress">
-          <UInput v-model="state.emailAddress" type="email" />
-        </UFormField>
-
-        <UFormField label="Password" name="password">
-          <template #hint>
-            <NuxtLink
-              to="/forgot-password"
-              class="font-medium text-sky-500 hover:underline"
-            >
-              Forgot your password?
-            </NuxtLink>
-          </template>
-
-          <UInput
-            v-model="state.password"
-            :type="showPassword ? 'text' : 'password'"
+      <UFormField label="Password" name="password">
+        <template #hint>
+          <NuxtLink
+            to="/forgot-password"
+            class="text-sm font-medium text-blue-600 hover:underline dark:text-cyan-400"
           >
-            <template #trailing>
-              <Icon
-                name="solar:eye-linear"
-                size="16"
-                class="cursor-pointer text-slate-400 transition-colors hover:text-slate-600"
-                @mousedown="showPassword = true"
-                @mouseup="showPassword = false"
-              />
-            </template>
-          </UInput>
-        </UFormField>
+            Forgot password?
+          </NuxtLink>
+        </template>
 
-        <UButton
-          type="submit"
-          class="flex w-full justify-center"
-          :loading="loading"
+        <UInput
+          v-model="state.password"
+          :type="showPassword ? 'text' : 'password'"
+          size="xl"
+          icon="i-lucide-key-round"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          :ui="{ trailing: 'pe-1' }"
         >
           <template #trailing>
-            <Icon name="i-heroicons-arrow-right-20-solid" size="20" />
+            <UButton
+              color="neutral"
+              variant="link"
+              size="sm"
+              :icon="showPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+              :aria-label="showPassword ? 'Hide password' : 'Show password'"
+              @click="showPassword = !showPassword"
+            />
           </template>
-          Continue
-        </UButton>
-      </UForm>
-    </div>
+        </UInput>
+      </UFormField>
 
-    <template #footer>
-      <p class="text-center text-sm">
-        By signing in, you agree to our
-        <NuxtLink to="/signup" class="text-primary-500 text-sm font-medium">
-          Terms of Service</NuxtLink
-        >.
-      </p>
-    </template>
-  </UCard>
+      <UButton
+        type="submit"
+        size="xl"
+        block
+        trailing-icon="i-lucide-arrow-right"
+        :loading="loading"
+        class="mt-2"
+      >
+        Sign in
+      </UButton>
+    </UForm>
+
+    <p class="text-dimmed text-center text-xs">
+      By signing in, you agree to our
+      <NuxtLink to="/" class="underline hover:text-current">
+        Terms of Service
+      </NuxtLink>
+      and
+      <NuxtLink to="/" class="underline hover:text-current">
+        Privacy Policy</NuxtLink
+      >.
+    </p>
+  </div>
 </template>

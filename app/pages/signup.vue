@@ -21,21 +21,44 @@ const loading = ref(false);
 
 const showPassword = ref(false);
 
-const schema = z.object({
-  emailAddress: z.email(),
-  familyName: z.string().trim().min(1, "Family name is required"),
-  givenName: z.string().trim().min(1, "Given name is required"),
-  password: z.string().min(8, "Must be at least 8 characters"),
-});
+const schema = z
+  .object({
+    emailAddress: z.email(),
+    familyName: z.string().trim().min(1, "Family name is required"),
+    givenName: z.string().trim().min(1, "Given name is required"),
+    password: newPasswordSchema,
+  })
+  .refine((data) => !passwordContainsPersonalInfo(data.password, data), {
+    message: "Must not contain your name or email address",
+    path: ["password"],
+  });
 
 type Schema = z.output<typeof schema>;
 
+// Demo details are only prefilled in development builds
+const isDev = import.meta.dev;
+
 const state = reactive({
-  emailAddress: "rick@example.com",
-  familyName: "Sanchez",
-  givenName: "Rick",
-  password: "12345678",
+  emailAddress: isDev ? "marie.curie@sciconnect.io" : "",
+  familyName: isDev ? "Curie" : "",
+  givenName: isDev ? "Marie" : "",
+  password: isDev ? "Radium-Polonium-1898!" : "",
 });
+
+const passwordChecks = computed(() => [
+  ...PASSWORD_RULES.map((rule) => ({
+    id: rule.id,
+    label: rule.label,
+    met: rule.test(state.password),
+  })),
+  {
+    id: "personal",
+    label: "Doesn't contain your name or email",
+    met:
+      state.password.length > 0 &&
+      !passwordContainsPersonalInfo(state.password, state),
+  },
+]);
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   const body = {
@@ -76,79 +99,138 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UCard class="w-full max-w-sm bg-white/75 backdrop-blur dark:bg-white/5">
+  <div class="flex flex-col gap-8">
+    <div>
+      <h2 class="text-3xl font-bold tracking-tight">Create your account</h2>
+
+      <p class="text-muted mt-2">
+        Already have an account?
+        <NuxtLink
+          to="/login"
+          class="font-semibold text-blue-600 hover:underline dark:text-cyan-400"
+        >
+          Sign in
+        </NuxtLink>
+      </p>
+    </div>
+
     <UAlert
-      color="warning"
-      variant="outline"
-      title="This platform is currently invite only"
-      description="If you have an invite, please use it to sign up. If you don't have an invite, please contact us at support@sciconnect.io."
+      color="neutral"
+      variant="subtle"
+      title="Invite only"
+      description="If you don't have an invite, contact us at support@sciconnect.io."
       icon="i-lucide-lock"
     />
 
-    <div class="w-full max-w-sm px-4 py-5 sm:p-6">
-      <div class="flex flex-col items-center justify-center">
-        <h2 class="my-1 text-2xl font-bold">Create an account</h2>
+    <UForm
+      :schema="schema"
+      :state="state"
+      class="flex flex-col gap-5"
+      @submit="onSubmit"
+    >
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <UFormField label="Given name" name="givenName">
+          <UInput
+            v-model="state.givenName"
+            type="text"
+            size="xl"
+            placeholder="Ada"
+            autocomplete="given-name"
+          />
+        </UFormField>
 
-        <p class="font-medium text-slate-600">
-          Already have an account?
-          <NuxtLink to="/login" class="text-primary-500 font-medium">
-            Login
-          </NuxtLink>
-        </p>
+        <UFormField label="Family name" name="familyName">
+          <UInput
+            v-model="state.familyName"
+            type="text"
+            size="xl"
+            placeholder="Lovelace"
+            autocomplete="family-name"
+          />
+        </UFormField>
       </div>
 
-      <UForm
-        :schema="schema"
-        :state="state"
-        class="mt-6 flex flex-col gap-4"
-        @submit="onSubmit"
-      >
-        <UFormField label="Given or First Name" name="givenName">
-          <UInput v-model="state.givenName" type="text" />
-        </UFormField>
+      <UFormField label="Email address" name="emailAddress">
+        <UInput
+          v-model="state.emailAddress"
+          type="email"
+          size="xl"
+          icon="i-lucide-mail"
+          placeholder="you@university.edu"
+          autocomplete="email"
+        />
+      </UFormField>
 
-        <UFormField label="Family or Last Name" name="familyName">
-          <UInput v-model="state.familyName" type="text" />
-        </UFormField>
-
-        <UFormField label="Email Address" name="emailAddress">
-          <UInput v-model="state.emailAddress" type="email" />
-        </UFormField>
-
-        <UFormField label="Password" name="password">
-          <UInput
-            v-model="state.password"
-            :type="showPassword ? 'text' : 'password'"
-          >
-            <template #trailing>
-              <Icon
-                name="solar:eye-linear"
-                size="16"
-                class="cursor-pointer text-slate-400 transition-colors hover:text-slate-600"
-                @mousedown="showPassword = true"
-                @mouseup="showPassword = false"
-              />
-            </template>
-          </UInput>
-        </UFormField>
-
-        <UButton
-          type="submit"
-          class="flex w-full justify-center"
-          :loading="loading"
+      <UFormField label="Password" name="password">
+        <UInput
+          v-model="state.password"
+          :type="showPassword ? 'text' : 'password'"
+          size="xl"
+          icon="i-lucide-key-round"
+          placeholder="••••••••••••"
+          autocomplete="new-password"
+          :maxlength="PASSWORD_MAX_LENGTH"
+          aria-describedby="password-requirements"
+          :ui="{ trailing: 'pe-1' }"
         >
-          Create account
-        </UButton>
-      </UForm>
-    </div>
+          <template #trailing>
+            <UButton
+              color="neutral"
+              variant="link"
+              size="sm"
+              :icon="showPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+              :aria-label="showPassword ? 'Hide password' : 'Show password'"
+              @click="showPassword = !showPassword"
+            />
+          </template>
+        </UInput>
 
-    <template #footer>
-      <p class="text-center text-sm">
-        By signing in, you agree to our
-        <NuxtLink to="/signup" class="text-primary-500 text-sm font-medium">
-          Terms of Service</NuxtLink
-        >.
-      </p>
-    </template>
-  </UCard>
+        <ul
+          id="password-requirements"
+          class="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2"
+          aria-live="polite"
+        >
+          <li
+            v-for="check in passwordChecks"
+            :key="check.id"
+            class="flex items-center gap-1.5 transition-colors"
+            :class="
+              check.met ? 'text-green-600 dark:text-green-400' : 'text-dimmed'
+            "
+          >
+            <UIcon
+              :name="check.met ? 'i-lucide-circle-check' : 'i-lucide-circle'"
+              class="size-4 shrink-0"
+            />
+
+            <span>{{ check.label }}</span>
+
+            <span class="sr-only">{{ check.met ? "(met)" : "(not met)" }}</span>
+          </li>
+        </ul>
+      </UFormField>
+
+      <UButton
+        type="submit"
+        size="xl"
+        block
+        trailing-icon="i-lucide-arrow-right"
+        :loading="loading"
+        class="mt-2"
+      >
+        Create account
+      </UButton>
+    </UForm>
+
+    <p class="text-dimmed text-center text-xs">
+      By creating an account, you agree to our
+      <NuxtLink to="/" class="underline hover:text-current">
+        Terms of Service
+      </NuxtLink>
+      and
+      <NuxtLink to="/" class="underline hover:text-current">
+        Privacy Policy</NuxtLink
+      >.
+    </p>
+  </div>
 </template>

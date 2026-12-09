@@ -42,13 +42,6 @@
 @theme {
   --font-sans: "Inter", sans-serif;
 
-  --auth-color-primary-400: 56 189 248;
-  --auth-color-primary-500: 14 165 233;
-
-  --auth-color-gray-200: 229 231 235;
-  --auth-color-gray-900: 17 24 39;
-  --auth-color-gray-950: 3 7 18;
-
   --color-primary-50: var(--ui-color-primary-50);
   --color-primary-100: var(--ui-color-primary-100);
   --color-primary-200: var(--ui-color-primary-200);
