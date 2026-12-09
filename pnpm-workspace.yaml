@@ -14,7 +14,7 @@ minimumReleaseAgeExclude:
 
 allowBuilds:
   "@prisma/engines": true
-  bcrypt: true
+  argon2: true
   core-js-pure: false
   esbuild: true
   prisma: true

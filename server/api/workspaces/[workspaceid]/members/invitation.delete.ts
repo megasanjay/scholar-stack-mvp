@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
 
   const bodySchema = z
     .object({
-      emailAddress: z.string().min(1),
+      emailAddress: emailSchema,
     })
     .strict();
 

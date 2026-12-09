@@ -1,11 +1,18 @@
 import { z } from "zod";
 
+// Same response whether or not the email has an account, so this route can't
+// be used to check which emails are registered
+const INVITED_RESPONSE = {
+  message: "Invitation sent",
+  statusCode: 200,
+};
+
 export default defineEventHandler(async (event) => {
   await protectRoute(event);
 
   const bodySchema = z
     .object({
-      user: z.string().min(1).email(),
+      user: emailSchema,
     })
     .strict();
 
@@ -86,10 +93,7 @@ export default defineEventHandler(async (event) => {
       },
     });
 
-    return {
-      message: "User invited",
-      statusCode: 200,
-    };
+    return INVITED_RESPONSE;
   }
 
   // check if the user is already a member
@@ -116,8 +120,5 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  return {
-    message: "User added",
-    statusCode: 200,
-  };
+  return INVITED_RESPONSE;
 });

@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { compare } from "bcrypt";
 
 const loginSchema = z.object({
-  emailAddress: z.string().email(),
+  emailAddress: emailSchema,
   password: z.string().min(8),
 });
 
@@ -27,7 +26,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Limit guesses against a single account, even when spread across IPs
-  const emailKey = `login:email:${body.data.emailAddress.trim().toLowerCase()}`;
+  const emailKey = `login:email:${body.data.emailAddress}`;
 
   rateLimit(event, {
     key: emailKey,
@@ -42,15 +41,14 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  if (!user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Invalid email address or password",
-    });
-  }
+  // Always hashes, even for unknown emails, so response time doesn't reveal
+  // whether the email has an account
+  const { needsRehash, valid } = await verifyUserPassword(
+    user?.password,
+    body.data.password,
+  );
 
-  // Check if the password matches
-  if (!(await compare(body.data.password, user.password))) {
+  if (!user || !valid) {
     throw createError({
       statusCode: 401,
       statusMessage: "Invalid email address or password",
@@ -58,6 +56,14 @@ export default defineEventHandler(async (event) => {
   }
 
   resetRateLimit(emailKey);
+
+  // Re-hash when the argon2 parameters have changed since this hash was made
+  if (needsRehash) {
+    await prisma.user.update({
+      data: { password: await hashUserPassword(body.data.password) },
+      where: { id: user.id },
+    });
+  }
 
   // Create a new session for the user
   const userData = {

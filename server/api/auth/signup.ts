@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { hash } from "bcrypt";
 
 const signupSchema = z.object({
-  emailAddress: z.string().email(),
+  emailAddress: emailSchema,
   familyName: z.string(),
   givenName: z.string(),
   password: z.string().min(8),
@@ -29,7 +28,7 @@ export default defineEventHandler(async (event) => {
   }
 
   rateLimit(event, {
-    key: `signup:email:${body.data.emailAddress.trim().toLowerCase()}`,
+    key: `signup:email:${body.data.emailAddress}`,
     limit: MAX_SIGNUPS_PER_EMAIL,
     windowMs: WINDOW_MS,
   });
@@ -41,15 +40,14 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  if (user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Email address already in use",
-    });
-  }
+  // Hash before branching so both paths spend the same hashing time
+  const hashedPassword = await hashUserPassword(body.data.password);
 
-  // Create a new user
-  const hashedPassword = await hash(body.data.password, 10);
+  // Respond exactly as a successful signup would, so the response doesn't
+  // reveal whether the email already has an account
+  if (user) {
+    return sendRedirect(event, "/login");
+  }
 
   const newUser = await prisma.user.create({
     data: {
