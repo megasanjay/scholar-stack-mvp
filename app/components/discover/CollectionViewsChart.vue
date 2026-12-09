@@ -77,7 +77,7 @@ const fetchChartData = async () => {
       <apexchart type="bar" :options="chartOptions" :series="series" />
 
       <template #fallback>
-        <div class="h-[300px] w-2"></div>
+        <div class="h-[300px] w-2" />
       </template>
     </ClientOnly>
   </div>

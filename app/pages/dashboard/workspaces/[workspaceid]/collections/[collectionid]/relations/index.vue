@@ -135,12 +135,14 @@ const groupedResources = computed(() => {
       const formattedRelation = { ...relation };
 
       // Create a nested list under the source resource but for relation type
-      if (relation.type in grouped[relation.source]?.relations) {
-        grouped[relation.source].relations[relation.type].push(
-          formattedRelation,
-        );
+      // (the source group is always created above)
+      const sourceGroup = grouped[relation.source]!;
+      const relationsOfType = sourceGroup.relations[relation.type];
+
+      if (relationsOfType) {
+        relationsOfType.push(formattedRelation);
       } else {
-        grouped[relation.source].relations[relation.type] = [formattedRelation];
+        sourceGroup.relations[relation.type] = [formattedRelation];
       }
     }
   }
@@ -183,7 +185,7 @@ const getTargetResourceList = async (resourceid: string) => {
   targetResourceListLoadingIndicator.value = true;
 
   await $fetch(
-    `/api/workspaces/${workspaceid}/collections/${collectionid}/resources${resourceid ? `?resourceid=${resourceid}` : ``}`,
+    `/api/workspaces/${workspaceid}/collections/${collectionid}/resources${resourceid ? `?resourceid=${resourceid}` : ""}`,
     {},
   )
     .then((response) => {
@@ -807,6 +809,7 @@ onMounted(() => {
             Beta
           </UBadge>
         </template>
+
         <template #links>
           <div class="flex items-center gap-2">
             <UButton
