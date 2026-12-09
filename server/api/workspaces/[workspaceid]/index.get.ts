@@ -4,6 +4,8 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
+  await workspaceMinMemberPermission(event);
+
   const { workspaceid } = event.context.params as { workspaceid: string };
 
   const workspace = await prisma.workspace.findUnique({

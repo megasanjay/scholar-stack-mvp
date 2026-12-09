@@ -7,6 +7,9 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
+  // Any workspace member may create a collection
+  await workspaceMinMemberPermission(event);
+
   const bodySchema = z
     .object({
       title: z.string().min(1),

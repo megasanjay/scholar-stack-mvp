@@ -1,6 +1,8 @@
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);
 
+  await workspaceMinMemberPermission(event);
+
   const { workspaceid } = event.context.params as { workspaceid: string };
 
   const members = await prisma.workspaceMember.findMany({

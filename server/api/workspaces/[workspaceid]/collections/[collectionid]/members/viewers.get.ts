@@ -1,7 +1,7 @@
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);
 
-  await collectionExists(event);
+  await collectionMinViewerPermission(event);
 
   const { collectionid, workspaceid } = event.context.params as {
     collectionid: string;

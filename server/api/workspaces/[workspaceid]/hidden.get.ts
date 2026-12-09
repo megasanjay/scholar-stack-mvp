@@ -1,18 +1,12 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  const session = await requireUserSession(event);
+
+  const { user } = session;
+  const userId = user.id;
+
+  await workspaceMinMemberPermission(event);
 
   const { workspaceid } = event.context.params as { workspaceid: string };
-
-  const workspace = await prisma.workspace.findUnique({
-    where: { id: workspaceid },
-  });
-
-  if (!workspace) {
-    throw createError({
-      message: "Workspace not found",
-      statusCode: 404,
-    });
-  }
 
   const collections = await prisma.collection.findMany({
     include: {
@@ -33,6 +27,7 @@ export default defineEventHandler(async (event) => {
       CollectionAccess: {
         some: {
           hidden: true,
+          userId,
         },
       },
       workspaceId: workspaceid,
