@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
 
     const workspaceOwner = await prisma.workspaceMember.findFirst({
       where: {
-        owner: true,
+        role: "owner",
         userId: userid,
         workspaceId: workspaceid,
       },
@@ -64,7 +64,7 @@ export default defineEventHandler(async (event) => {
   const personalWorkspace = await prisma.workspace.findFirst({
     where: {
       id: workspaceid,
-      personal: true,
+      type: "personal",
     },
   });
 
@@ -78,7 +78,7 @@ export default defineEventHandler(async (event) => {
   // Check if the user is a workspace owner
   const workspaceOwner = await prisma.workspaceMember.findFirst({
     where: {
-      owner: true,
+      role: "owner",
       userId: userid,
       workspaceId: workspaceid,
     },

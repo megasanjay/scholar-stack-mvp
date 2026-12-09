@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
   const personalWorkspace = await prisma.workspace.findFirst({
     where: {
       id: workspaceid,
-      personal: true,
+      type: "personal",
     },
   });
 
@@ -112,7 +112,7 @@ export default defineEventHandler(async (event) => {
   // Create a new member
   await prisma.workspaceMember.create({
     data: {
-      admin: false,
+      role: "member",
       userId: userExists.id,
       workspaceId: workspaceid,
     },

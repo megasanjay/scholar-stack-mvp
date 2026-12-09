@@ -28,7 +28,6 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   const body = {
     title: event.data.name,
     description: event.data.description,
-    personal: false,
   };
 
   loading.value = true;

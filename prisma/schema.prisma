@@ -41,8 +41,6 @@ model User {
     WorkspaceMember  WorkspaceMember[]
     Starred          Starred[]
     CollectionAccess CollectionAccess[]
-
-    @@index([emailAddress])
 }
 
 model Notification {
@@ -59,6 +57,8 @@ model Notification {
 
     created DateTime @default(now())
     updated DateTime @updatedAt
+
+    @@index([userId])
 }
 
 model Workspace {
@@ -67,9 +67,7 @@ model Workspace {
     title       String @default("")
     description String @default("")
 
-    personal Boolean @default(false)
-
-    type String @default("organization") // organization | personal
+    type WorkspaceType @default(organization)
 
     created         DateTime          @default(now())
     updated         DateTime          @updatedAt
@@ -78,20 +76,31 @@ model Workspace {
     Collection      Collection[]
 }
 
+enum WorkspaceType {
+    personal
+    organization
+}
+
+enum WorkspaceRole {
+    owner
+    admin
+    member
+}
+
 model WorkspaceMember {
     workspaceId String
-    workspace   Workspace @relation(fields: [workspaceId], references: [id])
+    workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
     userId String
-    user   User   @relation(fields: [userId], references: [id])
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-    owner Boolean @default(false)
-    admin Boolean @default(false)
+    role WorkspaceRole @default(member)
 
     created DateTime @default(now())
     updated DateTime @updatedAt
 
     @@id([userId, workspaceId])
+    @@index([workspaceId])
 }
 
 model Invite {
@@ -108,18 +117,19 @@ model Invite {
 
 model CollectionAccess {
     userId String
-    user   User   @relation(fields: [userId], references: [id])
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
     collectionId Int
     Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-    role   String // admin | editor 
+    role   String // admin | editor | viewer
     hidden Boolean @default(false) // used to hide the collection from the user's dashboard
 
     created DateTime @default(now())
     updated DateTime @updatedAt
 
     @@id([userId, collectionId])
+    @@index([collectionId])
 }
 
 model Collection {
@@ -130,19 +140,19 @@ model Collection {
     imageUrl String  @default("https://api.dicebear.com/9.x/shapes/svg")
     private  Boolean @default(false) // used to hide the collection from public view
 
-    randomInt Int @default(0) // used to maintain order of collections   
-
     views Int @default(0)
 
     created DateTime @default(now())
     updated DateTime @updatedAt
 
-    workspaceId String?
-    Workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+    workspaceId String
+    Workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
     Version          Version[]
     Starred          Starred[]
     CollectionAccess CollectionAccess[]
+
+    @@index([workspaceId])
 }
 
 model Version {
@@ -152,12 +162,13 @@ model Version {
     collectionDescription String @default("")
 
     collectionId Int
-    collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade) // Remove the cascading delete
+    collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-    name      String @default("") // 23.5.30.1 (using calver for this)
+    name      String @default("") // "Draft" until published, then calver: yyyy.ww.minor
     changelog String @default("")
 
-    creators Json @default("[]") // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affliation": "University of California, Berkeley", "identifier": "https://orcid.org/0000-0002-1825-0097", "identifierType String // doi, url, ror, orcid, etc (prefix from identifiers.org)": "orcid"}] 
+    // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affiliation": "University of California, Berkeley", "identifier": "0000-0002-1825-0097", "identifierType": "orcid"}]
+    creators Json @default("[]")
 
     published   Boolean   @default(false)
     publishedOn DateTime?
@@ -170,13 +181,17 @@ model Version {
     Resource         Resource[]
     InternalRelation InternalRelation[]
     ExternalRelation ExternalRelation[]
+
+    // At most one unpublished draft per collection is enforced in code
+    // (collectionNewVersion): Prisma can't express a partial unique index
+    @@index([collectionId, published])
 }
 
 model Resource {
     id String @id @default(cuid())
 
-    canonicalId String // the canonical id for the resource (tracking different versions of the same resource across different collection versions)
-    lineageId   String? // the lineage id for the resource (tracking different versions of the same resource in the same collection version)
+    canonicalId String // stays the same for this resource across collection versions (clones keep it)
+    lineageId   String? // canonicalId of the resource this one is a new version of (e.g. a new dataset release)
 
     identifierType String // doi, url, ror, orcid, etc (prefix from identifiers.org)
     identifier     String // the actual identifier (10.1234/abc)
@@ -193,8 +208,8 @@ model Resource {
 
     action String? // create | update | delete | clone
 
-    versionId Int?
-    version   Version? @relation(fields: [versionId], references: [id])
+    versionId Int
+    version   Version @relation(fields: [versionId], references: [id], onDelete: Cascade)
 
     clicks Int @default(0)
 
@@ -207,6 +222,8 @@ model Resource {
     InternalRelationTarget InternalRelation[] @relation("TargetRelation")
 
     ExternalRelationSource ExternalRelation[]
+
+    @@index([versionId])
 }
 
 model InternalRelation {
@@ -235,6 +252,10 @@ model InternalRelation {
     updated DateTime @updatedAt
 
     InternalRelation InternalRelation[] @relation("OriginalInternalRelation")
+
+    @@index([versionId])
+    @@index([sourceId])
+    @@index([targetId])
 }
 
 model ExternalRelation {
@@ -261,6 +282,9 @@ model ExternalRelation {
     updated DateTime @updatedAt
 
     ExternalRelation ExternalRelation[] @relation("OriginalExternalRelation")
+
+    @@index([versionId])
+    @@index([sourceId])
 }
 
 model Analytics {
@@ -273,7 +297,7 @@ model Analytics {
 
     created DateTime @default(now())
 
-    @@index([identifier])
+    @@index([identifier, created])
 }
 
 model Starred {
@@ -286,4 +310,5 @@ model Starred {
     created DateTime @default(now())
 
     @@id([userId, collectionId])
+    @@index([collectionId])
 }

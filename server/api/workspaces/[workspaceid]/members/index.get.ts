@@ -22,10 +22,9 @@ export default defineEventHandler(async (event) => {
     members: members.map((member) => ({
       id: member.user.id,
       name: `${member.user.givenName} ${member.user.familyName}`,
-      admin: member.admin,
       created: member.created.toISOString(),
       emailAddress: member.user.emailAddress,
-      owner: member.owner,
+      role: member.role,
     })),
   };
 });

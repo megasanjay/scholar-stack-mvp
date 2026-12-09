@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
 
   const collectionId = parseInt(collectionid);
 
-  // Get the workspace members who are not admins or owners of the workspace
+  // Get the workspace members who are plain members (not admins or owners) of the workspace
   const workspaceMembers = await prisma.workspaceMember.findMany({
     select: {
       user: {
@@ -19,8 +19,7 @@ export default defineEventHandler(async (event) => {
       userId: true,
     },
     where: {
-      admin: false,
-      owner: false,
+      role: "member",
       workspaceId: workspaceid,
     },
   });

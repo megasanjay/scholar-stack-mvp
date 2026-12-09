@@ -14,40 +14,19 @@ export default defineEventHandler(async (event) => {
       "Workspace.id",
       "Workspace.title",
       "Workspace.description",
-      "Workspace.personal",
       "Workspace.type",
       "Workspace.created",
       "Workspace.updated",
-      "WorkspaceMember.owner",
-      "WorkspaceMember.admin",
+      "WorkspaceMember.role",
     ])
     .execute();
 
-  // const workspaces = await prisma.workspaceMember.findMany({
-  //   select: {
-  //     workspace: {
-  //       select: {
-  //         id: true,
-  //         title: true,
-  //         created: true,
-  //         description: true,
-  //         personal: true,
-  //         type: true,
-  //       },
-  //     },
-  //   },
-  //   where: {
-  //     user_id: userid,
-  //   },
-  // });
-
   if (workspaces && workspaces.length > 0) {
-    // const foundWorkspaces = workspaces.map((workspace) => workspace.workspace);
     const foundWorkspaces = workspaces.map((workspace) => workspace);
 
     // Move the personal workspace to the top
     const personalWorkspace = foundWorkspaces.find(
-      (workspace) => workspace.personal,
+      (workspace) => workspace.type === "personal",
     );
 
     if (personalWorkspace) {

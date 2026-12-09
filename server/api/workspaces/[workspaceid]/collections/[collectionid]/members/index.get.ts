@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
 
   const workspaceAdmins = await prisma.workspaceMember.findMany({
     include: { user: true },
-    where: { admin: true, workspaceId: workspaceid },
+    where: { role: "admin", workspaceId: workspaceid },
   });
 
   for (const workspaceAdmin of workspaceAdmins) {
@@ -61,7 +61,7 @@ export default defineEventHandler(async (event) => {
 
   const workspaceOwner = await prisma.workspaceMember.findFirst({
     include: { user: true },
-    where: { owner: true, workspaceId: workspaceid },
+    where: { role: "owner", workspaceId: workspaceid },
   });
 
   if (

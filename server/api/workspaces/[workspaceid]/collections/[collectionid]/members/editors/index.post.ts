@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Check if the user is a workspace admin or owner
-  if (workspaceMember.admin || workspaceMember.owner) {
+  if (workspaceMember.role !== "member") {
     throw createError({
       message:
         "The user has admin or owner permissions for the workspace. They already have edit access to all collections in the workspace",

@@ -38,13 +38,15 @@ export const useWorkspaceStore = defineStore("workspace", () => {
 
     // move the personal workspace to the top
     const personalWorkspace = workspaces.value.find(
-      (workspace) => workspace.personal,
+      (workspace) => workspace.type === "personal",
     );
 
     if (personalWorkspace) {
       workspaces.value = [
         personalWorkspace,
-        ...workspaces.value.filter((workspace) => !workspace.personal),
+        ...workspaces.value.filter(
+          (workspace) => workspace.type !== "personal",
+        ),
       ];
     }
   };
@@ -73,7 +75,7 @@ export const useWorkspaceStore = defineStore("workspace", () => {
           workspaceViewer.value = true;
         }
 
-        if (data.permission === "viewer") {
+        if (data.permission === "member") {
           workspaceAdmin.value = false;
           workspaceOwner.value = false;
           workspaceViewer.value = true;

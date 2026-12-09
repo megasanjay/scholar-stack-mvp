@@ -17,7 +17,7 @@ interface APIResponseWorkspace {
   title: string;
   description: string;
 
-  personal: boolean;
+  type: "personal" | "organization";
 
   collections: APIResponseWorkspaceCollectionItem[];
 
@@ -28,7 +28,7 @@ interface Workspace {
   id: string;
   title: string;
   description: string;
-  personal: boolean;
+  type: "personal" | "organization";
   created: string;
 }
 

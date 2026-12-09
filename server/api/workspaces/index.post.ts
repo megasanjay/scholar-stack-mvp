@@ -11,7 +11,6 @@ export default defineEventHandler(async (event) => {
     .object({
       title: z.string().min(1),
       description: z.string(),
-      personal: z.boolean().optional(),
       type: z
         .union([z.literal("personal"), z.literal("organization")])
         .optional(),
@@ -39,10 +38,10 @@ export default defineEventHandler(async (event) => {
   }
 
   // Check if the user already has a personal workspace
-  if (parsedBody.data.personal) {
+  if (parsedBody.data.type === "personal") {
     const personalWorkspace = await prisma.workspace.findFirst({
       where: {
-        personal: true,
+        type: "personal",
         WorkspaceMember: {
           some: {
             userId,
@@ -66,12 +65,10 @@ export default defineEventHandler(async (event) => {
       id: workspaceId,
       title: parsedBody.data.title,
       description: parsedBody.data.description,
-      personal: parsedBody.data.personal || false,
       type: parsedBody.data.type || "organization",
       WorkspaceMember: {
         create: {
-          admin: false,
-          owner: true,
+          role: "owner",
           userId,
         },
       },
@@ -92,7 +89,7 @@ export default defineEventHandler(async (event) => {
       title: workspace.title,
       created: workspace.created,
       description: workspace.description,
-      personal: workspace.personal,
+      type: workspace.type,
       updated: workspace.updated,
     },
   };

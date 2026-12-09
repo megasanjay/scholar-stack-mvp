@@ -14,13 +14,7 @@ const workspacePermission = async (workspaceId: string, userId: string) => {
     });
   }
 
-  if (workspaceMember.admin) {
-    return { permission: "admin", statusCode: 200 };
-  } else if (workspaceMember.owner) {
-    return { permission: "owner", statusCode: 200 };
-  } else {
-    return { permission: "viewer", statusCode: 200 };
-  }
+  return { permission: workspaceMember.role, statusCode: 200 };
 };
 
 export default workspacePermission;

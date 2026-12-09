@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Check if the user is a workspace owner or admin
-  if (workspaceMember.owner || workspaceMember.admin) {
+  if (workspaceMember.role !== "member") {
     throw createError({
       message:
         "This user is a workspace owner or admin and cannot be removed from the collection publisher role",

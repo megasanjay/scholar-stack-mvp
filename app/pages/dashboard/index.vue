@@ -31,14 +31,14 @@ if (error.value) {
 }
 
 const personalWorkspace = workspaces.value?.find(
-  (workspace) => workspace.personal,
+  (workspace) => workspace.type === "personal",
 );
 
 const filteredWorkspaces = computed(() => {
   if (workspaces.value) {
     // Remove personal workspace if it exists
     const otherWorkspaces = workspaces.value.filter(
-      (workspace) => !workspace.personal,
+      (workspace) => workspace.type !== "personal",
     );
 
     if (filterText.value) {
@@ -93,7 +93,7 @@ workspaceStore.setWorkspaces(workspaces.value || []);
               </div>
 
               <UBadge
-                v-if="personalWorkspace?.personal"
+                v-if="personalWorkspace?.type === 'personal'"
                 color="warning"
                 variant="outline"
               >

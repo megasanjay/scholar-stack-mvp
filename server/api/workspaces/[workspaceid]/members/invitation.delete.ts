@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
   const personalWorkspace = await prisma.workspace.findFirst({
     where: {
       id: workspaceid,
-      personal: true,
+      type: "personal",
     },
   });
 

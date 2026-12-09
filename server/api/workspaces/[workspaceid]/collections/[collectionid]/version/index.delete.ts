@@ -38,12 +38,7 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      // remove all resources from the draft version
-      await tx.resource.deleteMany({
-        where: { versionId: draftVersion.id },
-      });
-
-      // delete the draft version
+      // delete the draft version (its resources and relations cascade)
       await tx.version.delete({
         where: { id: draftVersion.id },
       });

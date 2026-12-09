@@ -15,13 +15,13 @@ const selectedResource = ref("");
 
 const personalWorkspace = computed(() => {
   return workspaceStore.workspaces.find(
-    (workspace: Workspace) => workspace.personal,
+    (workspace: Workspace) => workspace.type === "personal",
   );
 });
 
 const allOtherWorkspaces = computed(() => {
   return workspaceStore.workspaces.filter(
-    (workspace: Workspace) => !workspace.personal,
+    (workspace: Workspace) => workspace.type !== "personal",
   );
 });
 

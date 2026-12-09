@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
   const personalWorkspace = await prisma.workspace.findFirst({
     where: {
       id: workspaceid,
-      personal: true,
+      type: "personal",
     },
   });
 
@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
   // Check if the user is a workspace owner
   const workspaceOwner = await prisma.workspaceMember.findFirst({
     where: {
-      owner: true,
+      role: "owner",
       userId: userid,
       workspaceId: workspaceid,
     },
@@ -87,7 +87,7 @@ export default defineEventHandler(async (event) => {
   // Check if the user is a workspace admin
   const workspaceAdmin = await prisma.workspaceMember.findFirst({
     where: {
-      admin: true,
+      role: "admin",
       userId: userid,
       workspaceId: workspaceid,
     },
@@ -103,7 +103,7 @@ export default defineEventHandler(async (event) => {
   // Remove the admin permission from the user
   await prisma.workspaceMember.update({
     data: {
-      admin: false,
+      role: "member",
     },
     where: {
       userId_workspaceId: {

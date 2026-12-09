@@ -39,7 +39,7 @@ if (workspace.value) {
 }
 
 const personalWorkspace = computed(() => {
-  return workspace.value?.personal;
+  return workspace.value?.type === "personal";
 });
 
 const updateWorkspaceDetails = async () => {

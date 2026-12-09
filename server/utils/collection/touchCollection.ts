@@ -1,27 +1,17 @@
-/** .
- * Prisma does not automatically update the parent when a child is updated.
- * This creates a problem when we want to sort the collections by last updated.
- * This function updates the collection's random field, which triggers a
- * collection update
+/**
+ * Prisma does not update a parent when a child changes. Bump the collection's
+ * `updated` timestamp so collections can be sorted by last activity.
  *
- * @param collectionid - The id of the collection to touch
- * @returns void
- *
+ * @param collectionId - The id of the collection to touch
  */
-const touchCollection = async (collectionid: number) => {
-  // generate a random number between 0 and 1000
-  const random = Math.floor(Math.random() * 1000);
-
+const touchCollection = async (collectionId: number) => {
   try {
-    // update the collection
     await prisma.collection.update({
-      data: {
-        randomInt: random,
-      },
-      where: { id: collectionid },
+      data: { updated: new Date() },
+      where: { id: collectionId },
     });
   } catch (error) {
-    // Do nothing
+    // Ordering is cosmetic: don't fail the request over it
     console.error(error);
   }
 };

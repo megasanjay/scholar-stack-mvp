@@ -81,7 +81,7 @@ export default defineEventHandler(async (event) => {
     })),
     description: workspace.description,
     hiddenCollectionsCount: hiddenCollections.length || 0,
-    personal: workspace.personal,
+    type: workspace.type,
   };
 
   return responseWorkspace;

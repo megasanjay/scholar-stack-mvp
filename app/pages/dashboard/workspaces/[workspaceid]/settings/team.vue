@@ -38,7 +38,7 @@ const currentWorkspace = computed(() => {
 });
 
 const personalWorkspace = computed(() => {
-  return currentWorkspace.value?.personal || false;
+  return currentWorkspace.value?.type === "personal";
 });
 
 const tabItems = [
@@ -92,8 +92,7 @@ const generateManageOptions = (memberId: string) => {
   return [
     ...((workspacePermission.value === "owner" ||
       workspacePermission.value === "admin") &&
-    !selectedMember.admin &&
-    !selectedMember.owner
+    selectedMember.role === "member"
       ? [
           {
             disabled:
@@ -108,7 +107,8 @@ const generateManageOptions = (memberId: string) => {
           },
         ]
       : []),
-    ...(selectedMember.admin && selectedMember.id !== currentMember.id
+    ...(selectedMember.role === "admin" &&
+    selectedMember.id !== currentMember.id
       ? [
           {
             icon: "i-lucide-user-minus",
@@ -124,7 +124,7 @@ const generateManageOptions = (memberId: string) => {
     ...(selectedMember.id === currentMember.id
       ? [
           {
-            disabled: currentMember.owner,
+            disabled: currentMember.role === "owner",
             icon: "i-lucide-user-minus",
             key: "leaveWorkspace",
             label: "Leave Workspace",
@@ -137,7 +137,7 @@ const generateManageOptions = (memberId: string) => {
     ...(selectedMember.id !== currentMember.id
       ? [
           {
-            disabled: selectedMember.owner || selectedMember.admin,
+            disabled: selectedMember.role !== "member",
             icon: "i-lucide-user-minus",
             key: "removeMember",
             label: "Remove from Workspace",
@@ -467,16 +467,24 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
               </div>
 
               <div class="relative flex items-center gap-6">
-                <UBadge v-if="member.admin" color="info" variant="soft">
+                <UBadge
+                  v-if="member.role === 'admin'"
+                  color="info"
+                  variant="soft"
+                >
                   Administrator
                 </UBadge>
 
-                <UBadge v-if="member.owner" color="info" variant="soft">
+                <UBadge
+                  v-if="member.role === 'owner'"
+                  color="info"
+                  variant="soft"
+                >
                   Owner
                 </UBadge>
 
                 <USeparator
-                  v-if="member.admin || member.owner"
+                  v-if="member.role !== 'member'"
                   orientation="vertical"
                   class="h-5"
                 />

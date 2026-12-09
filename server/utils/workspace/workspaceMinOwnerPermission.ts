@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Check if the user has at least owner permisison
-  if (workspaceMember.owner === false) {
+  if (workspaceMember.role !== "owner") {
     throw createError({
       message: "Unauthorized",
       statusCode: 401,

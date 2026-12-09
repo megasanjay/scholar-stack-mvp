@@ -90,13 +90,16 @@ export default defineEventHandler(async (event) => {
     versionLabel,
   } = parsedBody.data;
 
+  // A new resource starts its own canonical lineage: canonicalId = its own id
+  const resourceId = createId();
+
   // Add the resource to the collection version
   const resource = await prisma.resource.create({
     data: {
+      id: resourceId,
       title,
       action: "create",
-      // setting a default value but will be changed in the next step
-      canonicalId: createId(),
+      canonicalId: resourceId,
       description,
       identifier,
       identifierType,
@@ -105,14 +108,6 @@ export default defineEventHandler(async (event) => {
       versionId: version.id,
       versionLabel: versionLabel || null,
     },
-  });
-
-  // The canonicalId needs to be updated to the newly created resource
-  await prisma.resource.update({
-    data: {
-      canonicalId: resource.id,
-    },
-    where: { id: resource.id },
   });
 
   await touchCollection(collectionId);

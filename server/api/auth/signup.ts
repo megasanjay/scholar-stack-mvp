@@ -65,12 +65,10 @@ export default defineEventHandler(async (event) => {
       data: {
         title: "My Personal Workspace",
         description: `Personal workspace for ${body.data.givenName} ${body.data.familyName}`,
-        personal: true,
         type: "personal",
         WorkspaceMember: {
           create: {
-            admin: false,
-            owner: true,
+            role: "owner",
             userId: newUser.id,
           },
         },

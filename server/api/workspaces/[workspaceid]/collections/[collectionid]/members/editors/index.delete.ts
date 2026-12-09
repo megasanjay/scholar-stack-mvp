@@ -45,24 +45,16 @@ export default defineEventHandler(async (event) => {
     // The user is trying to remove themselves from the collection
     await collectionExists(event);
 
-    // Check if the user is a workspace admin
-    const workspaceAdmin = await prisma.workspaceMember.findFirst({
+    // Workspace admins and owners can't drop their implicit collection access
+    const workspaceAdminOrOwner = await prisma.workspaceMember.findFirst({
       where: {
-        admin: true,
+        role: { in: ["admin", "owner"] },
         userId: userid,
         workspaceId: workspaceid,
       },
     });
 
-    const workspaceOwner = await prisma.workspaceMember.findFirst({
-      where: {
-        owner: true,
-        userId: userid,
-        workspaceId: workspaceid,
-      },
-    });
-
-    if (workspaceAdmin || workspaceOwner) {
+    if (workspaceAdminOrOwner) {
       throw createError({
         message: "You cannot remove yourself from the collection",
         statusCode: 400,
