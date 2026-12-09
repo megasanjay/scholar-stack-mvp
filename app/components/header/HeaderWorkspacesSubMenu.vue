@@ -1,26 +1,51 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
+
 const route = useRoute();
 
-const navItems: NavigationMenuItem[] = [
+const { workspaceid } = route.params as { workspaceid: string };
+
+const basePath = `/workspaces/${workspaceid}`;
+
+const leftNavItems = computed<NavigationMenuItem[]>(() => [
   {
-    label: "Collections",
-    to: `/workspaces/${route.params.workspaceid}`,
-    icon: "material-symbols:home-outline",
-    active:
-      route.path === `/workspaces/${route.params.workspaceid}` ? true : false,
+    label: "Overview",
+    to: basePath,
+    icon: "i-lucide-layout-dashboard",
+    active: route.path === basePath,
   },
+  {
+    label: "Team",
+    to: `${basePath}/team`,
+    icon: "i-lucide-users",
+    active: route.path.startsWith(`${basePath}/team`),
+  },
+]);
+
+const rightNavItems = computed<NavigationMenuItem[]>(() => [
   {
     label: "Settings",
-    to: `/workspaces/${route.params.workspaceid}/settings`,
-    icon: "material-symbols:settings-outline",
-    active: route.path.startsWith(
-      `/workspaces/${route.params.workspaceid}/settings`,
-    ),
+    to: `${basePath}/settings`,
+    icon: "i-lucide-settings",
+    active: route.path.startsWith(`${basePath}/settings`),
   },
-];
+]);
 </script>
 
 <template>
-  <UNavigationMenu :items="navItems" highlight color="neutral" class="-mb-px" />
+  <div class="flex items-center justify-between gap-4 overflow-x-auto">
+    <UNavigationMenu
+      :items="leftNavItems"
+      highlight
+      color="neutral"
+      class="z-0 -mb-px"
+    />
+
+    <UNavigationMenu
+      :items="rightNavItems"
+      highlight
+      color="neutral"
+      class="-mb-px"
+    />
+  </div>
 </template>

@@ -29,11 +29,6 @@ const navItems = computed<NavigationMenuItem[]>(() => [
     exact: true,
   },
   {
-    label: "Team",
-    icon: "i-lucide-users",
-    to: `${basePath}/team`,
-  },
-  {
     label: "Hidden collections",
     icon: "i-lucide-eye-off",
     to: `${basePath}/hidden-collections`,
@@ -68,7 +63,7 @@ const navItems = computed<NavigationMenuItem[]>(() => [
               <span>Workspace settings</span>
 
               <span class="text-sm font-normal text-(--ui-text-muted)">
-                Manage details, members and collections for
+                Manage details and collections for
                 <span class="font-medium text-(--ui-text)">
                   {{ workspace?.title }}
                 </span>

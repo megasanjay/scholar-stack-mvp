@@ -3,16 +3,10 @@ import type { NavigationMenuItem } from "@nuxt/ui";
 
 const route = useRoute();
 
-const isResourcePage = computed(() => {
-  return route.params.resourceid !== undefined;
-});
+const { collectionid } = route.params as { collectionid: string };
 
-const {
-  data: collection,
-  error,
-  pending,
-} = await useFetch<CollectionGETAPIResponse>(
-  `/api/collections/${route.params.collectionid}`,
+const { data: collection, error } = await useFetch<CollectionGETAPIResponse>(
+  `/api/collections/${collectionid}`,
   {
     lazy: true,
     server: false,
@@ -23,76 +17,64 @@ if (error.value) {
   console.error(error.value);
 }
 
-const isDraftVersion = computed(() => {
-  if (collection.value) {
-    if (collection.value.version) {
-      return !collection.value.version.published;
-    }
-  }
+const isDraftVersion = computed(
+  () => !!collection.value?.version && !collection.value.version.published,
+);
 
-  return false;
-});
+const basePath = `/collections/${collectionid}`;
 
-const leftNavItems: NavigationMenuItem[] = [
+const isActive = (path: string) => route.path.startsWith(`${basePath}${path}`);
+
+const leftNavItems = computed<NavigationMenuItem[]>(() => [
   {
     label: "Overview",
-    to: `/collections/${route.params.collectionid}`,
-    icon: "material-symbols:overview-key-outline-rounded",
-    active:
-      route.path === `/collections/${route.params.collectionid}` ? true : false,
+    to: basePath,
+    icon: "i-lucide-layout-dashboard",
+    active: route.path === basePath,
   },
   {
     label: "Resources",
-    to: `/collections/${route.params.collectionid}/resources`,
-    icon: "cil:list",
-    active: route.path.startsWith(
-      `/collections/${route.params.collectionid}/resources`,
-    ),
+    to: `${basePath}/resources`,
+    icon: "i-lucide-layers",
+    active: isActive("/resources"),
   },
   {
     label: "Relations",
-    to: `/collections/${route.params.collectionid}/relations`,
-    icon: "icon-park-twotone:connection-point-two",
-    active: route.path.startsWith(
-      `/collections/${route.params.collectionid}/relations`,
-    ),
+    to: `${basePath}/relations`,
+    icon: "i-lucide-git-fork",
+    active: isActive("/relations"),
   },
   {
     label: "Creators",
-    to: `/collections/${route.params.collectionid}/creators`,
-    icon: "mdi:people",
-    active: route.path.startsWith(
-      `/collections/${route.params.collectionid}/creators`,
-    ),
+    to: `${basePath}/creators`,
+    icon: "i-lucide-users",
+    active: isActive("/creators"),
   },
   {
     label: "Changelog",
-    to: `/collections/${route.params.collectionid}/changelog`,
-    icon: "mdi:history",
-    active: route.path.startsWith(
-      `/collections/${route.params.collectionid}/changelog`,
-    ),
+    to: `${basePath}/changelog`,
+    icon: "i-lucide-history",
+    active: isActive("/changelog"),
   },
-];
+]);
 
-const rightNavItems: NavigationMenuItem[] = [
+const rightNavItems = computed<NavigationMenuItem[]>(() => [
   {
     label: "Publish",
-    to: `/collections/${route.params.collectionid}/publish`,
-    icon: "entypo:publish",
-    active: route.path.startsWith(
-      `/collections/${route.params.collectionid}/publish`,
-    ),
+    to: `${basePath}/publish`,
+    icon: "i-lucide-rocket",
+    active: isActive("/publish"),
+    badge: isDraftVersion.value
+      ? { label: "Draft", color: "warning", variant: "subtle", size: "sm" }
+      : undefined,
   },
   {
     label: "Settings",
-    to: `/collections/${route.params.collectionid}/settings`,
-    icon: "material-symbols:settings-outline",
-    active: route.path.startsWith(
-      `/collections/${route.params.collectionid}/settings`,
-    ),
+    to: `${basePath}/settings`,
+    icon: "i-lucide-settings",
+    active: isActive("/settings"),
   },
-];
+]);
 </script>
 
 <template>

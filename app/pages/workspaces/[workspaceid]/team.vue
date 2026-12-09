@@ -3,6 +3,11 @@ import { z } from "zod";
 import type { FormSubmitEvent } from "#ui/types";
 import { UInput, USeparator } from "#components";
 
+definePageMeta({
+  layout: "app-layout",
+  middleware: ["auth"],
+});
+
 const { user } = useUserSession();
 
 const toast = useToast();
@@ -35,6 +40,13 @@ const currentWorkspace = computed(() => {
   return allWorkspaces.find(
     (workspace: Workspace) => workspace.id === workspaceid,
   );
+});
+
+useSeoMeta({
+  title: () =>
+    currentWorkspace.value?.title
+      ? `Team · ${currentWorkspace.value.title}`
+      : "Team",
 });
 
 const personalWorkspace = computed(() => {
@@ -352,231 +364,245 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <div class="flex flex-col">
-    <h2 class="text-xl">Team</h2>
+  <UContainer>
+    <UPage>
+      <UPageHeader
+        title="Team"
+        description="Invite your team members to collaborate on your workspace and projects."
+        :ui="{ root: 'border-b-0' }"
+      />
 
-    <p class="pt-1 pb-6 text-slate-700">
-      Invite your team members to collaborate on your workspace and projects.
-    </p>
-
-    <div class="flex flex-col rounded-lg border border-zinc-300">
-      <div class="rounded-lg bg-white p-6">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-medium">
-            Invite new members to your workspace
-          </h3>
-        </div>
-
-        <USeparator class="my-4" />
-
-        <UForm
-          ref="createForm"
-          :schema="schema"
-          :state="state"
-          @submit="onSubmit"
-        >
-          <UFormField label="Email Address" name="user">
-            <UInput
-              v-model="state.user"
-              placeholder="hi@sciconnect.io"
-              size="lg"
-              :disabled="
-                personalWorkspace ||
-                inviteLoading ||
-                workspacePermissionGetLoading ||
-                (workspacePermission !== 'owner' &&
-                  workspacePermission !== 'admin')
-              "
-            />
-          </UFormField>
-        </UForm>
-      </div>
-
-      <div
-        class="flex items-center justify-between rounded-lg bg-slate-50 px-6 py-3"
-      >
-        <p v-if="personalWorkspace" class="text-sm font-medium text-red-400">
-          You cannot invite members to your personal workspace.
-        </p>
-
-        <p v-else class="text-sm font-medium text-stone-500">
-          An invited user who already has an account on SciConnect will be
-          automatically added to your workspace.
-        </p>
-
-        <UButton
-          color="primary"
-          icon="mingcute:invite-fill"
-          size="lg"
-          :loading="inviteLoading || workspacePermissionGetLoading"
-          :disabled="
-            personalWorkspace ||
-            (workspacePermission !== 'owner' && workspacePermission !== 'admin')
-          "
-          @click="createForm?.submit()"
-        >
-          Send invite
-        </UButton>
-      </div>
-    </div>
-
-    <div class="py-6">
-      <UTabs
-        :items="tabItems"
-        orientation="horizontal"
-        variant="link"
-        class="w-full gap-4"
-        :ui="{ trigger: 'cursor-pointer' }"
-      >
-        <template #teamMembers>
-          <div class="flex flex-col">
-            <div class="flex items-center justify-between gap-4 pt-2 pb-4">
-              <UInput
-                placeholder="Filter..."
-                icon="iconamoon:search-duotone"
-                size="lg"
-                type="search"
-              />
-            </div>
-
-            <div
-              v-for="member in members?.members"
-              :key="member.id"
-              class="-mt-[1px] flex items-center justify-between rounded-md border border-slate-200 bg-white p-5"
-            >
-              <div class="flex items-center gap-3">
-                <UAvatar
-                  size="lg"
-                  class="shrink-0"
-                  :src="personAvatarUrl(member.id)"
-                />
-
-                <div class="flex flex-col">
-                  <p class="font-bold">
-                    {{
-                      user?.id === member.id
-                        ? "Me"
-                        : member.name || "Anonymous User"
-                    }}
-                  </p>
-
-                  <p class="text-sm text-slate-600">
-                    {{ member.emailAddress }}
-                  </p>
-                </div>
+      <UPageBody>
+        <div class="flex flex-col">
+          <div class="flex flex-col rounded-lg border border-zinc-300">
+            <div class="rounded-lg bg-white p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-medium">
+                  Invite new members to your workspace
+                </h3>
               </div>
 
-              <div class="relative flex items-center gap-6">
-                <UBadge
-                  v-if="member.role === 'admin'"
-                  color="info"
-                  variant="soft"
-                >
-                  Administrator
-                </UBadge>
+              <USeparator class="my-4" />
 
-                <UBadge
-                  v-if="member.role === 'owner'"
-                  color="info"
-                  variant="soft"
-                >
-                  Owner
-                </UBadge>
-
-                <USeparator
-                  v-if="member.role !== 'member'"
-                  orientation="vertical"
-                  class="h-5"
-                />
-
-                <UDropdownMenu
-                  :items="generateManageOptions(member.id)"
-                  :content="{
-                    align: 'end',
-                    side: 'bottom',
-                    sideOffset: 8,
-                  }"
-                  :ui="{
-                    content: 'w-48',
-                  }"
-                >
-                  <UButton
-                    icon="iconamoon:menu-kebab-vertical-bold"
-                    color="neutral"
+              <UForm
+                ref="createForm"
+                :schema="schema"
+                :state="state"
+                @submit="onSubmit"
+              >
+                <UFormField label="Email Address" name="user">
+                  <UInput
+                    v-model="state.user"
+                    placeholder="hi@sciconnect.io"
+                    size="lg"
                     :disabled="
                       personalWorkspace ||
-                      (member.id !== user?.id &&
-                        workspacePermission !== 'owner' &&
+                      inviteLoading ||
+                      workspacePermissionGetLoading ||
+                      (workspacePermission !== 'owner' &&
                         workspacePermission !== 'admin')
                     "
-                    :loading="
-                      workspacePermissionGetLoading ||
-                      permissionChangeLoading === member.id
-                    "
-                    variant="ghost"
-                    @click="selectedMember = member.id"
                   />
-                </UDropdownMenu>
-              </div>
-            </div>
-          </div>
-        </template>
-
-        <template #pendingInvitations>
-          <div class="flex flex-col">
-            <div class="flex items-center justify-between gap-4 pt-2 pb-4">
-              <UInput
-                placeholder="Filter..."
-                icon="iconamoon:search-duotone"
-                size="lg"
-                type="search"
-              />
+                </UFormField>
+              </UForm>
             </div>
 
             <div
-              v-for="member in members?.invitedMembers"
-              :key="member.id"
-              class="flex items-center justify-between border border-slate-200 bg-white p-5"
+              class="flex items-center justify-between rounded-lg bg-slate-50 px-6 py-3"
             >
-              <div class="flex items-center gap-3">
-                <UAvatar
-                  size="lg"
-                  class="shrink-0"
-                  :src="personAvatarUrl(member.id)"
-                />
+              <p
+                v-if="personalWorkspace"
+                class="text-sm font-medium text-red-400"
+              >
+                You cannot invite members to your personal workspace.
+              </p>
 
-                <div class="flex flex-col">
-                  <p class="font-bold">{{ member.id }}</p>
+              <p v-else class="text-sm font-medium text-stone-500">
+                An invited user who already has an account on SciConnect will be
+                automatically added to your workspace.
+              </p>
 
-                  <p class="text-sm text-slate-600">
-                    Invited on
-                    {{ $dayjs(member.created).format("MMMM DD, YYYY") }}
-                  </p>
-                </div>
-              </div>
-
-              <div class="relative flex items-center gap-6">
-                <UButton
-                  v-if="
-                    workspacePermission === 'owner' ||
-                    workspacePermission === 'admin'
-                  "
-                  color="error"
-                  :disabled="personalWorkspace"
-                  :loading="
-                    workspacePermissionGetLoading ||
-                    permissionChangeLoading === member.id
-                  "
-                  icon="hugeicons:user-remove-01"
-                  @click="cancelInvitation(member.id)"
-                >
-                  Cancel Invitation
-                </UButton>
-              </div>
+              <UButton
+                color="primary"
+                icon="mingcute:invite-fill"
+                size="lg"
+                :loading="inviteLoading || workspacePermissionGetLoading"
+                :disabled="
+                  personalWorkspace ||
+                  (workspacePermission !== 'owner' &&
+                    workspacePermission !== 'admin')
+                "
+                @click="createForm?.submit()"
+              >
+                Send invite
+              </UButton>
             </div>
           </div>
-        </template>
-      </UTabs>
-    </div>
-  </div>
+
+          <div class="py-6">
+            <UTabs
+              :items="tabItems"
+              orientation="horizontal"
+              variant="link"
+              class="w-full gap-4"
+              :ui="{ trigger: 'cursor-pointer' }"
+            >
+              <template #teamMembers>
+                <div class="flex flex-col">
+                  <div
+                    class="flex items-center justify-between gap-4 pt-2 pb-4"
+                  >
+                    <UInput
+                      placeholder="Filter..."
+                      icon="iconamoon:search-duotone"
+                      size="lg"
+                      type="search"
+                    />
+                  </div>
+
+                  <div
+                    v-for="member in members?.members"
+                    :key="member.id"
+                    class="-mt-[1px] flex items-center justify-between rounded-md border border-slate-200 bg-white p-5"
+                  >
+                    <div class="flex items-center gap-3">
+                      <UAvatar
+                        size="lg"
+                        class="shrink-0"
+                        :src="personAvatarUrl(member.id)"
+                      />
+
+                      <div class="flex flex-col">
+                        <p class="font-bold">
+                          {{
+                            user?.id === member.id
+                              ? "Me"
+                              : member.name || "Anonymous User"
+                          }}
+                        </p>
+
+                        <p class="text-sm text-slate-600">
+                          {{ member.emailAddress }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="relative flex items-center gap-6">
+                      <UBadge
+                        v-if="member.role === 'admin'"
+                        color="info"
+                        variant="soft"
+                      >
+                        Administrator
+                      </UBadge>
+
+                      <UBadge
+                        v-if="member.role === 'owner'"
+                        color="info"
+                        variant="soft"
+                      >
+                        Owner
+                      </UBadge>
+
+                      <USeparator
+                        v-if="member.role !== 'member'"
+                        orientation="vertical"
+                        class="h-5"
+                      />
+
+                      <UDropdownMenu
+                        :items="generateManageOptions(member.id)"
+                        :content="{
+                          align: 'end',
+                          side: 'bottom',
+                          sideOffset: 8,
+                        }"
+                        :ui="{
+                          content: 'w-48',
+                        }"
+                      >
+                        <UButton
+                          icon="iconamoon:menu-kebab-vertical-bold"
+                          color="neutral"
+                          :disabled="
+                            personalWorkspace ||
+                            (member.id !== user?.id &&
+                              workspacePermission !== 'owner' &&
+                              workspacePermission !== 'admin')
+                          "
+                          :loading="
+                            workspacePermissionGetLoading ||
+                            permissionChangeLoading === member.id
+                          "
+                          variant="ghost"
+                          @click="selectedMember = member.id"
+                        />
+                      </UDropdownMenu>
+                    </div>
+                  </div>
+                </div>
+              </template>
+
+              <template #pendingInvitations>
+                <div class="flex flex-col">
+                  <div
+                    class="flex items-center justify-between gap-4 pt-2 pb-4"
+                  >
+                    <UInput
+                      placeholder="Filter..."
+                      icon="iconamoon:search-duotone"
+                      size="lg"
+                      type="search"
+                    />
+                  </div>
+
+                  <div
+                    v-for="member in members?.invitedMembers"
+                    :key="member.id"
+                    class="flex items-center justify-between border border-slate-200 bg-white p-5"
+                  >
+                    <div class="flex items-center gap-3">
+                      <UAvatar
+                        size="lg"
+                        class="shrink-0"
+                        :src="personAvatarUrl(member.id)"
+                      />
+
+                      <div class="flex flex-col">
+                        <p class="font-bold">{{ member.id }}</p>
+
+                        <p class="text-sm text-slate-600">
+                          Invited on
+                          {{ $dayjs(member.created).format("MMMM DD, YYYY") }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="relative flex items-center gap-6">
+                      <UButton
+                        v-if="
+                          workspacePermission === 'owner' ||
+                          workspacePermission === 'admin'
+                        "
+                        color="error"
+                        :disabled="personalWorkspace"
+                        :loading="
+                          workspacePermissionGetLoading ||
+                          permissionChangeLoading === member.id
+                        "
+                        icon="hugeicons:user-remove-01"
+                        @click="cancelInvitation(member.id)"
+                      >
+                        Cancel Invitation
+                      </UButton>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </UTabs>
+          </div>
+        </div>
+      </UPageBody>
+    </UPage>
+  </UContainer>
 </template>
