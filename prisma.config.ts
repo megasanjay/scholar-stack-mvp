@@ -1,20 +1,13 @@
-import process from "node:process";
-
-import { defineConfig } from "prisma/config";
-
-// Prisma 7 no longer loads .env automatically.
-try {
-  process.loadEnvFile();
-} catch {
-  // No .env file (e.g. CI/Docker): rely on the environment.
-}
+import "dotenv/config";
+import { defineConfig, env } from "prisma/config";
 
 export default defineConfig({
-  datasource: {
-    url: process.env.DATABASE_URL ?? "",
-  },
+  schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    // seed: "tsx prisma/seed.ts",
   },
-  schema: "prisma/schema.prisma",
+  datasource: {
+    url: env("DATABASE_URL"),
+  },
 });

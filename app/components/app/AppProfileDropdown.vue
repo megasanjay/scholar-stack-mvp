@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from "@nuxt/ui";
+
 const { clear, user } = useUserSession();
 const route = useRoute();
 
@@ -7,7 +9,7 @@ const logout = async () => {
   await navigateTo("/login");
 };
 
-const items = ref([
+const items = ref<DropdownMenuItem[][]>([
   [
     {
       label: `${user?.value?.givenName} ${user?.value?.familyName}`,

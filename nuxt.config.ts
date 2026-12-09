@@ -38,6 +38,16 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    optimizeDeps: {
+      include: [
+        "@vue/devtools-core",
+        "@vue/devtools-kit",
+        "dayjs", // CJS
+        "dayjs/plugin/updateLocale", // CJS
+        "dayjs/plugin/relativeTime", // CJS
+        "dayjs/plugin/utc", // CJS
+      ],
+    },
     server: {
       hmr: {
         overlay: false,

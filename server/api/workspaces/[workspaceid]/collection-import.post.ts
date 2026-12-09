@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { nanoid } from "nanoid";
 import { createId } from "@paralleldrive/cuid2";
-import type { Prisma } from "@prisma/client";
+import type { Prisma } from "#shared/generated/client";
 
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);

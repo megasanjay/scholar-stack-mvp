@@ -115,6 +115,19 @@ export default async function (
       resourceMap[resource.id] = clonedResourceId;
     }
 
+    const getClonedResourceId = (resourceId: string) => {
+      const clonedResourceId = resourceMap[resourceId];
+
+      if (!clonedResourceId) {
+        throw createError({
+          statusCode: 500,
+          statusMessage: "Error cloning relations",
+        });
+      }
+
+      return clonedResourceId;
+    };
+
     // Get all the external relations in the latest version
     const originalExternalRelations = latestVersion.ExternalRelation;
 
@@ -125,7 +138,7 @@ export default async function (
           action: "clone",
           originalRelationId: externalRelation.id,
           resourceType: externalRelation.resourceType,
-          sourceId: resourceMap[externalRelation.sourceId],
+          sourceId: getClonedResourceId(externalRelation.sourceId),
           target: externalRelation.target,
           targetType: externalRelation.targetType,
           type: externalRelation.type,
@@ -145,8 +158,8 @@ export default async function (
           mirror: internalRelation.mirror,
           originalRelationId: internalRelation.id,
           resourceType: internalRelation.resourceType,
-          sourceId: resourceMap[internalRelation.sourceId],
-          targetId: resourceMap[internalRelation.targetId],
+          sourceId: getClonedResourceId(internalRelation.sourceId),
+          targetId: getClonedResourceId(internalRelation.targetId),
           type: internalRelation.type,
           versionId: draftVersion.id,
         };

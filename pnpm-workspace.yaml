@@ -1,11 +1,107 @@
+# setting the minimum release age to 5 days (7200 minutes) to ensure that releases are stable before being used in the workspace
+minimumReleaseAge: 7200
+blockExoticSubdeps: true
+minimumReleaseAgeStrict: false
+  - '@nuxt/icon@2.6.5'
+  - '@nuxtjs/color-mode@4.2.0'
+  - '@stylistic/eslint-plugin@6.1.0'
+  - '@tiptap/core@3.35.2'
+  - '@tiptap/extension-blockquote@3.35.2'
+  - '@tiptap/extension-bold@3.35.2'
+  - '@tiptap/extension-bubble-menu@3.35.2'
+  - '@tiptap/extension-bullet-list@3.35.2'
+  - '@tiptap/extension-code-block@3.35.2'
+  - '@tiptap/extension-code@3.35.2'
+  - '@tiptap/extension-collaboration@3.35.2'
+  - '@tiptap/extension-document@3.35.2'
+  - '@tiptap/extension-drag-handle-vue-3@3.35.2'
+  - '@tiptap/extension-drag-handle@3.35.2'
+  - '@tiptap/extension-dropcursor@3.35.2'
+  - '@tiptap/extension-floating-menu@3.35.2'
+  - '@tiptap/extension-gapcursor@3.35.2'
+  - '@tiptap/extension-hard-break@3.35.2'
+  - '@tiptap/extension-heading@3.35.2'
+  - '@tiptap/extension-horizontal-rule@3.35.2'
+  - '@tiptap/extension-image@3.35.2'
+  - '@tiptap/extension-italic@3.35.2'
+  - '@tiptap/extension-link@3.35.2'
+  - '@tiptap/extension-list-item@3.35.2'
+  - '@tiptap/extension-list-keymap@3.35.2'
+  - '@tiptap/extension-list@3.35.2'
+  - '@tiptap/extension-mention@3.35.2'
+  - '@tiptap/extension-node-range@3.35.2'
+  - '@tiptap/extension-ordered-list@3.35.2'
+  - '@tiptap/extension-paragraph@3.35.2'
+  - '@tiptap/extension-placeholder@3.35.2'
+  - '@tiptap/extension-strike@3.35.2'
+  - '@tiptap/extension-text@3.35.2'
+  - '@tiptap/extension-underline@3.35.2'
+  - '@tiptap/extensions@3.35.2'
+  - '@tiptap/markdown@3.35.2'
+  - '@tiptap/pm@3.35.2'
+  - '@tiptap/starter-kit@3.35.2'
+  - '@tiptap/suggestion@3.35.2'
+  - '@tiptap/vue-3@3.35.2'
+  - '@tiptap/y-tiptap@3.3.2'
+  - '@typescript-eslint/eslint-plugin@8.75.0'
+  - '@typescript-eslint/parser@8.75.0'
+  - '@typescript-eslint/type-utils@8.75.0'
+  - '@typescript-eslint/typescript-estree@8.75.0'
+  - '@typescript-eslint/utils@8.75.0'
+  - '@vue/devtools-agent@9.0.0-rc.5'
+  - eslint-plugin-antfu@3.3.2
+  - eslint-plugin-import-x@4.19.0
+  - eslint-plugin-jsdoc@65.7.4
+  - prosemirror-view@1.44.2
+  - rollup@4.70.0
+  - vite-plugin-vue-devtools@9.0.0-rc.5
+  - '@es-joy/jsdoccomment@1.2.7'
+  - '@rollup/rollup-android-arm-eabi@4.70.0'
+  - '@rollup/rollup-android-arm64@4.70.0'
+  - '@rollup/rollup-android-x64@4.70.0'
+  - '@rollup/rollup-darwin-arm64@4.70.0'
+  - '@rollup/rollup-darwin-x64@4.70.0'
+  - '@rollup/rollup-freebsd-arm64@4.70.0'
+  - '@rollup/rollup-freebsd-x64@4.70.0'
+  - '@rollup/rollup-linux-arm-gnueabihf@4.70.0'
+  - '@rollup/rollup-linux-arm-musleabihf@4.70.0'
+  - '@rollup/rollup-linux-arm64-gnu@4.70.0'
+  - '@rollup/rollup-linux-arm64-musl@4.70.0'
+  - '@rollup/rollup-linux-loong64-gnu@4.70.0'
+  - '@rollup/rollup-linux-loong64-musl@4.70.0'
+  - '@rollup/rollup-linux-ppc64-gnu@4.70.0'
+  - '@rollup/rollup-linux-ppc64-musl@4.70.0'
+  - '@rollup/rollup-linux-riscv64-gnu@4.70.0'
+  - '@rollup/rollup-linux-riscv64-musl@4.70.0'
+  - '@rollup/rollup-linux-s390x-gnu@4.70.0'
+  - '@rollup/rollup-linux-x64-gnu@4.70.0'
+  - '@rollup/rollup-linux-x64-musl@4.70.0'
+  - '@rollup/rollup-openbsd-x64@4.70.0'
+  - '@rollup/rollup-openharmony-arm64@4.70.0'
+  - '@rollup/rollup-win32-arm64-msvc@4.70.0'
+  - '@rollup/rollup-win32-ia32-msvc@4.70.0'
+  - '@rollup/rollup-win32-x64-gnu@4.70.0'
+  - '@rollup/rollup-win32-x64-msvc@4.70.0'
+  - '@typescript-eslint/project-service@8.75.0'
+  - '@typescript-eslint/scope-manager@8.75.0'
+  - '@typescript-eslint/tsconfig-utils@8.75.0'
+  - '@typescript-eslint/types@8.75.0'
+  - '@typescript-eslint/visitor-keys@8.75.0'
+  - '@volar/language-core@2.4.33'
+  - '@volar/language-service@2.4.33'
+  - '@volar/source-map@2.4.33'
+  - '@volar/typescript@2.4.33'
+  - '@vue/devtools-kit@9.0.0-rc.5'
+  - '@vue/language-core@3.4.1'
+  - jsdoc-type-pratt-parser@9.5.1
+  - marked@18.4.1
+  - vue-tsc@3.4.1
+
 allowBuilds:
-  '@prisma/engines': true
+  "@prisma/engines": true
   bcrypt: true
   core-js-pure: false
   esbuild: true
   prisma: true
   sqlite3: true
   vue-demi: true
-minimumReleaseAgeExclude:
-  - eslint-config-prettier@10.2.0
-  - postgres@4.3.0

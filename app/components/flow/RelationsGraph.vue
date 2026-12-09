@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from "vue";
+import { ref, type Ref } from "vue";
 import { Background } from "@vue-flow/background";
 import { Controls } from "@vue-flow/controls";
 import { MiniMap } from "@vue-flow/minimap";
@@ -8,7 +8,7 @@ import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 
 const { addEdges, onConnect } = useVueFlow();
 
-const { layout, previousDirection } = useLayout();
+const { layout, previousDirection } = useFlowLayout();
 
 const props = defineProps<{
   relations: CatalogRelations;
@@ -38,7 +38,7 @@ for (const relation of props.relations.external) {
   });
 }
 
-const nodes = ref<Node[]>([]);
+const nodes = ref([]) as Ref<Node[]>;
 
 nodes.value = props.resources.map((resource) => {
   return {

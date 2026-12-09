@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "#shared/generated/client";
 
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);

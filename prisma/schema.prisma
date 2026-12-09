@@ -1,12 +1,14 @@
 generator client {
-    provider        = "prisma-client-js"
+    provider        = "prisma-client"
     previewFeatures = ["strictUndefinedChecks"]
+    output          = "../shared/generated/"
+    engineType      = "client"
 }
 
 generator kysely {
     provider = "prisma-kysely"
 
-    output   = "../types"
+    output   = "../shared/generated/"
     fileName = "kysely.ts"
 }
 

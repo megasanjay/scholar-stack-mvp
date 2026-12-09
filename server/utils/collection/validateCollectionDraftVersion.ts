@@ -61,7 +61,9 @@ export default defineEventHandler(async (event) => {
 
     if (!parsedResource.success) {
       resourcesWithErrors.push({
-        ...parsedResource.error,
+        // zod 4 errors don't spread: copy the fields the publish page reads
+        issues: parsedResource.error.issues,
+        message: parsedResource.error.message,
         id: resource.id,
         title: resource.title,
       });

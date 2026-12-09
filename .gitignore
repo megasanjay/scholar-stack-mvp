@@ -11,3 +11,5 @@ dist
 .env
 .env.prod
 assets/json/dev/
+# Prisma generated files
+shared/generated/*
