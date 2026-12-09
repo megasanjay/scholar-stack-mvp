@@ -82,6 +82,10 @@ const saveLoading = ref(false);
 
 const isEmpty = computed(() => changelog.value.trim() === "");
 
+// New drafts are seeded with placeholder text, so if it's still there the
+// changelog hasn't been written for this version yet
+const isChangelogUnchanged = computed(() => isMockChangelog(changelog.value));
+
 const isDirty = computed(
   () => changelog.value.trim() !== savedChangelog.value.trim(),
 );
@@ -414,6 +418,20 @@ const insertContent = (markdown: string) => {
           icon="i-lucide-lock"
           title="View only"
           description="You need editor access to this collection to change the changelog."
+          class="mb-6"
+        />
+
+        <UAlert
+          v-if="isChangelogUnchanged"
+          color="warning"
+          variant="subtle"
+          icon="i-lucide-triangle-alert"
+          :title="
+            data?.hasPublishedVersion
+              ? 'No changes detected since the previous release'
+              : 'No changes detected since this draft was created'
+          "
+          description="Update the changelog to describe what changed in this version before publishing."
           class="mb-6"
         />
 

@@ -501,3 +501,27 @@ export const mockChangelog = () => {
     section("Fixed", CHANGELOG_FIXED),
   ].join("\n\n");
 };
+
+const MOCK_CHANGELOG_LINES = new Set([
+  "Added",
+  "Changed",
+  "Fixed",
+  ...CHANGELOG_ADDED,
+  ...CHANGELOG_CHANGED,
+  ...CHANGELOG_FIXED,
+]);
+
+/**
+ * Whether a changelog is still the sample text from `mockChangelog`.
+ * Heading and list markers are ignored, since the editor may rewrite them.
+ */
+export const isMockChangelog = (changelog: string) => {
+  const lines = changelog
+    .split("\n")
+    .map((line) => line.replace(/^\s*(#+|[-*+])\s*/, "").trim())
+    .filter(Boolean);
+
+  return (
+    lines.length > 0 && lines.every((line) => MOCK_CHANGELOG_LINES.has(line))
+  );
+};
