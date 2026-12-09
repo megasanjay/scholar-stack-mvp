@@ -16,15 +16,16 @@ const generateRandomNumber = (min: number, max: number) => {
 </script>
 
 <template>
-  <div class="flex items-center justify-between gap-2">
+  <div class="flex flex-wrap items-center gap-1.5">
     <UBadge
       v-if="
         resourceType === 'dataset' ||
         resourceType === 'journalArticle' ||
         resourceType === 'software'
       "
-      color="info"
+      color="neutral"
       variant="soft"
+      size="sm"
       icon="ic:baseline-bookmark"
     >
       Cited {{ generateRandomNumber(3, 13) }} times
@@ -32,8 +33,9 @@ const generateRandomNumber = (min: number, max: number) => {
 
     <UBadge
       v-if="resourceType === 'dataset' || resourceType === 'software'"
-      color="info"
+      color="neutral"
       variant="soft"
+      size="sm"
       icon="ph:download-fill"
     >
       Downloaded {{ generateRandomNumber(69, 420) }} times
@@ -41,8 +43,9 @@ const generateRandomNumber = (min: number, max: number) => {
 
     <UBadge
       v-if="resourceType === 'software'"
-      color="info"
+      color="neutral"
       variant="soft"
+      size="sm"
       icon="ph:star-fill"
     >
       Has {{ generateRandomNumber(2, 23) }} stars
@@ -52,8 +55,9 @@ const generateRandomNumber = (min: number, max: number) => {
       v-if="
         resourceType === 'poster' || resourceType === 'conferencePresentation'
       "
-      color="info"
+      color="neutral"
       variant="soft"
+      size="sm"
       icon="solar:eye-bold"
     >
       Viewed {{ generateRandomNumber(20, 45) }} times
@@ -61,8 +65,9 @@ const generateRandomNumber = (min: number, max: number) => {
 
     <UBadge
       v-if="resourceType === 'other' || resourceType === 'webPage'"
-      color="info"
+      color="neutral"
       variant="soft"
+      size="sm"
       icon="tabler:click"
     >
       <!-- {{ clicks }} -->
@@ -72,8 +77,9 @@ const generateRandomNumber = (min: number, max: number) => {
 
     <UBadge
       v-if="resourceType === 'person'"
-      color="info"
+      color="neutral"
       variant="soft"
+      size="sm"
       icon="mingcute:paper-line"
     >
       Has {{ generateRandomNumber(2, 15) }} works

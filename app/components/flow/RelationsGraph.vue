@@ -186,7 +186,9 @@ onConnect((params) => {
       <div
         v-if="nodes.length > 0"
         :class="
-          fullscreen ? 'bg-default fixed inset-0 z-50' : 'relative h-screen'
+          fullscreen
+            ? 'bg-default fixed inset-0 z-50'
+            : 'relative h-[70vh] min-h-[480px]'
         "
         role="application"
         aria-label="Relations Graph"
@@ -235,7 +237,9 @@ onConnect((params) => {
         </VueFlow>
       </div>
 
-      <div v-else>No relations found</div>
+      <div v-else class="p-6 text-sm text-(--ui-text-muted)">
+        No relations found
+      </div>
     </div>
   </ClientOnly>
 </template>

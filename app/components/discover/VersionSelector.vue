@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { useClipboard } from "@vueuse/core";
-import { useQRCode } from "@vueuse/integrations/useQRCode";
-
 const props = defineProps({
   collectionIdentifier: {
     required: true,
@@ -17,183 +14,155 @@ const props = defineProps({
   },
 });
 
-const toast = useToast();
+const emit = defineEmits<{
+  copy: [url: string, what: string];
+}>();
 
-const qrcode = useQRCode(
-  `https://sciconnect.io/view/c${props.collectionIdentifier}`,
-);
-const showCollectionIdentifierQRCodeModal = ref(false);
+const { $dayjs } = useNuxtApp();
 
-const handleDownloadQRCode = () => {
-  console.log(qrcode.value);
+const SITE_URL = "https://sciconnect.io";
 
-  // image data is in the format "data:image/png;base64,...."
-
-  const a = document.createElement("a");
-
-  a.download = "QRCode.png";
-  a.href = qrcode.value;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-};
-
-const copyToClipboard = (input: string) => {
-  console.log("Copying to clipboard", input);
-  const source = input;
-
-  const { copied, copy, isSupported } = useClipboard({ source });
-
-  if (!isSupported) {
-    toast.add({
-      title: "The Clipboard API is not supported by your browser",
-      color: "error",
-      description: "Please use a different browser",
-      icon: "material-symbols:error",
-    });
-  }
-
-  copy(source);
-
-  if (copied) {
-    toast.add({
-      title: "URL copied to clipboard",
-      color: "success",
-      description: "The URL has been copied to your clipboard",
-      icon: "material-symbols:check-circle",
-    });
-  }
-};
+const latestVersionId = computed(() => props.versions[0]?.id);
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 px-2 py-5">
-    <UAlert title="Info" color="info" icon="i-lucide-terminal" variant="soft">
+  <div class="flex flex-col gap-6">
+    <UAlert
+      color="neutral"
+      variant="subtle"
+      icon="i-lucide-info"
+      title="Link to the latest version"
+      orientation="horizontal"
+      :actions="[
+        {
+          label: 'Copy link',
+          icon: 'i-lucide-copy',
+          color: 'neutral',
+          variant: 'outline',
+          onClick: () =>
+            emit('copy', `${SITE_URL}/view/c${collectionIdentifier}`, 'Link'),
+        },
+      ]"
+    >
       <template #description>
-        <div class="flex items-center justify-between gap-5">
-          <p class="text-md text-slate-700 dark:text-slate-400">
-            If you want to always link to the latest version, use the
-            <NuxtLink
-              :to="`/view/c${collectionIdentifier}`"
-              class="text-sky-500 transition-all hover:text-sky-400"
-            >
-              c{{ collectionIdentifier }}</NuxtLink
-            >
-            identifier.
-          </p>
-
-          <div class="flex gap-2">
-            <UModal v-model="showCollectionIdentifierQRCodeModal">
-              <UButton
-                color="neutral"
-                variant="subtle"
-                size="xs"
-                icon="fluent:qr-code-20-regular"
-              />
-
-              <template #content>
-                <UCard>
-                  <div class="flex w-full items-center justify-center">
-                    <img id="qr-code" :src="qrcode" alt="QR Code" />
-                  </div>
-
-                  <template #footer>
-                    <div class="flex w-full items-center justify-center">
-                      <UButton
-                        label="Download QR Code"
-                        color="neutral"
-                        variant="subtle"
-                        icon="fluent:qr-code-20-regular"
-                        @click="handleDownloadQRCode"
-                      />
-                    </div>
-                  </template>
-                </UCard>
-              </template>
-            </UModal>
-
-            <UPopover mode="hover">
-              <UButton
-                color="neutral"
-                variant="subtle"
-                icon="solar:copy-bold"
-                size="xs"
-                @click="
-                  copyToClipboard(
-                    `https://sciconnect.io/view/c${collectionIdentifier}`,
-                  )
-                "
-              />
-
-              <template #content>
-                <span class="px-2 py-1 text-sm">
-                  Copy this URL to your clipboard.
-                </span>
-              </template>
-            </UPopover>
-          </div>
-        </div>
+        Each version below has its own permanent link. To always point to the
+        newest one, use
+        <ULink
+          :to="`/view/c${collectionIdentifier}`"
+          class="font-mono font-medium"
+        >
+          c{{ collectionIdentifier }}
+        </ULink>
+        instead.
       </template>
     </UAlert>
 
-    <div class="flex flex-col">
-      <div
-        v-for="version in versions"
-        :key="version.id"
-        class="border-b border-stone-200 px-3 py-3"
-        :class="{
-          'rounded-md border border-stone-200 bg-stone-50':
-            version.id === selectedVersionIdentifier,
-        }"
-      >
-        <div class="flex items-center justify-between">
-          <div class="flex flex-col">
-            <div class="flex gap-3">
+    <UCard :ui="{ body: 'p-0 sm:p-0' }">
+      <ol>
+        <li
+          v-for="(version, index) in versions"
+          :key="version.id"
+          class="relative flex items-center gap-4 px-4 py-4 sm:px-6"
+          :class="{
+            'bg-(--ui-bg-elevated)/60':
+              version.id === selectedVersionIdentifier,
+          }"
+        >
+          <!-- Timeline rail -->
+          <div
+            class="relative flex w-3 shrink-0 items-center justify-center self-stretch"
+          >
+            <span
+              v-if="index < versions.length - 1"
+              class="absolute top-1/2 -bottom-4 w-px bg-(--ui-border)"
+            />
+
+            <span
+              v-if="index > 0"
+              class="absolute -top-4 bottom-1/2 w-px bg-(--ui-border)"
+            />
+
+            <span
+              class="relative z-10 size-3 rounded-full ring-4 ring-(--ui-bg)"
+              :class="
+                version.id === selectedVersionIdentifier
+                  ? 'bg-(--ui-primary)'
+                  : 'bg-(--ui-border-accented)'
+              "
+            />
+          </div>
+
+          <div class="flex min-w-0 flex-1 flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
               <NuxtLink
                 :to="`/view/v${version.id}`"
-                class="text-base text-sky-500 transition-all hover:text-sky-400"
+                class="font-mono font-semibold text-(--ui-text-highlighted) hover:text-(--ui-primary)"
               >
-                Version {{ version.name }}
+                {{ version.name }}
               </NuxtLink>
 
-              <UBadge color="neutral" variant="subtle" size="sm">
-                v{{ version.id }}
+              <UBadge
+                v-if="version.id === latestVersionId"
+                color="primary"
+                variant="subtle"
+                size="sm"
+              >
+                Latest
+              </UBadge>
+
+              <UBadge
+                v-if="version.id === selectedVersionIdentifier"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                icon="i-lucide-eye"
+              >
+                Viewing
               </UBadge>
             </div>
 
-            <time
-              class="text-sm"
-              :class="{
-                'text-stone-900': version.id === selectedVersionIdentifier,
-                'text-stone-500': version.id !== selectedVersionIdentifier,
-              }"
-              :datetime="convertToStandardDate(version.publishedOn as string)"
+            <UTooltip
+              v-if="version.publishedOn"
+              :text="
+                $dayjs(version.publishedOn).format('MMMM D, YYYY - h:mm A')
+              "
             >
-              Published on
-              {{ displayStandardDate(version.publishedOn as string) }}
-            </time>
+              <time
+                class="w-fit text-sm text-(--ui-text-muted)"
+                :datetime="convertToStandardDate(version.publishedOn)"
+              >
+                Published
+                {{ $dayjs(version.publishedOn).format("MMM D, YYYY") }} ·
+                {{ $dayjs(version.publishedOn).fromNow() }}
+              </time>
+            </UTooltip>
           </div>
 
-          <UPopover mode="hover">
-            <UButton
-              color="neutral"
-              variant="subtle"
-              size="md"
-              label="Copy URL"
-              icon="solar:copy-bold"
-              @click="
-                copyToClipboard(`https://sciconnect.io/view/v${version.id}`)
-              "
-            />
+          <div class="flex shrink-0 items-center gap-1">
+            <UTooltip text="Copy link to this version">
+              <UButton
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                icon="i-lucide-copy"
+                aria-label="Copy link to this version"
+                @click="emit('copy', `${SITE_URL}/view/v${version.id}`, 'Link')"
+              />
+            </UTooltip>
 
-            <template #content>
-              <span class="px-2 py-1 text-sm">
-                Copy this URL to your clipboard.
-              </span>
-            </template>
-          </UPopover>
-        </div>
-      </div>
-    </div>
+            <UButton
+              v-if="version.id !== selectedVersionIdentifier"
+              :to="`/view/v${version.id}`"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              trailing-icon="i-lucide-arrow-right"
+            >
+              View
+            </UButton>
+          </div>
+        </li>
+      </ol>
+    </UCard>
   </div>
 </template>

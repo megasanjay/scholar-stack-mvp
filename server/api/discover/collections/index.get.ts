@@ -47,5 +47,10 @@ export default defineEventHandler(async (event) => {
 
   const totalPages = Math.ceil(total / pageSize);
 
-  return { collections: response || [], total: totalPages };
+  return {
+    collections: response || [],
+    count: total,
+    pageSize,
+    total: totalPages,
+  };
 });

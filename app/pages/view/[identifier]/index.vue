@@ -1,46 +1,27 @@
-<!-- eslint-disable @typescript-eslint/no-explicit-any -->
 <script setup lang="ts">
 import { useClipboard } from "@vueuse/core";
-import dayjs from "dayjs";
+import { useQRCode } from "@vueuse/integrations/useQRCode";
+import type { TabsItem } from "@nuxt/ui";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
-
-const { loggedIn } = useUserSession();
+import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 
 definePageMeta({ layout: "public" });
 
-useSeoMeta({
-  title: "Item Title",
-});
-
+const { loggedIn } = useUserSession();
 const toast = useToast();
 const route = useRoute();
-
-const starLoading = ref(false);
-const starredStatus = ref(false);
-const starCount = ref(0);
-
-const resourceTypeOptions = RESOURCE_TYPE_JSON;
-const collectionTypeOptions = COLLECTION_TYPE_JSON;
+const router = useRouter();
+const { $dayjs } = useNuxtApp();
 
 const { identifier } = route.params as { identifier: string };
 
-const tabItems = [
-  {
-    icon: "fluent:text-bullet-list-square-16-filled",
-    label: "Resources",
-    slot: "resources",
-  },
-  { icon: "tabler:circles-relation", label: "Relations", slot: "relations" },
-  { icon: "fluent:history-24-filled", label: "Changelog", slot: "changelog" },
-  { icon: "mingcute:version-fill", label: "Versions", slot: "versions" },
-  { icon: "ph:link-bold", label: "Links", slot: "links" },
-  { icon: "ph:list-heart", label: "Impact", slot: "impact" },
-];
+/* -------------------------------------------------------------------------- */
+/*                                    Data                                    */
+/* -------------------------------------------------------------------------- */
 
 const { data, error } = await useFetch(
   `/api/discover/collections/${identifier}`,
-  {},
 );
 
 if (error.value) {
@@ -54,99 +35,217 @@ if (error.value) {
   });
 }
 
-const selectIcon = (type: string) => {
-  const resourceType = resourceTypeOptions.find(
-    (resourceType) => resourceType.value === type,
+useSeoMeta({
+  title: () => data.value?.collectionTitle || "Collection",
+  description: () => data.value?.collectionDescription?.slice(0, 160),
+});
+
+const collectionId = computed(() => data.value?.collection.id);
+const resources = computed(() => data.value?.Resource ?? []);
+const versions = computed(() => (data.value?.Versions as Version[]) ?? []);
+
+const creators = computed(() =>
+  Array.isArray(data.value?.creators)
+    ? (data.value.creators as unknown as CollectionCreators)
+    : [],
+);
+
+const internalRelations = computed(
+  () =>
+    (data.value?.InternalRelation as unknown as CatalogInternalRelation[]) ??
+    [],
+);
+
+const externalRelations = computed(
+  () =>
+    (data.value?.ExternalRelation as unknown as CatalogExternalRelation[]) ??
+    [],
+);
+
+// Each internal relation is stored twice (once as its mirror), so only list
+// the original when counting or listing them
+const listedInternalRelations = computed(() =>
+  internalRelations.value.filter((relation) => !relation.mirror),
+);
+
+const relationCount = computed(
+  () => listedInternalRelations.value.length + externalRelations.value.length,
+);
+
+/* -------------------------------------------------------------------------- */
+/*                                  Helpers                                   */
+/* -------------------------------------------------------------------------- */
+
+const resourceType = (type: string) => {
+  const match = RESOURCE_TYPE_JSON.find(
+    (option) => option.value.toLowerCase() === type?.toLowerCase(),
   );
 
-  if (resourceType) {
-    return { name: resourceType.label, icon: resourceType.icon };
-  }
-
-  return { name: "Unknown", icon: "mdi:file-question" };
+  return match
+    ? { icon: match.icon, label: match.label }
+    : { icon: "i-lucide-file-question", label: "Other" };
 };
 
-const selectCollectionType = (type: string) => {
-  const collectionType = collectionTypeOptions.find(
-    (collectionType) => collectionType.value === type,
-  );
+const collectionType = (type: string) =>
+  COLLECTION_TYPE_JSON.find((option) => option.value === type) ?? {
+    icon: "bi:collection-fill",
+    label: "Other",
+  };
 
-  if (collectionType) {
-    return collectionType;
-  }
+const relationLabel = (type: string) =>
+  RELATION_TYPE_JSON.find((option) => option.value === type)?.label ?? type;
 
-  return { icon: "mdi:file-question", label: "Unknown", value: "unknown" };
-};
+const resourceTitle = (id: string) =>
+  resources.value.find((resource) => resource.id === id)?.title ||
+  "Untitled resource";
+
+/** Where a resource identifier resolves to, or undefined for an unsafe URL */
+const resolveIdentifier = (type: string, value: string) =>
+  type === "url"
+    ? safeHttpUrl(value)
+    : `https://identifiers.org/${type}/${value}`;
+
+const SITE_URL = "https://sciconnect.io";
+
+const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
+const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
+const collectionDoi = computed(
+  () => `10.5281/sciconnect.${collectionId.value}`,
+);
+const versionDoi = computed(
+  () => `10.5281/sciconnect.${collectionId.value}.${data.value?.id}`,
+);
+
+/* -------------------------------------------------------------------------- */
+/*                                    Tabs                                    */
+/* -------------------------------------------------------------------------- */
+
+const tabItems = computed<TabsItem[]>(() => [
+  {
+    label: "Resources",
+    value: "resources",
+    icon: "i-lucide-layers",
+    slot: "resources" as const,
+    badge: {
+      label: String(resources.value.length),
+      color: "neutral",
+      variant: "subtle",
+    },
+  },
+  {
+    label: "Relations",
+    value: "relations",
+    icon: "i-lucide-waypoints",
+    slot: "relations" as const,
+    badge: {
+      label: String(relationCount.value),
+      color: "neutral",
+      variant: "subtle",
+    },
+  },
+  {
+    label: "Changelog",
+    value: "changelog",
+    icon: "i-lucide-history",
+    slot: "changelog" as const,
+  },
+  {
+    label: "Versions",
+    value: "versions",
+    icon: "i-lucide-git-branch",
+    slot: "versions" as const,
+    badge: {
+      label: String(versions.value.length),
+      color: "neutral",
+      variant: "subtle",
+    },
+  },
+  {
+    label: "Cite & share",
+    value: "links",
+    icon: "i-lucide-link",
+    slot: "links" as const,
+  },
+  {
+    label: "Impact",
+    value: "impact",
+    icon: "i-lucide-chart-no-axes-column",
+    slot: "impact" as const,
+  },
+]);
+
+// Keep the open tab in the URL so it can be shared and survives a reload
+const activeTab = computed({
+  get: () => {
+    const tab = String(route.query.tab ?? "resources");
+
+    return tabItems.value.some((item) => item.value === tab)
+      ? tab
+      : "resources";
+  },
+  set: (tab: string) => {
+    router.replace({
+      query: { ...route.query, tab: tab === "resources" ? undefined : tab },
+    });
+  },
+});
+
+/* -------------------------------------------------------------------------- */
+/*                                  Resources                                 */
+/* -------------------------------------------------------------------------- */
+
+const resourceSearch = ref("");
 
 const groupedResources = computed(() => {
-  const resources = data.value?.Resource || [];
-  const grouped: { [key: string]: any[] } = {};
+  const query = resourceSearch.value.trim().toLowerCase();
 
-  for (const resource of resources) {
-    if (resource.resourceType) {
-      if (resource.resourceType in grouped) {
-        grouped[resource.resourceType]?.push(resource);
-      } else {
-        grouped[resource.resourceType] = [resource];
-      }
-    }
+  const matches = resources.value.filter(
+    (resource) =>
+      !query ||
+      resource.title.toLowerCase().includes(query) ||
+      resource.description.toLowerCase().includes(query) ||
+      resource.identifier.toLowerCase().includes(query),
+  );
+
+  const groups = new Map<string, typeof matches>();
+
+  for (const resource of matches) {
+    const key = resource.resourceType || "other";
+
+    groups.set(key, [...(groups.get(key) ?? []), resource]);
   }
 
-  Object.keys(grouped).forEach((key) => {
-    const group = grouped[key];
-
-    if (group) {
-      group.sort((a, b) => {
-        if (a.title.toLowerCase() < b.title.toLowerCase()) {
-          return -1;
-        }
-
-        if (a.title.toLowerCase() > b.title.toLowerCase()) {
-          return 1;
-        }
-
-        return 0;
-      });
-    }
-  });
-
-  // Sort the keys
-  const sortedKeys = Object.keys(grouped).sort((a, b) => {
-    if (a.toLowerCase() < b.toLowerCase()) {
-      return -1;
-    }
-
-    if (a.toLowerCase() > b.toLowerCase()) {
-      return 1;
-    }
-
-    return 0;
-  });
-
-  const sortedGrouped: { [key: string]: any[] } = {};
-
-  for (const key of sortedKeys) {
-    sortedGrouped[key] = grouped[key] || [];
-  }
-
-  return sortedGrouped;
+  return [...groups.entries()]
+    .map(([type, items]) => ({
+      type,
+      ...resourceType(type),
+      items: items.sort((a, b) =>
+        a.title.localeCompare(b.title, undefined, { sensitivity: "base" }),
+      ),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 });
 
-const selectedVersionIdentifier = computed(() => {
-  // Get the first character of the identifier
-  const type = identifier[0];
+const recordClick = (resourceId: string) => {
+  if (!resources.value.some((resource) => resource.id === resourceId)) return;
 
-  if (type === "c") {
-    // Select the latest version of the collection
-    return data.value?.Versions[0]?.id;
-  } else {
-    return parseInt(identifier.substring(1));
-  }
-});
+  $fetch(`/api/discover/collections/${data.value?.id}/${resourceId}`, {
+    method: "POST",
+  }).catch((error) => {
+    console.error(error);
+  });
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                    Stars                                   */
+/* -------------------------------------------------------------------------- */
+
+const starLoading = ref(false);
+const starredStatus = ref(false);
+const starCount = ref(0);
 
 const { data: starStatusData, error: starStatusError } = await useFetch(
-  `/api/discover/collections/${data.value?.collection.id}/star`,
-  {},
+  `/api/discover/collections/${collectionId.value}/star`,
 );
 
 if (starStatusError.value) {
@@ -158,152 +257,123 @@ if (starStatusData.value) {
   starCount.value = starStatusData.value.starCount;
 }
 
-const starCollection = async () => {
-  starLoading.value = true;
+const toggleStar = async () => {
+  if (!loggedIn.value) {
+    await navigateTo("/login");
 
-  await $fetch(`/api/discover/collections/${data.value?.collection.id}/star`, {
-    method: "POST",
-  })
-    .then(() => {
-      toast.add({
-        title: "Collection starred",
-        color: "success",
-        description: "This collection has been starred",
-        icon: "material-symbols:check-circle",
-      });
-
-      starredStatus.value = true;
-      starCount.value += 1;
-    })
-    .catch((error) => {
-      console.error(error);
-
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "We couldn't star this collection",
-        icon: "material-symbols:error",
-      });
-    })
-    .finally(() => {
-      starLoading.value = false;
-    });
-};
-
-const removeCollectionStar = async () => {
-  starLoading.value = true;
-
-  await $fetch(`/api/discover/collections/${data.value?.collection.id}/star`, {
-    method: "DELETE",
-  })
-    .then(() => {
-      toast.add({
-        title: "Collection unstarred",
-        color: "success",
-        description: "This collection has been unstarred",
-        icon: "material-symbols:check-circle",
-      });
-
-      starredStatus.value = false;
-      starCount.value -= 1;
-    })
-    .catch((error) => {
-      console.error(error);
-
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "We couldn't unstar this collection",
-        icon: "material-symbols:error",
-      });
-    })
-    .finally(() => {
-      starLoading.value = false;
-    });
-};
-
-const copyToClipboard = (input: string) => {
-  console.log("Copying to clipboard", input);
-  const source = input;
-
-  const { copied, copy, isSupported } = useClipboard({ source });
-
-  if (!isSupported) {
-    toast.add({
-      title: "The Clipboard API is not supported by your browser",
-      color: "error",
-      description: "Please use a different browser",
-      icon: "material-symbols:error",
-    });
+    return;
   }
 
-  copy(source);
+  const starring = !starredStatus.value;
 
-  if (copied) {
-    toast.add({
-      title: "URL copied to clipboard",
-      color: "success",
-      description: "The URL has been copied to your clipboard",
-      icon: "material-symbols:check-circle",
+  starLoading.value = true;
+
+  try {
+    await $fetch(`/api/discover/collections/${collectionId.value}/star`, {
+      method: starring ? "POST" : "DELETE",
     });
-  }
-};
 
-const exportCollection = () => {
-  if (!data.value) {
+    starredStatus.value = starring;
+    starCount.value += starring ? 1 : -1;
+  } catch (error) {
+    console.error(error);
+
     toast.add({
       title: "Something went wrong",
       color: "error",
-      description: "We couldn't load the collection",
+      description: starring
+        ? "We couldn't star this collection"
+        : "We couldn't unstar this collection",
+      icon: "material-symbols:error",
+    });
+  } finally {
+    starLoading.value = false;
+  }
+};
+
+/* -------------------------------------------------------------------------- */
+/*                              Copy, QR, export                              */
+/* -------------------------------------------------------------------------- */
+
+const { copy, isSupported: clipboardSupported } = useClipboard({
+  legacy: true,
+});
+
+const copyToClipboard = async (text: string, what = "Link") => {
+  if (!clipboardSupported.value) {
+    toast.add({
+      title: "Copying isn't supported in this browser",
+      color: "error",
       icon: "material-symbols:error",
     });
 
     return;
   }
 
-  const resources = data.value.Resource || [];
-  const collection = data.value.collection || {};
-  const internalRelations = data.value.InternalRelation || [];
-  const externalRelations = data.value.ExternalRelation || [];
+  await copy(text);
+
+  toast.add({
+    title: `${what} copied`,
+    description: text,
+    color: "success",
+    icon: "material-symbols:check-circle",
+  });
+};
+
+const qrOpen = ref(false);
+const qrTarget = ref("");
+const qrTitle = ref("");
+const qrcode = useQRCode(qrTarget, { margin: 1, width: 320 });
+
+const showQRCode = (url: string, title: string) => {
+  qrTarget.value = url;
+  qrTitle.value = title;
+  qrOpen.value = true;
+};
+
+const downloadQRCode = () => {
+  const link = document.createElement("a");
+
+  link.download = `${qrTitle.value.replace(/\W+/g, "-").toLowerCase()}-qr.png`;
+  link.href = qrcode.value;
+  link.click();
+};
+
+const exportCollection = () => {
+  if (!data.value) return;
 
   const exportData = {
     title: data.value.collectionTitle,
     changelog: data.value.changelog,
     creators: data.value.creators,
     description: data.value.collectionDescription,
-    imageUrl: collection.imageUrl,
+    imageUrl: data.value.collection.imageUrl,
     relations: {
-      external: externalRelations.map((relation) => {
-        return {
-          resourceType: relation.resourceType,
-          sourceId: relation.sourceId,
-          target: relation.target,
-          targetType: relation.targetType,
-          type: relation.type,
-        };
-      }),
-      internal: internalRelations.map((relation) => {
-        return {
-          mirror: relation.mirror,
-          resourceType: relation.resourceType,
-          sourceId: relation.sourceId,
-          targetId: relation.targetId,
-          type: relation.type,
-        };
-      }),
+      external: externalRelations.value.map((relation) => ({
+        resourceType: relation.resourceType,
+        sourceId: relation.sourceId,
+        target: relation.target,
+        targetType: relation.targetType,
+        type: relation.type,
+      })),
+      internal: internalRelations.value.map((relation) => ({
+        mirror: relation.mirror,
+        resourceType: relation.resourceType,
+        sourceId: relation.sourceId,
+        targetId: relation.targetId,
+        type: relation.type,
+      })),
     },
-    resources: resources.map((resource) => {
-      return {
-        id: resource.id,
-        title: resource.title,
-        description: resource.description,
-        identifier: resource.identifier,
-        identifierType: resource.identifierType,
-        resourceType: resource.resourceType,
-        versionLabel: resource.versionLabel,
-      };
-    }),
-    type: collection.type,
+    resources: resources.value.map((resource) => ({
+      id: resource.id,
+      title: resource.title,
+      description: resource.description,
+      identifier: resource.identifier,
+      identifierType: resource.identifierType,
+      resourceType: resource.resourceType,
+      versionLabel: resource.versionLabel,
+    })),
+    type: data.value.collection.type,
     version: data.value.name,
   };
 
@@ -312,666 +382,832 @@ const exportCollection = () => {
   });
 
   const url = URL.createObjectURL(blob);
-
   const link = document.createElement("a");
 
   link.href = url;
   link.download = `${data.value.collectionTitle}.json`;
   link.click();
 
-  setTimeout(() => {
-    // prevent issues with slower devices
-    URL.revokeObjectURL(url);
-  }, 100);
+  // prevent issues with slower devices
+  setTimeout(() => URL.revokeObjectURL(url), 100);
 };
 
-const navigateToResource = (id: string) => {
-  const resource = data.value?.Resource.find((resource) => resource.id === id);
+/* -------------------------------------------------------------------------- */
+/*                               Cite and share                               */
+/* -------------------------------------------------------------------------- */
 
-  recordClick(id); // store the click info in the database
+const linkGroups = computed(() => [
+  {
+    title: "This version",
+    icon: "i-lucide-tag",
+    description: `Always resolves to version ${data.value?.name}, even after newer versions are published. Use these when citing.`,
+    links: [
+      {
+        label: "DOI",
+        icon: "i-simple-icons-doi",
+        display: versionDoi.value,
+        url: `https://doi.org/${versionDoi.value}`,
+      },
+      {
+        label: "URL",
+        icon: "i-lucide-link",
+        display: versionUrl.value,
+        url: versionUrl.value,
+      },
+    ],
+  },
+  {
+    title: "Latest version",
+    icon: "i-lucide-layers",
+    description:
+      "Always resolves to the newest published version of this collection.",
+    links: [
+      {
+        label: "DOI",
+        icon: "i-simple-icons-doi",
+        display: collectionDoi.value,
+        url: `https://doi.org/${collectionDoi.value}`,
+      },
+      {
+        label: "URL",
+        icon: "i-lucide-link",
+        display: collectionUrl.value,
+        url: collectionUrl.value,
+      },
+    ],
+  },
+]);
 
-  if (resource) {
-    const targetUrl =
-      resource.identifierType === "url"
-        ? safeHttpUrl(resource.identifier)
-        : `https://identifiers.org/${resource.identifierType}/${resource.identifier}`;
+const citation = computed(() => {
+  const names = creators.value.map((creator) => creator.creatorName).join("; ");
+  const year = data.value?.publishedOn
+    ? $dayjs(data.value.publishedOn).format("YYYY")
+    : "n.d.";
 
-    if (!targetUrl) {
-      return;
-    }
-
-    navigateTo(targetUrl, { external: true, open: { target: "_blank" } });
-  }
-};
-
-const recordClick = (resourceId: string) => {
-  // Check if the resource id is part of the collection
-  const resource = data.value?.Resource.find(
-    (resource) => resource.id === resourceId,
-  );
-
-  if (resource) {
-    $fetch(`/api/discover/collections/${data?.value?.id}/${resource.id}`, {
-      method: "POST",
-    })
-      .then(() => {})
-      .catch((error) => {
-        console.error(error);
-      });
-  }
-};
+  return `${names ? `${names}. ` : ""}(${year}). ${data.value?.collectionTitle} (Version ${data.value?.name}) [Collection]. SciConnect. https://doi.org/${versionDoi.value}`;
+});
 </script>
 
 <template>
-  <main class="relative w-full grow px-2 pt-5 pb-10 sm:px-6">
-    <div class="relative mx-auto max-w-screen-2xl">
-      <div
-        class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
-        aria-hidden="true"
-      >
-        <div
-          class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-red-100 to-orange-200 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-          style="
-            clip-path: polygon(
-              74.1% 44.1%,
-              100% 61.6%,
-              97.5% 26.9%,
-              85.5% 0.1%,
-              80.7% 2%,
-              72.5% 32.5%,
-              60.2% 62.4%,
-              52.4% 68.1%,
-              47.5% 58.3%,
-              45.2% 34.5%,
-              27.5% 76.7%,
-              0.1% 64.9%,
-              17.9% 100%,
-              27.6% 76.8%,
-              76.1% 97.7%,
-              74.1% 44.1%
-            );
-          "
-        />
-      </div>
-
-      <div
-        v-if="!data?.isLatestVersion"
-        class="flex items-center justify-between px-5 pb-5"
-      >
+  <UContainer>
+    <UPage>
+      <UPageBody>
         <UAlert
-          color="warning"
+          v-if="error"
+          color="error"
           variant="subtle"
-          size="sm"
-          title="A newer version of this collection has been published."
-          icon="ic:baseline-new-releases"
-          orientation="horizontal"
+          icon="i-lucide-circle-alert"
+          title="We couldn't load this collection"
+          description="It may be private, unpublished, or the link may be wrong."
           :actions="[
             {
-              label: 'Go to latest version',
-              to: `/view/c${data?.collection.id}`,
-              color: 'info',
-              icon: 'ic:baseline-open-in-new',
+              label: 'Browse the catalog',
+              to: '/view',
+              color: 'neutral',
               variant: 'outline',
             },
           ]"
         />
-      </div>
 
-      <div class="flex items-center justify-between px-5">
-        <div class="flex items-center gap-2">
-          <UBadge color="success" size="md" variant="outline">
-            Version {{ data?.name || "N/A" }}
-          </UBadge>
-
-          <UBadge color="info" size="md" variant="outline">
-            {{ dayjs(data?.publishedOn).format("MMMM DD, YYYY") || "N/A" }}
-          </UBadge>
-
-          <UBadge
-            color="info"
-            size="md"
-            variant="outline"
-            :icon="selectCollectionType(data?.collection.type || '').icon"
-          >
-            {{ selectCollectionType(data?.collection.type || "").label }}
-          </UBadge>
-
-          <UBadge
-            color="info"
-            size="md"
-            variant="outline"
-            icon="mingcute:eye-line"
-          >
-            {{ displayAbbreviatedNumber(data?.views || 0) }} views
-          </UBadge>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <UPopover v-if="!loggedIn" mode="hover">
-            <UButton
-              label="Open"
-              color="neutral"
-              variant="subtle"
-              :loading="starLoading"
-              to="/login"
-            >
-              <div class="flex items-center gap-2">
-                <Icon name="material-symbols:star-rounded" size="20" />
-
-                <span> Star </span>
-
-                <USeparator orientation="vertical" class="h-5" />
-
-                <span class="pl-1">
-                  {{ displayAbbreviatedNumber(starCount) }}
-                </span>
-              </div>
-            </UButton>
-
-            <template #content>
-              <span class="px-2 py-1">
-                You must be logged in to star this collection.
-              </span>
-            </template>
-          </UPopover>
-
-          <UButton
-            v-else
-            label="Open"
-            color="neutral"
+        <template v-else-if="data">
+          <UAlert
+            v-if="!data.isLatestVersion"
+            color="warning"
             variant="subtle"
-            :loading="starLoading"
-            @click="
-              loggedIn
-                ? starredStatus
-                  ? removeCollectionStar()
-                  : starCollection()
-                : null
-            "
-          >
-            <div class="flex items-center gap-2">
-              <Icon
-                name="material-symbols:star-rounded"
-                size="20"
-                :class="{ 'text-yellow-400': starredStatus }"
-              />
-
-              <span>
-                {{ starredStatus ? "Starred" : "Star" }}
-              </span>
-
-              <USeparator orientation="vertical" class="h-5" />
-
-              <span class="pl-1"> {{ starCount }} </span>
-            </div>
-          </UButton>
-
-          <UButton
-            label="Export as JSON"
-            icon="si:json-duotone"
-            color="neutral"
-            variant="subtle"
-            @click="exportCollection"
+            icon="i-lucide-info"
+            title="You're viewing an older version"
+            :description="`A newer version of this collection has been published since ${data.name}.`"
+            orientation="horizontal"
+            :actions="[
+              {
+                label: 'Go to latest version',
+                to: `/view/c${collectionId}`,
+                color: 'warning',
+                variant: 'solid',
+                trailingIcon: 'i-lucide-arrow-right',
+              },
+            ]"
+            class="mb-8"
           />
-        </div>
-      </div>
 
-      <div class="gap-10 px-2 pt-2 md:grid md:grid-cols-12 md:px-5 md:pt-3">
-        <div class="col-span-10">
-          <div class="flex flex-col gap-3">
-            <h1 class="text-4xl font-black">
-              {{ data?.collectionTitle || "Collection Title Unavailable" }}
-            </h1>
-
-            <ul
-              v-if="
-                ((data?.creators as unknown as CollectionCreators) || [])
-                  .length > 0
+          <!-- Header -->
+          <header class="flex flex-col gap-6 lg:flex-row lg:items-start">
+            <NuxtImg
+              v-if="data.collection.imageUrl"
+              :src="
+                withCacheBuster(
+                  data.collection.imageUrl,
+                  data.collection.updated,
+                )
               "
-              class="mb-1 flex list-none"
-            >
-              <li
-                v-for="creator in (data?.creators as unknown as CollectionCreators) ||
-                []"
-                :key="creator.creatorIndex"
-              >
-                <UPopover mode="hover">
-                  <span
-                    class="cursor-help rounded-md p-[2px] text-sm transition-all hover:bg-orange-200/50"
-                    >{{ creator.creatorName }};</span
-                  >
-
-                  <template #content>
-                    <span>
-                      {{ creator.affiliation || "No affiliation provided." }}
-                    </span>
-                  </template>
-                </UPopover>
-              </li>
-            </ul>
-
-            <MarkdownRender
-              v-if="data?.collectionDescription"
-              :content="data?.collectionDescription"
+              :alt="data.collectionTitle"
+              class="size-24 shrink-0 rounded-xl object-cover ring-1 ring-(--ui-border) sm:size-28"
             />
 
-            <p v-else class="text-lg">No description provided.</p>
-          </div>
-        </div>
+            <div class="flex min-w-0 flex-1 flex-col gap-3">
+              <div
+                class="flex flex-wrap items-center gap-2 text-sm text-(--ui-text-muted)"
+              >
+                <UBadge
+                  color="neutral"
+                  variant="outline"
+                  :icon="collectionType(data.collection.type).icon"
+                >
+                  {{ collectionType(data.collection.type).label }}
+                </UBadge>
 
-        <div class="relative col-span-2 pt-4">
-          <NuxtImg
-            :src="
-              withCacheBuster(
-                data?.collection.imageUrl,
-                data?.collection.updated,
-              )
-            "
-            :alt="data?.collectionTitle"
-            class="h-auto w-full rounded-lg"
-          />
-        </div>
-      </div>
+                <UBadge
+                  color="success"
+                  variant="subtle"
+                  icon="i-lucide-tag"
+                  class="font-mono"
+                >
+                  {{ data.name || "N/A" }}
+                </UBadge>
 
-      <hr class="dark:border-gray-70 my-5 border-dashed border-gray-200" />
+                <UBadge
+                  v-if="data.isLatestVersion"
+                  color="primary"
+                  variant="subtle"
+                >
+                  Latest
+                </UBadge>
 
-      <UTabs
-        :items="tabItems"
-        orientation="horizontal"
-        variant="link"
-        class="w-full gap-4"
-        :ui="{ trigger: 'cursor-pointer' }"
-      >
-        <template #resources>
-          <div class="flex w-full flex-col items-center gap-2 px-2">
-            <div
-              v-for="(group, name, index) in groupedResources"
-              :key="index"
-              class="w-full py-5"
-            >
-              <div class="flex items-center justify-between pb-5">
-                <div class="flex items-center gap-2">
-                  <Icon :name="selectIcon(name as string).icon" size="30" />
-
-                  <h2 class="text-xl font-semibold">
-                    {{ selectIcon(name as string).name }}
-                    <span> ({{ group.length }}) </span>
-                  </h2>
-                </div>
+                <UTooltip
+                  v-if="data.publishedOn"
+                  :text="
+                    $dayjs(data.publishedOn).format('MMMM D, YYYY - h:mm A')
+                  "
+                >
+                  <span class="flex items-center gap-1.5">
+                    <UIcon name="i-lucide-calendar" class="size-4" />
+                    Published
+                    {{ $dayjs(data.publishedOn).format("MMM D, YYYY") }}
+                  </span>
+                </UTooltip>
               </div>
 
-              <div class="flex w-full flex-col gap-3">
-                <div
-                  v-for="(resource, idx) of group || []"
-                  :key="idx"
-                  class="flex w-full flex-grow flex-col rounded-md border border-stone-200 bg-white px-6 pt-4 shadow-sm dark:bg-stone-800"
+              <h1
+                class="text-3xl font-bold text-pretty text-(--ui-text-highlighted) sm:text-4xl"
+              >
+                {{ data.collectionTitle || "Untitled collection" }}
+              </h1>
+
+              <ul
+                v-if="creators.length"
+                class="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm"
+              >
+                <li
+                  v-for="(creator, index) in creators"
+                  :key="creator.creatorIndex ?? index"
                 >
+                  <UTooltip
+                    :text="creator.affiliation || 'No affiliation provided'"
+                  >
+                    <span
+                      class="cursor-help text-(--ui-text-toned) underline decoration-(--ui-border-accented) decoration-dotted underline-offset-4 hover:text-(--ui-text-highlighted)"
+                      >{{ creator.creatorName }}</span
+                    >
+                  </UTooltip>
+
+                  <span
+                    v-if="index < creators.length - 1"
+                    class="text-(--ui-text-dimmed)"
+                    >;</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex shrink-0 flex-col gap-3 lg:items-end">
+              <div class="flex items-center gap-2">
+                <UFieldGroup>
+                  <UTooltip
+                    :text="
+                      loggedIn
+                        ? starredStatus
+                          ? 'Remove your star'
+                          : 'Star this collection'
+                        : 'Sign in to star this collection'
+                    "
+                  >
+                    <UButton
+                      color="neutral"
+                      variant="outline"
+                      :icon="
+                        starredStatus
+                          ? 'i-material-symbols-star-rounded'
+                          : 'i-material-symbols-star-outline-rounded'
+                      "
+                      :loading="starLoading"
+                      :ui="{
+                        leadingIcon: starredStatus ? 'text-amber-400' : '',
+                      }"
+                      @click="toggleStar"
+                    >
+                      {{ starredStatus ? "Starred" : "Star" }}
+                    </UButton>
+                  </UTooltip>
+
+                  <UBadge
+                    color="neutral"
+                    variant="outline"
+                    size="lg"
+                    class="tabular-nums"
+                  >
+                    {{ displayAbbreviatedNumber(starCount) }}
+                  </UBadge>
+                </UFieldGroup>
+
+                <UButton
+                  color="neutral"
+                  variant="outline"
+                  icon="i-lucide-download"
+                  @click="exportCollection"
+                >
+                  Export JSON
+                </UButton>
+              </div>
+
+              <div
+                class="flex items-center gap-4 text-sm text-(--ui-text-muted) tabular-nums"
+              >
+                <span class="flex items-center gap-1.5">
+                  <UIcon name="i-lucide-eye" class="size-4" />
+                  {{ displayAbbreviatedNumber(data.views || 0) }}
+                  {{ data.views === 1 ? "view" : "views" }}
+                </span>
+
+                <span class="flex items-center gap-1.5">
+                  <UIcon name="i-lucide-layers" class="size-4" />
+                  {{ resources.length }}
+                  {{ resources.length === 1 ? "resource" : "resources" }}
+                </span>
+              </div>
+            </div>
+          </header>
+
+          <div class="mt-6 max-w-4xl">
+            <MarkdownRender
+              v-if="data.collectionDescription"
+              :content="data.collectionDescription"
+              size="base"
+            />
+
+            <p v-else class="text-(--ui-text-muted) italic">
+              No description provided.
+            </p>
+          </div>
+
+          <!-- Tabs -->
+          <UTabs
+            v-model="activeTab"
+            :items="tabItems"
+            variant="link"
+            class="mt-10 w-full gap-6"
+            :ui="{
+              list: 'overflow-x-auto',
+              trigger: 'cursor-pointer shrink-0',
+            }"
+          >
+            <!-- Resources -->
+            <template #resources>
+              <div class="flex flex-col gap-8">
+                <UInput
+                  v-if="resources.length > 5"
+                  v-model="resourceSearch"
+                  icon="i-lucide-search"
+                  placeholder="Filter resources by title, description or identifier…"
+                  class="w-full sm:max-w-md"
+                >
+                  <template v-if="resourceSearch" #trailing>
+                    <UButton
+                      color="neutral"
+                      variant="link"
+                      size="sm"
+                      icon="i-lucide-x"
+                      aria-label="Clear filter"
+                      @click="resourceSearch = ''"
+                    />
+                  </template>
+                </UInput>
+
+                <UCard v-if="!groupedResources.length">
                   <div
-                    class="flex w-full items-center justify-between gap-2 pb-2"
+                    class="flex flex-col items-center gap-3 py-10 text-center"
                   >
-                    <h3 class="text-lg font-semibold">
-                      {{ resource.title || "No title provided" }}
-                    </h3>
+                    <UIcon
+                      name="i-lucide-layers"
+                      class="size-8 text-(--ui-text-dimmed)"
+                    />
 
-                    <div class="flex items-center gap-2">
-                      <UButton
-                        v-if="resource.identifierType === 'url'"
-                        label="Copy URL"
-                        icon="ph:copy-bold"
-                        color="info"
-                        variant="subtle"
-                        size="xs"
-                        @click="
-                          copyToClipboard(
-                            `https://identifiers.org/${resource.identifierType}/${resource.identifier}`,
-                          )
-                        "
-                      />
-
-                      <UButton
-                        label="View resource"
-                        icon="iconoir:internet"
-                        color="primary"
-                        size="xs"
-                        @click="navigateToResource(resource.id)"
-                      />
-                    </div>
+                    <p class="text-sm text-(--ui-text-muted)">
+                      {{
+                        resourceSearch
+                          ? "No resources match your filter."
+                          : "This version has no resources."
+                      }}
+                    </p>
                   </div>
+                </UCard>
 
-                  <p
-                    class="border-t border-dashed border-stone-200 py-3 font-normal"
+                <section
+                  v-for="group in groupedResources"
+                  :key="group.type"
+                  class="flex flex-col gap-3"
+                >
+                  <h2
+                    class="flex items-center gap-2 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
                   >
-                    {{ resource.description || "No description provided" }}
-                  </p>
+                    <UIcon :name="group.icon" class="size-4" />
+                    {{ group.label }}
+                    <span class="font-normal tabular-nums">
+                      ({{ group.items.length }})
+                    </span>
+                  </h2>
 
-                  <div class="flex items-center justify-between pt-2 pb-4">
-                    <div class="flex items-center gap-2">
-                      <UBadge
-                        :color="resource.identifierType ? 'info' : 'error'"
-                        size="sm"
-                        variant="outline"
+                  <UCard :ui="{ body: 'p-0 sm:p-0' }">
+                    <ul class="divide-y divide-(--ui-border)">
+                      <li
+                        v-for="resource in group.items"
+                        :key="resource.id"
+                        class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start sm:px-6"
                       >
-                        {{
-                          resource.identifierType || "No identifier provided"
-                        }}
+                        <div
+                          class="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated) sm:flex"
+                        >
+                          <UIcon
+                            :name="group.icon"
+                            class="size-5 text-(--ui-text-toned)"
+                          />
+                        </div>
+
+                        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <h3
+                              class="font-semibold text-(--ui-text-highlighted)"
+                            >
+                              {{ resource.title || "Untitled resource" }}
+                            </h3>
+
+                            <UBadge
+                              v-if="resource.versionLabel"
+                              color="neutral"
+                              variant="subtle"
+                              size="sm"
+                              class="font-mono"
+                            >
+                              {{ resource.versionLabel }}
+                            </UBadge>
+                          </div>
+
+                          <p
+                            v-if="resource.description"
+                            class="line-clamp-3 text-sm text-(--ui-text-toned)"
+                          >
+                            {{ resource.description }}
+                          </p>
+
+                          <div
+                            class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
+                          >
+                            <span
+                              class="flex min-w-0 items-center gap-1.5 text-(--ui-text-muted)"
+                            >
+                              <UBadge
+                                color="neutral"
+                                variant="outline"
+                                size="sm"
+                                class="font-mono uppercase"
+                              >
+                                {{ resource.identifierType || "none" }}
+                              </UBadge>
+
+                              <ULink
+                                v-if="
+                                  resolveIdentifier(
+                                    resource.identifierType,
+                                    resource.identifier,
+                                  )
+                                "
+                                :to="
+                                  resolveIdentifier(
+                                    resource.identifierType,
+                                    resource.identifier,
+                                  )
+                                "
+                                target="_blank"
+                                class="truncate font-mono text-xs"
+                                @click="recordClick(resource.id)"
+                              >
+                                {{ resource.identifier }}
+                              </ULink>
+
+                              <span v-else class="truncate font-mono text-xs">
+                                {{ resource.identifier }}
+                              </span>
+                            </span>
+
+                            <DiscoverResourceMetrics
+                              :resource-type="resource.resourceType"
+                              :clicks="resource.clicks"
+                            />
+                          </div>
+                        </div>
+
+                        <div class="flex shrink-0 items-center gap-1">
+                          <UTooltip text="Copy link">
+                            <UButton
+                              color="neutral"
+                              variant="ghost"
+                              size="sm"
+                              icon="i-lucide-copy"
+                              aria-label="Copy link"
+                              :disabled="
+                                !resolveIdentifier(
+                                  resource.identifierType,
+                                  resource.identifier,
+                                )
+                              "
+                              @click="
+                                copyToClipboard(
+                                  resolveIdentifier(
+                                    resource.identifierType,
+                                    resource.identifier,
+                                  ) ?? '',
+                                )
+                              "
+                            />
+                          </UTooltip>
+
+                          <UButton
+                            color="neutral"
+                            variant="outline"
+                            size="sm"
+                            trailing-icon="i-lucide-arrow-up-right"
+                            :to="
+                              resolveIdentifier(
+                                resource.identifierType,
+                                resource.identifier,
+                              )
+                            "
+                            :disabled="
+                              !resolveIdentifier(
+                                resource.identifierType,
+                                resource.identifier,
+                              )
+                            "
+                            target="_blank"
+                            @click="recordClick(resource.id)"
+                          >
+                            Open
+                          </UButton>
+                        </div>
+                      </li>
+                    </ul>
+                  </UCard>
+                </section>
+              </div>
+            </template>
+
+            <!-- Relations -->
+            <template #relations>
+              <UCard v-if="!relationCount">
+                <div class="flex flex-col items-center gap-3 py-10 text-center">
+                  <UIcon
+                    name="i-lucide-waypoints"
+                    class="size-8 text-(--ui-text-dimmed)"
+                  />
+
+                  <p class="text-sm text-(--ui-text-muted)">
+                    No relations have been added between these resources.
+                  </p>
+                </div>
+              </UCard>
+
+              <div v-else class="flex flex-col gap-6">
+                <UCard
+                  :ui="{ body: 'p-0 sm:p-0', header: 'px-4 py-3 sm:px-6' }"
+                  class="overflow-hidden"
+                >
+                  <template #header>
+                    <div
+                      class="flex flex-wrap items-center justify-between gap-2"
+                    >
+                      <h2 class="font-semibold">Relations graph</h2>
+
+                      <span
+                        class="flex items-center gap-4 text-xs text-(--ui-text-muted) tabular-nums"
+                      >
+                        <span>
+                          {{ listedInternalRelations.length }} within the
+                          collection
+                        </span>
+
+                        <span>
+                          {{ externalRelations.length }} to outside resources
+                        </span>
+                      </span>
+                    </div>
+                  </template>
+
+                  <FlowRelationsGraph
+                    :relations="{
+                      internal: internalRelations,
+                      external: externalRelations,
+                    }"
+                    :resources="resources as unknown as ResourceType[]"
+                  />
+                </UCard>
+
+                <UCard :ui="{ body: 'p-0 sm:p-0' }">
+                  <template #header>
+                    <h2 class="font-semibold">All relations</h2>
+                  </template>
+
+                  <ul class="divide-y divide-(--ui-border) text-sm">
+                    <li
+                      v-for="relation in listedInternalRelations"
+                      :key="relation.id"
+                      class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4 sm:px-6"
+                    >
+                      <span class="truncate font-medium">
+                        {{ resourceTitle(relation.sourceId) }}
+                      </span>
+
+                      <UBadge
+                        color="primary"
+                        variant="subtle"
+                        size="sm"
+                        trailing-icon="i-lucide-arrow-right"
+                        class="justify-self-start sm:justify-self-center"
+                      >
+                        {{ relationLabel(relation.type) }}
                       </UBadge>
 
-                      <USeparator orientation="vertical" class="h-5" />
+                      <span class="truncate font-medium">
+                        {{ resourceTitle(relation.targetId) }}
+                      </span>
+                    </li>
 
-                      <div class="group w-max">
-                        <NuxtLink
-                          :to="
-                            resource.identifierType !== 'url'
-                              ? `https://identifiers.org/${resource.identifierType}/${resource.identifier}`
-                              : safeHttpUrl(resource.identifier)
-                          "
-                          class="flex items-center font-medium text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
-                          target="_blank"
-                          @click.stop="recordClick(resource.id)"
+                    <li
+                      v-for="relation in externalRelations"
+                      :key="relation.id"
+                      class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4 sm:px-6"
+                    >
+                      <span class="truncate font-medium">
+                        {{ resourceTitle(relation.sourceId) }}
+                      </span>
+
+                      <UBadge
+                        color="neutral"
+                        variant="subtle"
+                        size="sm"
+                        trailing-icon="i-lucide-arrow-up-right"
+                        class="justify-self-start sm:justify-self-center"
+                      >
+                        {{ relationLabel(relation.type) }}
+                      </UBadge>
+
+                      <span class="flex min-w-0 items-center gap-2">
+                        <UBadge
+                          color="neutral"
+                          variant="outline"
+                          size="sm"
+                          class="shrink-0 font-mono uppercase"
                         >
-                          {{ resource.identifier }}
+                          {{ relation.targetType }}
+                        </UBadge>
 
-                          <Icon
-                            v-if="resource.identifierType"
-                            name="mdi:external-link"
-                            size="16"
-                            class="ml-1 text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
-                          />
-                        </NuxtLink>
-                      </div>
-                    </div>
+                        <ULink
+                          v-if="
+                            resolveIdentifier(
+                              relation.targetType,
+                              relation.target,
+                            )
+                          "
+                          :to="
+                            resolveIdentifier(
+                              relation.targetType,
+                              relation.target,
+                            )
+                          "
+                          target="_blank"
+                          class="truncate font-mono text-xs"
+                        >
+                          {{ relation.target }}
+                        </ULink>
 
-                    <DiscoverResourceMetrics
-                      :resource-type="resource.resourceType"
-                      :clicks="resource.clicks"
-                    />
-                  </div>
-                </div>
+                        <span v-else class="truncate font-mono text-xs">
+                          {{ relation.target }}
+                        </span>
+                      </span>
+                    </li>
+                  </ul>
+                </UCard>
               </div>
-            </div>
-          </div>
-        </template>
+            </template>
 
-        <template #relations>
-          <FlowRelationsGraph
-            class="vbackdrop-blur-xl vbackdrop-grayscale py-10"
-            :relations="{
-              internal:
-                (data?.InternalRelation as unknown as CatalogInternalRelation[]) ||
-                [],
-              external:
-                (data?.ExternalRelation as unknown as CatalogExternalRelation[]) ||
-                [],
-            }"
-            :resources="(data?.Resource as unknown as ResourceType[]) || []"
-          />
-        </template>
+            <!-- Changelog -->
+            <template #changelog>
+              <UCard>
+                <template #header>
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <h2 class="font-semibold">
+                      What's new in
+                      <span class="font-mono">{{ data.name }}</span>
+                    </h2>
 
-        <template #changelog>
-          <MarkdownRender :content="data?.changelog" />
-        </template>
-
-        <template #versions>
-          <DiscoverVersionSelector
-            :selected-version-identifier="selectedVersionIdentifier || 0"
-            :versions="(data?.Versions as Version[]) || []"
-            :collection-identifier="data?.collection.id || 0"
-          />
-        </template>
-
-        <template #links>
-          <div class="flex w-full flex-col gap-6 px-2 py-5">
-            <!-- Collection Links -->
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <Icon name="ph:stack-bold" size="20" class="text-gray-600" />
-
-                <h3 class="text-lg font-semibold">Collection Links</h3>
-              </div>
-
-              <p class="text-sm text-gray-600 dark:text-gray-400">
-                These always point to the latest published version of
-                <span class="font-semibold">{{ data?.collectionTitle }}</span>.
-              </p>
-
-              <div
-                class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/50"
-              >
-                <!-- Collection DOI -->
-                <div
-                  v-if="data?.collection.id"
-                  class="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900"
-                >
-                  <div class="flex flex-1 items-center gap-3">
-                    <Icon
-                      name="simple-icons:doi"
-                      size="24"
-                      class="text-blue-600 dark:text-blue-400"
-                    />
-
-                    <div class="flex flex-col">
-                      <span class="text-xs font-medium text-gray-500">DOI</span>
-
-                      <ULink
-                        :to="`https://doi.org/10.5281/sciconnect.${data?.collection.id}`"
-                        target="_blank"
-                        class="text-sm font-medium text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                      >
-                        10.5281/sciconnect.{{ data?.collection.id }}
-                      </ULink>
-                    </div>
+                    <span
+                      v-if="data.publishedOn"
+                      class="text-sm text-(--ui-text-muted)"
+                    >
+                      {{ $dayjs(data.publishedOn).format("MMMM D, YYYY") }}
+                    </span>
                   </div>
+                </template>
 
-                  <div class="flex items-center gap-2">
-                    <UButton
-                      color="neutral"
-                      variant="ghost"
-                      size="xs"
-                      icon="solar:copy-bold"
-                      @click="
-                        copyToClipboard(
-                          `https://doi.org/10.5281/sciconnect.${data?.collection.id}`,
-                        )
-                      "
-                    />
-
-                    <UButton
-                      color="neutral"
-                      variant="ghost"
-                      size="xs"
-                      icon="fluent:qr-code-20-regular"
-                    />
-                  </div>
-                </div>
-
-                <!-- Collection URL -->
-                <div
-                  v-if="data?.collection.id"
-                  class="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900"
-                >
-                  <div class="flex flex-1 items-center gap-3">
-                    <Icon
-                      name="ph:link-bold"
-                      size="24"
-                      class="text-blue-600 dark:text-blue-400"
-                    />
-
-                    <div class="flex flex-col">
-                      <span class="text-xs font-medium text-gray-500">URL</span>
-
-                      <ULink
-                        :to="`/view/c${data?.collection.id}`"
-                        target="_blank"
-                        class="text-sm font-medium text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                      >
-                        https://sciconnect.io/view/c{{ data?.collection.id }}
-                      </ULink>
-                    </div>
-                  </div>
-
-                  <UButton
-                    color="neutral"
-                    variant="ghost"
-                    size="xs"
-                    icon="solar:copy-bold"
-                    @click="
-                      copyToClipboard(
-                        `https://sciconnect.io/view/c${data?.collection.id}`,
-                      )
-                    "
-                  />
-                </div>
-              </div>
-            </div>
-
-            <!-- Version Links -->
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <Icon
-                  name="mingcute:version-fill"
-                  size="20"
-                  class="text-gray-600"
+                <MarkdownRender
+                  v-if="data.changelog"
+                  :content="data.changelog"
+                  size="base"
                 />
 
-                <h3 class="text-lg font-semibold">Version Links</h3>
-              </div>
-
-              <!-- v{id} is a database id, not a version number, so name the
-                   version and its collection next to it -->
-              <p class="text-sm text-gray-600 dark:text-gray-400">
-                These always point to version
-                <span class="font-semibold">{{ data?.name }}</span>
-                of
-                <span class="font-semibold">{{ data?.collectionTitle }}</span>
-
-                (<NuxtLink
-                  :to="`/view/c${data?.collection.id}`"
-                  class="text-sky-500 hover:text-sky-400"
-                  >c{{ data?.collection.id }}</NuxtLink
-                >), even after newer versions are published.
-              </p>
-
-              <div
-                class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/50"
-              >
-                <!-- Version DOI -->
                 <div
-                  class="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900"
+                  v-else
+                  class="flex flex-col items-center gap-3 py-10 text-center"
                 >
-                  <div class="flex flex-1 items-center gap-3">
-                    <Icon
-                      name="simple-icons:doi"
-                      size="24"
-                      class="text-blue-600 dark:text-blue-400"
-                    />
-
-                    <div class="flex flex-col">
-                      <span class="text-xs font-medium text-gray-500">DOI</span>
-
-                      <ULink
-                        :to="`https://doi.org/10.5281/sciconnect.${data?.collection.id}.${data?.id}`"
-                        target="_blank"
-                        class="text-sm font-medium text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                      >
-                        10.5281/sciconnect.{{ data?.collection.id }}.{{
-                          data?.id
-                        }}
-                      </ULink>
-                    </div>
-                  </div>
-
-                  <div class="flex items-center gap-2">
-                    <UButton
-                      color="neutral"
-                      variant="ghost"
-                      size="xs"
-                      icon="solar:copy-bold"
-                      @click="
-                        copyToClipboard(
-                          `https://doi.org/10.5281/sciconnect.${data?.collection.id}.${data?.id}`,
-                        )
-                      "
-                    />
-
-                    <UButton
-                      color="neutral"
-                      variant="ghost"
-                      size="xs"
-                      icon="fluent:qr-code-20-regular"
-                    />
-                  </div>
-                </div>
-
-                <!-- Version URL -->
-                <div
-                  class="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900"
-                >
-                  <div class="flex flex-1 items-center gap-3">
-                    <Icon
-                      name="ph:link-bold"
-                      size="24"
-                      class="text-blue-600 dark:text-blue-400"
-                    />
-
-                    <div class="flex flex-col">
-                      <span class="text-xs font-medium text-gray-500">URL</span>
-
-                      <ULink
-                        :to="`/view/v${data?.id}`"
-                        target="_blank"
-                        class="text-sm font-medium text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                      >
-                        https://sciconnect.io/view/v{{ data?.id }}
-                      </ULink>
-                    </div>
-                  </div>
-
-                  <UButton
-                    color="neutral"
-                    variant="ghost"
-                    size="xs"
-                    icon="solar:copy-bold"
-                    @click="
-                      copyToClipboard(`https://sciconnect.io/view/v${data?.id}`)
-                    "
+                  <UIcon
+                    name="i-lucide-history"
+                    class="size-8 text-(--ui-text-dimmed)"
                   />
+
+                  <p class="text-sm text-(--ui-text-muted)">
+                    No changelog was written for this version.
+                  </p>
+                </div>
+              </UCard>
+            </template>
+
+            <!-- Versions -->
+            <template #versions>
+              <DiscoverVersionSelector
+                :selected-version-identifier="data.id"
+                :versions="versions"
+                :collection-identifier="collectionId || 0"
+                @copy="copyToClipboard"
+              />
+            </template>
+
+            <!-- Cite & share -->
+            <template #links>
+              <div class="flex flex-col gap-6">
+                <UCard>
+                  <template #header>
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="flex items-center gap-2 font-semibold">
+                        <UIcon name="i-lucide-quote" class="size-4" />
+                        Cite this version
+                      </h2>
+
+                      <UButton
+                        color="neutral"
+                        variant="ghost"
+                        size="xs"
+                        icon="i-lucide-copy"
+                        @click="copyToClipboard(citation, 'Citation')"
+                      >
+                        Copy
+                      </UButton>
+                    </div>
+                  </template>
+
+                  <p
+                    class="rounded-md bg-(--ui-bg-elevated) px-4 py-3 text-sm text-(--ui-text-toned)"
+                  >
+                    {{ citation }}
+                  </p>
+                </UCard>
+
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  <UCard
+                    v-for="group in linkGroups"
+                    :key="group.title"
+                    :ui="{ body: 'p-0 sm:p-0' }"
+                  >
+                    <template #header>
+                      <h2 class="flex items-center gap-2 font-semibold">
+                        <UIcon :name="group.icon" class="size-4" />
+                        {{ group.title }}
+                      </h2>
+
+                      <p class="mt-1 text-sm text-(--ui-text-muted)">
+                        {{ group.description }}
+                      </p>
+                    </template>
+
+                    <ul class="divide-y divide-(--ui-border)">
+                      <li
+                        v-for="link in group.links"
+                        :key="link.label"
+                        class="flex items-center gap-3 px-4 py-3 sm:px-6"
+                      >
+                        <UIcon
+                          :name="link.icon"
+                          class="size-5 shrink-0 text-(--ui-text-muted)"
+                        />
+
+                        <div class="flex min-w-0 flex-1 flex-col">
+                          <span
+                            class="text-xs font-medium text-(--ui-text-dimmed)"
+                          >
+                            {{ link.label }}
+                          </span>
+
+                          <ULink
+                            :to="link.url"
+                            target="_blank"
+                            class="truncate font-mono text-sm"
+                          >
+                            {{ link.display }}
+                          </ULink>
+                        </div>
+
+                        <div class="flex shrink-0 items-center gap-1">
+                          <UTooltip text="Copy">
+                            <UButton
+                              color="neutral"
+                              variant="ghost"
+                              size="sm"
+                              icon="i-lucide-copy"
+                              :aria-label="`Copy ${link.label}`"
+                              @click="copyToClipboard(link.url, link.label)"
+                            />
+                          </UTooltip>
+
+                          <UTooltip text="QR code">
+                            <UButton
+                              color="neutral"
+                              variant="ghost"
+                              size="sm"
+                              icon="i-lucide-qr-code"
+                              :aria-label="`Show QR code for ${link.label}`"
+                              @click="
+                                showQRCode(
+                                  link.url,
+                                  `${group.title} ${link.label}`,
+                                )
+                              "
+                            />
+                          </UTooltip>
+                        </div>
+                      </li>
+                    </ul>
+                  </UCard>
                 </div>
               </div>
-            </div>
-          </div>
+
+              <UModal
+                v-model:open="qrOpen"
+                :title="qrTitle"
+                :description="qrTarget"
+                :ui="{ description: 'font-mono break-all' }"
+              >
+                <template #body>
+                  <div class="flex justify-center">
+                    <img
+                      :src="qrcode"
+                      :alt="`QR code for ${qrTarget}`"
+                      class="size-64 rounded-lg bg-white p-2"
+                    />
+                  </div>
+                </template>
+
+                <template #footer>
+                  <div class="flex w-full justify-end">
+                    <UButton
+                      color="neutral"
+                      variant="outline"
+                      icon="i-lucide-download"
+                      @click="downloadQRCode"
+                    >
+                      Download PNG
+                    </UButton>
+                  </div>
+                </template>
+              </UModal>
+            </template>
+
+            <!-- Impact -->
+            <template #impact>
+              <DiscoverImpactCloud />
+            </template>
+          </UTabs>
         </template>
-
-        <template #impact> <DiscoverImpactCloud /> </template>
-      </UTabs>
-    </div>
-
-    <div
-      class="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"
-      aria-hidden="true"
-    >
-      <div
-        class="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
-        style="
-          clip-path: polygon(
-            74.1% 44.1%,
-            100% 61.6%,
-            97.5% 26.9%,
-            85.5% 0.1%,
-            80.7% 2%,
-            72.5% 32.5%,
-            60.2% 62.4%,
-            52.4% 68.1%,
-            47.5% 58.3%,
-            45.2% 34.5%,
-            27.5% 76.7%,
-            0.1% 64.9%,
-            17.9% 100%,
-            27.6% 76.8%,
-            76.1% 97.7%,
-            74.1% 44.1%
-          );
-        "
-      />
-    </div>
-  </main>
+      </UPageBody>
+    </UPage>
+  </UContainer>
 </template>
