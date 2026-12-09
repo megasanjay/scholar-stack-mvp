@@ -86,6 +86,15 @@ const resourceType = (type: string) => {
     : { icon: "i-lucide-file-question", label: "Other" };
 };
 
+/** The resource's subtype, when it's set and belongs to its type */
+const resourceSubType = (resource: {
+  resourceType: string;
+  resourceSubType?: string | null;
+}) =>
+  isValidResourceSubType(resource.resourceType, resource.resourceSubType)
+    ? findResourceSubType(resource.resourceSubType)
+    : undefined;
+
 const collectionType = (type: string) =>
   COLLECTION_TYPE_JSON.find((option) => option.value === type) ?? {
     icon: "bi:collection-fill",
@@ -421,7 +430,8 @@ const groupedResources = computed(() => {
       !query ||
       resource.title.toLowerCase().includes(query) ||
       resource.description.toLowerCase().includes(query) ||
-      resource.identifier.toLowerCase().includes(query),
+      resource.identifier.toLowerCase().includes(query) ||
+      resourceSubType(resource)?.label.toLowerCase().includes(query),
   );
 
   const groups = new Map<string, typeof matches>();
@@ -1072,7 +1082,7 @@ const citation = computed(() => {
                       v-if="outputResources.length > 5"
                       v-model="resourceSearch"
                       icon="i-lucide-search"
-                      placeholder="Filter resources by title, description or identifier…"
+                      placeholder="Filter resources by title, type, description or identifier…"
                       class="w-full sm:max-w-md"
                     >
                       <template v-if="resourceSearch" #trailing>
@@ -1128,14 +1138,25 @@ const citation = computed(() => {
                             :key="resource.id"
                             class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start sm:px-6"
                           >
-                            <div
-                              class="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated) sm:flex"
+                            <UTooltip
+                              :text="
+                                resourceSubType(resource)
+                                  ? `${group.label} · ${resourceSubType(resource)!.label}`
+                                  : group.label
+                              "
                             >
-                              <UIcon
-                                :name="group.icon"
-                                class="size-5 text-(--ui-text-toned)"
-                              />
-                            </div>
+                              <div
+                                class="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated) sm:flex"
+                              >
+                                <UIcon
+                                  :name="
+                                    resourceSubType(resource)?.icon ??
+                                    group.icon
+                                  "
+                                  class="size-5 text-(--ui-text-toned)"
+                                />
+                              </div>
+                            </UTooltip>
 
                             <div class="flex min-w-0 flex-1 flex-col gap-1.5">
                               <div class="flex flex-wrap items-center gap-2">
@@ -1144,6 +1165,15 @@ const citation = computed(() => {
                                 >
                                   {{ resource.title || "Untitled resource" }}
                                 </h3>
+
+                                <UBadge
+                                  v-if="resourceSubType(resource)"
+                                  color="primary"
+                                  variant="subtle"
+                                  size="sm"
+                                >
+                                  {{ resourceSubType(resource)!.label }}
+                                </UBadge>
 
                                 <UBadge
                                   v-if="resource.versionLabel"
