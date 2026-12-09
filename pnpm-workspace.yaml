@@ -20,3 +20,6 @@ allowBuilds:
   prisma: true
   sqlite3: false
   vue-demi: true
+
+packages:
+  - "."
