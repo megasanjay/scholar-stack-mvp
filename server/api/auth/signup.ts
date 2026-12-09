@@ -8,7 +8,17 @@ const signupSchema = z.object({
   password: z.string().min(8),
 });
 
+const WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const MAX_SIGNUPS_PER_IP = 5;
+const MAX_SIGNUPS_PER_EMAIL = 3;
+
 export default defineEventHandler(async (event) => {
+  rateLimit(event, {
+    key: `signup:ip:${getClientIP(event)}`,
+    limit: MAX_SIGNUPS_PER_IP,
+    windowMs: WINDOW_MS,
+  });
+
   const body = await readValidatedBody(event, (b) => signupSchema.safeParse(b));
 
   if (!body.success) {
@@ -17,6 +27,12 @@ export default defineEventHandler(async (event) => {
       statusMessage: "Missing login credentials",
     });
   }
+
+  rateLimit(event, {
+    key: `signup:email:${body.data.emailAddress.trim().toLowerCase()}`,
+    limit: MAX_SIGNUPS_PER_EMAIL,
+    windowMs: WINDOW_MS,
+  });
 
   // Check if the user already exists
   const user = await prisma.user.findUnique({

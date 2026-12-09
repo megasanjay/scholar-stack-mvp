@@ -6,7 +6,17 @@ const loginSchema = z.object({
   password: z.string().min(8),
 });
 
+const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const MAX_ATTEMPTS_PER_IP = 20;
+const MAX_ATTEMPTS_PER_EMAIL = 5;
+
 export default defineEventHandler(async (event) => {
+  rateLimit(event, {
+    key: `login:ip:${getClientIP(event)}`,
+    limit: MAX_ATTEMPTS_PER_IP,
+    windowMs: WINDOW_MS,
+  });
+
   const body = await readValidatedBody(event, (b) => loginSchema.safeParse(b));
 
   if (!body.success) {
@@ -15,6 +25,15 @@ export default defineEventHandler(async (event) => {
       statusMessage: "Missing login credentials",
     });
   }
+
+  // Limit guesses against a single account, even when spread across IPs
+  const emailKey = `login:email:${body.data.emailAddress.trim().toLowerCase()}`;
+
+  rateLimit(event, {
+    key: emailKey,
+    limit: MAX_ATTEMPTS_PER_EMAIL,
+    windowMs: WINDOW_MS,
+  });
 
   // Get the user from the database
   const user = await prisma.user.findUnique({
@@ -37,6 +56,8 @@ export default defineEventHandler(async (event) => {
       statusMessage: "Invalid email address or password",
     });
   }
+
+  resetRateLimit(emailKey);
 
   // Create a new session for the user
   const userData = {
