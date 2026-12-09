@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { FormSubmitEvent, FormError } from "#ui/types";
-import { faker } from "@faker-js/faker";
 
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import RESOURCE_SUB_TYPE_JSON from "@/assets/json/resource-sub-type.json";
@@ -75,17 +74,16 @@ const validateForm = (_state: any): FormError[] => {
   return errrors;
 };
 
+const mockResourceData = mockResource();
+
 const state = reactive({
-  title: faker.commerce.productName(),
-  description: faker.lorem.paragraph(),
-  identifier: faker.internet.url(),
-  identifierType: "url",
+  title: mockResourceData.title,
+  description: mockResourceData.description,
+  identifier: mockResourceData.identifier,
+  identifierType: mockResourceData.identifierType,
   resourceSubType: "",
-  resourceType: "Other",
-  versionLabel: `v${faker.number.int({ max: 10, min: 1 })}.${faker.number.int({
-    max: 10,
-    min: 1,
-  })}.${faker.number.int({ max: 10, min: 1 })}`,
+  resourceType: mockResourceData.resourceType,
+  versionLabel: mockResourceData.versionLabel,
 });
 
 async function onSubmit(event: FormSubmitEvent<any>) {

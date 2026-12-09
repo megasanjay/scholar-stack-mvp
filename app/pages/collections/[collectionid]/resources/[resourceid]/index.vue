@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { faker } from "@faker-js/faker";
 import type { FormSubmitEvent, FormError } from "#ui/types";
 import PREFIX_JSON from "@/assets/json/prefix.json";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
@@ -161,12 +160,8 @@ const removeResource = async () => {
 
 const state = reactive({
   cloneRelations: false,
-  identifier: faker.internet.url(),
-  identifierType: "url",
-  versionLabel: `v${faker.number.int({ max: 10, min: 1 })}.${faker.number.int({
-    max: 10,
-    min: 1,
-  })}.${faker.number.int({ max: 10, min: 1 })}`,
+  ...mockIdentifier(),
+  versionLabel: mockVersionLabel(),
 });
 
 const validateForm = (_state: any): FormError[] => {

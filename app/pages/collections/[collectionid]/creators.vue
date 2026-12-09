@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { FormErrorEvent, FormSubmitEvent, FormError } from "#ui/types";
-import { faker } from "@faker-js/faker";
 
 definePageMeta({
   layout: "app-layout",
@@ -22,13 +21,8 @@ const createForm = useTemplateRef("createForm");
 const creators = ref<CollectionCreator[]>([]);
 
 const selectedCreator = ref<CollectionCreator>({
-  affiliation: faker.company.name(),
+  ...mockCreator(),
   creatorIndex: 0,
-  creatorName: faker.person.fullName(),
-  familyName: faker.person.lastName(),
-  givenName: faker.person.firstName(),
-  identifier: "",
-  identifierType: "",
   nameType: "Personal",
 });
 

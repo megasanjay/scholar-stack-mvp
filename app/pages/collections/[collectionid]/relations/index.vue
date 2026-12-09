@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent, FormErrorEvent } from "#ui/types";
 import { nanoid } from "nanoid";
-import { faker } from "@faker-js/faker";
 
 import PREFIX_JSON from "@/assets/json/prefix.json";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
@@ -297,10 +296,12 @@ const openAddRelationDrawer = (
   if (targetLocation === "internal") {
     selectedRelation.value.external = false;
   } else {
-    selectedRelation.value.resourceType = "poster";
+    const mockTarget = mockIdentifier();
+
+    selectedRelation.value.resourceType = "JournalArticle";
     selectedRelation.value.type = "Cites";
-    selectedRelation.value.targetType = "url";
-    selectedRelation.value.target = faker.internet.url();
+    selectedRelation.value.targetType = mockTarget.identifierType;
+    selectedRelation.value.target = mockTarget.identifier;
   }
 
   if (sourceid) {

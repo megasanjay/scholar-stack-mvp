@@ -1,4 +1,3 @@
-import { faker } from "@faker-js/faker";
 import type { Prisma } from "#shared/generated/client";
 
 /**
@@ -45,7 +44,7 @@ async function createDraft(
     const draftVersion = await db.version.create({
       data: {
         name: "Draft",
-        changelog: faker.lorem.paragraphs(3, "\n\n"),
+        changelog: mockChangelog(),
         collectionId,
         collectionTitle: title,
         collectionDescription: description,
@@ -79,7 +78,7 @@ async function createDraft(
     const draftVersion = await db.version.create({
       data: {
         name: "Draft",
-        changelog: faker.lorem.paragraphs(3, "\n\n"),
+        changelog: mockChangelog(),
         collectionId,
         creators: latestVersion.creators || "[]",
         collectionTitle: title,

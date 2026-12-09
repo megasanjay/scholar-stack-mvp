@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { z } from "zod";
 import type { FormSubmitEvent } from "#ui/types";
-import { faker } from "@faker-js/faker";
 
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 
@@ -38,9 +37,11 @@ const schema = z.object({
 
 type Schema = z.output<typeof schema>;
 
+const mockCollectionData = mockCollection();
+
 const state = reactive({
-  name: faker.commerce.productName(),
-  description: faker.lorem.paragraph(),
+  name: mockCollectionData.name,
+  description: mockCollectionData.description,
   type: "project",
 });
 

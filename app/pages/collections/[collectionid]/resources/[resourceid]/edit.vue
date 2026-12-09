@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { FormSubmitEvent, FormError } from "#ui/types";
 
-import { faker } from "@faker-js/faker";
-
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import RESOURCE_SUB_TYPE_JSON from "@/assets/json/resource-sub-type.json";
 import PREFIX_JSON from "@/assets/json/prefix.json";
@@ -79,17 +77,16 @@ const validateForm = (_state: any): FormError[] => {
   return errrors;
 };
 
+const mockResourceData = mockResource();
+
 const state = reactive({
-  title: faker.commerce.productName(),
-  description: faker.lorem.paragraph(),
-  identifier: faker.internet.url(),
-  identifierType: "url",
+  title: mockResourceData.title,
+  description: mockResourceData.description,
+  identifier: mockResourceData.identifier,
+  identifierType: mockResourceData.identifierType,
   resourceSubType: undefined as string | undefined,
   resourceType: "",
-  versionLabel: `v${faker.number.int({ max: 10, min: 1 })}.${faker.number.int({
-    max: 10,
-    min: 1,
-  })}.${faker.number.int({ max: 10, min: 1 })}`,
+  versionLabel: mockResourceData.versionLabel,
 });
 
 const resourceTypeOptions = RESOURCE_TYPE_JSON;
@@ -133,10 +130,12 @@ if (resource.value && "action" in resource.value) {
     throw new Error("Resource marked for deletion");
   }
 
-  state.title = resource.value.title || faker.commerce.productName();
-  state.description = resource.value.description || faker.lorem.paragraph();
-  state.identifier = resource.value.identifier || faker.internet.url();
-  state.identifierType = resource.value.identifierType || "url";
+  state.title = resource.value.title || mockResourceData.title;
+  state.description =
+    resource.value.description || mockResourceData.description;
+  state.identifier = resource.value.identifier || mockResourceData.identifier;
+  state.identifierType =
+    resource.value.identifierType || mockResourceData.identifierType;
   state.resourceType = resource.value.resourceType || "Other";
   state.resourceSubType = resource.value.resourceSubType || undefined;
   state.versionLabel = resource.value.versionLabel || "";
