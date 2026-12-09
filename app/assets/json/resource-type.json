@@ -2,162 +2,171 @@
   {
     "label": "Audiovisual",
     "value": "Audiovisual",
-    "icon": "tdesign:video"
+    "icon": "lucide:clapperboard"
   },
   {
     "label": "Award",
     "value": "Award",
-    "icon": "solar:hand-money-bold"
+    "icon": "lucide:award"
   },
   {
     "label": "Book",
     "value": "Book",
-    "icon": "material-symbols:book-5-rounded"
+    "icon": "lucide:book"
   },
   {
     "label": "Book Chapter",
     "value": "BookChapter",
-    "icon": "ic:twotone-menu-book"
+    "icon": "lucide:book-open-text"
   },
   {
     "label": "Collection",
     "value": "Collection",
-    "icon": "hugeicons:shape-collection"
+    "icon": "lucide:library"
   },
   {
     "label": "Computational Notebook",
     "value": "ComputationalNotebook",
-    "icon": "fluent:notebook-lightning-20-regular"
+    "icon": "lucide:notebook-text"
   },
   {
     "label": "Conference Paper",
     "value": "ConferencePaper",
-    "icon": "mingcute:paper-2-fill"
+    "icon": "lucide:file-text"
   },
   {
     "label": "Conference Proceeding",
     "value": "ConferenceProceeding",
-    "icon": "carbon:group-presentation"
+    "icon": "lucide:book-copy"
   },
   {
     "label": "Data Paper",
     "value": "DataPaper",
-    "icon": "famicons:newspaper"
+    "icon": "lucide:file-spreadsheet"
   },
   {
     "label": "Dataset",
     "value": "Dataset",
-    "icon": "material-symbols:dataset"
+    "icon": "lucide:database"
   },
   {
     "label": "Dissertation",
     "value": "Dissertation",
-    "icon": "jam:newspaper"
+    "icon": "lucide:graduation-cap"
   },
   {
     "label": "Event",
     "value": "Event",
-    "icon": "carbon:calendar"
+    "icon": "lucide:calendar-days"
   },
   {
     "label": "Image",
     "value": "Image",
-    "icon": "carbon:image"
-  },
-  {
-    "label": "Interactive Resource",
-    "value": "InteractiveResource",
-    "icon": "mingcute:video-fill"
+    "icon": "lucide:image"
   },
   {
     "label": "Instrument",
     "value": "Instrument",
-    "icon": "mingcute:microscope-fill"
+    "icon": "lucide:microscope"
+  },
+  {
+    "label": "Interactive Resource",
+    "value": "InteractiveResource",
+    "icon": "lucide:mouse-pointer-click"
   },
   {
     "label": "Journal",
     "value": "Journal",
-    "icon": "mdi:journal"
+    "icon": "lucide:book-marked"
   },
   {
     "label": "Journal Article",
     "value": "JournalArticle",
-    "icon": "ooui:journal-ltr"
+    "icon": "lucide:newspaper"
   },
   {
     "label": "Model",
     "value": "Model",
-    "icon": "carbon:model"
+    "icon": "lucide:shapes"
   },
-
   {
     "label": "Output Management Plan",
     "value": "OutputManagementPlan",
-    "icon": "solar:document-text-broken"
+    "icon": "lucide:clipboard-list"
   },
   {
     "label": "Peer Review",
     "value": "PeerReview",
-    "icon": "hugeicons:peer-to-peer-02"
+    "icon": "lucide:message-square-text"
   },
   {
     "label": "Physical Object",
     "value": "PhysicalObject",
-    "icon": "fluent:box-48-filled"
+    "icon": "lucide:package"
+  },
+  {
+    "label": "Poster",
+    "value": "Poster",
+    "icon": "lucide:file-image"
   },
   {
     "label": "Preprint",
     "value": "Preprint",
-    "icon": "ri:article-fill"
+    "icon": "lucide:file-clock"
+  },
+  {
+    "label": "Presentation",
+    "value": "Presentation",
+    "icon": "lucide:presentation"
   },
   {
     "label": "Project",
     "value": "Project",
-    "icon": "octicon:project-template-16"
+    "icon": "lucide:folder-kanban"
   },
   {
     "label": "Report",
     "value": "Report",
-    "icon": "carbon:report"
+    "icon": "lucide:file-chart-line"
   },
   {
     "label": "Service",
     "value": "Service",
-    "icon": "material-symbols:linked-services-outline"
+    "icon": "lucide:server-cog"
   },
   {
     "label": "Software",
     "value": "Software",
-    "icon": "eos-icons:application"
+    "icon": "lucide:code-xml"
   },
   {
     "label": "Sound",
     "value": "Sound",
-    "icon": "subway:sound-2"
+    "icon": "lucide:audio-lines"
   },
   {
     "label": "Standard",
     "value": "Standard",
-    "icon": "material-symbols:document-scanner-outline"
+    "icon": "lucide:ruler"
   },
   {
     "label": "Study Registration",
     "value": "StudyRegistration",
-    "icon": "fluent:document-catch-up-16-regular"
+    "icon": "lucide:clipboard-pen"
   },
   {
     "label": "Text",
     "value": "Text",
-    "icon": "material-symbols:text-snippet-sharp"
+    "icon": "lucide:type"
   },
   {
-    "value": "Workflow",
     "label": "Workflow",
+    "value": "Workflow",
     "icon": "lucide:workflow"
   },
   {
     "label": "Other",
     "value": "Other",
-    "icon": "material-symbols:other-admission-sharp"
+    "icon": "lucide:ellipsis"
   }
 ]
