@@ -507,35 +507,44 @@ const resetDraftVersion = async () => {
 
 /**
  * Move collection
+ *
+ * Owners and admins of the current workspace can ask to move it into another
+ * workspace they belong to. That workspace's owners and admins approve it,
+ * unless the requester is one of them, in which case it moves right away.
  */
 const { data: workspaces } = await useFetch("/api/workspaces", {});
 
-// Only workspaces the user can manage collections in can receive the collection
+const { data: pendingMove, refresh: refreshPendingMove } = await useFetch(
+  `/api/collections/${collectionid}/move-request`,
+  { immediate: isAdmin.value, watch: false },
+);
+
 const moveTargetOptions = computed(() =>
   (workspaces.value || [])
-    .filter(
-      (workspace) =>
-        workspace.id !== collection.value?.workspaceId &&
-        workspace.role !== "member",
-    )
+    .filter((workspace) => workspace.id !== collection.value?.workspaceId)
     .map((workspace) => ({
       label: workspace.title,
       value: workspace.id,
       icon:
         workspace.type === "personal" ? "i-lucide-user" : "i-lucide-building",
+      needsApproval: workspace.role === "member",
     })),
 );
 
 const moveModalOpen = ref(false);
 const moveLoading = ref(false);
+const cancelMoveLoading = ref(false);
 const moveTargetWorkspaceId = ref<string | undefined>(undefined);
 
-const moveTargetTitle = computed(
-  () =>
-    moveTargetOptions.value.find(
-      (option) => option.value === moveTargetWorkspaceId.value,
-    )?.label || "",
+const moveTarget = computed(() =>
+  moveTargetOptions.value.find(
+    (option) => option.value === moveTargetWorkspaceId.value,
+  ),
 );
+
+const moveTargetTitle = computed(() => moveTarget.value?.label || "");
+
+const moveNeedsApproval = computed(() => !!moveTarget.value?.needsApproval);
 
 watch(moveModalOpen, (open) => {
   if (!open) moveTargetWorkspaceId.value = undefined;
@@ -549,10 +558,28 @@ const moveCollection = async () => {
   moveLoading.value = true;
 
   try {
-    await $fetch(`/api/collections/${collectionid}/move`, {
-      body: { workspaceId: moveTargetWorkspaceId.value },
-      method: "POST",
-    });
+    const response = await $fetch(
+      `/api/collections/${collectionid}/move-request`,
+      {
+        body: { workspaceId: moveTargetWorkspaceId.value },
+        method: "POST",
+      },
+    );
+
+    moveModalOpen.value = false;
+
+    if (response.status === "requested") {
+      toast.add({
+        title: "Move request sent",
+        color: "success",
+        description: `The owners and administrators of ${moveTargetTitle.value} will be asked to approve it`,
+        icon: "i-lucide-circle-check",
+      });
+
+      await refreshPendingMove();
+
+      return;
+    }
 
     toast.add({
       title: "Collection moved",
@@ -560,8 +587,6 @@ const moveCollection = async () => {
       description: `This collection now lives in ${moveTargetTitle.value}`,
       icon: "i-lucide-circle-check",
     });
-
-    moveModalOpen.value = false;
 
     // The URL stays the same, so reload to pick up the new workspace
     window.location.reload();
@@ -578,6 +603,38 @@ const moveCollection = async () => {
     });
   } finally {
     moveLoading.value = false;
+  }
+};
+
+const cancelMoveRequest = async () => {
+  cancelMoveLoading.value = true;
+
+  try {
+    await $fetch(`/api/collections/${collectionid}/move-request`, {
+      method: "DELETE",
+    });
+
+    toast.add({
+      title: "Move request cancelled",
+      color: "success",
+      description: "The collection stays in this workspace",
+      icon: "i-lucide-circle-check",
+    });
+  } catch (err: unknown) {
+    console.error(err);
+
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description:
+        (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
+        "We couldn't cancel the move request",
+      icon: "i-lucide-circle-alert",
+    });
+  } finally {
+    cancelMoveLoading.value = false;
+
+    await refreshPendingMove();
   }
 };
 
@@ -1216,22 +1273,49 @@ const deleteCollection = async () => {
             <span class="font-medium">Move to another workspace</span>
 
             <p class="text-sm text-(--ui-text-muted)">
-              <template v-if="!canManageWorkspace">
+              <template v-if="!canManageWorkspace && !pendingMove?.moveRequest">
                 Only workspace owners and administrators can move collections.
               </template>
 
+              <template v-else-if="pendingMove?.moveRequest">
+                {{ pendingMove.moveRequest.requesterName }} asked to move this
+                collection to
+                <span class="font-medium">{{
+                  pendingMove.moveRequest.toWorkspace.title
+                }}</span>
+                on
+                {{
+                  $dayjs(pendingMove.moveRequest.created).format("MMM D, YYYY")
+                }}. Waiting for its owners or administrators to approve.
+              </template>
+
               <template v-else-if="moveTargetOptions.length === 0">
-                You aren't an owner or administrator of any other workspace.
+                You aren't a member of any other workspace.
               </template>
 
               <template v-else>
-                Access follows the new workspace. Anyone who isn't a member
-                there will lose access.
+                Moving into a workspace you don't manage needs approval from its
+                owners or administrators. Anyone who isn't a member there will
+                lose access.
               </template>
             </p>
           </div>
 
+          <UButton
+            v-if="pendingMove?.moveRequest"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-x"
+            class="shrink-0"
+            :loading="cancelMoveLoading"
+            :disabled="!canManageWorkspace"
+            @click="cancelMoveRequest"
+          >
+            Cancel request
+          </UButton>
+
           <UModal
+            v-else
             v-model:open="moveModalOpen"
             title="Move collection"
             :ui="{ footer: 'justify-end' }"
@@ -1258,6 +1342,15 @@ const deleteCollection = async () => {
                 </UFormField>
 
                 <UAlert
+                  v-if="moveTargetWorkspaceId && moveNeedsApproval"
+                  color="info"
+                  variant="subtle"
+                  icon="i-lucide-info"
+                  :title="`${moveTargetTitle} needs to approve this move`"
+                  description="We'll notify its owners and administrators. The collection stays here until one of them accepts."
+                />
+
+                <UAlert
                   v-if="moveTargetWorkspaceId"
                   color="warning"
                   variant="subtle"
@@ -1279,12 +1372,14 @@ const deleteCollection = async () => {
 
               <UButton
                 color="warning"
-                icon="i-lucide-folder-input"
+                :icon="
+                  moveNeedsApproval ? 'i-lucide-send' : 'i-lucide-folder-input'
+                "
                 :loading="moveLoading"
                 :disabled="!moveTargetWorkspaceId"
                 @click="moveCollection"
               >
-                Move collection
+                {{ moveNeedsApproval ? "Send request" : "Move collection" }}
               </UButton>
             </template>
           </UModal>

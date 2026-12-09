@@ -10,7 +10,14 @@ const emit = defineEmits<{
   toggleRead: [];
 }>();
 
-const link = computed(() => safeHttpUrl(props.notification.url));
+// Notifications about things in the app link to an in-app path
+const internalLink = computed(() =>
+  /^\/(?!\/)/.test(props.notification.url) ? props.notification.url : undefined,
+);
+
+const link = computed(() =>
+  internalLink.value ? undefined : safeHttpUrl(props.notification.url),
+);
 </script>
 
 <template>
@@ -81,7 +88,17 @@ const link = computed(() => safeHttpUrl(props.notification.url));
 
       <p class="whitespace-pre-line">{{ notification.body }}</p>
 
-      <div v-if="link">
+      <div v-if="internalLink">
+        <UButton
+          :to="internalLink"
+          trailing-icon="i-lucide-arrow-right"
+          color="neutral"
+          variant="outline"
+          label="Open"
+        />
+      </div>
+
+      <div v-else-if="link">
         <UButton
           :to="link"
           target="_blank"

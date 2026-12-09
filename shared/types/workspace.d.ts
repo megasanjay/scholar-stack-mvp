@@ -29,6 +29,12 @@ interface APIResponseWorkspace {
 
   hiddenCollectionsCount: number;
 
+  /** Requests to move collections in; always 0 for plain members */
+  pendingMoveRequestsCount: number;
+
+  /** The signed-in user's role in this workspace */
+  role: "owner" | "admin" | "member";
+
   memberCount: number;
 }
 

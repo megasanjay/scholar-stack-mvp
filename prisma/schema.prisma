@@ -41,6 +41,9 @@ model User {
   WorkspaceMember  WorkspaceMember[]
   Starred          Starred[]
   CollectionAccess CollectionAccess[]
+
+  MoveRequestsMade      CollectionMoveRequest[] @relation("MoveRequestRequester")
+  MoveRequestsResponded CollectionMoveRequest[] @relation("MoveRequestResponder")
 }
 
 model Notification {
@@ -81,6 +84,9 @@ model Workspace {
   Invite                Invite[]
   Collection            Collection[]
   WorkspaceSlugRedirect WorkspaceSlugRedirect[]
+
+  MoveRequestsOut CollectionMoveRequest[] @relation("MoveRequestFrom")
+  MoveRequestsIn  CollectionMoveRequest[] @relation("MoveRequestTo")
 }
 
 // Slugs a workspace used to have, so old /org/<slug> links keep redirecting
@@ -177,11 +183,54 @@ model Collection {
   workspaceId String
   Workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
 
-  Version          Version[]
-  Starred          Starred[]
-  CollectionAccess CollectionAccess[]
+  Version               Version[]
+  Starred               Starred[]
+  CollectionAccess      CollectionAccess[]
+  CollectionMoveRequest CollectionMoveRequest[]
 
   @@index([workspaceId])
+}
+
+enum CollectionMoveRequestStatus {
+  pending
+  accepted
+  declined
+  cancelled
+}
+
+// A request to move a collection into another workspace. Owners and admins
+// of the destination workspace accept or decline it. Rows are kept after a
+// decision as a record. A collection has at most one pending request (enforced
+// in server/api/collections/[collectionid]/move-request/index.post.ts).
+model CollectionMoveRequest {
+  id String @id @default(cuid())
+
+  collectionId Int
+  Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  fromWorkspaceId String
+  fromWorkspace   Workspace @relation("MoveRequestFrom", fields: [fromWorkspaceId], references: [id], onDelete: Cascade)
+
+  toWorkspaceId String
+  toWorkspace   Workspace @relation("MoveRequestTo", fields: [toWorkspaceId], references: [id], onDelete: Cascade)
+
+  requesterId String
+  requester   User   @relation("MoveRequestRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+
+  status CollectionMoveRequestStatus @default(pending)
+
+  respondedById String?
+  respondedBy   User?     @relation("MoveRequestResponder", fields: [respondedById], references: [id], onDelete: SetNull)
+  respondedAt   DateTime?
+
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+
+  @@index([collectionId, status])
+  @@index([toWorkspaceId, status])
+  @@index([fromWorkspaceId])
+  @@index([requesterId])
+  @@index([respondedById])
 }
 
 model Version {

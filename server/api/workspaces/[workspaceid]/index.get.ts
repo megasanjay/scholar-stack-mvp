@@ -8,6 +8,19 @@ export default defineEventHandler(async (event) => {
 
   const { workspaceid } = event.context.params as { workspaceid: string };
 
+  const member = await prisma.workspaceMember.findFirst({
+    select: { role: true },
+    where: { userId, workspaceId: workspaceid },
+  });
+
+  // Only owners and admins decide on move requests, so only they see the count
+  const pendingMoveRequestsCount =
+    member && member.role !== "member"
+      ? await prisma.collectionMoveRequest.count({
+          where: { status: "pending", toWorkspaceId: workspaceid },
+        })
+      : 0;
+
   const workspace = await prisma.workspace.findUnique({
     include: { _count: { select: { WorkspaceMember: true } } },
     where: { id: workspaceid },
@@ -99,6 +112,8 @@ export default defineEventHandler(async (event) => {
     })),
     description: workspace.description,
     hiddenCollectionsCount: hiddenCollections.length || 0,
+    pendingMoveRequestsCount,
+    role: member?.role ?? "member",
     slug: workspace.slug,
     memberCount: workspace._count.WorkspaceMember,
     type: workspace.type,

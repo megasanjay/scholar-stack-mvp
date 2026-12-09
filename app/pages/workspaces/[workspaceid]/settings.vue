@@ -34,6 +34,17 @@ const navItems = computed<NavigationMenuItem[]>(() => [
     to: `${basePath}/hidden-collections`,
     badge: workspace.value?.hiddenCollectionsCount || undefined,
   },
+  // Only owners and admins can accept or decline move requests
+  ...(workspace.value?.role === "member"
+    ? []
+    : [
+        {
+          label: "Move requests",
+          icon: "i-lucide-folder-input",
+          to: `${basePath}/move-requests`,
+          badge: workspace.value?.pendingMoveRequestsCount || undefined,
+        },
+      ]),
 ]);
 </script>
 
