@@ -446,9 +446,23 @@ const groupedResources = computed(() => {
     .map(([type, items]) => ({
       type,
       ...resourceType(type),
-      items: items.sort((a, b) =>
-        a.title.localeCompare(b.title, undefined, { sensitivity: "base" }),
-      ),
+      // Keep resources of the same subtype together (those without one last),
+      // then alphabetical by title
+      items: items.sort((a, b) => {
+        const aSub = resourceSubType(a)?.label;
+        const bSub = resourceSubType(b)?.label;
+
+        if (aSub !== bSub) {
+          if (!aSub) return 1;
+          if (!bSub) return -1;
+
+          return aSub.localeCompare(bSub);
+        }
+
+        return a.title.localeCompare(b.title, undefined, {
+          sensitivity: "base",
+        });
+      }),
     }))
     .sort((a, b) => a.label.localeCompare(b.label));
 });
