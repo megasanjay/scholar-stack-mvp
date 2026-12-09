@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import type { FormError, FormSubmitEvent, FormErrorEvent } from "#ui/types";
-import { nanoid } from "nanoid";
+import type { FormError, FormErrorEvent } from "#ui/types";
 
 import PREFIX_JSON from "@/assets/json/prefix.json";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
-import { UBadge, UButton, USeparator } from "#components";
 
 definePageMeta({ layout: "app-layout", middleware: ["auth"] });
 
@@ -22,72 +20,122 @@ const { collectionid } = route.params as {
 
 const createForm = useTemplateRef("createForm");
 
-const typeOptions = PREFIX_JSON.map((i) => ({ ...i, type: "item" as const }));
-const relationTypeOptions = RELATION_TYPE_JSON;
-const resourceTypeOptions = RESOURCE_TYPE_JSON.map((i) => ({
-  ...i,
-  type: "item" as const,
+const identifierTypeOptions = PREFIX_JSON.map((i) => ({
+  label: i.label,
+  placeholder: i.placeholder,
+  value: i.value,
 }));
+const relationTypeOptions = RELATION_TYPE_JSON.map((i) => ({
+  label: i.label,
+  value: i.value,
+}));
+const resourceTypeOptions = RESOURCE_TYPE_JSON;
+
+const TARGET_LOCATIONS = [
+  {
+    icon: "mdi:folder-outline",
+    label: "In this collection",
+    value: "internal",
+  },
+  {
+    icon: "mdi:earth",
+    label: "Elsewhere (DOI, URL, …)",
+    value: "external",
+  },
+];
+
+interface RelationResourceOption {
+  action: string | null;
+  disabled?: boolean;
+  label: string;
+  resourceType?: string;
+  value: string;
+  versionLabel?: string | null;
+}
 
 const showRelationDrawer = ref(false);
-const addNewRelationLoading = ref(false);
-const editRelationLoading = ref(false);
+const savingRelation = ref(false);
 
 const drawerAction = ref<"Add" | "Edit">("Add");
 
-// const groupedRelations = ref<GroupedRelations>({});
-
-const selectedRelation = ref<GroupedRelation>({
+/**
+ * The drawer keeps the target of both locations so switching between
+ * "In this collection" and "Elsewhere" doesn't lose what was typed.
+ */
+const form = reactive({
   id: "",
-  created: new Date(),
   external: true,
-  originalRelationId: null,
-  resourceType: null,
-  source: null,
-  target: null,
-  targetType: null,
-  type: null,
-  updated: new Date(),
+  externalTarget: "",
+  internalTarget: undefined as string | undefined,
+  originalRelationId: null as string | null,
+  resourceType: undefined as string | undefined,
+  source: undefined as string | undefined,
+  targetType: undefined as string | undefined,
+  type: undefined as string | undefined,
 });
 
-const validateForm = (_state: any): FormError[] => {
-  const errrors = [];
+const targetLocation = computed({
+  get: () => (form.external ? "external" : "internal"),
+  set: (value: string) => {
+    form.external = value === "external";
+  },
+});
 
-  if (!selectedRelation.value.source) {
-    errrors.push({ name: "source", message: "Source is required" });
+// A relation carried over from a published version keeps its target
+const targetLocked = computed(() => !!form.originalRelationId);
+
+const targetLocationOptions = computed(() =>
+  TARGET_LOCATIONS.map((option) => ({
+    ...option,
+    disabled: targetLocked.value && option.value !== targetLocation.value,
+  })),
+);
+
+const formTarget = computed(() =>
+  form.external ? form.externalTarget.trim() : form.internalTarget,
+);
+
+const validateForm = (): FormError[] => {
+  const errors: FormError[] = [];
+
+  if (!form.source) {
+    errors.push({ name: "source", message: "Choose a resource" });
   }
 
-  if (!selectedRelation.value.target) {
-    errrors.push({ name: "target", message: "Target is required" });
+  if (!form.type) {
+    errors.push({ name: "type", message: "Choose a relationship" });
   }
 
-  if (!selectedRelation.value.type) {
-    errrors.push({ name: "type", message: "Relation type is required" });
+  if (!form.external) {
+    if (!form.internalTarget) {
+      errors.push({ name: "internalTarget", message: "Choose a resource" });
+    }
+
+    return errors;
   }
 
-  if (!selectedRelation.value.resourceType) {
-    errrors.push({
-      name: "resourceType",
-      message: "Resource type is required",
-    });
+  if (!form.externalTarget.trim()) {
+    errors.push({ name: "externalTarget", message: "Enter an identifier" });
   }
 
-  if (selectedRelation.value.external) {
-    if (!selectedRelation.value.targetType) {
-      errrors.push({ name: "targetType", message: "Target type is required" });
-    } else if (selectedRelation.value.target) {
-      const targetError = validateIdentifier(
-        selectedRelation.value.targetType,
-        selectedRelation.value.target,
-      );
+  if (!form.targetType) {
+    errors.push({ name: "targetType", message: "Choose an identifier type" });
+  } else if (form.externalTarget.trim()) {
+    const targetError = validateIdentifier(
+      form.targetType,
+      form.externalTarget.trim(),
+    );
 
-      if (targetError) {
-        errrors.push({ name: "target", message: targetError });
-      }
+    if (targetError) {
+      errors.push({ name: "externalTarget", message: targetError });
     }
   }
 
-  return errrors;
+  if (!form.resourceType) {
+    errors.push({ name: "resourceType", message: "Choose a resource type" });
+  }
+
+  return errors;
 };
 
 const currentCollection = computed(() => {
@@ -118,55 +166,51 @@ if (data.value) {
   allRelations.value = data.value;
 }
 
+const refreshRelations = async () => {
+  allRelations.value = await $fetch(
+    `/api/collections/${collectionid}/relations`,
+  );
+};
+
 const groupedResources = computed(() => {
   const grouped: GGR = {};
 
-  if (allRelations.value) {
-    // Create a list of source resources
-    for (const relation of allRelations.value) {
-      if (!relation.source) {
-        continue;
-      }
-
-      // if relation.source not in grouped, add it
-      if (!(relation.source in grouped)) {
-        grouped[relation.source] = {
-          name: relation.sourceName || "Untitled Resource",
-          relations: {},
-          versionLabel: relation.sourceVersionLabel || "",
-        };
-      }
-
-      const formattedRelation = { ...relation };
-
-      // Create a nested list under the source resource but for relation type
-      // (the source group is always created above)
-      const sourceGroup = grouped[relation.source]!;
-      const relationsOfType = sourceGroup.relations[relation.type];
-
-      if (relationsOfType) {
-        relationsOfType.push(formattedRelation);
-      } else {
-        sourceGroup.relations[relation.type] = [formattedRelation];
-      }
+  for (const relation of allRelations.value) {
+    if (!relation.source) {
+      continue;
     }
+
+    const sourceGroup = (grouped[relation.source] ??= {
+      name: relation.sourceName || "Untitled Resource",
+      relations: {},
+      versionLabel: relation.sourceVersionLabel || "",
+    });
+
+    (sourceGroup.relations[relation.type] ??= []).push(relation);
   }
 
   return grouped;
 });
 
-const sourceResourceList = ref<any>([]);
+const sourceResourceList = ref<RelationResourceOption[]>([]);
 const sourceResourceListLoadingIndicator = ref(false);
 
-const targetResourceList = ref<any>([]);
+const targetResourceList = ref<RelationResourceOption[]>([]);
 const targetResourceListLoadingIndicator = ref(false);
 
 const getSourceResourceList = async () => {
   sourceResourceListLoadingIndicator.value = true;
 
-  await $fetch(`/api/collections/${collectionid}/resources/source`, {})
+  await $fetch<RelationResourceOption[]>(
+    `/api/collections/${collectionid}/resources/source`,
+  )
     .then((response) => {
-      sourceResourceList.value = response;
+      // Deleted resources and ones left over from an old version can't
+      // take new relations
+      sourceResourceList.value = response.map((resource) => ({
+        ...resource,
+        disabled: !resource.action || resource.action === "delete",
+      }));
     })
     .catch((error) => {
       console.error(error);
@@ -174,7 +218,7 @@ const getSourceResourceList = async () => {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        description: "We couldn't load your source resources",
+        description: "We couldn't load the resources in this collection",
         icon: "material-symbols:error",
       });
     })
@@ -183,12 +227,11 @@ const getSourceResourceList = async () => {
     });
 };
 
-const getTargetResourceList = async (resourceid: string) => {
+const getTargetResourceList = async () => {
   targetResourceListLoadingIndicator.value = true;
 
-  await $fetch(
-    `/api/collections/${collectionid}/resources${resourceid ? `?resourceid=${resourceid}` : ""}`,
-    {},
+  await $fetch<RelationResourceOption[]>(
+    `/api/collections/${collectionid}/resources`,
   )
     .then((response) => {
       targetResourceList.value = response;
@@ -199,7 +242,7 @@ const getTargetResourceList = async (resourceid: string) => {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        description: "We couldn't load your target resources",
+        description: "We couldn't load the resources in this collection",
         icon: "material-symbols:error",
       });
     })
@@ -208,26 +251,22 @@ const getTargetResourceList = async (resourceid: string) => {
     });
 };
 
-const generateTargetResourceListOptions = () => {
-  const selectedSourceResource = selectedRelation.value.source;
+const targetResourceOptions = computed(() =>
+  targetResourceList.value.map((resource) => ({
+    ...resource,
+    disabled: resource.value === form.source || resource.action === "delete",
+  })),
+);
 
-  if (!selectedSourceResource) {
-    return [];
-  }
-
-  const newTargetResourceListOptions = targetResourceList.value.map(
-    (resource: any) => {
-      return {
-        ...resource,
-        disabled:
-          resource.value === selectedSourceResource ||
-          resource.action === "delete",
-      };
-    },
-  );
-
-  return newTargetResourceListOptions || [];
-};
+// A resource can't relate to itself
+watch(
+  () => form.source,
+  (source) => {
+    if (source && form.internalTarget === source) {
+      form.internalTarget = undefined;
+    }
+  },
+);
 
 const getRelationName = (relationType: string) => {
   const relation = relationTypeOptions.find((r) => r.value === relationType);
@@ -241,117 +280,162 @@ const getResourceTypeName = (resourceType: string) => {
   return resource?.label || resourceType;
 };
 
-const getResourceIdentifierTypeName = (identifierType: string) => {
-  const identifierTypeOption = typeOptions.find(
-    (r) => r.value === identifierType,
-  );
+const getIdentifierTypeName = (identifierType: string) => {
+  const option = identifierTypeOptions.find((r) => r.value === identifierType);
 
-  if (identifierTypeOption) {
-    return identifierTypeOption.label;
+  return option?.label || identifierType;
+};
+
+const getResourceTypeIcon = (resourceType: string | null) =>
+  RESOURCE_TYPE_JSON.find((r) => r.value === resourceType)?.icon ||
+  "mdi:file-question";
+
+const getRelationStatus = (action: string | null) => {
+  switch (action) {
+    case "create":
+      return { color: "success" as const, label: "New" };
+    case "update":
+      return { color: "info" as const, label: "Updated" };
+    case "delete":
+      return { color: "error" as const, label: "Marked for deletion" };
+    default:
+      return null;
+  }
+};
+
+const countRelations = (relations: GR) =>
+  Object.values(relations).reduce((total, list) => total + list.length, 0);
+
+/**
+ * Identifier type detection. Once the user picks a type themselves we stop
+ * overriding it.
+ */
+const targetTypeChosenByUser = ref(false);
+const detectedTargetType = ref<string | null>(null);
+
+watch(
+  () => form.externalTarget,
+  (value) => {
+    if (targetTypeChosenByUser.value) {
+      return;
+    }
+
+    const detected = detectIdentifier(value);
+
+    detectedTargetType.value = detected?.identifierType ?? null;
+
+    if (detected) {
+      form.targetType = detected.identifierType;
+
+      // Resolver URLs (https://doi.org/…) are stored as the bare identifier
+      if (detected.identifier !== value.trim()) {
+        form.externalTarget = detected.identifier;
+      }
+    }
+  },
+);
+
+const onTargetTypeChosen = () => {
+  targetTypeChosenByUser.value = true;
+  detectedTargetType.value = null;
+};
+
+const selectedIdentifierType = computed(() =>
+  identifierTypeOptions.find((i) => i.value === form.targetType),
+);
+
+const externalTargetPreviewUrl = computed(() => {
+  const target = form.externalTarget.trim();
+
+  if (!form.targetType || !target) {
+    return undefined;
   }
 
-  return identifierType;
-};
+  if (validateIdentifier(form.targetType, target)) {
+    return undefined;
+  }
 
-const generateAddRelationFromDropdownOptions = (resourceid: string) => {
-  return [
-    {
-      key: "external",
-      label: "Add an external relation",
-      onSelect: () => {
-        openAddRelationDrawer("external", resourceid);
-      },
-    },
-    {
-      key: "internal",
-      label: "Add an internal relation",
-      onSelect: () => {
-        openAddRelationDrawer("internal", resourceid);
-      },
-    },
-  ];
-};
+  return form.targetType === "url"
+    ? safeHttpUrl(target)
+    : `https://identifiers.org/${form.targetType}/${target}`;
+});
 
-const openAddRelationDrawer = (
-  targetLocation: string,
-  sourceid: string = "",
-) => {
-  getSourceResourceList();
-  getTargetResourceList(sourceid);
+const externalRelationUrl = (relation: AllRelationsItem) =>
+  relation.targetType !== "url"
+    ? `https://identifiers.org/${relation.targetType}:${relation.target}`
+    : safeHttpUrl(relation.target);
 
-  selectedRelation.value = {
-    id: nanoid(),
-    created: new Date(),
-    external: true,
-    resourceType: null,
-    source: null,
-    target: null,
-    targetType: null,
-    type: null,
-    updated: new Date(),
+/**
+ * The relation as a sentence, so the direction of the relationship is clear.
+ */
+const relationSentence = computed(() => {
+  const source = sourceResourceList.value.find((r) => r.value === form.source);
+
+  let target: string | null = null;
+
+  if (form.external) {
+    const identifier = form.externalTarget.trim();
+
+    if (identifier) {
+      target = form.targetType
+        ? `${getIdentifierTypeName(form.targetType)} ${identifier}`
+        : identifier;
+    }
+  } else {
+    target =
+      targetResourceList.value.find((r) => r.value === form.internalTarget)
+        ?.label || null;
+  }
+
+  return {
+    source: source?.label || null,
+    target,
+    verb: form.type ? getRelationName(form.type).toLowerCase() : null,
   };
+});
+
+const resetForm = () => {
+  Object.assign(form, {
+    id: "",
+    external: true,
+    externalTarget: "",
+    internalTarget: undefined,
+    originalRelationId: null,
+    resourceType: undefined,
+    source: undefined,
+    targetType: undefined,
+    type: undefined,
+  });
+
+  targetTypeChosenByUser.value = false;
+  detectedTargetType.value = null;
+};
+
+const openAddRelationDrawer = (sourceid = "") => {
+  getSourceResourceList();
+  getTargetResourceList();
+
+  resetForm();
 
   drawerAction.value = "Add";
 
-  if (targetLocation === "internal") {
-    selectedRelation.value.external = false;
-  } else {
-    const mockTarget = mockIdentifier();
+  // Pre-fill the outside target with example data
+  const mockTarget = mockIdentifier();
 
-    selectedRelation.value.resourceType = "JournalArticle";
-    selectedRelation.value.type = "Cites";
-    selectedRelation.value.targetType = mockTarget.identifierType;
-    selectedRelation.value.target = mockTarget.identifier;
-  }
+  form.type = "Cites";
+  form.resourceType = "JournalArticle";
+  form.externalTarget = mockTarget.identifier;
+  form.targetType = mockTarget.identifierType;
 
   if (sourceid) {
-    selectedRelation.value.source = sourceid;
+    form.source = sourceid;
   }
 
   showRelationDrawer.value = true;
 };
 
 const openEditRelationDrawer = (id: string) => {
-  const relation = allRelations.value?.find((r) => r.id === id);
-
-  if (relation) {
-    getSourceResourceList();
-    getTargetResourceList(relation.source || "");
-
-    /**
-     * TODO: the dates need to be fixed. Not sure where ts thinks the dates are strings
-     */
-
-    selectedRelation.value = {
-      id: relation.id,
-      created: new Date(),
-      external: relation.external,
-      originalRelationId: relation.originalRelationId,
-      resourceType: relation.resourceType,
-      source: relation.source,
-      target: relation.target,
-      targetType: relation.external ? (relation.targetType ?? null) : null,
-      type: relation.type,
-      updated: new Date(),
-    };
-
-    drawerAction.value = "Edit";
-
-    showRelationDrawer.value = true;
-  } else {
-    toast.add({
-      title: "Something went wrong",
-      color: "error",
-      description: "We couldn't load your relation",
-      icon: "material-symbols:error",
-    });
-  }
-};
-
-const relationBeingDeleted = ref("");
-
-const deleteRelation = async (relationid: string) => {
-  const relation = allRelations.value?.find((r) => r.id === relationid);
+  const relation = allRelations.value.find((r) => r.id === id);
 
   if (!relation) {
     toast.add({
@@ -364,51 +448,68 @@ const deleteRelation = async (relationid: string) => {
     return;
   }
 
+  getSourceResourceList();
+  getTargetResourceList();
+
+  resetForm();
+
+  Object.assign(form, {
+    id: relation.id,
+    external: relation.external,
+    originalRelationId: relation.originalRelationId,
+    source: relation.source ?? undefined,
+    type: relation.type,
+  });
+
+  if (relation.external) {
+    form.externalTarget = relation.target || "";
+    form.targetType = relation.targetType ?? undefined;
+    form.resourceType = relation.resourceType ?? undefined;
+    // Keep the saved identifier type
+    targetTypeChosenByUser.value = true;
+  } else {
+    form.internalTarget = relation.target ?? undefined;
+  }
+
+  drawerAction.value = "Edit";
+
+  showRelationDrawer.value = true;
+};
+
+const relationBeingDeleted = ref("");
+
+const deleteRelation = async (relationid: string) => {
+  const relation = allRelations.value.find((r) => r.id === relationid);
+
+  if (!relation) {
+    return;
+  }
+
   relationBeingDeleted.value = relationid;
 
-  await $fetch(
-    `/api/collections/${collectionid}/relations/${relation.external ? "external" : "internal"}/${relationid}`,
-    { method: "DELETE" },
-  )
-    .then((response) => {
-      if (response.statusCode === 204) {
-        if (relation.originalRelationId) {
-          relation.action = "delete";
+  await $fetch(`/api/collections/${collectionid}/relations/${relationid}`, {
+    method: "DELETE",
+  })
+    .then(() => {
+      if (relation.originalRelationId) {
+        relation.action = "delete";
 
-          toast.add({
-            title: "Relation marked for deletion",
-            color: "success",
-            description: "Your relation has been marked for deletion",
-            icon: "material-symbols:check-circle",
-          });
-        } else {
-          const index =
-            allRelations.value?.findIndex((r) => r.id === relationid) ?? -1;
-
-          if (index > -1) {
-            allRelations.value?.splice(index, 1);
-          } else {
-            toast.add({
-              title: "Something went wrong",
-              color: "error",
-              description: "We couldn't delete your relation",
-              icon: "material-symbols:error",
-            });
-          }
-
-          toast.add({
-            title: "Relation deleted",
-            color: "success",
-            description: "Your relation has been deleted",
-            icon: "material-symbols:check-circle",
-          });
-        }
-      } else {
         toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description: "We couldn't delete your relation",
-          icon: "material-symbols:error",
+          title: "Relation marked for deletion",
+          color: "success",
+          description: "Your relation has been marked for deletion",
+          icon: "material-symbols:check-circle",
+        });
+      } else {
+        allRelations.value = allRelations.value.filter(
+          (r) => r.id !== relationid,
+        );
+
+        toast.add({
+          title: "Relation deleted",
+          color: "success",
+          description: "Your relation has been deleted",
+          icon: "material-symbols:check-circle",
         });
       }
     })
@@ -427,219 +528,89 @@ const deleteRelation = async (relationid: string) => {
     });
 };
 
-const addNewRelation = async () => {
-  if (selectedRelation.value.external) {
-    const d = {
-      resourceType: selectedRelation.value.resourceType,
-      source: selectedRelation.value.source,
-      target: selectedRelation.value.target,
-      targetType: selectedRelation.value.targetType,
-      type: selectedRelation.value.type,
-    };
+const relationTargetBody = () =>
+  form.external
+    ? {
+        external: true,
+        resourceType: form.resourceType,
+        target: form.externalTarget.trim(),
+        targetType: form.targetType,
+        type: form.type,
+      }
+    : {
+        external: false,
+        target: form.internalTarget,
+        type: form.type,
+      };
 
-    addNewRelationLoading.value = true;
+const saveRelation = async () => {
+  savingRelation.value = true;
 
-    await $fetch(`/api/collections/${collectionid}/relations/external`, {
-      body: JSON.stringify(d),
-      method: "POST",
-    })
-      .then((response) => {
-        console.log(response);
+  try {
+    if (drawerAction.value === "Add") {
+      const response = await $fetch(
+        `/api/collections/${collectionid}/relations`,
+        {
+          body: { ...relationTargetBody(), source: form.source },
+          method: "POST",
+        },
+      );
 
-        allRelations.value?.push(response.data);
+      allRelations.value.push(response.data);
 
-        toast.add({
-          title: "Relation added",
-          color: "success",
-          description: "Your relation has been added",
-          icon: "material-symbols:check-circle",
-        });
-
-        showRelationDrawer.value = false;
-      })
-      .catch((error) => {
-        console.log(error);
-
-        toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description: "We couldn't add your relation",
-          icon: "material-symbols:error",
-        });
-      })
-      .finally(() => {
-        addNewRelationLoading.value = false;
+      toast.add({
+        title: "Relation added",
+        color: "success",
+        description: "Your relation has been added",
+        icon: "material-symbols:check-circle",
       });
-  } else {
-    const d = {
-      source: selectedRelation.value.source,
-      target: selectedRelation.value.target,
-      type: selectedRelation.value.type,
-    };
+    } else {
+      const response = await $fetch(
+        `/api/collections/${collectionid}/relations/${form.id}`,
+        {
+          body: relationTargetBody(),
+          method: "PUT",
+        },
+      );
 
-    addNewRelationLoading.value = true;
+      if (response.replacedRelationId) {
+        // Moving the target in or out of the collection replaces the relation
+        await refreshRelations();
+      } else {
+        const index = allRelations.value.findIndex((r) => r.id === form.id);
 
-    await $fetch(`/api/collections/${collectionid}/relations/internal`, {
-      body: JSON.stringify(d),
-      method: "POST",
-    })
-      .then((response) => {
-        // Also add the relation to the main relations array
-        allRelations.value?.push(response.data);
-
-        toast.add({
-          title: "Relation added",
-          color: "success",
-          description: "Your relation has been added",
-          icon: "material-symbols:check-circle",
-        });
-
-        showRelationDrawer.value = false;
-      })
-      .catch((error) => {
-        console.error(error);
-
-        toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description: "We couldn't add your relation",
-          icon: "material-symbols:error",
-        });
-      })
-      .finally(() => {
-        addNewRelationLoading.value = false;
-      });
-  }
-};
-
-const editRelation = async () => {
-  if (selectedRelation.value.external) {
-    const d = {
-      resourceType: selectedRelation.value.resourceType,
-      target: selectedRelation.value.target,
-      targetType: selectedRelation.value.targetType,
-      type: selectedRelation.value.type,
-    };
-
-    editRelationLoading.value = true;
-
-    await $fetch(
-      `/api/collections/${collectionid}/relations/external/${selectedRelation.value.id}`,
-      {
-        body: JSON.stringify(d),
-        method: "PUT",
-      },
-    )
-      .then((response) => {
-        editRelationLoading.value = false;
-
-        // Also update the relation in the main relations array
-        const index =
-          allRelations.value?.findIndex(
-            (r) => r.id === selectedRelation.value.id,
-          ) ?? -1;
-
-        if (index > -1 && allRelations.value) {
+        if (index > -1) {
           allRelations.value[index] = response.data;
         } else {
-          toast.add({
-            title: "Something went wrong",
-            color: "error",
-            description: "We couldn't update your relation",
-            icon: "material-symbols:error",
-          });
+          await refreshRelations();
         }
+      }
 
-        toast.add({
-          title: "Relation updated",
-          color: "success",
-          description: "Your relation has been updated",
-          icon: "material-symbols:check-circle",
-        });
-
-        showRelationDrawer.value = false;
-      })
-      .catch((error) => {
-        console.error(error);
-
-        toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description: "We couldn't update your relation",
-          icon: "material-symbols:error",
-        });
-      })
-      .finally(() => {
-        editRelationLoading.value = false;
+      toast.add({
+        title: "Relation updated",
+        color: "success",
+        description: "Your relation has been updated",
+        icon: "material-symbols:check-circle",
       });
-  } else {
-    const d = {
-      target: selectedRelation.value.target,
-      type: selectedRelation.value.type,
-    };
+    }
 
-    editRelationLoading.value = true;
+    showRelationDrawer.value = false;
+  } catch (error) {
+    console.error(error);
 
-    await $fetch(
-      `/api/collections/${collectionid}/relations/internal/${selectedRelation.value.id}`,
-      {
-        body: JSON.stringify(d),
-
-        method: "PUT",
-      },
-    )
-      .then((response) => {
-        editRelationLoading.value = false;
-
-        // Also update the relation in the main relations array
-        const index =
-          allRelations.value?.findIndex(
-            (r) => r.id === selectedRelation.value.id,
-          ) ?? -1;
-
-        if (index > -1 && allRelations.value) {
-          allRelations.value[index] = response.data;
-        } else {
-          toast.add({
-            title: "Something went wrong",
-            color: "error",
-            description: "We couldn't update your relation",
-            icon: "material-symbols:error",
-          });
-        }
-
-        toast.add({
-          title: "Relation updated",
-          color: "success",
-          description: "Your relation has been updated",
-          icon: "material-symbols:check-circle",
-        });
-
-        showRelationDrawer.value = false;
-      })
-      .catch((error) => {
-        console.error(error);
-
-        toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description: "We couldn't update your relation",
-          icon: "material-symbols:error",
-        });
-      })
-      .finally(() => {
-        editRelationLoading.value = false;
-      });
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description:
+        drawerAction.value === "Add"
+          ? "We couldn't add your relation"
+          : "We couldn't update your relation",
+      icon: "material-symbols:error",
+    });
+  } finally {
+    savingRelation.value = false;
   }
 };
-
-function onSubmit(_event: FormSubmitEvent<any>) {
-  if (drawerAction.value === "Add") {
-    addNewRelation();
-  } else {
-    editRelation();
-  }
-}
 
 function onError(event: FormErrorEvent) {
   if (event?.errors?.[0]?.id) {
@@ -653,25 +624,17 @@ function onError(event: FormErrorEvent) {
 const relationBeingRestored = ref("");
 
 const restoreRelation = async (relationid: string) => {
-  const relation = allRelations.value?.find((r) => r.id === relationid);
+  const relation = allRelations.value.find((r) => r.id === relationid);
 
   if (!relation) {
-    toast.add({
-      title: "Something went wrong",
-      color: "error",
-      description: "We couldn't load your relation",
-      icon: "material-symbols:error",
-    });
-
     return;
   }
 
   relationBeingRestored.value = relationid;
 
-  await $fetch(
-    `/api/collections/${collectionid}/relations/${relation.external ? "external" : "internal"}/${relationid}`,
-    { method: "PATCH" },
-  )
+  await $fetch(`/api/collections/${collectionid}/relations/${relationid}`, {
+    method: "PATCH",
+  })
     .then((response) => {
       relation.action = response.updatedAction;
 
@@ -697,349 +660,318 @@ const restoreRelation = async (relationid: string) => {
     });
 };
 
-const selectRelationResourceType = (resourceid: string) => {
-  if (!targetResourceList.value) {
-    getTargetResourceList(resourceid);
-  }
-
-  const resource = targetResourceList.value?.find(
-    (r: any) => r.value === resourceid,
+// Other relations from the same source, excluding the one being edited
+const otherRelationsFromSource = (source: string) =>
+  allRelations.value.filter(
+    (r) => r.source === source && r.id !== form.id && r.action !== "delete",
   );
 
-  if (resource) {
-    selectedRelation.value.resourceType = resource.resourceType;
-  } else {
-    selectedRelation.value.resourceType = null;
-  }
-};
-
 const mirrorRelationExists = computed(() => {
-  if (
-    selectedRelation.value.source &&
-    selectedRelation.value.target &&
-    selectedRelation.value.type &&
-    !selectedRelation.value.external
-  ) {
-    const sourceResource = selectedRelation.value.source;
-    const targetResource = selectedRelation.value.target;
-    const relation = selectedRelation.value.type;
-    const mirrorRelation =
-      relationTypeOptions.find((r) => r.value === relation)?.mirror || "";
+  const source = form.source;
+  const target = formTarget.value;
 
-    if (sourceResource === targetResource) {
-      return false;
-    }
-
-    if (targetResource in groupedResources.value) {
-      const relations = groupedResources.value[targetResource]?.relations;
-
-      if (relations && mirrorRelation in relations) {
-        if (
-          relations[mirrorRelation]?.find((r) => r.source === targetResource)
-        ) {
-          return true;
-        }
-      }
-    }
+  if (form.external || !source || !target || !form.type) {
+    return false;
   }
 
-  return false;
+  const mirror = RELATION_TYPE_JSON.find((r) => r.value === form.type)?.mirror;
+
+  return otherRelationsFromSource(target).some(
+    (r) => !r.external && r.target === source && r.type === mirror,
+  );
 });
 
 const duplicationRelationExists = computed(() => {
-  if (
-    selectedRelation.value.source &&
-    selectedRelation.value.target &&
-    selectedRelation.value.type
-  ) {
-    const sourceResource = selectedRelation.value.source;
-    const targetResource = selectedRelation.value.target;
-    const relation = selectedRelation.value.type;
+  const source = form.source;
+  const target = formTarget.value;
 
-    if (sourceResource === targetResource) {
-      return false;
-    }
-
-    if (sourceResource in groupedResources.value) {
-      const relations = groupedResources.value[sourceResource]?.relations;
-
-      if (selectedRelation.value.external) {
-        if (relations && relation in relations) {
-          if (
-            relations[relation]?.find(
-              (r) =>
-                r.target === targetResource &&
-                r.targetType === selectedRelation.value.targetType,
-            )
-          ) {
-            return true;
-          }
-        }
-      } else if (
-        relations &&
-        relation in relations &&
-        relations[relation]?.find((r) => {
-          console.log(r);
-          console.log(targetResource);
-
-          return r.target === targetResource;
-        })
-      ) {
-        return true;
-      }
-    }
+  if (!source || !target || !form.type) {
+    return false;
   }
 
-  return false;
-});
-
-onMounted(() => {
-  getTargetResourceList("");
+  return otherRelationsFromSource(source).some(
+    (r) =>
+      r.external === form.external &&
+      r.type === form.type &&
+      r.target === target &&
+      (!form.external || r.targetType === form.targetType),
+  );
 });
 </script>
 
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader title="Relations">
-        <template #headline>
-          <UBadge color="warning" size="lg" variant="soft" icon="mdi:alert">
-            Beta
-          </UBadge>
-        </template>
-
+      <UPageHeader
+        title="Relations"
+        description="Describe how the resources in this collection connect to each other and to work published elsewhere."
+      >
         <template #links>
-          <div class="flex items-center gap-2">
-            <UButton
-              color="primary"
-              icon="material-symbols-light:rebase-edit-rounded"
-              size="lg"
-              @click="openAddRelationDrawer('external')"
-            >
-              Add an external relation
-            </UButton>
-
-            <UButton
-              color="primary"
-              icon="icon-park-outline:internal-expansion"
-              size="lg"
-              @click="openAddRelationDrawer('internal')"
-            >
-              Add an internal relation
-            </UButton>
-          </div>
+          <UButton
+            v-if="!currentCollection?.version?.published"
+            color="primary"
+            icon="mdi:plus"
+            size="lg"
+            label="Add relation"
+            @click="openAddRelationDrawer()"
+          />
         </template>
       </UPageHeader>
 
       <UPageBody>
         <div>
-          <div v-if="Object.keys(groupedResources).length === 0" class="py-10">
-            No relations were found in this collection
-          </div>
+          <UEmpty
+            v-if="Object.keys(groupedResources).length === 0"
+            icon="material-symbols-light:rebase-edit-rounded"
+            title="No relations yet"
+            description="For example: a dataset in this collection is cited by a paper, or a script is supplemented by a dataset in this collection."
+            variant="naked"
+            class="rounded-xl border border-dashed border-(--ui-border) py-12"
+            :actions="
+              currentCollection?.version?.published
+                ? []
+                : [
+                    {
+                      icon: 'mdi:plus',
+                      label: 'Add relation',
+                      onClick: () => openAddRelationDrawer(),
+                    },
+                  ]
+            "
+          />
 
-          <div
-            v-else
-            size="large"
-            class="divide flex w-full flex-col gap-3 divide-y divide-solid divide-stone-200"
-          >
-            <!-- <pre>{{ groupedResources }}</pre> -->
-            <!-- <pre>{{ allRelations }}</pre> -->
-
-            <!-- <pre class="text-xs">{{ targetResourceList }}</pre> -->
-
-            <div
-              v-for="(gr1, resourceID, idx) in groupedResources"
-              :key="idx"
-              class="py-10"
+          <div v-else class="flex w-full flex-col gap-6">
+            <UCard
+              v-for="(gr1, resourceID) in groupedResources"
+              :key="resourceID"
+              :ui="{ body: 'p-0 sm:p-0', header: 'p-3 sm:px-6' }"
             >
-              <div class="flex items-center justify-between">
-                <div class="flex items-start gap-2">
-                  <h2
-                    class="border-b border-dashed border-slate-300 pb-1 font-semibold"
-                  >
-                    {{ gr1.name }}
-                  </h2>
+              <template #header>
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <div
+                      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--ui-primary)/10"
+                    >
+                      <UIcon
+                        name="i-lucide-file-text"
+                        class="size-4.5 text-(--ui-primary)"
+                      />
+                    </div>
 
-                  <UBadge
-                    v-if="gr1.versionLabel"
-                    color="info"
-                    size="sm"
-                    variant="subtle"
-                    class="mt-1"
-                  >
-                    {{ gr1.versionLabel }}
-                  </UBadge>
-                </div>
+                    <div class="flex min-w-0 flex-col">
+                      <div class="flex min-w-0 items-center gap-2">
+                        <h2 class="truncate font-semibold">
+                          {{ gr1.name }}
+                        </h2>
 
-                <UDropdownMenu
-                  :items="
-                    generateAddRelationFromDropdownOptions(resourceID as string)
-                  "
-                  :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
-                  :ui="{ content: 'w-max' }"
-                >
-                  <UButton
-                    icon="mdi:plus"
-                    color="primary"
-                    label="Add a relation to this resource"
-                  />
-                </UDropdownMenu>
-              </div>
-
-              <div v-for="(gr, name, index) in gr1.relations" :key="index">
-                <div class="flex items-center justify-between pt-5 pb-1">
-                  <h3>{{ getRelationName(name as string) }}</h3>
-                </div>
-
-                <div class="flex w-full flex-col gap-3">
-                  <div
-                    v-for="(relation, id) of gr || []"
-                    :key="id"
-                    class="w-full space-x-8 rounded-xl border px-5 py-4 transition-all"
-                    :class="{
-                      'border-slate-300 bg-white':
-                        !relation.action || relation.action === 'clone',
-                      'cursor-not-allowed border-red-300 bg-red-50':
-                        relation.action === 'delete',
-                      'border-emerald-400 bg-emerald-50/20':
-                        relation.action === 'update',
-                      'border-blue-300 bg-cyan-50/20':
-                        relation.action === 'create',
-                    }"
-                  >
-                    <div class="flex w-full flex-col gap-3">
-                      <div class="group w-max">
-                        <NuxtLink
-                          v-if="relation.external && relation.target"
-                          :to="
-                            relation.targetType !== 'url'
-                              ? `https://identifiers.org/${relation.targetType}:${relation.target}`
-                              : safeHttpUrl(relation.target)
-                          "
-                          class="flex items-center font-medium text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
-                          target="_blank"
-                          @click.stop=""
+                        <UBadge
+                          v-if="gr1.versionLabel"
+                          color="neutral"
+                          size="sm"
+                          variant="subtle"
                         >
-                          {{ relation.target }}
-
-                          <Icon
-                            name="mdi:external-link"
-                            size="16"
-                            class="ml-1 text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
-                          />
-                        </NuxtLink>
-
-                        <div v-else class="flex items-center gap-2 font-medium">
-                          {{ relation.targetName }}
-
-                          <UBadge
-                            v-if="relation.targetVersionLabel"
-                            color="info"
-                            size="sm"
-                            variant="subtle"
-                            class="mt-1"
-                          >
-                            {{ relation.targetVersionLabel }}
-                          </UBadge>
-                        </div>
+                          {{ gr1.versionLabel }}
+                        </UBadge>
                       </div>
 
-                      <div class="flex items-center justify-between gap-4">
-                        <div class="flex items-center justify-start gap-2">
-                          <UBadge color="info">
-                            {{
-                              getResourceTypeName(relation?.resourceType || "")
-                            }}
-                          </UBadge>
-
-                          <UBadge v-if="relation.targetType" color="success">
-                            {{
-                              getResourceIdentifierTypeName(relation.targetType)
-                            }}
-                          </UBadge>
-                        </div>
-
-                        <div
-                          v-if="!currentCollection?.version?.published"
-                          class="flex items-center gap-4"
-                        >
-                          <div class="flex">
-                            <UBadge
-                              v-if="relation.action === 'create'"
-                              color="info"
-                              icon="mdi:new-box"
-                            >
-                              New Relation
-                            </UBadge>
-
-                            <UBadge
-                              v-if="relation.action === 'update'"
-                              color="success"
-                              icon="mdi:file-document-edit-outline"
-                            >
-                              Updated
-                            </UBadge>
-
-                            <UBadge
-                              v-if="relation.action === 'delete'"
-                              color="error"
-                              icon="mdi:delete-outline"
-                            >
-                              Marked for deletion
-                            </UBadge>
-                          </div>
-
-                          <USeparator
-                            v-if="
-                              relation.action && relation.action !== 'clone'
-                            "
-                            orientation="vertical"
-                            class="h-5"
-                          />
-
-                          <UButton
-                            v-if="relation.action !== 'delete'"
-                            color="info"
-                            icon="mdi:file-document-edit-outline"
-                            :disabled="relation.action === 'delete'"
-                            label="Edit"
-                            @click="openEditRelationDrawer(relation.id)"
-                          />
-
-                          <UButton
-                            v-if="relation.action !== 'delete'"
-                            color="error"
-                            icon="mdi:delete-outline"
-                            :loading="relationBeingDeleted === relation.id"
-                            label="Delete"
-                            @click="deleteRelation(relation.id)"
-                          />
-
-                          <UButton
-                            v-if="relation.action === 'delete'"
-                            color="warning"
-                            icon="mdi:undo"
-                            :loading="relationBeingRestored === relation.id"
-                            label="Undo delete"
-                            @click="restoreRelation(relation.id)"
-                          />
-                        </div>
-                      </div>
+                      <span class="text-xs text-(--ui-text-muted)">
+                        {{ countRelations(gr1.relations) }}
+                        {{
+                          countRelations(gr1.relations) === 1
+                            ? "relation"
+                            : "relations"
+                        }}
+                      </span>
                     </div>
                   </div>
+
+                  <UButton
+                    v-if="!currentCollection?.version?.published"
+                    icon="i-lucide-plus"
+                    color="neutral"
+                    variant="outline"
+                    size="sm"
+                    label="Add"
+                    @click="openAddRelationDrawer(resourceID as string)"
+                  />
                 </div>
-              </div>
-            </div>
+              </template>
+
+              <section
+                v-for="(gr, name) in gr1.relations"
+                :key="name"
+                class="border-(--ui-border) not-first:border-t"
+              >
+                <div
+                  class="flex items-center gap-2 border-b border-(--ui-border) bg-(--ui-bg-elevated)/60 px-4 py-2 sm:px-6"
+                >
+                  <UIcon
+                    name="i-lucide-arrow-right"
+                    class="size-3.5 text-(--ui-text-dimmed)"
+                  />
+
+                  <h3
+                    class="text-xs font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                  >
+                    {{ getRelationName(name as string) }}
+                  </h3>
+
+                  <span class="text-xs text-(--ui-text-dimmed) tabular-nums">
+                    {{ gr.length }}
+                  </span>
+                </div>
+
+                <ul class="divide-y divide-(--ui-border)">
+                  <li
+                    v-for="relation of gr || []"
+                    :key="relation.id"
+                    class="flex items-center gap-4 px-4 py-3 transition-colors sm:px-6"
+                    :class="
+                      relation.action === 'delete'
+                        ? 'bg-(--ui-error)/5'
+                        : 'hover:bg-(--ui-bg-elevated)/50'
+                    "
+                  >
+                    <div
+                      class="flex size-9 shrink-0 items-center justify-center rounded-lg"
+                      :class="
+                        relation.action === 'delete'
+                          ? 'bg-(--ui-error)/10 text-(--ui-error)'
+                          : relation.external
+                            ? 'bg-(--ui-bg-elevated) text-(--ui-text-muted)'
+                            : 'bg-(--ui-primary)/10 text-(--ui-primary)'
+                      "
+                    >
+                      <UIcon
+                        :name="getResourceTypeIcon(relation.resourceType)"
+                        class="size-4.5"
+                      />
+                    </div>
+
+                    <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <div
+                        class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"
+                      >
+                        <ULink
+                          v-if="relation.external && relation.target"
+                          :to="externalRelationUrl(relation)"
+                          target="_blank"
+                          class="inline-flex min-w-0 items-center gap-1 font-medium hover:text-(--ui-primary) hover:underline"
+                          :class="{
+                            'text-(--ui-text-muted) line-through':
+                              relation.action === 'delete',
+                          }"
+                        >
+                          <span class="truncate font-mono text-sm">
+                            {{ relation.target }}
+                          </span>
+
+                          <UIcon
+                            name="i-lucide-external-link"
+                            class="size-3.5 shrink-0 text-(--ui-text-dimmed)"
+                          />
+                        </ULink>
+
+                        <span
+                          v-else
+                          class="truncate font-medium"
+                          :class="{
+                            'text-(--ui-text-muted) line-through':
+                              relation.action === 'delete',
+                          }"
+                        >
+                          {{ relation.targetName || "Untitled resource" }}
+                        </span>
+
+                        <UBadge
+                          v-if="
+                            !currentCollection?.version?.published &&
+                            getRelationStatus(relation.action)
+                          "
+                          :color="getRelationStatus(relation.action)!.color"
+                          variant="subtle"
+                          size="sm"
+                        >
+                          {{ getRelationStatus(relation.action)!.label }}
+                        </UBadge>
+                      </div>
+
+                      <div
+                        class="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-(--ui-text-dimmed) *:not-first:before:mr-2 *:not-first:before:content-['·']"
+                      >
+                        <span v-if="relation.external">
+                          {{
+                            relation.targetType
+                              ? getIdentifierTypeName(relation.targetType)
+                              : "External"
+                          }}
+                        </span>
+
+                        <span v-else class="inline-flex items-center gap-1">
+                          <UIcon name="i-lucide-folder" class="size-3" />
+                          In this collection
+                        </span>
+
+                        <span v-if="relation.resourceType">
+                          {{ getResourceTypeName(relation.resourceType) }}
+                        </span>
+
+                        <span v-if="relation.targetVersionLabel">
+                          {{ relation.targetVersionLabel }}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      v-if="!currentCollection?.version?.published"
+                      class="flex shrink-0 items-center gap-1"
+                    >
+                      <template v-if="relation.action !== 'delete'">
+                        <UTooltip text="Edit relation">
+                          <UButton
+                            size="sm"
+                            color="neutral"
+                            variant="ghost"
+                            icon="i-lucide-pencil"
+                            aria-label="Edit relation"
+                            @click="openEditRelationDrawer(relation.id)"
+                          />
+                        </UTooltip>
+
+                        <UTooltip text="Delete relation">
+                          <UButton
+                            size="sm"
+                            color="error"
+                            variant="ghost"
+                            icon="i-lucide-trash-2"
+                            aria-label="Delete relation"
+                            :loading="relationBeingDeleted === relation.id"
+                            @click="deleteRelation(relation.id)"
+                          />
+                        </UTooltip>
+                      </template>
+
+                      <UButton
+                        v-else
+                        size="sm"
+                        color="neutral"
+                        variant="outline"
+                        icon="i-lucide-undo-2"
+                        label="Undo"
+                        :loading="relationBeingRestored === relation.id"
+                        @click="restoreRelation(relation.id)"
+                      />
+                    </div>
+                  </li>
+                </ul>
+              </section>
+            </UCard>
           </div>
 
           <USlideover
             v-model:open="showRelationDrawer"
-            :title="drawerAction === 'Add' ? 'Add a Relation' : 'Edit Relation'"
-            :description="
-              selectedRelation.external
-                ? 'External relations are created between a resouce in this collection and an outside resource.'
-                : 'Internal relations are created between two resources in this collection.'
-            "
+            :title="drawerAction === 'Add' ? 'Add a relation' : 'Edit relation'"
+            description="Describe how a resource in this collection relates to another resource."
             class="gap-4"
             :ui="{ footer: 'justify-end' }"
           >
@@ -1047,54 +979,27 @@ onMounted(() => {
               <UForm
                 ref="createForm"
                 :validate="validateForm"
-                :state="selectedRelation"
-                class="flex flex-col gap-4"
-                @submit="onSubmit"
+                :state="form"
+                class="flex flex-col gap-5"
+                @submit="saveRelation"
                 @error="onError"
               >
-                <UFormField label="Source" name="source">
-                  <USelect
-                    v-model="selectedRelation.source"
+                <UFormField label="Resource" name="source">
+                  <USelectMenu
+                    v-model="form.source"
+                    value-key="value"
+                    :items="sourceResourceList"
                     :disabled="
-                      !!selectedRelation.originalRelationId ||
                       sourceResourceListLoadingIndicator ||
                       drawerAction === 'Edit'
                     "
                     :loading="sourceResourceListLoadingIndicator"
-                    :items="sourceResourceList || []"
+                    :search-input="{ placeholder: 'Search resources...' }"
+                    placeholder="Choose a resource in this collection"
                     class="w-full"
                   >
-                    <div class="flex items-center gap-2">
-                      <UBadge
-                        v-if="selectedRelation.source"
-                        color="info"
-                        size="xs"
-                        variant="subtle"
-                      >
-                        {{
-                          sourceResourceList.find(
-                            (item: any) =>
-                              item.value === selectedRelation.source,
-                          )?.versionLabel
-                        }}
-                      </UBadge>
-
-                      <span v-else class="text-sm text-gray-500">
-                        Please select a source resource
-                      </span>
-
-                      <span>
-                        {{
-                          sourceResourceList.find(
-                            (item: any) =>
-                              item.value === selectedRelation.source,
-                          )?.label
-                        }}</span
-                      >
-                    </div>
-
-                    <template #item="{ item }">
-                      <div class="flex items-center gap-2">
+                    <template #item-label="{ item }">
+                      <span class="flex items-center gap-2">
                         <UBadge
                           v-if="item.versionLabel"
                           color="info"
@@ -1104,168 +1009,213 @@ onMounted(() => {
                           {{ item.versionLabel }}
                         </UBadge>
 
-                        <span>{{ item.label }}</span>
-                      </div>
-                    </template>
-                  </USelect>
-                </UFormField>
-
-                <USeparator class="my-5" />
-
-                <UFormField
-                  v-if="selectedRelation.external"
-                  label="Target"
-                  name="target"
-                >
-                  <UInput
-                    v-model="selectedRelation.target as string"
-                    type="text"
-                    :disabled="!!selectedRelation.originalRelationId"
-                    placeholder="10.1234/abc"
-                    class="w-full"
-                  />
-                </UFormField>
-
-                <UFormField
-                  v-if="!selectedRelation.external"
-                  label="Target"
-                  name="target"
-                >
-                  <USelect
-                    v-model="selectedRelation.target"
-                    :disabled="
-                      !!selectedRelation.originalRelationId ||
-                      targetResourceListLoadingIndicator ||
-                      !selectedRelation.source
-                    "
-                    :loading="targetResourceListLoadingIndicator"
-                    :items="generateTargetResourceListOptions()"
-                    class="w-full"
-                    @update:model-value="
-                      selectRelationResourceType(selectedRelation.target || '')
-                    "
-                  >
-                    <div class="flex items-center gap-2">
-                      <UBadge
-                        v-if="selectedRelation.target"
-                        color="info"
-                        size="xs"
-                        variant="subtle"
-                      >
-                        {{
-                          targetResourceList.find(
-                            (item: any) =>
-                              item.value === selectedRelation.target,
-                          )?.versionLabel
-                        }}
-                      </UBadge>
-
-                      <span v-else class="text-sm text-gray-500">
-                        Please select a target resource
+                        {{ item.label }}
                       </span>
-
-                      <span>
-                        {{
-                          targetResourceList.find(
-                            (item: any) =>
-                              item.value === selectedRelation.target,
-                          )?.label
-                        }}
-                      </span>
-                    </div>
-
-                    <template #item="{ item }">
-                      <div class="flex items-center gap-2">
-                        <UBadge
-                          v-if="item.versionLabel"
-                          color="info"
-                          size="xs"
-                          variant="subtle"
-                        >
-                          {{ item.versionLabel }}
-                        </UBadge>
-
-                        <span>{{ item.label }}</span>
-                      </div>
                     </template>
-                  </USelect>
+                  </USelectMenu>
                 </UFormField>
 
-                <UFormField
-                  v-if="selectedRelation.external"
-                  label="Target Type"
-                  name="targetType"
-                >
-                  <USelect
-                    v-model="selectedRelation.targetType as string"
-                    :items="typeOptions"
-                    :disabled="!!selectedRelation.originalRelationId"
-                    placeholder="DOI"
-                    class="w-full"
-                  />
-                </UFormField>
-
-                <UFormField label="Relation Type" name="type">
-                  <USelect
-                    v-model="selectedRelation.type as string"
+                <UFormField label="Relationship" name="type">
+                  <USelectMenu
+                    v-model="form.type"
+                    value-key="value"
                     :items="relationTypeOptions"
-                    placeholder="isPartOf"
+                    :search-input="{ placeholder: 'Search relationships...' }"
+                    placeholder="Cites"
                     class="w-full"
                   />
                 </UFormField>
 
-                <UFormField label="Resource Type" name="resourceType">
-                  <div class="flex items-center gap-2">
-                    <USelect
-                      v-if="selectedRelation.external"
-                      v-model="selectedRelation.resourceType as string"
-                      :items="resourceTypeOptions"
-                      placeholder="Dataset"
+                <div class="flex flex-col gap-4">
+                  <p class="text-sm font-medium text-(--ui-text)">
+                    Related resource
+                  </p>
+
+                  <div class="flex flex-col gap-4">
+                    <UTabs
+                      v-model="targetLocation"
+                      :items="targetLocationOptions"
+                      :content="false"
+                      size="sm"
                       class="w-full"
                     />
 
-                    <UPopover v-if="!selectedRelation.external" mode="hover">
-                      <USelect
-                        v-model="selectedRelation.resourceType as string"
-                        :items="resourceTypeOptions"
-                        placeholder="Dataset"
-                        disabled
+                    <p
+                      v-if="targetLocked"
+                      class="text-sm text-(--ui-text-muted)"
+                    >
+                      This relation is part of a published version, so its
+                      related resource can't change. Delete it and add a new
+                      relation instead.
+                    </p>
+
+                    <UFormField
+                      v-if="!form.external"
+                      name="internalTarget"
+                      help="The resource type comes from the chosen resource."
+                    >
+                      <USelectMenu
+                        v-model="form.internalTarget"
+                        value-key="value"
+                        :items="targetResourceOptions"
+                        :disabled="
+                          targetLocked || targetResourceListLoadingIndicator
+                        "
+                        :loading="targetResourceListLoadingIndicator"
+                        :search-input="{ placeholder: 'Search resources...' }"
+                        placeholder="Choose a resource in this collection"
                         class="w-full"
-                      />
+                      >
+                        <template #item-label="{ item }">
+                          <span class="flex items-center gap-2">
+                            <UBadge
+                              v-if="item.versionLabel"
+                              color="info"
+                              size="xs"
+                              variant="subtle"
+                            >
+                              {{ item.versionLabel }}
+                            </UBadge>
 
-                      <template #content>
-                        <p class="p-1 text-sm">
-                          The resource type for internal relations are
-                          automatically pulled from your resource.
-                        </p>
-                      </template>
-                    </UPopover>
+                            {{ item.label }}
+                          </span>
+                        </template>
+                      </USelectMenu>
+                    </UFormField>
 
-                    <UButton
-                      v-if="!selectedRelation.external"
-                      icon="mdi:refresh"
-                      size="sm"
-                      variant="outline"
-                    />
+                    <template v-else>
+                      <UFormField
+                        name="externalTarget"
+                        label="Identifier"
+                        help="Paste a DOI, URL, ORCID, or other identifier. We'll try to detect its type."
+                      >
+                        <UInput
+                          v-model="form.externalTarget"
+                          type="text"
+                          :disabled="targetLocked"
+                          :placeholder="
+                            selectedIdentifierType?.placeholder ||
+                            '10.1234/abc or https://…'
+                          "
+                          class="w-full font-mono"
+                        />
+                      </UFormField>
+
+                      <UFormField name="targetType" label="Identifier type">
+                        <template v-if="detectedTargetType" #hint>
+                          <span class="text-xs text-(--ui-text-muted)">
+                            Detected automatically
+                          </span>
+                        </template>
+
+                        <USelectMenu
+                          v-model="form.targetType"
+                          value-key="value"
+                          :items="identifierTypeOptions"
+                          :disabled="targetLocked"
+                          :search-input="{ placeholder: 'Search types...' }"
+                          placeholder="DOI"
+                          class="w-full"
+                          @update:model-value="onTargetTypeChosen"
+                        />
+                      </UFormField>
+
+                      <UFormField
+                        name="resourceType"
+                        label="Resource type"
+                        help="What kind of resource is it?"
+                      >
+                        <USelectMenu
+                          v-model="form.resourceType"
+                          value-key="value"
+                          :items="resourceTypeOptions"
+                          :search-input="{ placeholder: 'Search types...' }"
+                          placeholder="Journal Article"
+                          class="w-full"
+                        />
+                      </UFormField>
+
+                      <div
+                        v-if="externalTargetPreviewUrl"
+                        class="flex min-w-0 items-center gap-2 rounded-md bg-(--ui-bg-elevated) px-3 py-2 text-sm"
+                      >
+                        <UIcon
+                          name="i-lucide-link"
+                          class="size-4 shrink-0 text-(--ui-text-muted)"
+                        />
+
+                        <span class="shrink-0 text-(--ui-text-muted)">
+                          Resolves to
+                        </span>
+
+                        <ULink
+                          :to="externalTargetPreviewUrl"
+                          target="_blank"
+                          class="truncate font-mono text-(--ui-primary) hover:underline"
+                        >
+                          {{ externalTargetPreviewUrl }}
+                        </ULink>
+                      </div>
+                    </template>
                   </div>
-                </UFormField>
+                </div>
+
+                <div
+                  class="rounded-lg border border-(--ui-border) bg-(--ui-bg-elevated)/50 px-4 py-3 text-sm"
+                >
+                  <p class="mb-1 text-xs font-medium text-(--ui-text-muted)">
+                    This relation reads as
+                  </p>
+
+                  <p class="break-words">
+                    <span
+                      :class="
+                        relationSentence.source
+                          ? 'text-(--ui-primary)'
+                          : 'text-(--ui-text-dimmed)'
+                      "
+                    >
+                      {{ relationSentence.source || "Resource" }}
+                    </span>
+                    {{ " " }}
+                    <span
+                      :class="
+                        relationSentence.verb
+                          ? 'font-bold'
+                          : 'text-(--ui-text-dimmed)'
+                      "
+                    >
+                      {{ relationSentence.verb || "relates to" }}
+                    </span>
+                    {{ " " }}
+                    <span
+                      :class="
+                        relationSentence.target
+                          ? 'text-(--ui-primary)'
+                          : 'text-(--ui-text-dimmed)'
+                      "
+                    >
+                      {{ relationSentence.target || "related resource" }}
+                    </span>
+                  </p>
+                </div>
 
                 <UAlert
                   v-if="mirrorRelationExists"
                   color="warning"
-                  title="Warning"
-                  description="This relation might already exist. We found an inverse relation for this source and target resource. Please check if you want to create a new relation in this instance."
+                  variant="subtle"
+                  title="This relation may already exist"
+                  description="The related resource already has the inverse relation back to this resource. You usually only need one of the two."
                 />
 
                 <UAlert
                   v-if="duplicationRelationExists"
                   color="warning"
-                  title="Warning"
-                  description="This relation might already exist. We found a relation for this source and target resource. Please check if you want to create a new relation in this instance."
+                  variant="subtle"
+                  title="This relation already exists"
+                  description="This resource already has the same relationship to the same related resource."
                 />
               </UForm>
-
-              <pre>{{ selectedRelation }}</pre>
             </template>
 
             <template #footer>
@@ -1273,14 +1223,11 @@ onMounted(() => {
                 color="primary"
                 icon="material-symbols:save-sharp"
                 size="lg"
-                :loading="addNewRelationLoading || editRelationLoading"
+                :loading="savingRelation"
                 :disabled="duplicationRelationExists"
-                type="submit"
                 label="Save relation"
                 @click="createForm?.submit()"
-              >
-                Save relation
-              </UButton>
+              />
             </template>
           </USlideover>
         </div>
