@@ -26,7 +26,7 @@ const { collectionid, resourceid } = route.params as {
 const basePath = `/collections/${collectionid}`;
 
 const { data: resource, error } = await useFetch(
-  `/api/collections/${collectionid}/resource/${resourceid}`,
+  `/api/collections/${collectionid}/resources/${resourceid}`,
 );
 
 if (error.value) {
@@ -263,7 +263,7 @@ const moreActions = computed<DropdownMenuItem[][]>(() => [
 const removeResource = async () => {
   removeResourceLoadingIndicator.value = true;
 
-  await $fetch(`/api/collections/${collectionid}/resource/${resourceid}`, {
+  await $fetch(`/api/collections/${collectionid}/resources/${resourceid}`, {
     method: "DELETE",
   })
     .then((_response) => {
@@ -355,7 +355,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
   newResourceVersionLoadingIndicator.value = true;
 
   await $fetch(
-    `/api/collections/${collectionid}/resource/${resourceid}/new-version`,
+    `/api/collections/${collectionid}/resources/${resourceid}/new-version`,
     { body: JSON.stringify(body), method: "POST" },
   )
     .then((response) => {

@@ -86,7 +86,7 @@ const state = reactive({
 });
 
 const { data: resource, error } = await useFetch(
-  `/api/collections/${collectionid}/resource/${resourceid}`,
+  `/api/collections/${collectionid}/resources/${resourceid}`,
 );
 
 if (error.value) {
@@ -224,7 +224,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
 
   loading.value = true;
 
-  await $fetch(`/api/collections/${collectionid}/resource/${resourceid}`, {
+  await $fetch(`/api/collections/${collectionid}/resources/${resourceid}`, {
     body: JSON.stringify(b),
     method: "PUT",
   })
