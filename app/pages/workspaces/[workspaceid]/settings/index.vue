@@ -174,7 +174,7 @@ const importCollection = async () => {
     selectedFile.value = null;
 
     // Navigate to the imported collection
-    navigateTo(`/dashboard/collections/${response.collectionId}`);
+    navigateTo(`/collections/${response.collectionId}`);
   } catch (err: unknown) {
     console.error(err);
 

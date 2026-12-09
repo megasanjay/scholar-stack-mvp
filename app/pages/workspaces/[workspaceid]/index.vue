@@ -244,7 +244,7 @@ const pluralize = (count: number, word: string) =>
             <NuxtLink
               v-for="collection in visibleCollections"
               :key="collection.id"
-              :to="`/dashboard/collections/${collection.id}`"
+              :to="`/collections/${collection.id}`"
               class="group flex flex-col gap-4 rounded-xl border border-(--ui-border) bg-(--ui-bg) p-5 transition-all hover:-translate-y-0.5 hover:border-(--ui-primary)/50 hover:shadow-lg"
             >
               <div class="flex items-start justify-between gap-3">
@@ -365,7 +365,7 @@ const pluralize = (count: number, word: string) =>
           <!-- Hidden collections -->
           <NuxtLink
             v-if="workspace?.hiddenCollectionsCount"
-            :to="`/dashboard/workspaces/${workspaceid}/settings/hidden-collections`"
+            :to="`/workspaces/${workspaceid}/settings/hidden-collections`"
             class="flex items-center justify-center gap-1.5 text-xs text-(--ui-text-dimmed) transition-colors hover:text-(--ui-text-muted)"
           >
             <UIcon name="i-lucide-eye-off" class="size-3.5" />

@@ -39,7 +39,7 @@ const selectResourceType = (type: string) => {
     :to="
       resource.action === 'delete'
         ? ''
-        : `/dashboard/collections/${collectionid}/resources/${resource.id}`
+        : `/collections/${collectionid}/resources/${resource.id}`
     "
     class="flex w-full flex-grow flex-col rounded-md border px-6 pt-6 shadow-sm transition-all hover:shadow-md"
     :class="{
@@ -200,7 +200,7 @@ const selectResourceType = (type: string) => {
             v-if="
               resource.action !== 'delete' && !collection?.version?.published
             "
-            :to="`/dashboard/collections/${collectionid}/resources/${resource.id}/edit`"
+            :to="`/collections/${collectionid}/resources/${resource.id}/edit`"
           >
             <UButton size="sm" icon="akar-icons:edit" color="primary">
               Edit

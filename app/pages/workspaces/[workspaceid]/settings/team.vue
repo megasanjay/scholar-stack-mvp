@@ -176,7 +176,7 @@ const manageMember = async (key: string) => {
             icon: "material-symbols:check-bold",
           });
 
-          await navigateTo("/dashboard/workspaces");
+          await navigateTo("/workspaces");
         } else if (key === "removeMember") {
           toast.add({
             title: "Member removed",

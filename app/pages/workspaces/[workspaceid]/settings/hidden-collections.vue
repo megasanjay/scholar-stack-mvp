@@ -23,7 +23,7 @@ if (error.value) {
     icon: "material-symbols:error",
   });
 
-  navigateTo(`/dashboard/workspaces/${workspaceid}/settings`);
+  navigateTo(`/workspaces/${workspaceid}/settings`);
 }
 
 const unhideCollection = async (collectionId: number) => {
@@ -40,7 +40,7 @@ const unhideCollection = async (collectionId: number) => {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(`/dashboard/collections/${collectionId}`);
+      navigateTo(`/collections/${collectionId}`);
     })
     .catch((error) => {
       console.error(error);

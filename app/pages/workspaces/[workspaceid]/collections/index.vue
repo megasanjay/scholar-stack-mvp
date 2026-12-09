@@ -11,7 +11,7 @@ const { workspaceid } = route.params as {
   workspaceid: string;
 };
 
-navigateTo(`/dashboard/workspaces/${workspaceid}`);
+navigateTo(`/workspaces/${workspaceid}`);
 </script>
 
 <template>

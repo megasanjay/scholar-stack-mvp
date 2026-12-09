@@ -198,7 +198,7 @@ watchEffect(() => {
 });
 
 const navigateToWorkspace = (workspaceid: string) => {
-  navigateTo(`/dashboard/workspaces/${workspaceid}`);
+  navigateTo(`/workspaces/${workspaceid}`);
 
   fetchAllCollections(workspaceid);
 };
@@ -208,7 +208,7 @@ const createNewWorkspace = () => {
 };
 
 const navigateToCollection = (collectionid: number) => {
-  navigateTo(`/dashboard/collections/${collectionid}`);
+  navigateTo(`/collections/${collectionid}`);
 
   fetchAllResources(collectionid);
 };
@@ -219,7 +219,7 @@ const createNewCollection = () => {
 
 const navigateToResource = (resourceid: string) => {
   navigateTo(
-    `/dashboard/collections/${selectedCollection.value}/resources/${resourceid}`,
+    `/collections/${selectedCollection.value}/resources/${resourceid}`,
   );
 };
 
@@ -232,7 +232,7 @@ const workspaceItems = computed<DropdownMenuItem[][]>(() => [
         src: entityAvatarUrl(personalWorkspace.value?.id),
         class: "rounded-md bg-transparent",
       },
-      // to: `/dashboard/workspaces/${personalWorkspace.value?.id || ""}`,
+      // to: `/workspaces/${personalWorkspace.value?.id || ""}`,
       onSelect: () => {
         navigateToWorkspace(personalWorkspace.value?.id || "");
       },
@@ -247,7 +247,7 @@ const workspaceItems = computed<DropdownMenuItem[][]>(() => [
             src: entityAvatarUrl(workspace.id),
             class: "rounded-md bg-transparent",
           },
-          // to: `/dashboard/workspaces/${workspace.id}`,
+          // to: `/workspaces/${workspace.id}`,
           onSelect: () => {
             navigateToWorkspace(workspace.id);
           },
@@ -257,7 +257,7 @@ const workspaceItems = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: "Create a new workspace",
-      // to: "/dashboard/workspaces/new",
+      // to: "/workspaces/new",
       onSelect: createNewWorkspace,
       icon: "ph:plus-circle-bold",
     },
@@ -334,13 +334,13 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
 
         <div v-else class="flex min-w-0 items-center">
           <NuxtLink
-            :to="`/dashboard/workspaces/${currentWorkspace?.id}`"
+            :to="`/workspaces/${currentWorkspace?.id}`"
             class="hover:bg-elevated flex min-w-0 items-center gap-2 rounded-md px-2 py-1 transition-colors"
           >
             <UAvatar
               :src="entityAvatarUrl(currentWorkspace?.id)"
               size="2xs"
-              class="shrink-0 rounded-squircle bg-transparent"
+              class="rounded-squircle shrink-0 bg-transparent"
             />
 
             <span
@@ -388,13 +388,13 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
 
         <div v-else class="flex min-w-0 items-center">
           <NuxtLink
-            :to="`/dashboard/collections/${selectedCollection}`"
+            :to="`/collections/${selectedCollection}`"
             class="hover:bg-elevated flex min-w-0 items-center gap-2 rounded-md px-2 py-1 transition-colors"
           >
             <UAvatar
               :src="entityAvatarUrl(selectedCollection)"
               size="2xs"
-              class="shrink-0 rounded-squircle bg-transparent"
+              class="rounded-squircle shrink-0 bg-transparent"
             />
 
             <span
@@ -442,13 +442,13 @@ const resourceItems = computed<DropdownMenuItem[][]>(() => [
 
         <div v-else class="flex min-w-0 items-center">
           <NuxtLink
-            :to="`/dashboard/collections/${selectedCollection}/resources/${selectedResource}`"
+            :to="`/collections/${selectedCollection}/resources/${selectedResource}`"
             class="hover:bg-elevated flex min-w-0 items-center gap-2 rounded-md px-2 py-1 transition-colors"
           >
             <UAvatar
               :src="entityAvatarUrl(selectedResource)"
               size="2xs"
-              class="shrink-0 rounded-squircle bg-transparent"
+              class="rounded-squircle shrink-0 bg-transparent"
             />
 
             <span

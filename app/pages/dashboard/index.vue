@@ -115,7 +115,7 @@ workspaceStore.setWorkspaces(workspaces.value || []);
             </h2>
 
             <NuxtLink
-              :to="`/dashboard/workspaces/${personalWorkspace.id}`"
+              :to="`/workspaces/${personalWorkspace.id}`"
               class="group relative flex flex-col gap-5 overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg) p-6 transition-all hover:border-(--ui-primary)/50 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
             >
               <div class="flex items-center gap-4">
@@ -202,7 +202,7 @@ workspaceStore.setWorkspaces(workspaces.value || []);
               <NuxtLink
                 v-for="workspace in filteredWorkspaces"
                 :key="workspace.id"
-                :to="`/dashboard/workspaces/${workspace.id}`"
+                :to="`/workspaces/${workspace.id}`"
                 class="group flex flex-col gap-4 rounded-xl border border-(--ui-border) bg-(--ui-bg) p-5 transition-all hover:-translate-y-0.5 hover:border-(--ui-primary)/50 hover:shadow-lg"
               >
                 <div class="flex items-start justify-between gap-3">

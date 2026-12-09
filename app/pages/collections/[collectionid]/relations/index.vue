@@ -112,7 +112,7 @@ if (error.value) {
     icon: "material-symbols:error",
   });
 
-  navigateTo(`/dashboard/collections/${collectionid}`);
+  navigateTo(`/collections/${collectionid}`);
 }
 
 if (data.value) {

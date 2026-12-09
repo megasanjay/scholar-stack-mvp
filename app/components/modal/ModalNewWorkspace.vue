@@ -48,7 +48,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(`/dashboard/workspaces/${res.workspace.id}`);
+      navigateTo(`/workspaces/${res.workspace.id}`);
     })
     .catch((err) => {
       loading.value = false;

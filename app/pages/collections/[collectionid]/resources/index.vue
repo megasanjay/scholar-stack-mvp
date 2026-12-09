@@ -202,7 +202,7 @@ const selectResourceType = (type: string) => {
                 !collectionPermissionAbility.includes('edit') ||
                 collectionPermissionGetLoading
               "
-              :to="`/dashboard/collections/${collection?.id}/resources/new`"
+              :to="`/collections/${collection?.id}/resources/new`"
             >
               <span class="w-max"> Add a new resource </span>
             </UButton>

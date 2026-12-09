@@ -38,7 +38,7 @@ if (error.value) {
     icon: "material-symbols:error",
   });
 
-  navigateTo(`/dashboard/collections/${collectionid}/resources`);
+  navigateTo(`/collections/${collectionid}/resources`);
 }
 
 if (resource.value && "action" in resource.value) {
@@ -53,7 +53,7 @@ if (resource.value && "action" in resource.value) {
       icon: "material-symbols:error",
     });
 
-    navigateTo(`/dashboard/collections/${collectionid}/resources`);
+    navigateTo(`/collections/${collectionid}/resources`);
 
     throw new Error("Resource marked for deletion");
   }
@@ -140,7 +140,7 @@ const removeResource = async () => {
         icon: "material-symbols:check-circle",
       });
 
-      navigateTo(`/dashboard/collections/${collectionid}/resources`);
+      navigateTo(`/collections/${collectionid}/resources`);
     })
     .catch((error) => {
       removeResourceLoadingIndicator.value = false;
@@ -231,7 +231,7 @@ async function onSubmit(event: FormSubmitEvent<any>) {
       });
 
       navigateTo(
-        `/dashboard/collections/${collectionid}/resources/${response.resourceId}`,
+        `/collections/${collectionid}/resources/${response.resourceId}`,
       );
     })
     .catch((error) => {
@@ -466,7 +466,7 @@ async function onSubmit(event: FormSubmitEvent<any>) {
               color="primary"
               size="lg"
               :disabled="disableEditing"
-              :to="`/dashboard/collections/${collectionid}/resources/${resourceid}/edit`"
+              :to="`/collections/${collectionid}/resources/${resourceid}/edit`"
               icon="akar-icons:edit"
             >
               Edit resource

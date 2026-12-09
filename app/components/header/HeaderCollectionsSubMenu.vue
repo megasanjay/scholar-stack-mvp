@@ -36,43 +36,41 @@ const isDraftVersion = computed(() => {
 const leftNavItems: NavigationMenuItem[] = [
   {
     label: "Overview",
-    to: `/dashboard/collections/${route.params.collectionid}`,
+    to: `/collections/${route.params.collectionid}`,
     icon: "material-symbols:overview-key-outline-rounded",
     active:
-      route.path === `/dashboard/collections/${route.params.collectionid}`
-        ? true
-        : false,
+      route.path === `/collections/${route.params.collectionid}` ? true : false,
   },
   {
     label: "Resources",
-    to: `/dashboard/collections/${route.params.collectionid}/resources`,
+    to: `/collections/${route.params.collectionid}/resources`,
     icon: "cil:list",
     active: route.path.startsWith(
-      `/dashboard/collections/${route.params.collectionid}/resources`,
+      `/collections/${route.params.collectionid}/resources`,
     ),
   },
   {
     label: "Relations",
-    to: `/dashboard/collections/${route.params.collectionid}/relations`,
+    to: `/collections/${route.params.collectionid}/relations`,
     icon: "icon-park-twotone:connection-point-two",
     active: route.path.startsWith(
-      `/dashboard/collections/${route.params.collectionid}/relations`,
+      `/collections/${route.params.collectionid}/relations`,
     ),
   },
   {
     label: "Creators",
-    to: `/dashboard/collections/${route.params.collectionid}/creators`,
+    to: `/collections/${route.params.collectionid}/creators`,
     icon: "mdi:people",
     active: route.path.startsWith(
-      `/dashboard/collections/${route.params.collectionid}/creators`,
+      `/collections/${route.params.collectionid}/creators`,
     ),
   },
   {
     label: "Changelog",
-    to: `/dashboard/collections/${route.params.collectionid}/changelog`,
+    to: `/collections/${route.params.collectionid}/changelog`,
     icon: "mdi:history",
     active: route.path.startsWith(
-      `/dashboard/collections/${route.params.collectionid}/changelog`,
+      `/collections/${route.params.collectionid}/changelog`,
     ),
   },
 ];
@@ -80,18 +78,18 @@ const leftNavItems: NavigationMenuItem[] = [
 const rightNavItems: NavigationMenuItem[] = [
   {
     label: "Publish",
-    to: `/dashboard/collections/${route.params.collectionid}/publish`,
+    to: `/collections/${route.params.collectionid}/publish`,
     icon: "entypo:publish",
     active: route.path.startsWith(
-      `/dashboard/collections/${route.params.collectionid}/publish`,
+      `/collections/${route.params.collectionid}/publish`,
     ),
   },
   {
     label: "Settings",
-    to: `/dashboard/collections/${route.params.collectionid}/settings`,
+    to: `/collections/${route.params.collectionid}/settings`,
     icon: "material-symbols:settings-outline",
     active: route.path.startsWith(
-      `/dashboard/collections/${route.params.collectionid}/settings`,
+      `/collections/${route.params.collectionid}/settings`,
     ),
   },
 ];

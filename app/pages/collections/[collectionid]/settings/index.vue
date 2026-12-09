@@ -182,7 +182,7 @@ const hideCollection = async () => {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(`/dashboard/workspaces/${collection.value?.workspaceId}`);
+      navigateTo(`/workspaces/${collection.value?.workspaceId}`);
     })
     .catch((err) => {
       console.error(err);
@@ -208,7 +208,7 @@ const deleteCollection = async () => {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(`/dashboard/workspaces/${collection.value?.workspaceId}`);
+      navigateTo(`/workspaces/${collection.value?.workspaceId}`);
     })
 
     .catch((err) => {
@@ -363,7 +363,7 @@ const updateThumbnail = async (evt: any) => {
             <UAvatar
               :src="collectionImage || entityAvatarUrl(collection?.id)"
               size="3xl"
-              class="cursor-pointer rounded-squircle bg-transparent"
+              class="rounded-squircle cursor-pointer bg-transparent"
               alt="Collection Thumbnail"
             />
           </label>

@@ -59,7 +59,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
     {
       icon: "material-symbols:visibility-off",
       label: "Hidden collections",
-      to: `/dashboard/workspaces/${currentWorkspaceId.value}/settings/hidden-collections`,
+      to: `/workspaces/${currentWorkspaceId.value}/settings/hidden-collections`,
       disabled: !currentWorkspaceId.value,
     },
   ],

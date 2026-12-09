@@ -53,7 +53,7 @@ if (data.value) {
   if (version && !version.published) {
     changelog.value = version.changelog;
   } else {
-    navigateTo(`/dashboard/collections/${collectionid}`);
+    navigateTo(`/collections/${collectionid}`);
   }
 }
 

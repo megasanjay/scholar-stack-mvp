@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { FormSubmitEvent, FormError } from "#ui/types";
-
 import { faker } from "@faker-js/faker";
 
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
@@ -8,24 +7,29 @@ import RESOURCE_SUB_TYPE_JSON from "@/assets/json/resource-sub-type.json";
 import PREFIX_JSON from "@/assets/json/prefix.json";
 
 definePageMeta({
-  name: "resource:edit",
+  name: "resource:new",
   layout: "app-layout",
   middleware: ["auth"],
 });
 
-useSeoMeta({ title: "Edit resource" });
-
-const config = useRuntimeConfig();
+useSeoMeta({ title: "Add a new resource" });
 
 const toast = useToast();
 const route = useRoute();
 
-const { collectionid, resourceid } = route.params as {
+const resourceTypeOptions = RESOURCE_TYPE_JSON;
+const resourceSubTypeOptions = RESOURCE_SUB_TYPE_JSON;
+const identifierTypeOptions = PREFIX_JSON.map((i) => ({
+  ...i,
+  type: "item" as const,
+}));
+
+const { collectionid } = route.params as {
   collectionid: string;
-  resourceid: string;
 };
 
 const createForm = useTemplateRef("createForm");
+
 const loading = ref(false);
 
 const validateForm = (_state: any): FormError[] => {
@@ -68,14 +72,6 @@ const validateForm = (_state: any): FormError[] => {
     });
   }
 
-  if (!state.versionLabel && resource.value?.versionLabelIsRequired) {
-    errrors.push({
-      name: "versionLabel",
-      message:
-        "Version label is required to keep track of changes to your resource across versions.",
-    });
-  }
-
   return errrors;
 };
 
@@ -84,62 +80,59 @@ const state = reactive({
   description: faker.lorem.paragraph(),
   identifier: faker.internet.url(),
   identifierType: "url",
-  resourceSubType: undefined as string | undefined,
-  resourceType: "",
+  resourceSubType: "",
+  resourceType: "Other",
   versionLabel: `v${faker.number.int({ max: 10, min: 1 })}.${faker.number.int({
     max: 10,
     min: 1,
   })}.${faker.number.int({ max: 10, min: 1 })}`,
 });
 
-const resourceTypeOptions = RESOURCE_TYPE_JSON;
-const resourceSubTypeOptions = RESOURCE_SUB_TYPE_JSON;
-const identifierTypeOptions = PREFIX_JSON.map((i) => ({
-  ...i,
-  type: "item" as const,
-}));
+async function onSubmit(event: FormSubmitEvent<any>) {
+  const body = {
+    title: event.data.title,
+    description: event.data.description,
+    identifier: event.data.identifier,
+    identifierType: event.data.identifierType,
+    resourceSubType: event.data.resourceSubType,
+    resourceType: event.data.resourceType,
+    versionLabel: event.data.versionLabel,
+  };
 
-const { data: resource, error } = await useFetch(
-  `/api/collections/${collectionid}/resource/${resourceid}`,
-);
+  loading.value = true;
 
-if (error.value) {
-  console.log(error.value);
+  await $fetch(`/api/collections/${collectionid}/resources`, {
+    body,
+    method: "POST",
+  })
+    .then(() => {
+      loading.value = false;
 
-  toast.add({
-    title: "Something went wrong",
-    color: "error",
-    description: "We couldn't load your resource",
-    icon: "material-symbols:error",
-  });
+      toast.add({
+        title: "Success",
+        color: "success",
+        description: "We created a new resource",
+        icon: "material-symbols:check-circle-outline",
+      });
 
-  navigateTo(`/dashboard/collections/${collectionid}`);
-}
+      // navigate to resources page
+      navigateTo(`/collections/${collectionid}/resources`);
+    })
+    .catch((error) => {
+      loading.value = false;
 
-if (resource.value && "action" in resource.value) {
-  // If the resource is marked for deletion, redirect the user
-  // to the collection page
-  if (resource.value.action === "delete") {
-    toast.add({
-      title: "Resource marked for deletion",
-      color: "error",
-      description:
-        "You will need to undelete this resource before you can view it",
-      icon: "material-symbols:error",
+      console.log(error);
+
+      toast.add({
+        title: "Something went wrong",
+        color: "error",
+        description: "We couldn't create a new resource",
+        icon: "material-symbols:error",
+      });
+    })
+    .finally(() => {
+      loading.value = false;
     });
-
-    navigateTo(`/dashboard/collections/${collectionid}/resources`);
-
-    throw new Error("Resource marked for deletion");
-  }
-
-  state.title = resource.value.title || faker.commerce.productName();
-  state.description = resource.value.description || faker.lorem.paragraph();
-  state.identifier = resource.value.identifier || faker.internet.url();
-  state.identifierType = resource.value.identifierType || "url";
-  state.resourceType = resource.value.resourceType || "Other";
-  state.resourceSubType = resource.value.resourceSubType || undefined;
-  state.versionLabel = resource.value.versionLabel || "";
 }
 
 const { collectionPermissionAbility, collectionPermissionGetLoading } =
@@ -151,59 +144,12 @@ const disableEditing = computed(() => {
     !collectionPermissionAbility.value.includes("edit")
   );
 });
-
-async function onSubmit(event: FormSubmitEvent<any>) {
-  const b = {
-    title: event.data.title || "",
-    description: event.data.description || "",
-    identifier: event.data.identifier || "",
-    identifierType: event.data.identifierType || "",
-    resourceSubType: event.data.resourceSubType || "",
-    resourceType: event.data.resourceType || "",
-    versionLabel: event.data.versionLabel || "",
-  };
-
-  loading.value = true;
-
-  await $fetch(`/api/collections/${collectionid}/resource/${resourceid}`, {
-    body: JSON.stringify(b),
-    method: "PUT",
-  })
-    .then(() => {
-      loading.value = false;
-
-      toast.add({
-        title: "Success",
-        color: "success",
-        description: "Your resource has been updated",
-        icon: "material-symbols:check-circle-outline",
-      });
-
-      // navigate to the resource
-      navigateTo(
-        `/dashboard/collections/${collectionid}/resources/${resourceid}`,
-      );
-    })
-    .catch((error) => {
-      console.log(error);
-
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "We couldn't save your resource",
-        icon: "material-symbols:error",
-      });
-    })
-    .finally(() => {
-      loading.value = false;
-    });
-}
 </script>
 
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader title="Edit resource">
+      <UPageHeader title="Add a new resource">
         <template #links>
           <UButton
             color="primary"
@@ -245,17 +191,11 @@ async function onSubmit(event: FormSubmitEvent<any>) {
             </UFormField>
 
             <UFormField label="Identifier Type" name="identifierType" required>
-              <USelect
+              <USelectMenu
                 v-model="state.identifierType"
+                value-key="value"
                 :items="identifierTypeOptions"
                 placeholder="DOI"
-                :disabled="
-                  !!(
-                    resource &&
-                    'action' in resource &&
-                    resource?.action === 'clone'
-                  )
-                "
                 class="w-full"
                 size="lg"
               />
@@ -270,23 +210,11 @@ async function onSubmit(event: FormSubmitEvent<any>) {
                   )?.placeholder || ''
                 "
                 clearable
-                :disabled="
-                  !!(
-                    resource &&
-                    'action' in resource &&
-                    resource?.action === 'clone'
-                  )
-                "
                 size="lg"
               />
             </UFormField>
 
-            <UFormField
-              label="Resource Type"
-              name="resourceType"
-              required
-              help="Select the type of resource you are linking to."
-            >
+            <UFormField label="Resource Type" name="resourceType" required>
               <USelect
                 v-model="state.resourceType"
                 :items="resourceTypeOptions"
@@ -294,13 +222,13 @@ async function onSubmit(event: FormSubmitEvent<any>) {
                 class="w-full"
                 size="lg"
               />
+
+              <p class="mt-2 text-sm text-slate-500">
+                Select the type of resource you are linking to.
+              </p>
             </UFormField>
 
-            <UFormField
-              v-show="config.public.ENABLE_RESOURCES_SUBTYPE"
-              label="Resource Sub Type"
-              name="resourceSubType"
-            >
+            <UFormField label="Resource Sub Type" name="resourceSubType">
               <USelect
                 v-model="state.resourceSubType"
                 :items="resourceSubTypeOptions"
@@ -312,13 +240,8 @@ async function onSubmit(event: FormSubmitEvent<any>) {
 
             <UFormField
               label="Version"
-              name="versionLabel"
-              :required="resource?.versionLabelIsRequired"
-              :help="
-                resource?.versionLabelIsRequired
-                  ? 'Adding a version label is required to keep track of changes to your resource across versions.'
-                  : 'Adding a version label is recommended to keep track of changes to your resource across versions.'
-              "
+              name="version"
+              help="Adding a version label is recommended to keep track of changes to your resource across versions."
             >
               <UInput
                 v-model="state.versionLabel"

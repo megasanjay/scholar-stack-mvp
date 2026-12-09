@@ -40,7 +40,7 @@ if (collection.value) {
 
   // if version is published or no version exists, redirect to overview
   if (!version || version.published) {
-    navigateTo(`/dashboard/collections/${collectionid}`);
+    navigateTo(`/collections/${collectionid}`);
   }
 }
 
@@ -79,7 +79,7 @@ const publishCollection = async () => {
       // navigate to collection overview using window.location.href
       // This will cause a full page reload, but it's the only way to
       // ensure that the page clears the stores and fetches the new data
-      window.location.href = `/dashboard/collections/${collectionid}`;
+      window.location.href = `/collections/${collectionid}`;
     })
     .catch((error) => {
       publishCollectionLoading.value = false;
@@ -240,7 +240,7 @@ const publishCollection = async () => {
                   <li v-for="error of validationResults.errors" :key="error.id">
                     <div>
                       <NuxtLink
-                        :to="`/dashboard/collections/${collectionid}/resources/${error.id}`"
+                        :to="`/collections/${collectionid}/resources/${error.id}`"
                         class="mb-1 flex items-center gap-2 text-lg font-semibold transition-all hover:text-slate-500"
                       >
                         <Icon name="material-symbols:open-in-new" size="20" />
@@ -294,7 +294,7 @@ const publishCollection = async () => {
           <div class="flex items-center justify-between gap-4 py-5">
             <h2 class="text-2xl font-bold">Changelog</h2>
 
-            <NuxtLink :to="`/dashboard/collections/${collectionid}/changelog`">
+            <NuxtLink :to="`/collections/${collectionid}/changelog`">
               <UButton color="primary" icon="mdi:text-box-edit">
                 Update changelog
               </UButton>

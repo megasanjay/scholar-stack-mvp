@@ -69,7 +69,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         icon: "material-symbols:check-circle-outline",
       });
 
-      navigateTo(`/dashboard/collections/${res.collectionId}`);
+      navigateTo(`/collections/${res.collectionId}`);
     })
     .catch((err) => {
       loading.value = false;

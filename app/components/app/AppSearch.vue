@@ -45,7 +45,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
           class: "rounded-md bg-transparent",
         },
         label: workspace.title,
-        to: `/dashboard/workspaces/${workspace.id}`,
+        to: `/workspaces/${workspace.id}`,
       })),
       label: "Workspaces",
     },
@@ -61,7 +61,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
         // they aren't a member of
         suffix:
           workspaceTitles.get(collection.workspaceId) ?? "Shared with you",
-        to: `/dashboard/collections/${collection.id}`,
+        to: `/collections/${collection.id}`,
       })),
       label: "Collections",
     },
@@ -74,7 +74,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
         },
         label: resource.title,
         suffix: resource.collectionTitle,
-        to: `/dashboard/collections/${resource.collectionId}/resources/${resource.id}`,
+        to: `/collections/${resource.collectionId}/resources/${resource.id}`,
       })),
       label: "Resources",
     },
