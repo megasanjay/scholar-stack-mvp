@@ -1,609 +1,613 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from "@nuxt/ui";
+
 const { user } = useUserSession();
 
 const toast = useToast();
 
-const userToInvite = ref<string | undefined>(undefined);
+const { collectionid } = useRoute().params as { collectionid: string };
 
-const inviteLoading = ref(false);
-const permissionChangeLoading = ref("");
-
-const publishAccess = ref<CollectionAccessTeam>([]);
-const editAccess = ref<CollectionAccessTeam>([]);
-
-const selectedMember = ref<string | null>(null);
-
-const { collectionid } = useRoute().params as {
-  collectionid: string;
-};
-
-const { data: members, error } = await useFetch(
+const {
+  data: members,
+  error,
+  refresh: refreshMembers,
+} = await useFetch<CollectionAccessTeam>(
   `/api/collections/${collectionid}/members`,
-  {},
 );
 
 if (error.value) {
-  console.log(error.value);
+  console.error(error.value);
 
   toast.add({
     title: "Something went wrong",
     color: "error",
-    description: "We couldn't load your workspace details",
+    description: "We couldn't load the team for this collection",
     icon: "material-symbols:error",
   });
 }
 
-const parseMembers = (members: any) => {
-  for (const member of members) {
-    if (member.role === "collection-admin") {
-      publishAccess.value.push(member);
-    } else if (
-      member.role === "workspace-admin" ||
-      member.role === "workspace-owner"
-    ) {
-      publishAccess.value.push(member);
-    } else {
-      editAccess.value.push(member);
-    }
-  }
-};
-
-if (members.value) {
-  parseMembers(members.value);
-}
-
-const {
-  collectionPermission,
-  collectionPermissionGetLoading,
-  workspacePermission,
-} = await useCollectionPermission(collectionid);
-
-// Fetched together with the collection permission
-const workspacePermissionGetLoading = collectionPermissionGetLoading;
-
-const generatePublisherDropdownOptions = (memberid: string) => {
-  return [
-    ...(memberid !== user.value?.id
-      ? [
-          {
-            disabled: workspacePermission.value !== "owner",
-            key: "removePublisher",
-            label: "Remove publisher",
-            onSelect: () => {
-              publisherManageMember("removePublisher");
-            },
-          },
-        ]
-      : []),
-    ...(memberid === user.value?.id
-      ? [
-          {
-            disabled:
-              workspacePermission.value === "owner" ||
-              workspacePermission.value === "admin",
-            key: "giveUpPublisherAccess",
-            label: "Give up publisher access",
-            onSelect: () => {
-              publisherManageMember("giveUpPublisherAccess");
-            },
-          },
-        ]
-      : []),
-  ];
-};
-
-const generateEditorDropdownOptions = (memberid: string) => {
-  return [
-    ...(collectionPermission.value === "admin"
-      ? [
-          {
-            key: "makeAdmin",
-            label: "Assign as administrator",
-            onSelect: () => {
-              editorManageMember("makeAdmin");
-            },
-          },
-          {
-            key: "removeEditor",
-            label: "Remove editor",
-            onSelect: () => {
-              editorManageMember("removeEditor");
-            },
-          },
-        ]
-      : []),
-    ...(memberid === user.value?.id
-      ? [
-          {
-            key: "leaveCollection",
-            label: "Leave collection",
-            onSelect: () => {
-              editorManageMember("leaveCollection");
-            },
-          },
-        ]
-      : []),
-  ];
-};
-
 const {
   data: viewers,
-  error: viewersError,
   pending: viewersLoading,
+  refresh: refreshViewers,
 } = await useFetch(`/api/collections/${collectionid}/members/viewers`, {
   lazy: true,
   server: false,
 });
 
-if (viewersError.value) {
-  console.log(viewersError.value);
+const { collectionPermission, collectionPermissionGetLoading } =
+  await useCollectionPermission(collectionid);
 
-  toast.add({
-    title: "Something went wrong",
-    color: "error",
-    description: "We couldn't load the viewers of this collection",
-    icon: "material-symbols:error",
+const isAdmin = computed(() => collectionPermission.value === "admin");
+
+/**
+ * Roles
+ */
+const roleMeta: Record<
+  string,
+  {
+    color: "primary" | "info" | "neutral";
+    icon: string;
+    label: string;
+    order: number;
+    publisher: boolean;
+  }
+> = {
+  "collection-admin": {
+    color: "info",
+    icon: "i-lucide-shield-check",
+    label: "Administrator",
+    order: 2,
+    publisher: true,
+  },
+  "collection-editor": {
+    color: "neutral",
+    icon: "i-lucide-pencil",
+    label: "Editor",
+    order: 3,
+    publisher: false,
+  },
+  "workspace-admin": {
+    color: "info",
+    icon: "i-lucide-shield",
+    label: "Workspace admin",
+    order: 1,
+    publisher: true,
+  },
+  "workspace-owner": {
+    color: "primary",
+    icon: "i-lucide-crown",
+    label: "Workspace owner",
+    order: 0,
+    publisher: true,
+  },
+};
+
+const isInherited = (role: string) => role.startsWith("workspace-");
+
+const memberList = computed(() =>
+  [...(members.value ?? [])]
+    .filter((member) => !!member.id)
+    .sort(
+      (a, b) =>
+        (roleMeta[a.role]?.order ?? 9) - (roleMeta[b.role]?.order ?? 9) ||
+        (a.name || "").localeCompare(b.name || ""),
+    ),
+);
+
+const publisherCount = computed(
+  () =>
+    memberList.value.filter((member) => roleMeta[member.role]?.publisher)
+      .length,
+);
+
+const editorCount = computed(
+  () => memberList.value.length - publisherCount.value,
+);
+
+/**
+ * Filters
+ */
+const activeTab = ref("all");
+const filterText = ref("");
+
+const tabItems = computed(() => [
+  {
+    badge: memberList.value.length,
+    label: "Everyone",
+    value: "all",
+  },
+  {
+    badge: publisherCount.value,
+    icon: "i-lucide-send",
+    label: "Can publish",
+    value: "publishers",
+  },
+  {
+    badge: editorCount.value,
+    icon: "i-lucide-pencil",
+    label: "Can edit",
+    value: "editors",
+  },
+]);
+
+const filteredMembers = computed(() => {
+  const query = filterText.value.trim().toLowerCase();
+
+  return memberList.value.filter((member) => {
+    const isPublisher = !!roleMeta[member.role]?.publisher;
+
+    if (activeTab.value === "publishers" && !isPublisher) return false;
+    if (activeTab.value === "editors" && isPublisher) return false;
+
+    if (!query) return true;
+
+    return [member.name, member.emailAddress, roleMeta[member.role]?.label]
+      .filter(Boolean)
+      .some((value) => value!.toLowerCase().includes(query));
   });
-}
+});
 
-const publisherManageMember = async (key: string) => {
-  if (key === "removePublisher") {
-    const member = publishAccess.value.find(
-      (member) => member.id === selectedMember.value,
-    );
+/**
+ * Member actions
+ */
+const permissionChangeLoading = ref("");
 
-    if (!member) {
-      throw new Error("Member not found");
-    }
+const changeMemberRole = async (
+  memberId: string,
+  request: {
+    method: "PUT" | "DELETE";
+    url: string;
+  },
+  messages: { success: string; title: string; failure: string },
+  afterSuccess?: () => Promise<unknown> | unknown,
+) => {
+  permissionChangeLoading.value = memberId;
 
-    if (
-      !workspacePermission.value &&
-      (workspacePermission.value === "owner" ||
-        workspacePermission.value === "admin")
-    ) {
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "You don't have permission to remove this publisher",
-        icon: "material-symbols:error",
-      });
+  try {
+    await $fetch(request.url, {
+      body: { userid: memberId },
+      method: request.method,
+    });
 
-      return;
-    }
+    toast.add({
+      title: messages.title,
+      color: "success",
+      description: messages.success,
+      icon: "material-symbols:check-circle-outline",
+    });
 
-    permissionChangeLoading.value = member.id;
+    await Promise.all([refreshMembers(), refreshViewers()]);
+    await afterSuccess?.();
+  } catch (err: unknown) {
+    console.error(err);
 
-    const body = {
-      userid: member.id,
-    };
-
-    await $fetch(`/api/collections/${collectionid}/members/publishers`, {
-      body: JSON.stringify(body),
-
-      method: "DELETE",
-    })
-      .then(() => {
-        toast.add({
-          title: "Publisher removed",
-          color: "success",
-          description:
-            "The publisher permission has been removed from this user",
-          icon: "material-symbols:check-circle-outline",
-        });
-
-        // Remove the member from the publish access list
-        publishAccess.value = publishAccess.value.filter(
-          (member) => member.id !== selectedMember.value,
-        );
-
-        // Add the member to the edit access list
-        editAccess.value.push({
-          id: member.id,
-          name: member.name || "",
-          created: member.created,
-          emailAddress: member.emailAddress || "",
-          role: "collection-editor",
-        });
-      })
-      .catch((error) => {
-        console.log(error);
-
-        toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description:
-            "We couldn't remove the publisher permission from this user",
-          icon: "material-symbols:error",
-        });
-      })
-      .finally(() => {
-        permissionChangeLoading.value = "";
-      });
-  } else if (key === "giveUpPublisherAccess") {
-    console.log("Give up publisher access");
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description:
+        (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
+        messages.failure,
+      icon: "material-symbols:error",
+    });
+  } finally {
+    permissionChangeLoading.value = "";
   }
 };
 
-const editorManageMember = async (key: string) => {
-  if (key === "makeAdmin") {
-    const member = editAccess.value.find(
-      (member) => member.id === selectedMember.value,
-    );
+const makeAdmin = (memberId: string) =>
+  changeMemberRole(
+    memberId,
+    { method: "PUT", url: `/api/collections/${collectionid}/members/admin` },
+    {
+      failure: "We couldn't make this editor an administrator",
+      success: "They can now publish this collection and manage its team.",
+      title: "Administrator added",
+    },
+  );
 
-    if (!member) {
-      throw new Error("Member not found");
-    }
+const removeAdmin = (memberId: string) => {
+  const isSelf = memberId === user.value?.id;
 
-    permissionChangeLoading.value = member.id;
-
-    const body = {
-      userid: member.id,
-    };
-
-    await $fetch(`/api/collections/${collectionid}/members/admin`, {
-      body: JSON.stringify(body),
-
-      method: "PUT",
-    })
-      .then((response) => {
-        toast.add({
-          title: "Administrator assigned",
-          color: "success",
-          description: "This editor has been assigned as an administrator",
-          icon: "material-symbols:check-circle-outline",
-        });
-
-        // Add the member to the publish access list
-        publishAccess.value.push({
-          id: response.admin.id || "",
-          name: response.admin.name || "",
-          created: new Date().toDateString(),
-          emailAddress: response.admin.emailAddress || "",
-          role: "collection-admin",
-        });
-
-        // Remove the member from the edit access list
-        editAccess.value = editAccess.value.filter(
-          (entry) => entry.id !== member.id,
-        );
-      })
-      .catch((error) => {
-        console.log(error);
-
-        toast.add({
-          title: "Something went wrong",
-          color: "error",
-          description: "We couldn't assign this editor as an administrator",
-          icon: "material-symbols:error",
-        });
-      })
-      .finally(() => {
-        permissionChangeLoading.value = "";
-      });
-  } else if (key === "removeEditor" || key === "leaveCollection") {
-    const member = editAccess.value.find(
-      (member) => member.id === selectedMember.value,
-    );
-
-    if (!member) {
-      throw new Error("Member not found");
-    }
-
-    permissionChangeLoading.value = member.id;
-
-    const body = {
-      userid: member.id,
-    };
-
-    await $fetch(`/api/collections/${collectionid}/members/editors`, {
-      body: JSON.stringify(body),
-
+  return changeMemberRole(
+    memberId,
+    {
       method: "DELETE",
-    })
-      .then(() => {
-        toast.add({
-          title: "Editor removed",
-          color: "success",
-          description: "This editor has been removed from the collection",
-          icon: "material-symbols:check-circle-outline",
-        });
-
-        // Remove the member from the edit access list
-        editAccess.value = editAccess.value.filter(
-          (entry) => entry.id !== member.id,
-        );
-
-        // Add the member to the viewers list
-        viewers.value?.push({
-          email_address: member.emailAddress,
-          label: member.name || "",
-          value: member.id,
-        });
-      })
-      .catch((error) => {
-        console.error(error);
-
-        if (key === "removeEditor") {
-          toast.add({
-            title: "Editor removed",
-            color: "error",
-            description: "We couldn't remove this editor from the collection",
-            icon: "material-symbols:error",
-          });
-        }
-
-        if (key === "leaveCollection") {
-          toast.add({
-            title: "Editor removed",
-            color: "error",
-            description:
-              "We couldn't remove your editor permission from this collection",
-            icon: "material-symbols:error",
-          });
-        }
-      })
-      .finally(() => {
-        permissionChangeLoading.value = "";
-      });
-  }
+      url: `/api/collections/${collectionid}/members/publishers`,
+    },
+    {
+      failure: "We couldn't remove the administrator role",
+      success: isSelf
+        ? "You are now an editor of this collection."
+        : "They are now an editor of this collection.",
+      title: "Administrator removed",
+    },
+    // Stepping down changes what this page lets you do
+    isSelf
+      ? () => refreshNuxtData(`collection-permission-${collectionid}`)
+      : undefined,
+  );
 };
 
-const inviteMember = async () => {
-  const body = {
-    userid: userToInvite.value,
-  };
+const removeEditor = (memberId: string) => {
+  const isSelf = memberId === user.value?.id;
+
+  return changeMemberRole(
+    memberId,
+    {
+      method: "DELETE",
+      url: `/api/collections/${collectionid}/members/editors`,
+    },
+    {
+      failure: isSelf
+        ? "We couldn't remove your editor access"
+        : "We couldn't remove this editor",
+      success: isSelf
+        ? "You no longer have edit access to this collection."
+        : "They can still view the collection as a workspace member.",
+      title: isSelf ? "You left this collection" : "Editor removed",
+    },
+    isSelf ? () => navigateTo(`/collections/${collectionid}`) : undefined,
+  );
+};
+
+const generateManageOptions = (
+  member: CollectionAccessUser,
+): DropdownMenuItem[] => {
+  const isSelf = member.id === user.value?.id;
+
+  if (member.role === "collection-admin") {
+    return [
+      {
+        disabled: !isAdmin.value,
+        icon: "i-lucide-shield-minus",
+        label: isSelf ? "Step down to editor" : "Remove administrator",
+        onSelect: () => removeAdmin(member.id),
+      },
+    ];
+  }
+
+  if (member.role === "collection-editor") {
+    return [
+      ...(!isSelf
+        ? [
+            {
+              disabled: !isAdmin.value,
+              icon: "i-lucide-shield-plus",
+              label: "Make administrator",
+              onSelect: () => makeAdmin(member.id),
+            },
+            {
+              color: "error" as const,
+              disabled: !isAdmin.value,
+              icon: "i-lucide-user-minus",
+              label: "Remove editor",
+              onSelect: () => removeEditor(member.id),
+            },
+          ]
+        : [
+            {
+              color: "error" as const,
+              icon: "i-lucide-log-out",
+              label: "Leave collection",
+              onSelect: () => removeEditor(member.id),
+            },
+          ]),
+    ];
+  }
+
+  return [];
+};
+
+const canManageMember = (member: CollectionAccessUser) =>
+  !isInherited(member.role) && (isAdmin.value || member.id === user.value?.id);
+
+/**
+ * Add editor
+ */
+const userToInvite = ref<string | undefined>(undefined);
+const inviteLoading = ref(false);
+
+const viewerOptions = computed(() =>
+  (viewers.value ?? []).map((viewer) => ({
+    avatar: { src: personAvatarUrl(viewer.value) },
+    description: viewer.email_address,
+    email: viewer.email_address,
+    label: viewer.label?.trim() || viewer.email_address,
+    value: viewer.value,
+  })),
+);
+
+const addEditor = async () => {
+  if (!userToInvite.value) return;
 
   inviteLoading.value = true;
 
-  await $fetch(`/api/collections/${collectionid}/members/editors`, {
-    body: JSON.stringify(body),
-
-    method: "POST",
-  })
-    .then((response) => {
-      toast.add({
-        title: "Editor added",
-        color: "success",
-        description: "This user has been added as an editor to your workspace",
-        icon: "material-symbols:check-circle-outline",
-      });
-
-      // Add the user to the edit access list
-      editAccess.value.push({
-        id: response.editor.id,
-        name: response.editor.name || "",
-        created: response.editor.created,
-        emailAddress: response.editor.emailAddress || "",
-        role: "collection-editor",
-      });
-
-      // Remove the user from the viewers list
-      viewers.value =
-        viewers.value?.filter(
-          (viewer) => viewer.value !== userToInvite.value,
-        ) || [];
-
-      userToInvite.value = undefined;
-    })
-    .catch((error) => {
-      console.log(error);
-
-      toast.add({
-        title: "Something went wrong",
-        color: "error",
-        description: "We couldn't invite this user to your workspace",
-        icon: "material-symbols:error",
-      });
-    })
-    .finally(() => {
-      inviteLoading.value = false;
+  try {
+    await $fetch(`/api/collections/${collectionid}/members/editors`, {
+      body: { userid: userToInvite.value },
+      method: "POST",
     });
+
+    toast.add({
+      title: "Editor added",
+      color: "success",
+      description: "They can now edit this collection.",
+      icon: "material-symbols:check-circle-outline",
+    });
+
+    userToInvite.value = undefined;
+
+    await Promise.all([refreshMembers(), refreshViewers()]);
+  } catch (err: unknown) {
+    console.error(err);
+
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description:
+        (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
+        "We couldn't add this editor",
+      icon: "material-symbols:error",
+    });
+  } finally {
+    inviteLoading.value = false;
+  }
 };
 </script>
 
 <template>
-  <div class="flex flex-col">
-    <h2 class="text-xl">Publish Access</h2>
-
-    <p class="mb-6 pt-1 text-slate-700">
-      The following members can publish this collection to the public. They can
-      also edit the collection and manage its settings.
-    </p>
-
-    <div class="flex flex-col">
+  <div class="flex flex-col gap-8">
+    <!-- Stats -->
+    <div class="grid grid-cols-3 gap-4">
       <div
-        v-for="member in publishAccess"
-        :key="member.id"
-        class="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-5"
+        class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
       >
-        <div class="flex items-center gap-3">
-          <UAvatar
-            :src="personAvatarUrl(member.id)"
-            size="lg"
-            class="shrink-0"
-          />
+        <span class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)">
+          <UIcon name="i-lucide-send" class="size-3.5" />
+          Can publish
+        </span>
 
-          <div class="flex flex-col">
-            <p class="font-bold">{{ member.name }}</p>
+        <span class="text-2xl font-semibold">{{ publisherCount }}</span>
+      </div>
 
-            <p class="text-sm text-slate-600">
-              {{ member.emailAddress }}
-            </p>
+      <div
+        class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
+      >
+        <span class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)">
+          <UIcon name="i-lucide-pencil" class="size-3.5" />
+          Can edit
+        </span>
 
-            <!-- <p class="text-xs">
-              Joined
-              {{ $dayjs(member.created).format("MMMM DD, YYYY") }}
-            </p> -->
-          </div>
-        </div>
+        <span class="text-2xl font-semibold">{{ editorCount }}</span>
+      </div>
 
-        <div class="relative flex items-center gap-6">
-          <UBadge
-            v-if="member.role === 'workspace-admin'"
-            color="info"
-            variant="soft"
-          >
-            Workspace Administrator
-          </UBadge>
+      <div
+        class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
+      >
+        <span class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)">
+          <UIcon name="i-lucide-eye" class="size-3.5" />
+          View only
+        </span>
 
-          <UBadge
-            v-if="member.role === 'workspace-owner'"
-            color="info"
-            variant="soft"
-          >
-            Workspace Owner
-          </UBadge>
+        <span class="text-2xl font-semibold">
+          <USkeleton v-if="viewersLoading" class="mt-1 h-7 w-8" />
 
-          <UBadge
-            v-if="member.role === 'collection-admin'"
-            color="info"
-            variant="soft"
-          >
-            Administrator
-          </UBadge>
-
-          <USeparator orientation="vertical" class="h-5" />
-
-          <UDropdownMenu
-            :items="generatePublisherDropdownOptions(member.id)"
-            :content="{
-              align: 'end',
-              side: 'bottom',
-              sideOffset: 8,
-            }"
-            :ui="{
-              content: 'w-max',
-            }"
-          >
-            <UButton
-              icon="iconamoon:menu-kebab-vertical-bold"
-              color="neutral"
-              :disabled="workspacePermission === 'viewer'"
-              :loading="
-                collectionPermissionGetLoading ||
-                workspacePermissionGetLoading ||
-                permissionChangeLoading === member.id
-              "
-              variant="ghost"
-              @click="selectedMember = member.id"
-            />
-          </UDropdownMenu>
-        </div>
+          <template v-else>{{ viewers?.length ?? 0 }}</template>
+        </span>
       </div>
     </div>
 
-    <h2 class="mt-12 text-xl">Edit Access</h2>
+    <!-- Add editor -->
+    <section
+      class="overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+    >
+      <div class="flex flex-col gap-1 px-6 pt-5">
+        <h2 class="text-lg font-semibold">Add an editor</h2>
 
-    <p class="mb-6 pt-1">
-      The following members can only edit this collection.
-    </p>
-
-    <div v-if="editAccess.length > 0" class="flex flex-col">
-      <div
-        v-for="member in editAccess"
-        :key="member.id"
-        class="flex items-center justify-between border border-slate-200 bg-white p-5"
-      >
-        <div class="flex items-center gap-3">
-          <UAvatar
-            :src="personAvatarUrl(member.id)"
-            size="lg"
-            class="shrink-0"
-          />
-
-          <div class="flex flex-col">
-            <p class="font-bold">{{ member.name }}</p>
-
-            <p class="text-sm text-slate-600">
-              {{ member.emailAddress }}
-            </p>
-
-            <!-- <p class="text-xs">
-              Joined
-              {{ $dayjs(member.created).format("MMMM DD, YYYY") }}
-            </p> -->
-          </div>
-        </div>
-
-        <div class="relative flex items-center gap-6">
-          <UDropdownMenu
-            :items="generateEditorDropdownOptions(member.id)"
-            :content="{
-              align: 'end',
-              side: 'bottom',
-              sideOffset: 8,
-            }"
-            :ui="{
-              content: 'w-48',
-            }"
-            @select="editorManageMember"
-          >
-            <UButton
-              icon="iconamoon:menu-kebab-vertical-bold"
-              color="neutral"
-              :loading="
-                collectionPermissionGetLoading ||
-                workspacePermissionGetLoading ||
-                permissionChangeLoading === member.id
-              "
-              variant="ghost"
-              @click="selectedMember = member.id"
-            />
-          </UDropdownMenu>
-        </div>
-      </div>
-    </div>
-
-    <div v-else class="flex flex-col">
-      <div
-        class="flex items-center justify-center rounded-lg border border-slate-200 bg-white p-5"
-      >
-        <p class="text-center font-bold text-slate-600">
-          No additional members have edit access to this collection
+        <p class="text-sm text-(--ui-text-muted)">
+          Every workspace member can view this collection. Give someone edit
+          access so they can change resources, relations and creators.
         </p>
       </div>
-    </div>
 
-    <div class="mt-8 flex flex-col rounded-lg border border-zinc-300">
-      <div class="rounded-lg bg-white p-6">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-medium">Add editors to your collection</h3>
-        </div>
+      <div class="flex flex-col gap-3 p-6 sm:flex-row sm:items-start">
+        <USelectMenu
+          v-model="userToInvite"
+          :items="viewerOptions"
+          value-key="value"
+          :filter-fields="['label', 'email']"
+          :loading="viewersLoading"
+          :disabled="!isAdmin || inviteLoading"
+          icon="i-lucide-user-search"
+          placeholder="Search workspace members"
+          :search-input="{ placeholder: 'Name or email...' }"
+          size="lg"
+          class="w-full flex-1"
+        >
+          <template #empty="{ searchTerm }">
+            <span class="text-sm text-(--ui-text-muted)">
+              <template v-if="searchTerm">
+                No workspace members match “{{ searchTerm }}”.
+              </template>
 
-        <USeparator class="my-4" />
-
-        <UFormItem label="Users" size="large">
-          <USelect
-            v-model="userToInvite"
-            :items="viewers || []"
-            :loading="viewersLoading"
-            :disabled="collectionPermission !== 'admin'"
-            placeholder="Search for a user to invite"
-            size="lg"
-            class="w-full"
-          />
-        </UFormItem>
-      </div>
-
-      <div
-        class="flex items-center justify-between rounded-lg bg-slate-50 px-6 py-3"
-      >
-        <p class="text-sm">
-          Invite a user to edit this collection. They will be able to edit the
-          collection and manage its settings.
-        </p>
+              <template v-else>
+                No one left to add. Workspace owners and admins already manage
+                every collection, and all other members are already editors or
+                administrators here.
+              </template>
+            </span>
+          </template>
+        </USelectMenu>
 
         <UButton
           color="primary"
+          icon="i-lucide-user-plus"
           size="lg"
-          :loading="inviteLoading"
-          :disabled="!userToInvite"
-          icon="mingcute:invite-fill"
-          @click="inviteMember"
+          class="shrink-0 justify-center"
+          :loading="inviteLoading || collectionPermissionGetLoading"
+          :disabled="!isAdmin || !userToInvite"
+          @click="addEditor"
         >
-          Invite as editor
+          Add editor
         </UButton>
       </div>
-    </div>
+
+      <div
+        class="flex items-center gap-1.5 border-t border-(--ui-border) bg-(--ui-bg-muted) px-6 py-3 text-sm text-(--ui-text-muted)"
+      >
+        <UIcon
+          :name="isAdmin ? 'i-lucide-info' : 'i-lucide-lock'"
+          class="size-4 shrink-0"
+        />
+
+        <template v-if="isAdmin">
+          To add someone outside the workspace, invite them to the workspace
+          first.
+        </template>
+
+        <template v-else>
+          Only collection administrators can add editors.
+        </template>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section class="flex flex-col gap-4">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <UTabs
+          v-model="activeTab"
+          :items="tabItems"
+          :content="false"
+          size="sm"
+          variant="pill"
+          color="neutral"
+          class="w-full sm:w-auto"
+        />
+
+        <UInput
+          v-model="filterText"
+          placeholder="Search people..."
+          icon="iconamoon:search-duotone"
+          type="search"
+          class="w-full sm:w-64"
+        />
+      </div>
+
+      <ul
+        v-if="filteredMembers.length"
+        class="divide-y divide-(--ui-border) overflow-hidden rounded-xl border border-(--ui-border) bg-(--ui-bg)"
+      >
+        <li
+          v-for="member in filteredMembers"
+          :key="member.id"
+          class="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-(--ui-bg-muted)/50"
+        >
+          <div class="flex min-w-0 items-center gap-3">
+            <UAvatar
+              size="lg"
+              class="shrink-0"
+              :src="personAvatarUrl(member.id)"
+            />
+
+            <div class="flex min-w-0 flex-col">
+              <div class="flex items-center gap-2">
+                <span class="truncate font-medium">
+                  {{ member.name?.trim() || "Anonymous user" }}
+                </span>
+
+                <UBadge
+                  v-if="user?.id === member.id"
+                  color="neutral"
+                  variant="outline"
+                  size="sm"
+                  class="shrink-0"
+                >
+                  You
+                </UBadge>
+              </div>
+
+              <span class="truncate text-sm text-(--ui-text-muted)">
+                {{ member.emailAddress }}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-4">
+            <span
+              v-if="isInherited(member.role)"
+              class="hidden text-xs text-(--ui-text-dimmed) md:inline"
+            >
+              Via workspace
+            </span>
+
+            <span
+              v-else-if="member.created"
+              class="hidden text-xs text-(--ui-text-dimmed) md:inline"
+            >
+              Added {{ $dayjs(member.created).format("MMM D, YYYY") }}
+            </span>
+
+            <UBadge
+              :color="roleMeta[member.role]?.color ?? 'neutral'"
+              :icon="roleMeta[member.role]?.icon"
+              variant="subtle"
+              class="w-36 justify-center"
+            >
+              {{ roleMeta[member.role]?.label ?? member.role }}
+            </UBadge>
+
+            <UTooltip
+              v-if="isInherited(member.role)"
+              text="Access comes from their workspace role. Change it on the workspace team page."
+            >
+              <UButton
+                icon="i-lucide-ellipsis-vertical"
+                color="neutral"
+                variant="ghost"
+                aria-label="Manage member"
+                disabled
+              />
+            </UTooltip>
+
+            <UDropdownMenu
+              v-else
+              :items="generateManageOptions(member)"
+              :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
+              :ui="{ content: 'w-52' }"
+            >
+              <UButton
+                icon="i-lucide-ellipsis-vertical"
+                color="neutral"
+                variant="ghost"
+                aria-label="Manage member"
+                :disabled="!canManageMember(member)"
+                :loading="
+                  collectionPermissionGetLoading ||
+                  permissionChangeLoading === member.id
+                "
+              />
+            </UDropdownMenu>
+          </div>
+        </li>
+      </ul>
+
+      <UEmpty
+        v-else
+        :icon="filterText ? 'i-lucide-search-x' : 'i-lucide-users'"
+        :title="filterText ? 'No people found' : 'Nobody here yet'"
+        :description="
+          filterText
+            ? `Nobody matches “${filterText}”.`
+            : activeTab === 'editors'
+              ? 'Editors you add will show up here.'
+              : 'People with access will show up here.'
+        "
+        variant="naked"
+        class="rounded-xl border border-dashed border-(--ui-border) py-12"
+      />
+    </section>
   </div>
 </template>

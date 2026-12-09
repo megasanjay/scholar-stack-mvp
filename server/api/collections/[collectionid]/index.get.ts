@@ -33,11 +33,18 @@ export default defineEventHandler(async (event) => {
 
   const resources = version.length > 0 ? version[0].Resource : [];
 
+  // Settings needs this to know whether delete and reset are possible
+  const publishedVersion = await prisma.version.findFirst({
+    select: { id: true },
+    where: { collectionId, published: true },
+  });
+
   return {
     id: collection.id,
     title: version.length > 0 ? version[0].collectionTitle : "",
     created: collection.created,
     description: version.length > 0 ? version[0].collectionDescription : "",
+    hasPublishedVersion: !!publishedVersion,
     imageUrl: collection.imageUrl,
     private: collection.private,
     resources,

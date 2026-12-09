@@ -4,8 +4,10 @@ interface CollectionGETAPIResponse {
   created: string;
   updated: string;
   description: string;
+  hasPublishedVersion: boolean;
   imageUrl: string;
   private: boolean;
+  workspaceId: string;
   type: string;
   resources: ResourceType[];
   version: Version | null;

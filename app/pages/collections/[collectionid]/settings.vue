@@ -12,7 +12,7 @@ const { collectionid } = route.params as { collectionid: string };
 
 const { data: collection } = await useFetch<CollectionGETAPIResponse>(
   `/api/collections/${collectionid}`,
-  {},
+  { key: `collection-${collectionid}` },
 );
 
 useSeoMeta({
@@ -44,7 +44,7 @@ const navItems: NavigationMenuItem[] = [
     <UPage>
       <UPageHeader
         title="Settings"
-        description="Manage details and access for this collection."
+        description="Manage details, access and lifecycle for this collection."
         :ui="{ root: 'border-b-0' }"
       />
 
