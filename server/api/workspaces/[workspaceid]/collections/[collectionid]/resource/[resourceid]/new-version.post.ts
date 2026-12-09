@@ -35,6 +35,18 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  const identifierError = validateIdentifier(
+    parsedBody.data.identifierType,
+    parsedBody.data.identifier,
+  );
+
+  if (identifierError) {
+    throw createError({
+      statusMessage: identifierError,
+      statusCode: 400,
+    });
+  }
+
   await collectionMinEditorPermission(event);
 
   const { collectionid, resourceid, workspaceid } = event.context.params as {

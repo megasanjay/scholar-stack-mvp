@@ -39,6 +39,10 @@ const navigateToResource = () => {
     const identifier = i.substring(identifierType.length + 1);
 
     if (identifierType === "url") {
+      if (!isSafeHttpUrl(identifier)) {
+        return;
+      }
+
       navigateTo(identifier, {
         external: true,
         open: {

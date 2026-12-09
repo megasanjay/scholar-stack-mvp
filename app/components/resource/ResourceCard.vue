@@ -182,7 +182,7 @@ const selectResourceType = (type: string) => {
             :to="
               resource.identifierType !== 'url'
                 ? `https://identifiers.org/${resource.identifierType}/${resource.identifier}`
-                : resource.identifier
+                : safeHttpUrl(resource.identifier)
             "
             class="flex items-center gap-1 font-medium text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
             target="_blank"

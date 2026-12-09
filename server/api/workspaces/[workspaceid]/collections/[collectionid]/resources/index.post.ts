@@ -46,6 +46,18 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  const identifierError = validateIdentifier(
+    parsedBody.data.identifierType,
+    parsedBody.data.identifier,
+  );
+
+  if (identifierError) {
+    throw createError({
+      statusMessage: identifierError,
+      statusCode: 400,
+    });
+  }
+
   const collection = await prisma.collection.findUnique({
     where: { id: collectionId, workspaceId: workspaceid },
   });

@@ -121,6 +121,45 @@ export default defineEventHandler(async (event) => {
     relations,
   } = parsedImportData.data;
 
+  // Validate identifiers and external targets before creating anything.
+  // Drafts may be exported with an empty identifier, so only non-empty values are checked.
+  const identifierErrors: string[] = [];
+
+  for (const resource of resources) {
+    if (!resource.identifier && !resource.identifierType) {
+      continue;
+    }
+
+    const error = validateIdentifier(
+      resource.identifierType,
+      resource.identifier,
+    );
+
+    if (error) {
+      identifierErrors.push(`Resource "${resource.title}": ${error}`);
+    }
+  }
+
+  for (const relation of relations?.external ?? []) {
+    if (!relation.target && !relation.targetType) {
+      continue;
+    }
+
+    const error = validateIdentifier(relation.targetType, relation.target);
+
+    if (error) {
+      identifierErrors.push(`External relation target: ${error}`);
+    }
+  }
+
+  if (identifierErrors.length > 0) {
+    throw createError({
+      data: { errors: identifierErrors },
+      statusCode: 400,
+      statusMessage: "Invalid identifiers in import file",
+    });
+  }
+
   // Create the collection
   const collection = await prisma.collection.create({
     data: {

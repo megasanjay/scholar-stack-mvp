@@ -196,16 +196,13 @@ const validateForm = (_state: any): FormError[] => {
   }
 
   if (state.identifierType && state.identifier) {
-    // run the identifier regex against the identifier
-    const identifierRegex = new RegExp(
-      PREFIX_JSON.find((i) => i.value === state.identifierType)?.pattern || "",
+    const identifierError = validateIdentifier(
+      state.identifierType,
+      state.identifier,
     );
 
-    if (!identifierRegex.test(state.identifier)) {
-      errors.push({
-        name: "identifier",
-        message: "Identifier is not in the correct format",
-      });
+    if (identifierError) {
+      errors.push({ name: "identifier", message: identifierError });
     }
   }
 
@@ -495,7 +492,7 @@ async function onSubmit(event: FormSubmitEvent<any>) {
               :to="
                 resource?.identifierType !== 'url'
                   ? `https://identifiers.org/${resource?.identifierType}/${resource?.identifier}`
-                  : resource.identifier
+                  : safeHttpUrl(resource.identifier)
               "
               target="_blank"
             >

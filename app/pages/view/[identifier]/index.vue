@@ -333,8 +333,12 @@ const navigateToResource = (id: string) => {
   if (resource) {
     const targetUrl =
       resource.identifierType === "url"
-        ? resource.identifier
+        ? safeHttpUrl(resource.identifier)
         : `https://identifiers.org/${resource.identifierType}/${resource.identifier}`;
+
+    if (!targetUrl) {
+      return;
+    }
 
     navigateTo(targetUrl, { external: true, open: { target: "_blank" } });
   }
@@ -654,7 +658,7 @@ const recordClick = (resourceId: string) => {
                           :to="
                             resource.identifierType !== 'url'
                               ? `https://identifiers.org/${resource.identifierType}/${resource.identifier}`
-                              : resource.identifier
+                              : safeHttpUrl(resource.identifier)
                           "
                           class="flex items-center font-medium text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
                           target="_blank"

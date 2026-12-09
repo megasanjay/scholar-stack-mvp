@@ -77,6 +77,15 @@ const validateForm = (_state: any): FormError[] => {
   if (selectedRelation.value.external) {
     if (!selectedRelation.value.targetType) {
       errrors.push({ name: "targetType", message: "Target type is required" });
+    } else if (selectedRelation.value.target) {
+      const targetError = validateIdentifier(
+        selectedRelation.value.targetType,
+        selectedRelation.value.target,
+      );
+
+      if (targetError) {
+        errrors.push({ name: "target", message: targetError });
+      }
     }
   }
 
@@ -916,7 +925,7 @@ onMounted(() => {
                           :to="
                             relation.targetType !== 'url'
                               ? `https://identifiers.org/${relation.targetType}:${relation.target}`
-                              : relation.target
+                              : safeHttpUrl(relation.target)
                           "
                           class="flex items-center font-medium text-blue-600 transition-all group-hover:text-blue-700 group-hover:underline"
                           target="_blank"

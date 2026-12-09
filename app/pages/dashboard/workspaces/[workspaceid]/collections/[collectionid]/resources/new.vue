@@ -56,17 +56,13 @@ const validateForm = (_state: any): FormError[] => {
   }
 
   if (state.identifierType && state.identifier) {
-    // run the identifier regex against the identifier
-    const identifierRegex = new RegExp(
-      identifierTypeOptions.find((i) => i.value === state.identifierType)
-        ?.pattern || "",
+    const identifierError = validateIdentifier(
+      state.identifierType,
+      state.identifier,
     );
 
-    if (!identifierRegex.test(state.identifier)) {
-      errrors.push({
-        name: "identifier",
-        message: "Identifier is not in the correct format",
-      });
+    if (identifierError) {
+      errrors.push({ name: "identifier", message: identifierError });
     }
   }
 
