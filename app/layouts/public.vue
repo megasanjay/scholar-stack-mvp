@@ -17,16 +17,6 @@ const headerItems: NavigationMenuItem[] = [
     active: route.path.startsWith("/view"),
   },
   {
-    label: "Documentation",
-    to: "/docs",
-    active: route.path.startsWith("/docs"),
-  },
-  {
-    label: "Feedback",
-    to: "/feedback",
-    active: route.path.startsWith("/feedback"),
-  },
-  {
     label: "GitHub",
     to: "https://github.com/fairdataihub/sciconnect",
     target: "_blank",

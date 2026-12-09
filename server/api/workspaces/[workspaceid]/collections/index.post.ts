@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
           },
         },
 
-        imageUrl: `https://api.dicebear.com/9.x/shapes/svg?seed=${nanoid()}`,
+        imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${nanoid()}&animation=true`,
         type,
         workspaceId: workspaceid,
       },

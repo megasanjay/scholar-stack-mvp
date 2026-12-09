@@ -418,8 +418,9 @@ const inviteMember = async () => {
       >
         <div class="flex items-center gap-3">
           <UAvatar
-            :src="`https://api.dicebear.com/9.x/shapes/svg/svg?seed=${member.id}`"
-            size="xl"
+            :src="personAvatarUrl(member.id)"
+            size="lg"
+            class="shrink-0"
           />
 
           <div class="flex flex-col">
@@ -505,8 +506,9 @@ const inviteMember = async () => {
       >
         <div class="flex items-center gap-3">
           <UAvatar
-            :src="`https://api.dicebear.com/9.x/shapes/svg/svg?seed=${member.id}`"
-            size="xl"
+            :src="personAvatarUrl(member.id)"
+            size="lg"
+            class="shrink-0"
           />
 
           <div class="flex flex-col">

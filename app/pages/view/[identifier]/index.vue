@@ -561,7 +561,12 @@ const recordClick = (resourceId: string) => {
 
         <div class="relative col-span-2 pt-4">
           <NuxtImg
-            :src="`${data?.collection.imageUrl}?t=${data?.collection.updated}`"
+            :src="
+              withCacheBuster(
+                data?.collection.imageUrl,
+                data?.collection.updated,
+              )
+            "
             :alt="data?.collectionTitle"
             class="h-auto w-full rounded-lg"
           />

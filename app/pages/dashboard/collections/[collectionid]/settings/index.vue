@@ -55,7 +55,10 @@ if (error.value) {
 if (collection.value) {
   collectionName.value = collection.value.title;
   collectionDescription.value = collection.value.description;
-  collectionImage.value = `${collection.value.imageUrl}?t=${collection.value.updated}`;
+  collectionImage.value = withCacheBuster(
+    collection.value.imageUrl,
+    collection.value.updated,
+  );
   collectionType.value = collection.value.type;
 
   versionId.value = collection.value.version?.id || 0;
@@ -358,11 +361,9 @@ const updateThumbnail = async (evt: any) => {
         <div class="relative">
           <label class="" for="single">
             <UAvatar
-              :src="
-                collectionImage ||
-                'https://api.dicebear.com/9.x/shapes/svg/svg?seed=collection'
-              "
-              size="xl"
+              :src="collectionImage || entityAvatarUrl(collection?.id)"
+              size="3xl"
+              class="cursor-pointer rounded-lg bg-transparent"
               alt="Collection Thumbnail"
             />
           </label>

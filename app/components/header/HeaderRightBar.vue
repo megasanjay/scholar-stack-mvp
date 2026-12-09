@@ -1,38 +1,65 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from "@nuxt/ui";
-
 const route = useRoute();
+const { loggedIn } = useUserSession();
 
-const headerItems: NavigationMenuItem[] = [
+const isCatalogPage = computed(() => route.path.startsWith("/view"));
+const isInboxPage = computed(() => route.path.startsWith("/inbox"));
+
+// Unread count for the inbox badge; refetched on navigation so it clears
+// after notifications are read in the inbox
+const { data: notifications, refresh: refreshNotifications } = useLazyFetch(
+  "/api/notifications",
   {
-    label: "Catalog",
-    to: "/view",
-    active: route.path.startsWith("/view"),
+    immediate: false,
+    server: false,
   },
-  {
-    label: "Documentation",
-    to: "/docs",
-    active: route.path.startsWith("/docs"),
+);
+
+watch(
+  [loggedIn, () => route.path],
+  ([isLoggedIn]) => {
+    if (isLoggedIn) refreshNotifications();
   },
-  {
-    label: "Feedback",
-    to: "/feedback",
-    active: route.path.startsWith("/feedback"),
-  },
-  {
-    icon: "mdi:bell-outline",
-    to: "/inbox",
-    active: route.path.startsWith("/inbox"),
-    "aria-label": "Inbox",
-  },
-];
+  { immediate: true },
+);
+
+const unreadCount = computed(
+  () => notifications.value?.unreadNotifications.length ?? 0,
+);
 </script>
 
 <template>
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-1.5">
     <AppSearch />
 
-    <UNavigationMenu :items="headerItems" />
+    <UButton
+      label="Catalog"
+      icon="i-lucide-library"
+      to="/view"
+      color="neutral"
+      :variant="isCatalogPage ? 'soft' : 'ghost'"
+      class="hidden sm:inline-flex"
+    />
+
+    <USeparator orientation="vertical" class="mx-1 h-5" />
+
+    <UTooltip text="Inbox">
+      <UChip
+        :show="unreadCount > 0"
+        :text="unreadCount > 9 ? '9+' : unreadCount"
+        size="2xl"
+        color="primary"
+        inset
+      >
+        <UButton
+          icon="i-lucide-bell"
+          to="/inbox"
+          color="neutral"
+          :variant="isInboxPage ? 'soft' : 'ghost'"
+          aria-label="Inbox"
+        />
+      </UChip>
+    </UTooltip>
 
     <UColorModeButton />
 

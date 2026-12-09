@@ -446,9 +446,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             >
               <div class="flex items-center gap-3">
                 <UAvatar
-                  size="xl"
-                  class="rounded-sm"
-                  :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${member.id}`"
+                  size="lg"
+                  class="shrink-0"
+                  :src="personAvatarUrl(member.id)"
                 />
 
                 <div class="flex flex-col">
@@ -540,9 +540,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             >
               <div class="flex items-center gap-3">
                 <UAvatar
-                  size="xl"
-                  class="rounded-sm"
-                  :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${member.id}`"
+                  size="lg"
+                  class="shrink-0"
+                  :src="personAvatarUrl(member.id)"
                 />
 
                 <div class="flex flex-col">

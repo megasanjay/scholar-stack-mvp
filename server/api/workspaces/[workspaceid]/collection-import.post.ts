@@ -188,7 +188,7 @@ export default defineEventHandler(async (event) => {
           },
           imageUrl:
             imageUrl ||
-            `https://api.dicebear.com/9.x/shapes/svg?seed=${nanoid()}`,
+            `https://api.dicebear.com/11.x/squircles/svg?seed=${nanoid()}&animation=true`,
           type: type || "other",
           workspaceId: workspaceid,
         },

@@ -85,7 +85,7 @@ if (error.value) {
                 <UAvatar
                   :src="collection.imageUrl"
                   size="xl"
-                  class="rounded-sm"
+                  class="rounded-lg bg-transparent"
                 />
               </div>
 

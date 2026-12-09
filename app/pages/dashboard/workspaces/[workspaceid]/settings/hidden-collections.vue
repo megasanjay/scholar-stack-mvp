@@ -78,7 +78,7 @@ const unhideCollection = async (collectionId: number) => {
         >
           <div class="flex items-center gap-2">
             <NuxtImg
-              :src="`${collection.imageUrl}?t=${collection.updated}`"
+              :src="withCacheBuster(collection.imageUrl, collection.updated)"
               class="mt-1 h-14 w-14 rounded-md"
             />
 

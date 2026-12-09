@@ -89,11 +89,7 @@ if (error.value) {
 
           <DataDisplay title="Image">
             <NuxtImg
-              :src="
-                collection?.imageUrl.includes('dicebear')
-                  ? collection?.imageUrl
-                  : `${collection?.imageUrl}?t=${collection?.updated}`
-              "
+              :src="withCacheBuster(collection?.imageUrl, collection?.updated)"
               :alt="collection?.title"
               class="h-[200px] w-auto"
             />

@@ -20,7 +20,14 @@ const currentLayout = computed(() => {
 
 <template>
   <div>
-    <UHeader title="" to="/">
+    <UHeader
+      title=""
+      to="/"
+      :toggle="false"
+      :ui="{
+        root: currentLayout === 'default-layout' ? '' : 'border-b-0',
+      }"
+    >
       <template #left>
         <HeaderLeftBar />
       </template>
@@ -30,22 +37,19 @@ const currentLayout = computed(() => {
       </template>
     </UHeader>
 
-    <UContainer>
-      <HeaderWorkspacesSubMenu
-        v-if="currentLayout === 'workspace-layout'"
-        :key="route.fullPath"
-      />
+    <div
+      v-if="currentLayout !== 'default-layout'"
+      class="border-default bg-default border-b"
+    >
+      <UContainer>
+        <HeaderWorkspacesSubMenu
+          v-if="currentLayout === 'workspace-layout'"
+          :key="route.fullPath"
+        />
 
-      <HeaderCollectionsSubMenu
-        v-if="
-          currentLayout === 'collections-layout' ||
-          currentLayout === 'resource-layout'
-        "
-        :key="route.fullPath"
-      />
-    </UContainer>
-
-    <USeparator />
+        <HeaderCollectionsSubMenu v-else :key="route.fullPath" />
+      </UContainer>
+    </div>
 
     <main>
       <slot />

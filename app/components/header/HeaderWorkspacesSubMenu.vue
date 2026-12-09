@@ -24,5 +24,5 @@ const navItems: NavigationMenuItem[] = [
 </script>
 
 <template>
-  <UNavigationMenu :items="navItems" />
+  <UNavigationMenu :items="navItems" highlight color="neutral" class="-mb-px" />
 </template>

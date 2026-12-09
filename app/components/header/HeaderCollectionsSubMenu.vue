@@ -98,9 +98,19 @@ const rightNavItems: NavigationMenuItem[] = [
 </script>
 
 <template>
-  <div class="flex items-center justify-between">
-    <UNavigationMenu :items="leftNavItems" class="z-0" />
+  <div class="flex items-center justify-between gap-4 overflow-x-auto">
+    <UNavigationMenu
+      :items="leftNavItems"
+      highlight
+      color="neutral"
+      class="z-0 -mb-px"
+    />
 
-    <UNavigationMenu :items="rightNavItems" />
+    <UNavigationMenu
+      :items="rightNavItems"
+      highlight
+      color="neutral"
+      class="-mb-px"
+    />
   </div>
 </template>

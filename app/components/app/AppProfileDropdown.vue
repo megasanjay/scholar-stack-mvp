@@ -24,7 +24,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
     {
       label: `${user?.value?.givenName} ${user?.value?.familyName}`,
       avatar: {
-        src: `https://api.dicebear.com/9.x/shapes/svg?seed=${user?.value?.id}`,
+        src: personAvatarUrl(user?.value?.id),
       },
       type: "label",
     },
@@ -76,15 +76,14 @@ const items = computed<DropdownMenuItem[][]>(() => [
 <template>
   <AuthState>
     <template #default="{ loggedIn }">
-      <NuxtLink v-if="!loggedIn" to="/login">
-        <UButton size="lg" label="Log in" />
-      </NuxtLink>
+      <div v-if="!loggedIn" class="flex items-center gap-2">
+        <UButton to="/login" label="Log in" color="neutral" variant="ghost" />
 
-      <NuxtLink v-if="!loggedIn" to="/register">
-        <UButton size="lg" label="Get started" />
-      </NuxtLink>
+        <UButton to="/signup" label="Get started" />
+      </div>
 
       <UDropdownMenu
+        v-if="loggedIn"
         :items="items"
         arrow
         :content="{
@@ -95,20 +94,20 @@ const items = computed<DropdownMenuItem[][]>(() => [
         }"
       >
         <UButton
-          v-if="loggedIn"
           :avatar="{
-            src: `https://api.dicebear.com/9.x/shapes/svg?seed=${user?.id}`,
+            src: personAvatarUrl(user?.id),
           }"
-          size="xl"
           color="neutral"
           variant="ghost"
+          aria-label="Account menu"
+          class="rounded-full"
         />
       </UDropdownMenu>
     </template>
 
     <template #placeholder>
       <!-- this will be rendered on server side -->
-      <USkeleton class="h-12 w-12 rounded-full" />
+      <USkeleton class="size-9 rounded-full" />
     </template>
   </AuthState>
 </template>

@@ -121,7 +121,8 @@ workspaceStore.setWorkspaces(workspaces.value || []);
               <div class="flex items-center gap-4">
                 <UAvatar
                   size="3xl"
-                  :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${personalWorkspace.id}`"
+                  class="rounded-lg bg-transparent"
+                  :src="entityAvatarUrl(personalWorkspace.id)"
                 />
 
                 <div class="flex flex-col gap-1">
@@ -207,7 +208,8 @@ workspaceStore.setWorkspaces(workspaces.value || []);
                 <div class="flex items-start justify-between gap-3">
                   <UAvatar
                     size="xl"
-                    :src="`https://api.dicebear.com/9.x/shapes/svg?seed=${workspace.id}`"
+                    class="rounded-lg bg-transparent"
+                    :src="entityAvatarUrl(workspace.id)"
                   />
 
                   <UBadge
@@ -286,8 +288,8 @@ workspaceStore.setWorkspaces(workspaces.value || []);
               <p class="text-lg font-medium">No team workspaces yet</p>
 
               <p class="max-w-sm text-sm text-(--ui-text-muted)">
-                Create a workspace to organize collections and work on them
-                with your team.
+                Create a workspace to organize collections and work on them with
+                your team.
               </p>
 
               <UButton

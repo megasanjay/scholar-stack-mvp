@@ -21,8 +21,6 @@ const pageItems: CommandPaletteItem[] = [
   { icon: "i-lucide-layout-dashboard", label: "Dashboard", to: "/dashboard" },
   { icon: "i-lucide-inbox", label: "Inbox", to: "/inbox" },
   { icon: "i-lucide-library", label: "Catalog", to: "/view" },
-  { icon: "i-lucide-book-open", label: "Documentation", to: "/docs" },
-  { icon: "i-lucide-message-square", label: "Feedback", to: "/feedback" },
   { icon: "i-lucide-user", label: "Profile", to: "/profile" },
 ];
 
@@ -43,7 +41,8 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "workspaces",
       items: workspaces.map((workspace) => ({
         avatar: {
-          src: `https://api.dicebear.com/9.x/identicon/svg?seed=${workspace.id}`,
+          src: entityAvatarUrl(workspace.id),
+          class: "rounded-md bg-transparent",
         },
         label: workspace.title,
         to: `/dashboard/workspaces/${workspace.id}`,
@@ -54,7 +53,8 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "collections",
       items: collections.map((collection) => ({
         avatar: {
-          src: `https://api.dicebear.com/9.x/shapes/svg?seed=${collection.id}`,
+          src: entityAvatarUrl(collection.id),
+          class: "rounded-md bg-transparent",
         },
         label: collection.title,
         // Collections shared directly with the user can sit in a workspace
@@ -68,7 +68,10 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
     {
       id: "resources",
       items: resources.map((resource) => ({
-        icon: "i-lucide-file-text",
+        avatar: {
+          src: entityAvatarUrl(resource.id),
+          class: "rounded-md bg-transparent",
+        },
         label: resource.title,
         suffix: resource.collectionTitle,
         to: `/dashboard/collections/${resource.collectionId}/resources/${resource.id}`,
