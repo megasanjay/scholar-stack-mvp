@@ -4,6 +4,7 @@ interface ResourceType {
   versionLabel: string | null;
   description: string;
   resourceType: string;
+  resourceSubType?: string | null;
   identifierType: string | null;
   action?: string;
   filledIn?: boolean;

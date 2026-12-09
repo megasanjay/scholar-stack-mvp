@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { nextTick, ref, watch, type Ref } from "vue";
+import { computed, nextTick, ref, watch, type Ref } from "vue";
 import {
   Background,
   Controls,
@@ -7,13 +7,20 @@ import {
   Panel,
   VueFlow,
   setupVueFlow,
+  MarkerType,
   type Node,
   type Edge,
 } from "@xyflow/vue";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
+import RESOURCE_SUB_TYPE_JSON from "@/assets/json/resource-sub-type.json";
+import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 
 // v2: useVueFlow() needs a <VueFlow>/<VueFlowProvider> ancestor, so create and provide the store here
-const { addEdges, fitView, getInternalNode, onConnect } = setupVueFlow();
+const { fitView, getInternalNode } = setupVueFlow();
+
+// Cap the zoom when fitting: small graphs would otherwise be blown up until
+// they touch the edges
+const FIT_VIEW_OPTIONS = { maxZoom: 1.6, padding: 0.05 };
 
 // The graph can fill the window instead of its slot in the page
 const fullscreen = ref(false);
@@ -21,7 +28,7 @@ const fullscreen = ref(false);
 // The viewport changes size, so re-centre the graph in it
 watch(fullscreen, async () => {
   await nextTick();
-  fitView();
+  fitView(FIT_VIEW_OPTIONS);
 });
 
 defineShortcuts({
@@ -40,144 +47,245 @@ const props = defineProps<{
   resources: ResourceType[];
 }>();
 
-const remappedRelations = [];
-const relationTypeOptions = RELATION_TYPE_JSON;
+/* -------------------------------------------------------------------------- */
+/*                              Type presentation                             */
+/* -------------------------------------------------------------------------- */
 
-for (const relation of props.relations.internal) {
-  remappedRelations.push({
-    id: relation.id,
-    internal: true,
-    label: relation.type,
-    source: relation.sourceId,
-    target: relation.targetId,
-  });
-}
+const findType = (type?: string | null) =>
+  type
+    ? RESOURCE_TYPE_JSON.find(
+        (option) => option.value.toLowerCase() === type.toLowerCase(),
+      )
+    : undefined;
 
-for (const relation of props.relations.external) {
-  remappedRelations.push({
+const findSubType = (subType?: string | null) =>
+  subType
+    ? RESOURCE_SUB_TYPE_JSON.find(
+        (option) => option.value.toLowerCase() === subType.toLowerCase(),
+      )
+    : undefined;
+
+// Distinct colours handed out to resource types in the order they appear, so
+// the types in one collection never end up with near-identical tints
+const TYPE_PALETTE = [
+  "#2563eb",
+  "#db2777",
+  "#16a34a",
+  "#ea580c",
+  "#7c3aed",
+  "#0891b2",
+  "#ca8a04",
+  "#dc2626",
+  "#4f46e5",
+  "#0d9488",
+];
+
+const typeColors = new Map<string, string>();
+
+const typeColor = (type?: string | null) => {
+  if (!type) return "#64748b";
+
+  const key = type.toLowerCase();
+
+  if (!typeColors.has(key)) {
+    typeColors.set(key, TYPE_PALETTE[typeColors.size % TYPE_PALETTE.length]!);
+  }
+
+  return typeColors.get(key)!;
+};
+
+/** Icon, colour and label for a resource type, preferring the subtype's icon */
+const typeDisplay = (type?: string | null, subType?: string | null) => {
+  const typeMatch = findType(type);
+  const subTypeMatch = findSubType(subType);
+
+  return {
+    color: typeColor(typeMatch?.value ?? type),
+    typeIcon: typeMatch?.icon ?? "lucide:file-question",
+    typeName: typeMatch?.label ?? "Other",
+    icon: subTypeMatch?.icon ?? typeMatch?.icon ?? "lucide:file-question",
+    typeLabel: subTypeMatch?.label ?? typeMatch?.label ?? "Other",
+  };
+};
+
+const getRelationName = (relationType: string) =>
+  RELATION_TYPE_JSON.find((r) => r.value === relationType)?.label ||
+  relationType;
+
+/* -------------------------------------------------------------------------- */
+/*                               Nodes and edges                              */
+/* -------------------------------------------------------------------------- */
+
+const remappedRelations = [
+  // Each internal relation is stored twice (once as its mirror); drawing both
+  // would put two opposing arrows between every pair of resources
+  ...props.relations.internal
+    .filter((relation) => !relation.mirror)
+    .map((relation) => ({
+      id: relation.id,
+      label: relation.type,
+      source: relation.sourceId,
+      target: relation.targetId,
+    })),
+  ...props.relations.external.map((relation) => ({
     id: relation.id,
-    internal: false,
     label: relation.type,
     source: relation.sourceId,
     target: `${relation.targetType}:${relation.target}`,
-  });
-}
+  })),
+];
 
 const nodes = ref([]) as Ref<Node[]>;
 
-nodes.value = props.resources.map((resource) => {
-  return {
-    id: resource.id,
+nodes.value = props.resources.map((resource) => ({
+  id: resource.id,
+  data: {
+    ...typeDisplay(resource.resourceType, resource.resourceSubType),
+    external: false,
+    identifier: `${resource.identifierType}:${resource.identifier}`,
+    label: resource.title,
+    versionLabel: resource.versionLabel,
+  },
+  position: { x: 0, y: 0 },
+  type: "custom",
+}));
+
+for (const relation of props.relations.external) {
+  const id = `${relation.targetType}:${relation.target}`;
+
+  if (nodes.value.some((node) => node.id === id)) continue;
+
+  const display = typeDisplay(relation.resourceType);
+
+  nodes.value.push({
+    id,
     data: {
-      identifier: `${resource.identifierType}:${resource.identifier}`,
-      label: resource.title,
-      versionLabel: resource.versionLabel,
+      ...display,
+      external: true,
+      identifier: id,
+      label: relation.target,
+      typeLabel: `${display.typeLabel} · ${relation.targetType}`,
+      versionLabel: "",
     },
     position: { x: 0, y: 0 },
     type: "custom",
-  };
-});
-
-for (const relation of remappedRelations) {
-  // check if relation.source is in nodes
-  // const sourceNode = nodes.value.find(
-  //   (node: any) => node.id === relation.source,
-  // );
-
-  // console.log(relation.source, sourceNode);
-
-  // if (!sourceNode) {
-  //   nodes.value.push({
-  //     id: relation.source,
-  //     data: {
-  //       label: relation.internal
-  //         ? props.resources.find(
-  //             (resource: any) => resource.id === relation.source,
-  //           )?.title
-  //         : relation.source,
-  //     },
-  //     position: { x: 0, y: 0 },
-  //     type: "custom",
-  //   });
-  // }
-
-  // check if relation.target is in nodes
-  const targetNode = nodes.value.find(
-    (node: any) => node.id === relation.target,
-  );
-
-  if (!targetNode) {
-    nodes.value.push({
-      id: relation.target,
-      data: {
-        label: relation.internal
-          ? props.resources.find(
-              (resource: any) => resource.id === relation.target,
-            )?.title
-          : relation.target,
-      },
-      position: { x: 0, y: 0 },
-      type: "custom",
-    });
-  }
-}
-
-const getRelationName = (relationType: string) => {
-  const relation = relationTypeOptions.find((r) => r.value === relationType);
-
-  return relation?.label || relationType;
-};
-
-const edges = ref<Edge[]>([]);
-
-for (const relation of remappedRelations) {
-  edges.value.push({
-    id: relation.id,
-    animated: true,
-    label: getRelationName(relation.label),
-    source: relation.source,
-    target: relation.target,
   });
 }
 
-if (nodes.value.length > 0) {
-  nodes.value = layout(nodes.value, edges.value, previousDirection.value);
-}
-// edges.value = shuffle(nodes.value);
+const edges = ref<Edge[]>(
+  remappedRelations
+    // skip relations whose ends are not drawn, which would throw in the layout
+    .filter(
+      (relation) =>
+        nodes.value.some((node) => node.id === relation.source) &&
+        nodes.value.some((node) => node.id === relation.target),
+    )
+    .map((relation) => ({
+      id: relation.id,
+      label: getRelationName(relation.label),
+      labelBgBorderRadius: 4,
+      labelBgPadding: [5, 2] as [number, number],
+      labelBgStyle: { fill: "var(--ui-bg)", stroke: "var(--ui-border)" },
+      labelStyle: {
+        fill: "var(--ui-text-muted)",
+        fontSize: "9px",
+        fontWeight: 500,
+      },
+      markerEnd: {
+        color: "var(--ui-border-accented)",
+        height: 16,
+        type: MarkerType.ArrowClosed,
+        width: 16,
+      },
+      source: relation.source,
+      style: { stroke: "var(--ui-border-accented)", strokeWidth: 1.25 },
+      target: relation.target,
+      type: "smoothstep",
+    })),
+);
 
-// const nodes = ref<Node[]>([
-//   // Ensure each node has a unique, descriptive label for screen readers
-//   { id: "1", label: "Start Node", position: { x: 250, y: 5 }, type: "input" },
-//   {
-//     id: "2",
-//     label: "Intermediate Node",
-//     position: { x: 100, y: 100 },
-//     type: "output",
-//   },
-//   { id: "3", label: "End Node", position: { x: 400, y: 100 }, type: "custom" },
-// ]);
+/* -------------------------------------------------------------------------- */
+/*                                   Layout                                   */
+/* -------------------------------------------------------------------------- */
 
-// const edges = ref<Edge[]>([
-//   // Use descriptive labels for edges where possible
-//   {
-//     id: "e1-2",
-//     label: "Start to Intermediate",
-//     source: "1",
-//     target: "2",
-//     type: "custom",
-//   },
-//   {
-//     id: "e1-3",
-//     animated: true,
-//     label: "Start to End",
-//     source: "1",
-//     target: "3",
-//   },
-// ]);
+const GRID_GAP = 24;
 
-onConnect((params) => {
-  addEdges([params]);
+// Only resources with relations go through the graph layout: dagre would put
+// every unlinked resource in its top rank, stretching them into one long row
+const linkedIds = new Set(
+  edges.value.flatMap((edge) => [edge.source, edge.target]),
+);
+
+const linkedNodes: Node[] =
+  edges.value.length > 0
+    ? layout(
+        nodes.value.filter((node) => linkedIds.has(node.id)),
+        edges.value,
+        previousDirection.value,
+      )
+    : [];
+
+const unlinkedNodes = nodes.value.filter((node) => !linkedIds.has(node.id));
+
+// Unlinked resources sit in a grid under the graph, about as wide as the graph
+const bounds = linkedNodes.reduce(
+  (box, node) => ({
+    maxX: Math.max(box.maxX, node.position.x + NODE_WIDTH),
+    maxY: Math.max(box.maxY, node.position.y + NODE_HEIGHT),
+    minX: Math.min(box.minX, node.position.x),
+  }),
+  { maxX: 0, maxY: 0, minX: linkedNodes.length > 0 ? Infinity : 0 },
+);
+
+const columns = Math.min(
+  Math.max(
+    Math.floor(
+      (bounds.maxX - bounds.minX + GRID_GAP) / (NODE_WIDTH + GRID_GAP),
+    ),
+    3,
+  ),
+  5,
+  Math.max(unlinkedNodes.length, 1),
+);
+
+const gridTop = linkedNodes.length > 0 ? bounds.maxY + 100 : 0;
+
+const unlinkedGrid: Node[] = unlinkedNodes.map((node, index) => ({
+  ...node,
+  position: {
+    x: bounds.minX + (index % columns) * (NODE_WIDTH + GRID_GAP),
+    y: gridTop + Math.floor(index / columns) * (NODE_HEIGHT + GRID_GAP),
+  },
+}));
+
+nodes.value = [...linkedNodes, ...unlinkedGrid];
+
+// One legend entry per resource type in the graph
+const legend = computed(() => {
+  const entries = new Map<
+    string,
+    { color: string; icon: string; label: string }
+  >();
+
+  for (const node of nodes.value) {
+    if (node.type !== "custom") continue;
+
+    const { color, typeIcon, typeName } = node.data as Record<string, string>;
+
+    if (typeName && !entries.has(typeName)) {
+      entries.set(typeName, {
+        color: color!,
+        icon: typeIcon!,
+        label: typeName,
+      });
+    }
+  }
+
+  return [...entries.values()];
 });
+
+const miniMapNodeColor = (node: Node) =>
+  (node.data?.color as string | undefined) ?? "#94a3b8";
 </script>
 
 <template>
@@ -193,24 +301,58 @@ onConnect((params) => {
         role="application"
         aria-label="Relations Graph"
       >
-        <!-- <pre>{{ resources }}</pre> -->
-
         <VueFlow
           v-model:nodes="nodes"
           v-model:edges="edges"
           fit-view
+          :fit-view-options="FIT_VIEW_OPTIONS"
+          :nodes-connectable="false"
+          :min-zoom="0.2"
+          :max-zoom="2"
           aria-roledescription="interactive node graph"
         >
-          <Background color="#aaa" :gap="15" />
+          <Background
+            color="var(--ui-border-accented)"
+            :gap="20"
+            :size="1"
+            class="bg-(--ui-bg-muted)"
+          />
 
-          <MiniMap />
+          <MiniMap
+            :node-color="miniMapNodeColor"
+            :node-border-radius="4"
+            mask-color="color-mix(in srgb, var(--ui-bg-elevated) 70%, transparent)"
+            class="overflow-hidden rounded-md border border-(--ui-border)"
+            pannable
+            zoomable
+          />
 
-          <Controls />
+          <Controls :fit-view-options="FIT_VIEW_OPTIONS" />
+
+          <Panel
+            v-if="legend.length > 1"
+            position="top-left"
+            class="bg-default flex max-w-[60%] flex-wrap gap-x-3 gap-y-1 rounded-md border border-(--ui-border) px-2.5 py-1.5"
+          >
+            <span
+              v-for="entry in legend"
+              :key="entry.label"
+              class="flex items-center gap-1 text-[10px] text-(--ui-text-muted)"
+            >
+              <UIcon
+                :name="entry.icon"
+                class="size-3"
+                :style="{ color: entry.color }"
+              />
+              {{ entry.label }}
+            </span>
+          </Panel>
 
           <Panel position="top-right">
             <UButton
               :icon="fullscreen ? 'i-lucide-minimize-2' : 'i-lucide-maximize-2'"
               :label="fullscreen ? 'Exit full screen' : 'Full screen'"
+              size="sm"
               color="neutral"
               variant="outline"
               class="bg-default"
@@ -223,9 +365,13 @@ onConnect((params) => {
             <FlowCustomNode
               v-bind="{
                 ...nodeProps,
-                versionLabel: nodeProps.data.versionLabel || '',
-                identifier: nodeProps.data.identifier || '',
-                label: nodeProps.data.label || '', // Provide a default empty string for label if undefined
+                color: nodeProps.data.color as string,
+                external: Boolean(nodeProps.data.external),
+                icon: nodeProps.data.icon as string,
+                identifier: (nodeProps.data.identifier as string) || '',
+                label: (nodeProps.data.label as string) || '',
+                typeLabel: (nodeProps.data.typeLabel as string) || '',
+                versionLabel: (nodeProps.data.versionLabel as string) || '',
               }"
             />
           </template>
