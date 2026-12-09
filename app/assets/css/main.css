@@ -95,17 +95,3 @@
 }
 
 /* #endregion  Component Transitions  */
-
-/*
- * Squircle shape for workspace, collection and resource avatars. Browsers
- * that support corner-shape get a true superellipse; others fall back to a
- * generous radius that reads as soft rather than sharp.
- */
-@utility rounded-squircle {
-  border-radius: 28%;
-
-  @supports (corner-shape: squircle) {
-    border-radius: 50%;
-    corner-shape: squircle;
-  }
-}

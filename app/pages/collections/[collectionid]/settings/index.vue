@@ -363,7 +363,7 @@ const updateThumbnail = async (evt: any) => {
             <UAvatar
               :src="collectionImage || entityAvatarUrl(collection?.id)"
               size="3xl"
-              class="rounded-squircle cursor-pointer bg-transparent"
+              class="cursor-pointer rounded-[25%] bg-transparent"
               alt="Collection Thumbnail"
             />
           </label>

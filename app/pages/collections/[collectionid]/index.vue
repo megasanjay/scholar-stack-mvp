@@ -114,7 +114,7 @@ const basePath = computed(() => `/collections/${collectionid}`);
           <div class="flex items-center gap-4">
             <UAvatar
               size="3xl"
-              class="rounded-squircle bg-transparent"
+              class="rounded-[25%] bg-transparent"
               :src="
                 withCacheBuster(collection?.imageUrl, collection?.updated) ||
                 entityAvatarUrl(collection?.id)

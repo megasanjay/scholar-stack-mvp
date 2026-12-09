@@ -258,7 +258,7 @@ const deleteWorkspace = () => {
       <div class="flex min-w-0 items-center gap-3">
         <UAvatar
           size="xl"
-          class="rounded-squircle shrink-0 bg-transparent"
+          class="shrink-0 rounded-[25%] bg-transparent"
           :src="entityAvatarUrl(workspace?.id)"
         />
 

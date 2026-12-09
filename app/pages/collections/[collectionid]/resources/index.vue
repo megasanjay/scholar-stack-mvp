@@ -73,6 +73,7 @@ const searchQuery = ref("");
 const selectedType = ref("all");
 const selectedSort = ref<"activity" | "name">("activity");
 const selectedView = ref<"list" | "grouped">("list");
+const showIncompleteOnly = ref(false);
 
 const sortOptions = [
   { label: "Recently updated", value: "activity", icon: "i-lucide-clock" },
@@ -107,20 +108,55 @@ const typeOptions = computed(() => {
     .map(([value, count]) => {
       const type = selectResourceType(value);
 
-      return {
-        icon: type.icon,
-        label: `${type.label} (${count})`,
-        sortKey: type.label.toLowerCase(),
-        value,
-      };
+      return { count, icon: type.icon, label: type.label, value };
     })
-    .sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+    .sort((a, b) => a.label.localeCompare(b.label));
 
   return [
-    { icon: "i-lucide-layers", label: "All types", value: "all" },
+    {
+      count: resources.value.length,
+      icon: "i-lucide-layers",
+      label: "All",
+      value: "all",
+    },
     ...options,
   ];
 });
+
+const stats = computed(() => {
+  const changes =
+    summary.value.created + summary.value.updated + summary.value.deleted;
+
+  return [
+    {
+      color: "primary",
+      icon: "i-lucide-layers",
+      label: "Resources",
+      value: activeResources.value.length,
+    },
+    ...(isPublished.value
+      ? []
+      : [
+          {
+            color: "info",
+            detail: `${summary.value.created} new · ${summary.value.updated} updated · ${summary.value.deleted} removed`,
+            icon: "i-lucide-git-compare",
+            label: "Changes in this draft",
+            value: changes,
+          },
+        ]),
+    {
+      color: "neutral",
+      icon: "i-lucide-shapes",
+      label: "Resource types",
+      value: typeOptions.value.length - 1,
+    },
+  ];
+});
+
+const toggleIncompleteOnly = () => {
+  showIncompleteOnly.value = !showIncompleteOnly.value;
+};
 
 const compareByName = (a: ResourceType, b: ResourceType) =>
   (a.title || "").localeCompare(b.title || "", undefined, {
@@ -138,6 +174,10 @@ const filteredResources = computed(() => {
       selectedType.value !== "all" &&
       resource.resourceType !== selectedType.value
     ) {
+      return false;
+    }
+
+    if (showIncompleteOnly.value && resource.filledIn !== false) {
       return false;
     }
 
@@ -175,12 +215,22 @@ const groupedResources = computed(() => {
 });
 
 const hasFilters = computed(
-  () => searchQuery.value.trim() !== "" || selectedType.value !== "all",
+  () =>
+    searchQuery.value.trim() !== "" ||
+    selectedType.value !== "all" ||
+    showIncompleteOnly.value,
 );
 
 const clearFilters = () => {
   searchQuery.value = "";
   selectedType.value = "all";
+  showIncompleteOnly.value = false;
+};
+
+const STAT_ICON_CLASSES: Record<string, string> = {
+  info: "bg-(--ui-info)/10 text-(--ui-info)",
+  neutral: "bg-(--ui-bg-accented) text-(--ui-text-muted)",
+  primary: "bg-(--ui-primary)/10 text-(--ui-primary)",
 };
 </script>
 
@@ -226,62 +276,96 @@ const clearFilters = () => {
           <!-- Stats -->
           <div
             v-if="resources.length"
-            class="grid grid-cols-2 gap-4 sm:grid-cols-4"
+            class="grid grid-cols-2 gap-3 sm:gap-4"
+            :class="isPublished ? 'lg:grid-cols-3' : 'lg:grid-cols-4'"
           >
             <div
-              class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
+              v-for="stat in stats"
+              :key="stat.label"
+              class="flex items-start gap-3 rounded-xl border border-(--ui-border) bg-(--ui-bg) p-4"
             >
-              <span class="text-xs text-(--ui-text-muted)">Resources</span>
-
-              <span class="text-2xl font-semibold">
-                {{ activeResources.length }}
-              </span>
-            </div>
-
-            <div
-              class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
-            >
-              <span class="text-xs text-(--ui-text-muted)">
-                Changes in this draft
-              </span>
-
-              <span class="text-2xl font-semibold">
-                {{ summary.created + summary.updated + summary.deleted }}
-              </span>
-
-              <span class="text-xs text-(--ui-text-dimmed)">
-                {{ summary.created }} new · {{ summary.updated }} updated ·
-                {{ summary.deleted }} removed
-              </span>
-            </div>
-
-            <div
-              class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
-            >
-              <span class="text-xs text-(--ui-text-muted)">Resource types</span>
-
-              <span class="text-2xl font-semibold">
-                {{ typeOptions.length - 1 }}
-              </span>
-            </div>
-
-            <div
-              class="flex flex-col gap-1 rounded-xl border p-4"
-              :class="
-                summary.incomplete
-                  ? 'border-(--ui-warning)/40 bg-(--ui-warning)/5'
-                  : 'border-(--ui-border)'
-              "
-            >
-              <span class="text-xs text-(--ui-text-muted)">Need details</span>
-
-              <span
-                class="text-2xl font-semibold"
-                :class="{ 'text-(--ui-warning)': summary.incomplete }"
+              <div
+                class="flex size-9 shrink-0 items-center justify-center rounded-lg"
+                :class="STAT_ICON_CLASSES[stat.color]"
               >
-                {{ summary.incomplete }}
-              </span>
+                <UIcon :name="stat.icon" class="size-4.5" />
+              </div>
+
+              <div class="flex min-w-0 flex-col">
+                <span class="text-xs font-medium text-(--ui-text-muted)">
+                  {{ stat.label }}
+                </span>
+
+                <span class="text-2xl leading-tight font-semibold tabular-nums">
+                  {{ stat.value }}
+                </span>
+
+                <span
+                  v-if="stat.detail"
+                  class="truncate text-xs text-(--ui-text-dimmed)"
+                >
+                  {{ stat.detail }}
+                </span>
+              </div>
             </div>
+
+            <!-- Doubles as a quick filter when something needs attention -->
+            <component
+              :is="summary.incomplete ? 'button' : 'div'"
+              :type="summary.incomplete ? 'button' : undefined"
+              :aria-pressed="
+                summary.incomplete ? showIncompleteOnly : undefined
+              "
+              class="flex items-start gap-3 rounded-xl border p-4 text-left transition"
+              :class="[
+                summary.incomplete
+                  ? 'cursor-pointer border-(--ui-warning)/40 bg-(--ui-warning)/5 hover:bg-(--ui-warning)/10 focus-visible:ring-2 focus-visible:ring-(--ui-warning) focus-visible:outline-none'
+                  : 'border-(--ui-border) bg-(--ui-bg)',
+                { 'ring-2 ring-(--ui-warning)': showIncompleteOnly },
+              ]"
+              @click="summary.incomplete && toggleIncompleteOnly()"
+            >
+              <div
+                class="flex size-9 shrink-0 items-center justify-center rounded-lg"
+                :class="
+                  summary.incomplete
+                    ? 'bg-(--ui-warning)/15 text-(--ui-warning)'
+                    : 'bg-(--ui-success)/10 text-(--ui-success)'
+                "
+              >
+                <UIcon
+                  :name="
+                    summary.incomplete
+                      ? 'i-lucide-triangle-alert'
+                      : 'i-lucide-circle-check'
+                  "
+                  class="size-4.5"
+                />
+              </div>
+
+              <div class="flex min-w-0 flex-col">
+                <span class="text-xs font-medium text-(--ui-text-muted)">
+                  Need details
+                </span>
+
+                <span
+                  class="text-2xl leading-tight font-semibold tabular-nums"
+                  :class="{ 'text-(--ui-warning)': summary.incomplete }"
+                >
+                  {{ summary.incomplete }}
+                </span>
+
+                <span class="truncate text-xs text-(--ui-text-dimmed)">
+                  {{
+                    !summary.incomplete
+                      ? "All resources complete"
+                      : showIncompleteOnly
+                        ? "Showing only these · click to clear"
+                        : "Click to review"
+                  }}
+                </span>
+              </div>
+            </component>
           </div>
 
           <!-- Resource list -->
@@ -300,15 +384,12 @@ const clearFilters = () => {
                 />
 
                 <USelect
-                  v-model="selectedType"
-                  :items="typeOptions"
-                  class="w-48"
-                />
-
-                <USelect
                   v-model="selectedSort"
                   :items="sortOptions"
-                  class="w-48"
+                  :icon="
+                    sortOptions.find((o) => o.value === selectedSort)?.icon
+                  "
+                  class="w-44"
                 />
 
                 <UFieldGroup>
@@ -335,6 +416,30 @@ const clearFilters = () => {
                   </UTooltip>
                 </UFieldGroup>
               </div>
+
+              <!-- Type filter chips -->
+              <div
+                v-if="typeOptions.length > 2"
+                class="mt-3 flex flex-wrap items-center gap-1.5"
+              >
+                <UButton
+                  v-for="option in typeOptions"
+                  :key="option.value"
+                  size="xs"
+                  :color="selectedType === option.value ? 'primary' : 'neutral'"
+                  :variant="selectedType === option.value ? 'soft' : 'outline'"
+                  :icon="option.icon"
+                  :aria-pressed="selectedType === option.value"
+                  class="rounded-full"
+                  @click="selectedType = option.value"
+                >
+                  {{ option.label }}
+
+                  <span class="tabular-nums opacity-60">
+                    {{ option.count }}
+                  </span>
+                </UButton>
+              </div>
             </template>
 
             <!-- No search results -->
@@ -350,7 +455,7 @@ const clearFilters = () => {
               <p class="font-medium">No matching resources</p>
 
               <p class="max-w-sm text-sm text-(--ui-text-muted)">
-                Try a different search term or resource type.
+                Try a different search term, resource type or filter.
               </p>
 
               <UButton
@@ -385,7 +490,7 @@ const clearFilters = () => {
                 :key="group.type.value"
               >
                 <div
-                  class="flex items-center gap-2 bg-(--ui-bg-elevated)/50 px-4 py-2 sm:px-6"
+                  class="sticky top-0 z-20 flex items-center gap-2 border-b border-(--ui-border) bg-(--ui-bg-elevated) px-4 py-2 sm:px-6"
                 >
                   <UIcon
                     :name="group.type.icon"
@@ -394,7 +499,12 @@ const clearFilters = () => {
 
                   <h3 class="text-sm font-semibold">{{ group.type.label }}</h3>
 
-                  <UBadge color="neutral" variant="subtle" size="sm">
+                  <UBadge
+                    color="neutral"
+                    variant="subtle"
+                    size="sm"
+                    class="tabular-nums"
+                  >
                     {{ group.items.length }}
                   </UBadge>
                 </div>
@@ -412,16 +522,22 @@ const clearFilters = () => {
               </section>
             </div>
 
-            <template v-if="hasFilters && filteredResources.length" #footer>
+            <template v-if="filteredResources.length" #footer>
               <div
                 class="flex items-center justify-between text-xs text-(--ui-text-muted)"
               >
-                <span>
+                <span v-if="hasFilters">
                   Showing {{ filteredResources.length }} of
                   {{ resources.length }} resources
                 </span>
 
+                <span v-else>
+                  {{ resources.length }}
+                  {{ resources.length === 1 ? "resource" : "resources" }}
+                </span>
+
                 <UButton
+                  v-if="hasFilters"
                   color="neutral"
                   variant="link"
                   size="xs"
@@ -436,10 +552,10 @@ const clearFilters = () => {
           <!-- Empty state -->
           <div
             v-else
-            class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-16 text-center"
+            class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) bg-(--ui-bg-elevated)/30 px-4 py-20 text-center"
           >
             <div
-              class="flex size-12 items-center justify-center rounded-full bg-(--ui-primary)/10"
+              class="mb-1 flex size-14 items-center justify-center rounded-2xl bg-(--ui-primary)/10 ring-8 ring-(--ui-primary)/5"
             >
               <UIcon
                 name="i-lucide-layers"
@@ -447,7 +563,7 @@ const clearFilters = () => {
               />
             </div>
 
-            <p class="font-medium">No resources yet</p>
+            <p class="text-lg font-semibold">No resources yet</p>
 
             <p class="max-w-sm text-sm text-(--ui-text-muted)">
               Add papers, datasets, software and other outputs to build out this

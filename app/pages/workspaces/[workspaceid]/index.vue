@@ -121,7 +121,7 @@ const clearFilters = () => {
           <div class="flex items-center gap-4">
             <UAvatar
               size="3xl"
-              class="rounded-squircle bg-transparent"
+              class="rounded-[25%] bg-transparent"
               :src="entityAvatarUrl(workspace?.id)"
             />
 
@@ -222,7 +222,7 @@ const clearFilters = () => {
               <div class="flex items-start justify-between gap-3">
                 <UAvatar
                   size="xl"
-                  class="rounded-squircle bg-transparent"
+                  class="rounded-[25%] bg-transparent"
                   :src="
                     withCacheBuster(collection.imageUrl, collection.updated) ||
                     entityAvatarUrl(collection.id)

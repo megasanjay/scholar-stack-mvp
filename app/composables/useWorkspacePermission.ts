@@ -1,25 +1,24 @@
+/*
+ * useFetch (not $fetch) so the session cookie is forwarded during SSR and the
+ * result reaches the client in the payload; see useCollectionPermission.
+ */
 export default async function getWorkspacePermission(workspaceid: string) {
-  const workspacePermissionGetLoading = ref(true);
-  const workspacePermission = ref("");
+  const { data, error, status } = await useFetch(
+    `/api/workspaces/${workspaceid}/permissions`,
+    { key: `workspace-permission-${workspaceid}` },
+  );
 
-  workspacePermissionGetLoading.value = true;
+  if (error.value) {
+    console.error(error.value);
+  }
 
-  await $fetch(`/api/workspaces/${workspaceid}/permissions`, {})
-    .then((data) => {
-      workspacePermissionGetLoading.value = false;
+  const workspacePermission = computed<string>(
+    () => data.value?.permission ?? "",
+  );
 
-      if (data) {
-        workspacePermission.value = data.permission;
-
-        console.log(data.permission);
-      }
-    })
-    .catch((error) => {
-      console.error(error);
-    })
-    .finally(() => {
-      workspacePermissionGetLoading.value = false;
-    });
+  const workspacePermissionGetLoading = computed(
+    () => status.value === "pending",
+  );
 
   return { workspacePermission, workspacePermissionGetLoading };
 }

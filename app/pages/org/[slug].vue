@@ -47,7 +47,7 @@ const collectionType = (type: string) =>
     <section class="flex items-start gap-4">
       <UAvatar
         size="3xl"
-        class="rounded-squircle shrink-0 bg-transparent"
+        class="shrink-0 rounded-[25%] bg-transparent"
         :src="entityAvatarUrl(org.id)"
       />
 
@@ -94,7 +94,7 @@ const collectionType = (type: string) =>
           <div class="flex items-center gap-3">
             <UAvatar
               size="lg"
-              class="rounded-squircle shrink-0 bg-transparent"
+              class="shrink-0 rounded-[25%] bg-transparent"
               :src="collection.imageUrl"
             />
 
