@@ -4,8 +4,16 @@
   <div>
     <UHeader>
       <template #left>
-        <NuxtLink to="/">
-          <AppLogo class="h-6 w-auto" />
+        <NuxtLink
+          to="/"
+          aria-label="SciConnect home"
+          class="flex items-center gap-2"
+        >
+          <AppLogoIcon class="size-6" />
+
+          <span class="text-highlighted text-lg font-bold tracking-tight">
+            SciConnect
+          </span>
         </NuxtLink>
       </template>
 

@@ -150,7 +150,7 @@ const creatorLine = (creators: unknown) => {
                 :src="item.collection.imageUrl"
                 :alt="item.collectionTitle"
                 size="xl"
-                class="hidden shrink-0 rounded-lg sm:flex"
+                class="hidden shrink-0 rounded-[25%] bg-transparent sm:flex"
               />
 
               <div class="flex min-w-0 flex-1 flex-col gap-2">

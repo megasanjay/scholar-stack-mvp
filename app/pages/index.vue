@@ -7,6 +7,106 @@ useSeoMeta({
   title: "Home",
 });
 
+const { loggedIn } = useUserSession();
+
+const heroLinks = computed(() => [
+  {
+    label: loggedIn.value ? "Go to dashboard" : "Create a collection",
+    to: "/dashboard",
+    size: "xl" as const,
+    trailingIcon: "i-lucide-arrow-right",
+  },
+  {
+    label: "Browse the catalog",
+    to: "/view",
+    size: "xl" as const,
+    color: "neutral" as const,
+    variant: "subtle" as const,
+    icon: "i-lucide-library",
+  },
+]);
+
+const features = [
+  {
+    title: "Collections",
+    description:
+      "Group the papers, datasets, code and protocols behind a project into one place that tells the whole story.",
+    icon: "i-lucide-layers",
+  },
+  {
+    title: "Relations",
+    description:
+      "Describe how outputs connect, such as what was derived from, cites or supplements what, so others can follow the thread.",
+    icon: "i-lucide-git-fork",
+  },
+  {
+    title: "Versions & changelog",
+    description:
+      "Work in drafts, publish when ready, and keep a clear record of what changed between every version.",
+    icon: "i-lucide-history",
+  },
+  {
+    title: "Persistent identifiers",
+    description:
+      "Every published version gets a stable link that can be cited, shared and resolved for years to come.",
+    icon: "i-lucide-fingerprint",
+  },
+  {
+    title: "Creators & credit",
+    description:
+      "List everyone who contributed, with their roles and identifiers, so credit lands where it belongs.",
+    icon: "i-lucide-users",
+  },
+  {
+    title: "Workspaces for teams",
+    description:
+      "Invite collaborators into shared workspaces and manage who can edit, publish and administer.",
+    icon: "i-lucide-building-2",
+  },
+];
+
+const steps = [
+  {
+    title: "Gather",
+    description:
+      "Start a collection and add resources by DOI, URL or other identifier.",
+    icon: "i-lucide-plus",
+  },
+  {
+    title: "Connect",
+    description:
+      "Link resources to each other and to outside work with typed relations.",
+    icon: "i-lucide-link",
+  },
+  {
+    title: "Publish",
+    description: "Release a versioned, citable snapshot to the public catalog.",
+    icon: "i-lucide-rocket",
+  },
+];
+
+const previewResources = [
+  {
+    seed: "preview-paper",
+    title: "Single-cell atlas of the human retina",
+    type: "Journal article",
+    icon: "i-lucide-file-text",
+  },
+  {
+    seed: "preview-dataset",
+    title: "scRNA-seq count matrices (v2)",
+    type: "Dataset",
+    icon: "i-lucide-database",
+  },
+  {
+    seed: "preview-code",
+    title: "Analysis notebooks and pipeline",
+    type: "Software",
+    icon: "i-lucide-code",
+  },
+];
+
+// Demo placeholders: replace the university logos with real users before launch
 const logos = [
   {
     src: "https://raw.githubusercontent.com/fairdataihub/logo/refs/heads/main/SVG/05_Main_Logo_W_Stacked_Text/Main-Logo-Black-Stroke-Transparent.svg",
@@ -24,192 +124,259 @@ const logos = [
     src: "https://3dtholdings.com/wp-content/themes/3dt-holdings/assets/images/logo.png",
     alt: "3DT Holdings",
   },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/c/cc/University_of_California%2C_San_Diego_logo.svg",
+    alt: "UC San Diego",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Stanford_wordmark_%282012%29.svg",
+    alt: "Stanford University",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/6/62/University_of_California%2C_San_Francisco_logo.svg",
+    alt: "UC San Francisco",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/5/5d/MIT_logo_2003-2023.svg",
+    alt: "Massachusetts Institute of Technology",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg",
+    alt: "Harvard University",
+  },
 ];
 </script>
 
 <template>
-  <main>
+  <div>
     <UBanner
-      title="This website is still in alpha development."
+      title="SciConnect is in alpha. Things may change or break."
       color="warning"
-      icon="i-lucide-info"
+      icon="i-lucide-flask-conical"
     />
 
-    <section class="mx-auto flex items-center">
+    <!-- Hero -->
+    <div class="relative isolate overflow-hidden">
       <div
-        class="relative flex w-full items-center justify-center overflow-hidden rounded-2xl"
-      >
-        <GridPattern
-          :offset-x="0"
-          :offset-y="0"
-          :size="60"
-          class="absolute -inset-px h-full w-full [mask-image:radial-gradient(white,transparent_90%)] stroke-slate-300/80 stroke-[4] [stroke-dasharray:5_6] [stroke-dashoffset:10]"
-        />
+        class="absolute inset-0 -z-10 bg-[radial-gradient(var(--ui-border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] [background-size:22px_22px]"
+        aria-hidden="true"
+      />
 
-        <div class="font-display relative text-4xl font-bold">
-          <div
-            class="relative mx-auto max-w-screen-xl px-4 pt-8 text-center lg:px-12 lg:pt-16"
-          >
-            <h1
-              class="relative mb-4 bg-gradient-to-r from-amber-500 to-pink-500 bg-clip-text py-2 text-4xl font-black text-transparent md:text-5xl lg:text-6xl"
-            >
-              Creating the connections that matter
-            </h1>
-
-            <p
-              class="mb-8 text-lg font-medium text-stone-700 sm:px-16 lg:text-xl xl:px-48 dark:text-stone-50"
-            >
-              Reimagining the links between scientific research outputs and the
-              people who need them.
-            </p>
-
-            <div
-              class="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-4 sm:space-y-0 lg:mb-16"
-            >
-              <NuxtLink
-                to="/dashboard"
-                class="bg-primary-700 hover:bg-primary-800 focus:ring-primary-300 inline-flex items-center justify-center rounded-lg px-5 py-3 text-center text-base font-medium text-white focus:ring-4"
-              >
-                Create a collection
-                <svg
-                  class="-mr-1 ml-2 h-5 w-5"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </NuxtLink>
-
-              <a
-                href="#"
-                class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-center text-base font-medium text-gray-900 hover:bg-gray-100 focus:ring-4 focus:ring-gray-100"
-              >
-                <svg
-                  class="mr-2 -ml-1 h-5 w-5"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
-                  />
-                </svg>
-                Watch video
-              </a>
-            </div>
-
-            <div
-              class="mx-auto px-4 pb-5 text-center md:max-w-screen-md lg:max-w-screen-lg lg:px-36"
-            >
-              <span class="text-base font-medium text-gray-800 uppercase">
-                Trusted by research teams around the world
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- <section class="relative hidden">
       <div
-        class="relative mx-auto max-w-screen-xl px-4 pt-8 text-center lg:px-12 lg:pt-16"
+        class="absolute top-0 left-1/2 -z-10 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-400/20 to-pink-500/20 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <UPageHero
+        orientation="horizontal"
+        :links="heroLinks"
+        :ui="{ container: 'lg:py-28', title: 'text-balance' }"
       >
-        <h1
-          class="relative mb-4 bg-gradient-to-r from-amber-500 to-pink-500 bg-clip-text py-2 text-4xl font-extrabold text-transparent md:text-5xl lg:text-6xl"
-        >
-          Creating the connections that matter
-        </h1>
-
-        <p
-          class="mb-8 text-lg font-medium text-stone-700 sm:px-16 lg:text-xl xl:px-48 dark:text-stone-50"
-        >
-          Reimagining the links between scientific research outputs and the
-          people who need them.
-        </p>
-
-        <div class="blob-container relative -z-10 mx-auto max-w-lg">
-          <div
-            class="absolute -left-0 top-0 h-60 w-60 animate-blob rounded-full bg-yellow-300 opacity-70 mix-blend-multiply blur-xl filter"
-          ></div>
-
-          <div
-            class="animation-delay-2000 absolute -right-0 top-0 h-60 w-60 animate-blob rounded-full bg-orange-300 opacity-70 mix-blend-multiply blur-xl filter"
-          ></div>
-
-          <div
-            class="absolute -bottom-4 left-0 h-60 w-60 animate-blob rounded-full bg-cyan-300 opacity-70 mix-blend-multiply blur-xl filter"
-          ></div>
-
-          <div
-            class="animation-delay-4000 absolute -bottom-0 right-0 h-60 w-60 animate-blob rounded-full bg-purple-300 opacity-70 mix-blend-multiply blur-xl filter"
-          ></div>
-        </div>
-
-        <div
-          class="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-4 sm:space-y-0 lg:mb-16"
-        >
-          <NuxtLink
-            to="/dashboard"
-            class="inline-flex items-center justify-center rounded-lg bg-primary-700 px-5 py-3 text-center text-base font-medium text-white hover:bg-primary-800 focus:ring-4 focus:ring-primary-300"
-          >
-            Create a collection
-            <svg
-              class="-mr-1 ml-2 h-5 w-5"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                clip-rule="evenodd"
-              ></path>
-            </svg>
-          </NuxtLink>
-
-          <a
-            href="#"
-            class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-center text-base font-medium text-gray-900 hover:bg-gray-100 focus:ring-4 focus:ring-gray-100"
-          >
-            <svg
-              class="-ml-1 mr-2 h-5 w-5"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
-              ></path>
-            </svg>
-            Watch video
-          </a>
-        </div>
-
-        <div
-          class="mx-auto px-4 pb-5 text-center md:max-w-screen-md lg:max-w-screen-lg lg:px-36"
-        >
-          <span class="font-medium uppercase text-gray-800">
-            Trusted by research teams around the world
-          </span>
-        </div>
-      </div>
-    </section> -->
-
-    <div>
-      <Vue3Marquee clone gradient>
-        <NuxtLink v-for="logo in logos" :key="logo.alt" to="/#">
-          <img
-            class="mx-6 h-auto w-[130px] grayscale transition-all hover:grayscale-0"
-            :src="logo.src"
-            :alt="logo.alt"
+        <template #headline>
+          <UBadge
+            label="Research outputs, connected"
+            icon="i-lucide-sparkles"
+            color="primary"
+            variant="subtle"
+            class="rounded-full"
           />
-        </NuxtLink>
-      </Vue3Marquee>
+        </template>
+
+        <template #title>
+          Creating the
+          <span
+            class="bg-gradient-to-r from-amber-500 to-pink-500 bg-clip-text text-transparent"
+          >
+            connections that matter
+          </span>
+        </template>
+
+        <template #description>
+          SciConnect brings papers, datasets, code and the people behind them
+          into versioned collections, so the links between research outputs are
+          as easy to find as the outputs themselves.
+        </template>
+
+        <!-- Product preview -->
+        <div class="relative">
+          <div
+            class="from-primary/20 absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br to-amber-400/20 blur-2xl"
+            aria-hidden="true"
+          />
+
+          <UCard
+            class="bg-default/80 rounded-2xl shadow-xl backdrop-blur"
+            :ui="{ body: 'p-0 sm:p-0' }"
+          >
+            <div
+              class="border-default flex items-center gap-3 border-b px-5 py-4"
+            >
+              <UAvatar
+                :src="entityAvatarUrl('preview-collection')"
+                size="lg"
+                class="shrink-0 rounded-[25%] bg-transparent"
+              />
+
+              <div class="min-w-0 flex-1">
+                <p class="text-highlighted truncate font-semibold">
+                  Human Retina Cell Atlas
+                </p>
+
+                <p class="text-muted text-sm">3 resources · 4 relations</p>
+              </div>
+
+              <UBadge
+                label="v1.2"
+                color="success"
+                variant="subtle"
+                icon="i-lucide-circle-check"
+              />
+            </div>
+
+            <ul class="divide-default divide-y">
+              <li
+                v-for="(resource, index) in previewResources"
+                :key="resource.seed"
+                class="relative flex items-center gap-3 px-5 py-3"
+              >
+                <UAvatar
+                  :src="entityAvatarUrl(resource.seed)"
+                  size="sm"
+                  class="shrink-0 rounded-[25%] bg-transparent"
+                />
+
+                <div class="min-w-0 flex-1">
+                  <p class="text-highlighted truncate text-sm font-medium">
+                    {{ resource.title }}
+                  </p>
+
+                  <p class="text-muted flex items-center gap-1 text-xs">
+                    <UIcon :name="resource.icon" class="size-3.5" />
+                    {{ resource.type }}
+                  </p>
+                </div>
+
+                <UBadge
+                  v-if="index > 0"
+                  :label="index === 1 ? 'Supplements' : 'Derived from'"
+                  color="neutral"
+                  variant="outline"
+                  size="sm"
+                  icon="i-lucide-corner-left-up"
+                  class="hidden sm:inline-flex"
+                />
+              </li>
+            </ul>
+
+            <div
+              class="border-default bg-elevated/50 text-muted flex items-center gap-2 rounded-b-2xl border-t px-5 py-3 text-xs"
+            >
+              <UIcon name="i-lucide-fingerprint" class="size-4 shrink-0" />
+
+              <span class="truncate font-mono">sciconnect.io/view/v42</span>
+            </div>
+          </UCard>
+        </div>
+      </UPageHero>
     </div>
-  </main>
+
+    <!-- Partners -->
+    <UContainer class="py-8">
+      <p class="text-muted mb-6 text-center text-sm font-medium">
+        Used by researchers and teams at
+      </p>
+
+      <!-- Mask fades the edges in both light and dark mode -->
+      <div
+        class="[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+      >
+        <ClientOnly>
+          <Vue3Marquee clone pause-on-hover :duration="30">
+            <img
+              v-for="logo in logos"
+              :key="logo.alt"
+              :src="logo.src"
+              :alt="logo.alt"
+              :title="logo.alt"
+              class="mx-10 h-10 w-auto max-w-36 object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0 dark:invert dark:hover:grayscale"
+            />
+          </Vue3Marquee>
+        </ClientOnly>
+      </div>
+
+      <p class="text-dimmed mx-auto mt-6 max-w-2xl text-center text-xs">
+        All names and logos are trademarks of their respective owners. Their
+        display does not imply endorsement of SciConnect.
+      </p>
+    </UContainer>
+
+    <!-- Features -->
+    <UPageSection
+      headline="Features"
+      title="Everything your research outputs need to travel together"
+      description="Built around the FAIR principles, so your work stays findable, accessible, interoperable and reusable."
+      :features="features"
+      :ui="{ title: 'text-balance' }"
+    />
+
+    <!-- How it works -->
+    <UPageSection
+      headline="How it works"
+      title="From scattered links to a citable record"
+      class="bg-elevated/40 border-default border-y"
+    >
+      <ol class="grid gap-6 sm:grid-cols-3">
+        <li
+          v-for="(step, index) in steps"
+          :key="step.title"
+          class="border-default bg-default relative rounded-2xl border p-6"
+        >
+          <div class="mb-4 flex items-center justify-between">
+            <div
+              class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-[25%]"
+            >
+              <UIcon :name="step.icon" class="size-5" />
+            </div>
+
+            <span class="text-dimmed font-mono text-sm">
+              0{{ index + 1 }}
+            </span>
+          </div>
+
+          <h3 class="text-highlighted text-lg font-semibold">
+            {{ step.title }}
+          </h3>
+
+          <p class="text-muted mt-1 text-sm">
+            {{ step.description }}
+          </p>
+        </li>
+      </ol>
+    </UPageSection>
+
+    <!-- Call to action -->
+    <UPageSection>
+      <UPageCTA
+        title="Start connecting your research"
+        description="Create an account, set up a workspace and publish your first collection in minutes."
+        variant="subtle"
+        :links="[
+          {
+            label: loggedIn ? 'Go to dashboard' : 'Get started',
+            to: loggedIn ? '/dashboard' : '/signup',
+            size: 'lg',
+            trailingIcon: 'i-lucide-arrow-right',
+          },
+          {
+            label: 'Read the docs',
+            to: '/docs',
+            size: 'lg',
+            color: 'neutral',
+            variant: 'ghost',
+          },
+        ]"
+        class="overflow-hidden"
+      />
+    </UPageSection>
+  </div>
 </template>
