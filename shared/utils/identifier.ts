@@ -83,3 +83,52 @@ export const validateIdentifier = (
 
   return null;
 };
+
+// Resolver URLs people commonly paste instead of the bare identifier
+const RESOLVER_URLS: { identifierType: string; pattern: RegExp }[] = [
+  { identifierType: "doi", pattern: /^https?:\/\/(?:dx\.)?doi\.org\/(.+)$/i },
+  { identifierType: "orcid", pattern: /^https?:\/\/orcid\.org\/(.+)$/i },
+  { identifierType: "ror", pattern: /^https?:\/\/ror\.org\/(.+)$/i },
+  {
+    identifierType: "arxiv",
+    pattern: /^https?:\/\/arxiv\.org\/(?:abs|pdf)\/(.+?)(?:\.pdf)?$/i,
+  },
+];
+
+// Bare identifiers distinctive enough to recognise without a type
+const DETECTABLE_TYPES = ["doi", "orcid", "swh"];
+
+/**
+ * Guess the type of a pasted identifier. Resolver URLs (https://doi.org/…)
+ * are reduced to the bare identifier; any other http(s) URL is a `url`.
+ * @returns the identifier type and normalised identifier, or null if unsure
+ */
+export const detectIdentifier = (
+  value: string,
+): { identifier: string; identifierType: string } | null => {
+  const trimmed = value.trim();
+
+  if (!trimmed || trimmed.length > MAX_IDENTIFIER_LENGTH) {
+    return null;
+  }
+
+  for (const { identifierType, pattern } of RESOLVER_URLS) {
+    const identifier = trimmed.match(pattern)?.[1];
+
+    if (identifier && !validateIdentifier(identifierType, identifier)) {
+      return { identifier, identifierType };
+    }
+  }
+
+  for (const identifierType of DETECTABLE_TYPES) {
+    if (getPattern(identifierType)?.test(trimmed)) {
+      return { identifier: trimmed, identifierType };
+    }
+  }
+
+  if (isSafeHttpUrl(trimmed)) {
+    return { identifier: trimmed, identifierType: "url" };
+  }
+
+  return null;
+};

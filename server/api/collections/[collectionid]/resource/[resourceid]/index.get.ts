@@ -26,7 +26,16 @@ export default defineEventHandler(async (event) => {
   const version = await prisma.version.findFirst({
     include: {
       ExternalRelation: true,
-      InternalRelation: true,
+      InternalRelation: {
+        include: {
+          source: {
+            select: { id: true, action: true, resourceType: true, title: true },
+          },
+          target: {
+            select: { id: true, action: true, resourceType: true, title: true },
+          },
+        },
+      },
     },
     where: {
       collectionId,
@@ -79,8 +88,61 @@ export default defineEventHandler(async (event) => {
         relation.type === "IsPreviousVersionOf",
     );
 
+  // Relations shown on the resource page, from this resource's point of view.
+  // Relations marked for deletion are left out.
+  const relations = {
+    external: externalRelations
+      .filter((relation) => relation.action !== "delete")
+      .map((relation) => ({
+        id: relation.id,
+        action: relation.action,
+        resourceType: relation.resourceType,
+        target: relation.target,
+        targetType: relation.targetType,
+        type: relation.type,
+      })),
+    internal: internalRelations
+      .filter((relation) => relation.action !== "delete")
+      .map((relation) => {
+        const outgoing = relation.sourceId === resourceid;
+        const other = outgoing ? relation.target : relation.source;
+
+        return {
+          id: relation.id,
+          action: relation.action,
+          direction: outgoing ? ("outgoing" as const) : ("incoming" as const),
+          resource: other,
+          type: relation.type,
+        };
+      }),
+  };
+
+  // Other versions of this resource in the same draft: the one it is a new
+  // version of, and any that are new versions of it.
+  const lineageSelect = {
+    id: true,
+    action: true,
+    title: true,
+    versionLabel: true,
+  };
+
+  const [previousVersion, nextVersions] = await Promise.all([
+    resource.lineageId
+      ? prisma.resource.findFirst({
+          select: lineageSelect,
+          where: { canonicalId: resource.lineageId, versionId: version.id },
+        })
+      : null,
+    prisma.resource.findMany({
+      select: lineageSelect,
+      where: { lineageId: resource.canonicalId, versionId: version.id },
+    }),
+  ]);
+
   return {
     ...resource,
+    lineage: { nextVersions, previousVersion },
+    relations,
     versionLabelIsRequired,
   };
 });

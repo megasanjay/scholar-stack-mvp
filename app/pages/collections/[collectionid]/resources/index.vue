@@ -522,22 +522,16 @@ const STAT_ICON_CLASSES: Record<string, string> = {
               </section>
             </div>
 
-            <template v-if="filteredResources.length" #footer>
+            <template v-if="hasFilters && filteredResources.length" #footer>
               <div
                 class="flex items-center justify-between text-xs text-(--ui-text-muted)"
               >
-                <span v-if="hasFilters">
+                <span>
                   Showing {{ filteredResources.length }} of
                   {{ resources.length }} resources
                 </span>
 
-                <span v-else>
-                  {{ resources.length }}
-                  {{ resources.length === 1 ? "resource" : "resources" }}
-                </span>
-
                 <UButton
-                  v-if="hasFilters"
                   color="neutral"
                   variant="link"
                   size="xs"

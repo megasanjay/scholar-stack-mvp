@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from "@nuxt/ui";
 import type { FormSubmitEvent, FormError } from "#ui/types";
+import { useClipboard } from "@vueuse/core";
 import PREFIX_JSON from "@/assets/json/prefix.json";
+import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import RESOURCE_SUBTYPE_JSON from "@/assets/json/resource-sub-type.json";
-import { displayLongDate } from "~/utils/displayDates";
+import { displayDateDifference, displayLongDate } from "~/utils/displayDates";
 
 definePageMeta({ layout: "app-layout", middleware: ["auth"] });
 
@@ -23,6 +26,8 @@ const { collectionid, resourceid } = route.params as {
   resourceid: string;
 };
 
+const basePath = `/collections/${collectionid}`;
+
 const { data: resource, error } = await useFetch(
   `/api/collections/${collectionid}/resource/${resourceid}`,
 );
@@ -37,7 +42,7 @@ if (error.value) {
     icon: "material-symbols:error",
   });
 
-  navigateTo(`/collections/${collectionid}/resources`);
+  await navigateTo(`${basePath}/resources`);
 }
 
 if (resource.value && "action" in resource.value) {
@@ -52,11 +57,14 @@ if (resource.value && "action" in resource.value) {
       icon: "material-symbols:error",
     });
 
-    navigateTo(`/collections/${collectionid}/resources`);
-
-    throw new Error("Resource marked for deletion");
+    await navigateTo(`${basePath}/resources`);
   }
 }
+
+useSeoMeta({
+  title: () =>
+    resource.value?.title ? `${resource.value.title} · Resource` : "Resource",
+});
 
 const { collectionPermissionAbility, collectionPermissionGetLoading } =
   await useCollectionPermission(collectionid);
@@ -68,59 +76,196 @@ const disableEditing = computed(() => {
   );
 });
 
-const identifierType = computed(() => {
-  if (!resource.value) {
-    return "Unknown";
-  }
+/* -------------------------------------------------------------------------- */
+/*                              Display helpers                               */
+/* -------------------------------------------------------------------------- */
 
-  const type = resource.value.identifierType;
+const UNKNOWN_TYPE = {
+  icon: "mdi:file-question",
+  label: "Unknown",
+  value: "unknown",
+};
+
+const selectResourceType = (type?: string | null) =>
+  RESOURCE_TYPE_JSON.find((i) => i.value === type) ?? UNKNOWN_TYPE;
+
+const resourceType = computed(() =>
+  selectResourceType(resource.value?.resourceType),
+);
+
+const resourceSubType = computed(
+  () =>
+    RESOURCE_SUBTYPE_JSON.find(
+      (i) => i.value === resource.value?.resourceSubType,
+    )?.label,
+);
+
+const identifierType = computed(() => {
+  const type = resource.value?.identifierType;
 
   if (type === "url") {
     return "URL";
   }
 
-  const prefix = PREFIX_JSON.find((p) => p.value === type);
-
-  if (prefix) {
-    return prefix.label;
-  }
-
-  return "Unknown";
+  return PREFIX_JSON.find((p) => p.value === type)?.label ?? "Unknown";
 });
 
-const resourceType = computed(() => {
-  if (!resource.value) {
-    return "Unknown";
+const buildIdentifierUrl = (type?: string | null, identifier?: string) => {
+  if (!type || !identifier) {
+    return undefined;
   }
 
-  const type = resource.value.resourceType;
+  return type === "url"
+    ? safeHttpUrl(identifier)
+    : `https://identifiers.org/${type}/${identifier}`;
+};
 
-  const formattedType = RESOURCE_TYPE_JSON.find((i) => i.value === type)?.label;
+const identifierUrl = computed(() =>
+  buildIdentifierUrl(
+    resource.value?.identifierType,
+    resource.value?.identifier,
+  ),
+);
 
-  if (formattedType) {
-    return formattedType;
+const status = computed(() => {
+  switch (resource.value?.action) {
+    case "create":
+      return { color: "success" as const, label: "New" };
+    case "update":
+      return { color: "info" as const, label: "Updated" };
+    default:
+      return null;
   }
-
-  return "Unknown";
 });
 
-const resourceSubType = computed(() => {
-  if (!resource.value) {
-    return "Unknown";
+const missingFields = computed(() => {
+  const missing: string[] = [];
+
+  if (!resource.value?.title) {
+    missing.push("title");
   }
 
-  const type = resource.value.resourceSubType;
-
-  const formattedType = RESOURCE_SUBTYPE_JSON.find(
-    (i) => i.value === type,
-  )?.label;
-
-  if (formattedType) {
-    return formattedType;
+  if (!resource.value?.description) {
+    missing.push("description");
   }
 
-  return "Unknown";
+  return missing;
 });
+
+const relationLabel = (type: string, direction: "outgoing" | "incoming") => {
+  const relationType = RELATION_TYPE_JSON.find((r) => r.value === type);
+
+  if (!relationType) {
+    return type;
+  }
+
+  // For incoming relations, show the mirrored type so the sentence reads
+  // from this resource's point of view (A Cites B -> B Is Cited By A).
+  if (direction === "incoming") {
+    return (
+      RELATION_TYPE_JSON.find((r) => r.value === relationType.mirror)?.label ??
+      relationType.label
+    );
+  }
+
+  return relationType.label;
+};
+
+const relations = computed(() => {
+  const internal = (resource.value?.relations.internal ?? []).map((r) => ({
+    id: r.id,
+    icon: selectResourceType(r.resource.resourceType).icon,
+    label: relationLabel(r.type, r.direction),
+    title: r.resource.title || "Untitled resource",
+    to:
+      r.resource.action === "delete"
+        ? undefined
+        : `${basePath}/resources/${r.resource.id}`,
+    external: false,
+    subtitle: selectResourceType(r.resource.resourceType).label,
+  }));
+
+  const external = (resource.value?.relations.external ?? []).map((r) => ({
+    id: r.id,
+    icon: r.resourceType
+      ? selectResourceType(r.resourceType).icon
+      : "i-lucide-globe",
+    label: relationLabel(r.type, "outgoing"),
+    title: r.target,
+    to: buildIdentifierUrl(r.targetType, r.target),
+    external: true,
+    subtitle: [
+      r.targetType === "url"
+        ? "URL"
+        : (PREFIX_JSON.find((p) => p.value === r.targetType)?.label ??
+          r.targetType),
+      r.resourceType ? selectResourceType(r.resourceType).label : null,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  }));
+
+  return [...internal, ...external].sort((a, b) =>
+    a.label.localeCompare(b.label),
+  );
+});
+
+const lineage = computed(() => resource.value?.lineage);
+
+const hasLineage = computed(
+  () =>
+    !!lineage.value?.previousVersion || !!lineage.value?.nextVersions.length,
+);
+
+const { copied, copy } = useClipboard({ copiedDuring: 1500 });
+const lastCopied = ref("");
+
+const copyValue = (key: string, value?: string | null) => {
+  if (!value) {
+    return;
+  }
+
+  copy(value);
+  lastCopied.value = key;
+};
+
+const isCopied = (key: string) => copied.value && lastCopied.value === key;
+
+const technicalIds = computed(() => [
+  { key: "id", label: "Internal ID", value: resource.value?.id },
+  {
+    key: "canonical",
+    label: "Canonical ID",
+    value: resource.value?.canonicalId,
+  },
+  { key: "lineage", label: "Lineage ID", value: resource.value?.lineageId },
+]);
+
+const moreActions = computed<DropdownMenuItem[][]>(() => [
+  ...(resource.value?.action === "clone"
+    ? [
+        [
+          {
+            icon: "material-symbols:conversion-path",
+            label: "Create new version",
+            onSelect: () => (newResourceVersionModalIsOpen.value = true),
+          },
+        ],
+      ]
+    : []),
+  [
+    {
+      color: "error" as const,
+      icon: "i-lucide-trash-2",
+      label: "Delete resource",
+      onSelect: () => (removeResourceModalIsOpen.value = true),
+    },
+  ],
+]);
+
+/* -------------------------------------------------------------------------- */
+/*                                  Actions                                   */
+/* -------------------------------------------------------------------------- */
 
 const removeResource = async () => {
   removeResourceLoadingIndicator.value = true;
@@ -129,7 +274,6 @@ const removeResource = async () => {
     method: "DELETE",
   })
     .then((_response) => {
-      removeResourceLoadingIndicator.value = false;
       removeResourceModalIsOpen.value = false;
 
       toast.add({
@@ -139,11 +283,9 @@ const removeResource = async () => {
         icon: "material-symbols:check-circle",
       });
 
-      navigateTo(`/collections/${collectionid}/resources`);
+      navigateTo(`${basePath}/resources`);
     })
     .catch((error) => {
-      removeResourceLoadingIndicator.value = false;
-
       console.log(error);
 
       toast.add({
@@ -164,7 +306,7 @@ const state = reactive({
   versionLabel: mockVersionLabel(),
 });
 
-const validateForm = (_state: any): FormError[] => {
+const validateForm = (): FormError[] => {
   const errors = [];
 
   if (!state.identifier) {
@@ -176,10 +318,6 @@ const validateForm = (_state: any): FormError[] => {
       name: "identifierType",
       message: "Identifier type is required",
     });
-  }
-
-  if (!state.versionLabel) {
-    errors.push({ name: "version", message: "Version is required" });
   }
 
   if (state.identifierType && state.identifier) {
@@ -203,7 +341,7 @@ const validateForm = (_state: any): FormError[] => {
   return errors;
 };
 
-async function onSubmit(event: FormSubmitEvent<any>) {
+async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const body = {
     cloneRelations: event.data.cloneRelations || false,
     identifier: event.data.identifier || "",
@@ -218,6 +356,8 @@ async function onSubmit(event: FormSubmitEvent<any>) {
     { body: JSON.stringify(body), method: "POST" },
   )
     .then((response) => {
+      newResourceVersionModalIsOpen.value = false;
+
       toast.add({
         title: "Success",
         color: "success",
@@ -225,9 +365,7 @@ async function onSubmit(event: FormSubmitEvent<any>) {
         icon: "material-symbols:check-circle",
       });
 
-      navigateTo(
-        `/collections/${collectionid}/resources/${response.resourceId}`,
-      );
+      navigateTo(`${basePath}/resources/${response.resourceId}`);
     })
     .catch((error) => {
       console.log(error);
@@ -247,303 +385,611 @@ async function onSubmit(event: FormSubmitEvent<any>) {
 
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader title="Overview">
-        <template #links>
-          <div class="flex items-center gap-2">
-            <UModal v-model:open="removeResourceModalIsOpen">
-              <UButton
-                size="lg"
-                color="error"
-                :loading="removeResourceLoadingIndicator"
-                :disabled="disableEditing"
-                icon="iconoir:trash"
-              >
-                Delete resource
-              </UButton>
+    <UPage v-if="resource">
+      <div class="pt-8">
+        <UButton
+          :to="`${basePath}/resources`"
+          color="neutral"
+          variant="link"
+          size="sm"
+          icon="i-lucide-arrow-left"
+          class="px-0"
+        >
+          All resources
+        </UButton>
+      </div>
 
-              <template #content>
-                <UCard>
-                  <div class="sm:flex sm:items-start">
-                    <div class="size-[50px]">
-                      <ClientOnly>
-                        <Vue3Lottie
-                          animation-link="https://cdn.lottiel.ink/assets/l7OR00APs2klZnMWu8G4t.json"
-                          :height="50"
-                          :width="50"
-                          :loop="1"
-                        />
-                      </ClientOnly>
-                    </div>
-
-                    <div class="mt-2 text-center sm:ml-4 sm:text-left">
-                      <h3
-                        class="text-base leading-6 font-semibold text-gray-900"
-                      >
-                        Are you sure you want to remove this resource?
-                      </h3>
-
-                      <div class="mt-2">
-                        <p class="text-sm text-gray-500">
-                          If this resouce is new, it will be removed
-                          permanently. If it's a pre-existing resource, it will
-                          be marked for deletion and you will need to undelete
-                          it before you can view it.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <template #footer>
-                    <div class="flex items-center justify-end gap-2">
-                      <UButton
-                        icon="material-symbols:cancel-outline"
-                        color="error"
-                        variant="soft"
-                        @click="removeResourceModalIsOpen = false"
-                      >
-                        Cancel
-                      </UButton>
-
-                      <UButton
-                        color="warning"
-                        :loading="removeResourceLoadingIndicator"
-                        icon="iconoir:trash"
-                        @click="removeResource"
-                      >
-                        Remove resource
-                      </UButton>
-                    </div>
-                  </template>
-                </UCard>
-              </template>
-            </UModal>
-
-            <UModal
-              v-model:open="newResourceVersionModalIsOpen"
-              :prevent-close="newResourceVersionLoadingIndicator"
-            >
-              <UButton
-                v-if="resource?.action === 'clone'"
-                variant="outline"
-                size="lg"
-                :disabled="disableEditing"
-                :loading="newResourceVersionLoadingIndicator"
-                icon="material-symbols:conversion-path"
-              >
-                Create new version
-              </UButton>
-
-              <template #content>
-                <UCard>
-                  <div class="sm:flex sm:items-start">
-                    <div class="size-[50px]">
-                      <ClientOnly>
-                        <Vue3Lottie
-                          animation-link="https://cdn.lottiel.ink/assets/l7OR00APs2klZnMWu8G4t.json"
-                          :height="50"
-                          :width="50"
-                          :loop="1"
-                        />
-                      </ClientOnly>
-                    </div>
-
-                    <div class="mt-2 text-center sm:ml-4 sm:text-left">
-                      <h3
-                        class="text-base leading-6 font-semibold text-gray-900"
-                      >
-                        Are you sure you want to create a new version of this
-                        resource?
-                      </h3>
-
-                      <div class="mt-2">
-                        <p class="text-sm text-gray-500">
-                          You will need to provide a new unique identifier
-                          and/or version number. <br />
-
-                          <UForm
-                            ref="createNewVersionForm"
-                            :state="state"
-                            :validate="validateForm"
-                            class="mt-3 flex flex-col gap-2"
-                            @submit="onSubmit"
-                          >
-                            <UFormField
-                              label="Identifier Type"
-                              name="identifierType"
-                              size="sm"
-                              required
-                            >
-                              <USelect
-                                v-model="state.identifierType"
-                                :items="
-                                  PREFIX_JSON.map((i) => ({
-                                    ...i,
-                                    type: 'item' as const,
-                                  }))
-                                "
-                                placeholder="DOI"
-                                class="w-full"
-                              />
-                            </UFormField>
-
-                            <UFormField
-                              label="Identifier"
-                              name="identifier"
-                              size="sm"
-                              required
-                            >
-                              <UInput
-                                v-model="state.identifier"
-                                :placeholder="
-                                  PREFIX_JSON.find(
-                                    (i) => i.value === state.identifierType,
-                                  )?.placeholder || ''
-                                "
-                              />
-                            </UFormField>
-
-                            <UFormField
-                              label="Version"
-                              name="versionLabel"
-                              size="sm"
-                              help="Adding a version label will allow you to keep track of changes to your resource."
-                              required
-                            >
-                              <UInput
-                                v-model="state.versionLabel"
-                                placeholder="v1.0.0"
-                                clearable
-                              />
-                            </UFormField>
-
-                            <UFormField name="cloneRelations" size="sm">
-                              <UCheckbox
-                                v-model="state.cloneRelations"
-                                size="sm"
-                                label="Clone existing relations"
-                                description="We will automatically create any required
-                              relations for you."
-                              />
-                            </UFormField>
-                          </UForm>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <template #footer>
-                    <div class="flex items-center justify-end gap-2">
-                      <UButton
-                        icon="material-symbols:cancel-outline"
-                        color="error"
-                        variant="soft"
-                        @click="newResourceVersionModalIsOpen = false"
-                      >
-                        Cancel
-                      </UButton>
-
-                      <UButton
-                        color="primary"
-                        :loading="newResourceVersionLoadingIndicator"
-                        icon="material-symbols:conversion-path"
-                        @click="createNewVersionForm?.submit()"
-                      >
-                        Create new version
-                      </UButton>
-                    </div>
-                  </template>
-                </UCard>
-              </template>
-            </UModal>
-
-            <UButton
-              color="primary"
-              size="lg"
-              :disabled="disableEditing"
-              :to="`/collections/${collectionid}/resources/${resourceid}/edit`"
-              icon="akar-icons:edit"
-            >
-              Edit resource
-            </UButton>
+      <!-- Header -->
+      <div
+        class="flex flex-col gap-6 border-b border-(--ui-border) pt-4 pb-8 lg:flex-row lg:items-start lg:justify-between"
+      >
+        <div class="flex min-w-0 items-start gap-4">
+          <div
+            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--ui-primary)/10"
+          >
+            <UIcon
+              :name="resourceType.icon"
+              class="size-6 text-(--ui-primary)"
+            />
           </div>
-        </template>
-      </UPageHeader>
+
+          <div class="flex min-w-0 flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1
+                class="text-2xl font-bold text-pretty sm:text-3xl"
+                :class="{ 'text-(--ui-text-muted) italic': !resource.title }"
+              >
+                {{ resource.title || "Untitled resource" }}
+              </h1>
+
+              <UBadge
+                v-if="resource.versionLabel"
+                color="neutral"
+                variant="outline"
+                icon="i-lucide-tag"
+              >
+                {{ resource.versionLabel }}
+              </UBadge>
+
+              <UBadge v-if="status" :color="status.color" variant="subtle">
+                {{ status.label }}
+              </UBadge>
+            </div>
+
+            <div
+              class="flex flex-wrap items-center gap-x-2 text-sm text-(--ui-text-muted) *:not-first:before:mr-2 *:not-first:before:content-['·']"
+            >
+              <span>
+                {{ resourceType.label }}
+
+                <template
+                  v-if="
+                    config.public.ENABLE_RESOURCES_SUBTYPE && resourceSubType
+                  "
+                >
+                  / {{ resourceSubType }}
+                </template>
+              </span>
+
+              <UTooltip :text="displayLongDate(resource.updated)">
+                <span>
+                  Updated {{ displayDateDifference(resource.updated) }} ago
+                </span>
+              </UTooltip>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <UButton
+            v-if="identifierUrl"
+            :to="identifierUrl"
+            target="_blank"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-external-link"
+          >
+            Visit resource
+          </UButton>
+
+          <UButton
+            color="primary"
+            :disabled="disableEditing"
+            :to="`${basePath}/resources/${resourceid}/edit`"
+            icon="i-lucide-pencil"
+          >
+            Edit
+          </UButton>
+
+          <UDropdownMenu
+            :items="moreActions"
+            :disabled="disableEditing"
+            :content="{ align: 'end' }"
+          >
+            <UButton
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-ellipsis"
+              aria-label="More actions"
+              :disabled="disableEditing"
+            />
+          </UDropdownMenu>
+        </div>
+      </div>
 
       <UPageBody>
-        <div>
-          <div class="flex items-center justify-between gap-4 pt-10 pb-5">
-            <h2 class="text-2xl font-bold">About</h2>
+        <UAlert
+          v-if="missingFields.length && !disableEditing"
+          color="warning"
+          variant="subtle"
+          icon="i-lucide-triangle-alert"
+          title="This resource needs more details"
+          :description="`Add a ${missingFields.join(' and ')} so others can understand what this resource is.`"
+          :actions="[
+            {
+              label: 'Add details',
+              color: 'warning',
+              variant: 'solid',
+              to: `${basePath}/resources/${resourceid}/edit`,
+            },
+          ]"
+          class="mb-6"
+        />
 
-            <ULink
-              :to="
-                resource?.identifierType !== 'url'
-                  ? `https://identifiers.org/${resource?.identifierType}/${resource?.identifier}`
-                  : safeHttpUrl(resource.identifier)
-              "
-              target="_blank"
-            >
-              <UButton size="lg" icon="iconoir:internet">
-                Visit resource
-              </UButton>
-            </ULink>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <!-- Main column -->
+          <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Description</h2>
+              </template>
+
+              <p
+                v-if="resource.description"
+                class="leading-relaxed whitespace-pre-line"
+              >
+                {{ resource.description }}
+              </p>
+
+              <p v-else class="text-sm text-(--ui-text-muted) italic">
+                No description provided.
+              </p>
+            </UCard>
+
+            <UCard :ui="{ body: 'p-0 sm:p-0' }">
+              <template #header>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-semibold">Relations</h2>
+
+                    <UBadge
+                      color="neutral"
+                      variant="subtle"
+                      size="sm"
+                      class="tabular-nums"
+                    >
+                      {{ relations.length }}
+                    </UBadge>
+                  </div>
+
+                  <UButton
+                    :to="`${basePath}/relations`"
+                    color="neutral"
+                    variant="link"
+                    size="sm"
+                    trailing-icon="i-lucide-arrow-right"
+                  >
+                    Manage relations
+                  </UButton>
+                </div>
+              </template>
+
+              <ul v-if="relations.length" class="divide-y divide-(--ui-border)">
+                <li
+                  v-for="relation in relations"
+                  :key="relation.id"
+                  class="flex items-center gap-3 px-4 py-3 sm:px-6"
+                >
+                  <UBadge
+                    color="primary"
+                    variant="soft"
+                    size="sm"
+                    class="w-36 shrink-0 justify-center"
+                  >
+                    {{ relation.label }}
+                  </UBadge>
+
+                  <UIcon
+                    :name="relation.icon"
+                    class="size-4 shrink-0 text-(--ui-text-muted)"
+                  />
+
+                  <div class="flex min-w-0 flex-1 flex-col">
+                    <ULink
+                      v-if="relation.to"
+                      :to="relation.to"
+                      :target="relation.external ? '_blank' : undefined"
+                      class="truncate text-sm font-medium hover:text-(--ui-primary) hover:underline"
+                    >
+                      {{ relation.title }}
+                    </ULink>
+
+                    <span v-else class="truncate text-sm font-medium">
+                      {{ relation.title }}
+                    </span>
+
+                    <span class="truncate text-xs text-(--ui-text-dimmed)">
+                      {{
+                        relation.external ? "External" : "In this collection"
+                      }}
+                      <template v-if="relation.subtitle">
+                        · {{ relation.subtitle }}
+                      </template>
+                    </span>
+                  </div>
+
+                  <UIcon
+                    v-if="relation.external && relation.to"
+                    name="i-lucide-external-link"
+                    class="size-3.5 shrink-0 text-(--ui-text-dimmed)"
+                  />
+                </li>
+              </ul>
+
+              <div
+                v-else
+                class="flex flex-col items-center gap-2 px-4 py-10 text-center"
+              >
+                <UIcon
+                  name="i-lucide-git-fork"
+                  class="size-7 text-(--ui-text-dimmed)"
+                />
+
+                <p class="text-sm font-medium">No relations yet</p>
+
+                <p class="max-w-sm text-sm text-(--ui-text-muted)">
+                  Link this resource to papers, datasets or software it cites,
+                  supplements or is derived from.
+                </p>
+              </div>
+            </UCard>
+
+            <UCard v-if="hasLineage">
+              <template #header>
+                <h2 class="font-semibold">Version history</h2>
+              </template>
+
+              <ol class="flex flex-col gap-3">
+                <li
+                  v-for="next in lineage?.nextVersions"
+                  :key="next.id"
+                  class="flex items-center gap-3 text-sm"
+                >
+                  <UIcon
+                    name="i-lucide-arrow-up-circle"
+                    class="size-4 text-(--ui-text-dimmed)"
+                  />
+
+                  <span class="text-(--ui-text-muted)">Newer version</span>
+
+                  <ULink
+                    :to="`${basePath}/resources/${next.id}`"
+                    class="min-w-0 truncate font-medium hover:text-(--ui-primary) hover:underline"
+                  >
+                    {{ next.title || "Untitled resource" }}
+                  </ULink>
+
+                  <UBadge
+                    v-if="next.versionLabel"
+                    color="neutral"
+                    variant="outline"
+                    size="sm"
+                  >
+                    {{ next.versionLabel }}
+                  </UBadge>
+                </li>
+
+                <li class="flex items-center gap-3 text-sm">
+                  <UIcon
+                    name="i-lucide-circle-dot"
+                    class="size-4 text-(--ui-primary)"
+                  />
+
+                  <span class="text-(--ui-text-muted)">This version</span>
+
+                  <span class="min-w-0 truncate font-medium">
+                    {{ resource.title || "Untitled resource" }}
+                  </span>
+
+                  <UBadge
+                    v-if="resource.versionLabel"
+                    color="primary"
+                    variant="subtle"
+                    size="sm"
+                  >
+                    {{ resource.versionLabel }}
+                  </UBadge>
+                </li>
+
+                <li
+                  v-if="lineage?.previousVersion"
+                  class="flex items-center gap-3 text-sm"
+                >
+                  <UIcon
+                    name="i-lucide-arrow-down-circle"
+                    class="size-4 text-(--ui-text-dimmed)"
+                  />
+
+                  <span class="text-(--ui-text-muted)">Previous version</span>
+
+                  <ULink
+                    :to="`${basePath}/resources/${lineage.previousVersion.id}`"
+                    class="min-w-0 truncate font-medium hover:text-(--ui-primary) hover:underline"
+                  >
+                    {{ lineage.previousVersion.title || "Untitled resource" }}
+                  </ULink>
+
+                  <UBadge
+                    v-if="lineage.previousVersion.versionLabel"
+                    color="neutral"
+                    variant="outline"
+                    size="sm"
+                  >
+                    {{ lineage.previousVersion.versionLabel }}
+                  </UBadge>
+                </li>
+              </ol>
+            </UCard>
           </div>
 
-          <DataDisplay
-            title="Title"
-            :content="resource?.title || 'No title provided'"
-          />
+          <!-- Sidebar -->
+          <div class="flex min-w-0 flex-col gap-6">
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Details</h2>
+              </template>
 
-          <DataDisplay
-            title="Description"
-            :content="resource?.description || 'No description available'"
-          />
+              <dl class="flex flex-col gap-4 text-sm">
+                <div class="flex flex-col gap-1">
+                  <dt class="text-(--ui-text-muted)">
+                    Identifier
+                    <span class="text-(--ui-text-dimmed)">
+                      ({{ identifierType }})
+                    </span>
+                  </dt>
 
-          <DataDisplay title="Identifier Type" :content="identifierType" />
+                  <dd class="flex items-start gap-1">
+                    <ULink
+                      v-if="identifierUrl"
+                      :to="identifierUrl"
+                      target="_blank"
+                      class="min-w-0 font-mono text-xs break-all hover:text-(--ui-primary) hover:underline"
+                    >
+                      {{ resource.identifier }}
+                    </ULink>
 
-          <DataDisplay
-            title="Identifier"
-            :content="resource?.identifier || 'No identifier provided'"
-          />
+                    <span v-else class="min-w-0 font-mono text-xs break-all">
+                      {{ resource.identifier || "—" }}
+                    </span>
 
-          <DataDisplay title="Type" :content="resourceType" />
+                    <UTooltip
+                      v-if="resource.identifier"
+                      :text="isCopied('identifier') ? 'Copied!' : 'Copy'"
+                    >
+                      <UButton
+                        size="xs"
+                        color="neutral"
+                        variant="ghost"
+                        class="-mt-1 shrink-0"
+                        :icon="
+                          isCopied('identifier')
+                            ? 'i-lucide-check'
+                            : 'i-lucide-copy'
+                        "
+                        aria-label="Copy identifier"
+                        @click="copyValue('identifier', resource.identifier)"
+                      />
+                    </UTooltip>
+                  </dd>
+                </div>
 
-          <DataDisplay
-            v-if="config.public.ENABLE_RESOURCES_SUBTYPE"
-            title="Sub Type"
-            :content="resourceSubType"
-          />
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-(--ui-text-muted)">Type</dt>
 
-          <DataDisplay
-            title="Version"
-            :content="resource?.versionLabel || 'No version provided'"
-          />
+                  <dd class="flex items-center gap-1.5 font-medium">
+                    <UIcon :name="resourceType.icon" class="size-4" />
+                    {{ resourceType.label }}
+                  </dd>
+                </div>
 
-          <DataDisplay
-            title="Created on"
-            :content="displayLongDate(resource?.created as string)"
-          />
+                <div
+                  v-if="config.public.ENABLE_RESOURCES_SUBTYPE"
+                  class="flex items-center justify-between gap-4"
+                >
+                  <dt class="text-(--ui-text-muted)">Sub type</dt>
 
-          <DataDisplay
-            title="Last updated on"
-            :content="displayLongDate(resource?.updated as string)"
-          />
+                  <dd class="font-medium">{{ resourceSubType || "—" }}</dd>
+                </div>
 
-          <DataDisplay title="Internal ID" :content="resource?.id" secondary />
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-(--ui-text-muted)">Version</dt>
 
-          <DataDisplay
-            title="Canonical ID"
-            :content="resource?.canonicalId"
-            secondary
-          />
+                  <dd class="font-medium">
+                    {{ resource.versionLabel || "—" }}
+                  </dd>
+                </div>
 
-          <DataDisplay
-            title="Lineage ID"
-            :content="resource?.lineageId || 'No lineage ID provided'"
-            secondary
-          />
+                <USeparator />
+
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-(--ui-text-muted)">Created</dt>
+
+                  <dd>{{ displayLongDate(resource.created) }}</dd>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-(--ui-text-muted)">Last updated</dt>
+
+                  <dd>{{ displayLongDate(resource.updated) }}</dd>
+                </div>
+              </dl>
+            </UCard>
+
+            <UCollapsible :unmount-on-hide="false" class="group/ids">
+              <UButton
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                icon="i-lucide-fingerprint"
+                trailing-icon="i-lucide-chevron-down"
+                block
+                class="justify-start text-(--ui-text-muted)"
+                :ui="{
+                  trailingIcon:
+                    'ms-auto transition-transform group-data-[state=open]/ids:rotate-180',
+                }"
+              >
+                Technical identifiers
+              </UButton>
+
+              <template #content>
+                <dl
+                  class="mt-2 flex flex-col gap-3 rounded-lg border border-(--ui-border) p-4 text-xs"
+                >
+                  <div
+                    v-for="item in technicalIds"
+                    :key="item.key"
+                    class="flex flex-col gap-0.5"
+                  >
+                    <dt class="text-(--ui-text-muted)">{{ item.label }}</dt>
+
+                    <dd class="flex items-center gap-1">
+                      <span
+                        class="min-w-0 font-mono break-all text-(--ui-text-toned)"
+                      >
+                        {{ item.value || "—" }}
+                      </span>
+
+                      <UButton
+                        v-if="item.value"
+                        size="xs"
+                        color="neutral"
+                        variant="ghost"
+                        class="shrink-0"
+                        :icon="
+                          isCopied(item.key)
+                            ? 'i-lucide-check'
+                            : 'i-lucide-copy'
+                        "
+                        :aria-label="`Copy ${item.label}`"
+                        @click="copyValue(item.key, item.value)"
+                      />
+                    </dd>
+                  </div>
+                </dl>
+              </template>
+            </UCollapsible>
+          </div>
         </div>
       </UPageBody>
     </UPage>
+
+    <!-- Delete modal -->
+    <UModal
+      v-model:open="removeResourceModalIsOpen"
+      title="Remove this resource?"
+      :dismissible="!removeResourceLoadingIndicator"
+    >
+      <template #body>
+        <p class="text-sm text-(--ui-text-muted)">
+          If this resource is new, it will be removed permanently. If it's a
+          pre-existing resource, it will be marked for deletion and you will
+          need to undelete it before you can view it.
+        </p>
+      </template>
+
+      <template #footer>
+        <div class="flex w-full items-center justify-end gap-2">
+          <UButton
+            color="neutral"
+            variant="outline"
+            :disabled="removeResourceLoadingIndicator"
+            @click="removeResourceModalIsOpen = false"
+          >
+            Cancel
+          </UButton>
+
+          <UButton
+            color="error"
+            :loading="removeResourceLoadingIndicator"
+            icon="i-lucide-trash-2"
+            @click="removeResource"
+          >
+            Remove resource
+          </UButton>
+        </div>
+      </template>
+    </UModal>
+
+    <!-- New version modal -->
+    <UModal
+      v-model:open="newResourceVersionModalIsOpen"
+      title="Create a new version"
+      description="Provide a new unique identifier and version label for this resource."
+      :dismissible="!newResourceVersionLoadingIndicator"
+    >
+      <template #body>
+        <UForm
+          ref="createNewVersionForm"
+          :state="state"
+          :validate="validateForm"
+          class="flex flex-col gap-4"
+          @submit="onSubmit"
+        >
+          <UFormField label="Identifier Type" name="identifierType" required>
+            <USelect
+              v-model="state.identifierType"
+              :items="PREFIX_JSON.map((i) => ({ ...i, type: 'item' as const }))"
+              placeholder="DOI"
+              class="w-full"
+            />
+          </UFormField>
+
+          <UFormField label="Identifier" name="identifier" required>
+            <UInput
+              v-model="state.identifier"
+              :placeholder="
+                PREFIX_JSON.find((i) => i.value === state.identifierType)
+                  ?.placeholder || ''
+              "
+              class="w-full"
+            />
+          </UFormField>
+
+          <UFormField
+            label="Version"
+            name="versionLabel"
+            help="Adding a version label will allow you to keep track of changes to your resource."
+            required
+          >
+            <UInput
+              v-model="state.versionLabel"
+              placeholder="v1.0.0"
+              class="w-full"
+            />
+          </UFormField>
+
+          <UFormField name="cloneRelations">
+            <UCheckbox
+              v-model="state.cloneRelations"
+              label="Clone existing relations"
+              description="We will automatically create any required relations for you."
+            />
+          </UFormField>
+        </UForm>
+      </template>
+
+      <template #footer>
+        <div class="flex w-full items-center justify-end gap-2">
+          <UButton
+            color="neutral"
+            variant="outline"
+            :disabled="newResourceVersionLoadingIndicator"
+            @click="newResourceVersionModalIsOpen = false"
+          >
+            Cancel
+          </UButton>
+
+          <UButton
+            color="primary"
+            :loading="newResourceVersionLoadingIndicator"
+            icon="material-symbols:conversion-path"
+            @click="createNewVersionForm?.submit()"
+          >
+            Create new version
+          </UButton>
+        </div>
+      </template>
+    </UModal>
   </UContainer>
 </template>

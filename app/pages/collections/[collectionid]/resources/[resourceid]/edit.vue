@@ -26,7 +26,7 @@ const { collectionid, resourceid } = route.params as {
 const createForm = useTemplateRef("createForm");
 const loading = ref(false);
 
-const validateForm = (_state: any): FormError[] => {
+const validateForm = (): FormError[] => {
   const errrors = [];
 
   if (!state.title) {
@@ -151,7 +151,54 @@ const disableEditing = computed(() => {
   );
 });
 
-async function onSubmit(event: FormSubmitEvent<any>) {
+const basePath = `/collections/${collectionid}`;
+
+const isClone = computed(
+  () =>
+    !!(
+      resource.value &&
+      "action" in resource.value &&
+      resource.value.action === "clone"
+    ),
+);
+
+const UNKNOWN_TYPE = {
+  icon: "mdi:file-question",
+  label: "Unknown",
+  value: "unknown",
+};
+
+const selectedResourceType = computed(
+  () =>
+    RESOURCE_TYPE_JSON.find((i) => i.value === state.resourceType) ??
+    UNKNOWN_TYPE,
+);
+
+const selectedIdentifierType = computed(() =>
+  identifierTypeOptions.find((i) => i.value === state.identifierType),
+);
+
+const identifierPreviewUrl = computed(() => {
+  if (!state.identifierType || !state.identifier) {
+    return undefined;
+  }
+
+  if (validateIdentifier(state.identifierType, state.identifier)) {
+    return undefined;
+  }
+
+  return state.identifierType === "url"
+    ? safeHttpUrl(state.identifier)
+    : `https://identifiers.org/${state.identifierType}/${state.identifier}`;
+});
+
+const initialState = ref(JSON.stringify(state));
+
+const isDirty = computed(() => JSON.stringify(state) !== initialState.value);
+
+const DESCRIPTION_LIMIT = 1000;
+
+async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const b = {
     title: event.data.title || "",
     description: event.data.description || "",
@@ -170,6 +217,7 @@ async function onSubmit(event: FormSubmitEvent<any>) {
   })
     .then(() => {
       loading.value = false;
+      initialState.value = JSON.stringify(state);
 
       toast.add({
         title: "Success",
@@ -179,7 +227,7 @@ async function onSubmit(event: FormSubmitEvent<any>) {
       });
 
       // navigate to the resource
-      navigateTo(`/collections/${collectionid}/resources/${resourceid}`);
+      navigateTo(`${basePath}/resources/${resourceid}`);
     })
     .catch((error) => {
       console.log(error);
@@ -200,132 +248,294 @@ async function onSubmit(event: FormSubmitEvent<any>) {
 <template>
   <UContainer>
     <UPage>
-      <UPageHeader title="Edit resource">
-        <template #links>
+      <div class="pt-8">
+        <UButton
+          :to="`${basePath}/resources/${resourceid}`"
+          color="neutral"
+          variant="link"
+          size="sm"
+          icon="i-lucide-arrow-left"
+          class="px-0"
+        >
+          Back to resource
+        </UButton>
+      </div>
+
+      <!-- Header -->
+      <div
+        class="flex flex-col gap-6 border-b border-(--ui-border) pt-4 pb-8 lg:flex-row lg:items-start lg:justify-between"
+      >
+        <div class="flex min-w-0 items-start gap-4">
+          <div
+            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--ui-primary)/10"
+          >
+            <UIcon
+              :name="selectedResourceType.icon"
+              class="size-6 text-(--ui-primary)"
+            />
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-2xl font-bold text-pretty sm:text-3xl">
+                Edit resource
+              </h1>
+
+              <UBadge
+                v-if="isDirty"
+                color="warning"
+                variant="subtle"
+                icon="i-lucide-circle-dot"
+              >
+                Unsaved changes
+              </UBadge>
+            </div>
+
+            <p class="truncate text-sm text-(--ui-text-muted)">
+              {{ resource?.title || "Untitled resource" }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <UButton
+            :to="`${basePath}/resources/${resourceid}`"
+            color="neutral"
+            variant="outline"
+          >
+            Cancel
+          </UButton>
+
           <UButton
             color="primary"
-            icon="humbleicons:save"
-            size="lg"
+            icon="i-lucide-save"
             :loading="loading"
-            :disabled="disableEditing"
+            :disabled="disableEditing || !isDirty"
             @click="createForm?.submit()"
           >
             Save changes
           </UButton>
-        </template>
-      </UPageHeader>
+        </div>
+      </div>
 
       <UPageBody>
-        <div>
-          <UForm
-            ref="createForm"
-            :validate="validateForm"
-            :state="state"
-            class="flex flex-col gap-4"
-            @submit="onSubmit"
-          >
-            <UFormField label="Title" name="title" required>
-              <UInput
-                v-model="state.title"
-                size="lg"
-                placeholder="My random resource"
-              />
-            </UFormField>
+        <UAlert
+          v-if="!collectionPermissionGetLoading && disableEditing"
+          color="neutral"
+          variant="subtle"
+          icon="i-lucide-lock"
+          title="Read-only"
+          description="You don't have permission to edit resources in this collection."
+          class="mb-6"
+        />
 
-            <UFormField label="Description" name="description" required>
-              <UTextarea
-                v-model="state.description"
-                :maxrows="4"
-                size="lg"
-                placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae nisi eget nunc ultricies aliquet. Sed vitae nisi eget nunc ultricies aliquet."
-              />
-            </UFormField>
+        <UForm
+          ref="createForm"
+          :validate="validateForm"
+          :state="state"
+          :disabled="disableEditing"
+          class="grid grid-cols-1 gap-6 lg:grid-cols-3"
+          @submit="onSubmit"
+        >
+          <!-- Main column -->
+          <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Details</h2>
 
-            <UFormField label="Identifier Type" name="identifierType" required>
-              <USelect
-                v-model="state.identifierType"
-                :items="identifierTypeOptions"
-                placeholder="DOI"
-                :disabled="
-                  !!(
-                    resource &&
-                    'action' in resource &&
-                    resource?.action === 'clone'
-                  )
+                <p class="text-sm text-(--ui-text-muted)">
+                  How this resource is described to people browsing the
+                  collection.
+                </p>
+              </template>
+
+              <div class="flex flex-col gap-5">
+                <UFormField label="Title" name="title" required>
+                  <UInput
+                    v-model="state.title"
+                    size="lg"
+                    placeholder="e.g. Dataset for retinal imaging study"
+                    class="w-full"
+                  />
+                </UFormField>
+
+                <UFormField label="Description" name="description" required>
+                  <template #hint>
+                    <span
+                      class="text-xs tabular-nums"
+                      :class="
+                        (state.description?.length ?? 0) > DESCRIPTION_LIMIT
+                          ? 'text-(--ui-error)'
+                          : 'text-(--ui-text-dimmed)'
+                      "
+                    >
+                      {{ state.description?.length ?? 0 }} /
+                      {{ DESCRIPTION_LIMIT }}
+                    </span>
+                  </template>
+
+                  <UTextarea
+                    v-model="state.description"
+                    :rows="4"
+                    :maxrows="10"
+                    autoresize
+                    size="lg"
+                    placeholder="A short summary of what this resource contains and why it is part of the collection."
+                    class="w-full"
+                  />
+                </UFormField>
+              </div>
+            </UCard>
+
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Identifier</h2>
+
+                <p class="text-sm text-(--ui-text-muted)">
+                  A persistent identifier lets others resolve and cite this
+                  resource.
+                </p>
+              </template>
+
+              <div class="flex flex-col gap-5">
+                <UAlert
+                  v-if="isClone"
+                  color="info"
+                  variant="subtle"
+                  icon="i-lucide-info"
+                  description="This resource was carried over from a previous version, so its identifier can't be changed. Create a new resource to link to a different identifier."
+                />
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                  <UFormField
+                    label="Type"
+                    name="identifierType"
+                    required
+                    class="sm:col-span-1"
+                  >
+                    <USelectMenu
+                      v-model="state.identifierType"
+                      value-key="value"
+                      :items="identifierTypeOptions"
+                      :search-input="{ placeholder: 'Search types...' }"
+                      placeholder="DOI"
+                      :disabled="isClone || disableEditing"
+                      class="w-full"
+                      size="lg"
+                    />
+                  </UFormField>
+
+                  <UFormField
+                    label="Identifier"
+                    name="identifier"
+                    required
+                    class="sm:col-span-2"
+                  >
+                    <UInput
+                      v-model="state.identifier"
+                      :placeholder="selectedIdentifierType?.placeholder || ''"
+                      :disabled="isClone || disableEditing"
+                      class="w-full font-mono"
+                      size="lg"
+                    />
+                  </UFormField>
+                </div>
+
+                <div
+                  v-if="identifierPreviewUrl"
+                  class="flex min-w-0 items-center gap-2 rounded-md bg-(--ui-bg-elevated) px-3 py-2 text-sm"
+                >
+                  <UIcon
+                    name="i-lucide-link"
+                    class="size-4 shrink-0 text-(--ui-text-muted)"
+                  />
+
+                  <span class="shrink-0 text-(--ui-text-muted)">
+                    Resolves to
+                  </span>
+
+                  <ULink
+                    :to="identifierPreviewUrl"
+                    target="_blank"
+                    class="truncate font-mono text-(--ui-primary) hover:underline"
+                  >
+                    {{ identifierPreviewUrl }}
+                  </ULink>
+                </div>
+              </div>
+            </UCard>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="flex min-w-0 flex-col gap-6">
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Classification</h2>
+              </template>
+
+              <div class="flex flex-col gap-5">
+                <UFormField
+                  label="Resource type"
+                  name="resourceType"
+                  required
+                  help="The kind of resource you are linking to."
+                >
+                  <USelectMenu
+                    v-model="state.resourceType"
+                    value-key="value"
+                    :items="resourceTypeOptions"
+                    :icon="selectedResourceType.icon"
+                    :search-input="{ placeholder: 'Search types...' }"
+                    placeholder="Select a type"
+                    class="w-full"
+                    size="lg"
+                  />
+                </UFormField>
+
+                <UFormField
+                  v-if="config.public.ENABLE_RESOURCES_SUBTYPE"
+                  label="Sub type"
+                  name="resourceSubType"
+                >
+                  <USelectMenu
+                    v-model="state.resourceSubType"
+                    value-key="value"
+                    :items="resourceSubTypeOptions"
+                    :search-input="{ placeholder: 'Search sub types...' }"
+                    placeholder="Optional"
+                    class="w-full"
+                    size="lg"
+                  />
+                </UFormField>
+              </div>
+            </UCard>
+
+            <UCard>
+              <template #header>
+                <h2 class="font-semibold">Version</h2>
+              </template>
+
+              <UFormField
+                label="Version label"
+                name="versionLabel"
+                :required="resource?.versionLabelIsRequired"
+                :help="
+                  resource?.versionLabelIsRequired
+                    ? 'Required to track changes to this resource across collection versions.'
+                    : 'Recommended to track changes to this resource across collection versions.'
                 "
-                class="w-full"
-                size="lg"
-              />
-            </UFormField>
-
-            <UFormField label="Identifier" name="identifier" required>
-              <UInput
-                v-model="state.identifier"
-                :placeholder="
-                  identifierTypeOptions.find(
-                    (i) => i.value === state.identifierType,
-                  )?.placeholder || ''
-                "
-                clearable
-                :disabled="
-                  !!(
-                    resource &&
-                    'action' in resource &&
-                    resource?.action === 'clone'
-                  )
-                "
-                size="lg"
-              />
-            </UFormField>
-
-            <UFormField
-              label="Resource Type"
-              name="resourceType"
-              required
-              help="Select the type of resource you are linking to."
-            >
-              <USelect
-                v-model="state.resourceType"
-                :items="resourceTypeOptions"
-                placeholder="Please select a resource type"
-                class="w-full"
-                size="lg"
-              />
-            </UFormField>
-
-            <UFormField
-              v-show="config.public.ENABLE_RESOURCES_SUBTYPE"
-              label="Resource Sub Type"
-              name="resourceSubType"
-            >
-              <USelect
-                v-model="state.resourceSubType"
-                :items="resourceSubTypeOptions"
-                placeholder="Please select a resource sub type"
-                class="w-full"
-                size="lg"
-              />
-            </UFormField>
-
-            <UFormField
-              label="Version"
-              name="versionLabel"
-              :required="resource?.versionLabelIsRequired"
-              :help="
-                resource?.versionLabelIsRequired
-                  ? 'Adding a version label is required to keep track of changes to your resource across versions.'
-                  : 'Adding a version label is recommended to keep track of changes to your resource across versions.'
-              "
-            >
-              <UInput
-                v-model="state.versionLabel"
-                placeholder="v1.0.0"
-                clearable
-                size="lg"
-              />
-            </UFormField>
-          </UForm>
-        </div>
+              >
+                <UInput
+                  v-model="state.versionLabel"
+                  placeholder="v1.0.0"
+                  icon="i-lucide-tag"
+                  class="w-full"
+                  size="lg"
+                />
+              </UFormField>
+            </UCard>
+          </div>
+        </UForm>
       </UPageBody>
     </UPage>
   </UContainer>
