@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useClipboard } from "@vueuse/core";
+import { createReusableTemplate, useClipboard } from "@vueuse/core";
 import { useQRCode } from "@vueuse/integrations/useQRCode";
 import type { TabsItem } from "@nuxt/ui";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
@@ -13,6 +13,10 @@ const { loggedIn } = useUserSession();
 const toast = useToast();
 const route = useRoute();
 const router = useRouter();
+
+// Star and export buttons, placed differently by each layout
+const [DefineActions, ReuseActions] = createReusableTemplate();
+
 const { $dayjs } = useNuxtApp();
 
 const { identifier } = route.params as { identifier: string };
@@ -949,37 +953,215 @@ const citation = computed(() => {
             </span>
           </div>
 
+          <!-- Star and export, shared by every layout -->
+          <DefineActions>
+            <div class="flex items-center gap-2">
+              <UFieldGroup>
+                <UTooltip
+                  :text="
+                    loggedIn
+                      ? starredStatus
+                        ? 'Remove your star'
+                        : 'Star this collection'
+                      : 'Sign in to star this collection'
+                  "
+                >
+                  <UButton
+                    color="neutral"
+                    variant="outline"
+                    :icon="
+                      starredStatus
+                        ? 'i-material-symbols-star-rounded'
+                        : 'i-material-symbols-star-outline-rounded'
+                    "
+                    :loading="starLoading"
+                    :ui="{
+                      leadingIcon: starredStatus ? 'text-amber-400' : '',
+                    }"
+                    @click="toggleStar"
+                  >
+                    {{ starredStatus ? "Starred" : "Star" }}
+                  </UButton>
+                </UTooltip>
+
+                <UBadge
+                  color="neutral"
+                  variant="outline"
+                  size="lg"
+                  class="tabular-nums"
+                >
+                  {{ displayAbbreviatedNumber(starCount) }}
+                </UBadge>
+              </UFieldGroup>
+
+              <UButton
+                color="neutral"
+                variant="outline"
+                icon="i-lucide-download"
+                @click="exportCollection"
+              >
+                Export JSON
+              </UButton>
+            </div>
+          </DefineActions>
+
           <div
             :class="
               layout === 'person'
-                ? 'flex flex-col gap-10 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-12'
+                ? 'flex flex-col gap-10 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-14'
                 : ''
             "
           >
+            <!-- Person: a profile sidebar -->
+            <aside
+              v-if="layout === 'person'"
+              class="flex flex-col gap-6 lg:sticky lg:top-24"
+            >
+              <div class="flex items-center gap-5 lg:flex-col lg:items-start">
+                <UAvatar
+                  :src="
+                    data.collection.imageUrl
+                      ? withCacheBuster(
+                          data.collection.imageUrl,
+                          data.collection.updated,
+                        )
+                      : undefined
+                  "
+                  :alt="data.collectionTitle || person?.creatorName"
+                  class="size-24 shrink-0 text-3xl ring-1 ring-(--ui-border) sm:size-28 lg:size-44 lg:text-5xl"
+                />
+
+                <h1
+                  class="min-w-0 text-2xl font-bold text-pretty text-(--ui-text-highlighted)"
+                >
+                  {{ data.collectionTitle || "Untitled collection" }}
+                </h1>
+              </div>
+
+              <ul
+                v-if="person?.affiliation || subject || website"
+                class="flex flex-col gap-2.5 text-sm text-(--ui-text-toned)"
+              >
+                <li v-if="person?.affiliation" class="flex items-start gap-2">
+                  <UIcon
+                    name="i-lucide-building-2"
+                    class="mt-0.5 size-4 shrink-0 text-(--ui-text-muted)"
+                  />
+                  {{ person.affiliation }}
+                </li>
+
+                <li v-if="subject">
+                  <ULink
+                    :to="subject.url"
+                    target="_blank"
+                    class="flex items-center gap-2 font-mono text-xs"
+                  >
+                    <UIcon
+                      name="i-simple-icons-orcid"
+                      class="size-4 shrink-0"
+                    />
+                    {{ subject.identifier }}
+                  </ULink>
+                </li>
+
+                <li v-if="website" class="min-w-0">
+                  <ULink
+                    :to="website.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex min-w-0 items-center gap-2"
+                  >
+                    <UIcon
+                      name="i-lucide-globe"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
+                    <span class="truncate">{{ website.display }}</span>
+                  </ULink>
+                </li>
+              </ul>
+
+              <ReuseActions />
+
+              <section
+                v-if="keywords.length"
+                class="flex flex-col gap-2.5 border-t border-(--ui-border) pt-6"
+              >
+                <h2
+                  class="text-xs font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                >
+                  {{ layoutConfig.keywordsLabel }}
+                </h2>
+
+                <ul class="flex flex-wrap gap-1.5">
+                  <li v-for="keyword in keywords" :key="keyword">
+                    <UBadge color="neutral" variant="soft">
+                      {{ keyword }}
+                    </UBadge>
+                  </li>
+                </ul>
+              </section>
+
+              <dl
+                class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2.5 border-t border-(--ui-border) pt-6 text-sm"
+              >
+                <dt class="flex items-center gap-2 text-(--ui-text-muted)">
+                  <UIcon name="i-lucide-tag" class="size-4 shrink-0" />
+                  Version
+                </dt>
+
+                <dd class="flex flex-wrap items-center justify-end gap-1.5">
+                  <span class="font-mono text-(--ui-text-toned)">
+                    {{ data.name || "N/A" }}
+                  </span>
+
+                  <UBadge
+                    v-if="data.isLatestVersion"
+                    color="primary"
+                    variant="subtle"
+                    size="sm"
+                  >
+                    Latest
+                  </UBadge>
+                </dd>
+
+                <dt class="flex items-center gap-2 text-(--ui-text-muted)">
+                  <UIcon name="i-lucide-eye" class="size-4 shrink-0" />
+                  Views
+                </dt>
+
+                <dd class="text-right text-(--ui-text-toned) tabular-nums">
+                  {{ displayAbbreviatedNumber(data.views || 0) }}
+                </dd>
+
+                <template v-if="data.publishedOn">
+                  <dt class="flex items-center gap-2 text-(--ui-text-muted)">
+                    <UIcon name="i-lucide-calendar" class="size-4 shrink-0" />
+                    Published
+                  </dt>
+
+                  <dd class="text-right text-(--ui-text-toned)">
+                    <UTooltip
+                      :text="
+                        $dayjs(data.publishedOn).format('MMMM D, YYYY - h:mm A')
+                      "
+                    >
+                      <span>
+                        {{ $dayjs(data.publishedOn).format("MMM D, YYYY") }}
+                      </span>
+                    </UTooltip>
+                  </dd>
+                </template>
+              </dl>
+            </aside>
+
             <!-- Header -->
             <header
-              :class="
-                layout === 'person'
-                  ? 'flex flex-col gap-5 lg:sticky lg:top-24'
-                  : 'flex flex-col gap-6 lg:flex-row lg:items-start'
-              "
+              v-else
+              class="flex flex-col gap-6 lg:flex-row lg:items-start"
             >
-              <UAvatar
-                v-if="layout === 'person'"
-                :src="
-                  data.collection.imageUrl
-                    ? withCacheBuster(
-                        data.collection.imageUrl,
-                        data.collection.updated,
-                      )
-                    : undefined
-                "
-                :alt="data.collectionTitle || person?.creatorName"
-                class="size-32 text-4xl ring-1 ring-(--ui-border) sm:size-40"
-              />
-
               <NuxtImg
-                v-else-if="data.collection.imageUrl"
+                v-if="data.collection.imageUrl"
                 :src="
                   withCacheBuster(
                     data.collection.imageUrl,
@@ -1044,61 +1226,14 @@ const citation = computed(() => {
                 </div>
 
                 <h1
-                  class="font-bold text-pretty text-(--ui-text-highlighted)"
-                  :class="
-                    layout === 'person'
-                      ? 'order-first text-2xl sm:text-3xl'
-                      : 'text-3xl sm:text-4xl'
-                  "
+                  class="text-3xl font-bold text-pretty text-(--ui-text-highlighted) sm:text-4xl"
                 >
                   {{ data.collectionTitle || "Untitled collection" }}
                 </h1>
 
-                <!-- Person: who they are, not a creator list -->
-                <div
-                  v-if="layout === 'person'"
-                  class="-order-1 flex flex-col gap-2 text-sm text-(--ui-text-toned)"
-                >
-                  <span
-                    v-if="person?.affiliation"
-                    class="flex items-start gap-2"
-                  >
-                    <UIcon
-                      name="i-lucide-building-2"
-                      class="mt-0.5 size-4 shrink-0 text-(--ui-text-muted)"
-                    />
-                    {{ person.affiliation }}
-                  </span>
-
-                  <ULink
-                    v-if="subject"
-                    :to="subject.url"
-                    target="_blank"
-                    class="flex items-center gap-2 font-mono text-xs"
-                  >
-                    <UIcon name="i-simple-icons-orcid" class="size-4" />
-                    {{ subject.identifier }}
-                  </ULink>
-
-                  <ULink
-                    v-if="website"
-                    :to="website.url"
-                    target="_blank"
-                    rel="noopener"
-                    class="flex min-w-0 items-center gap-2"
-                  >
-                    <UIcon
-                      name="i-lucide-globe"
-                      class="size-4 shrink-0 text-(--ui-text-muted)"
-                    />
-
-                    <span class="truncate">{{ website.display }}</span>
-                  </ULink>
-                </div>
-
                 <!-- Organization: its members -->
                 <button
-                  v-else-if="layout === 'organization' && members.length"
+                  v-if="layout === 'organization' && members.length"
                   type="button"
                   class="flex cursor-pointer items-center gap-3 self-start text-sm text-(--ui-text-muted) hover:text-(--ui-text-highlighted)"
                   @click="activeTab = 'members'"
@@ -1142,7 +1277,7 @@ const citation = computed(() => {
 
                 <!-- At-a-glance details: website, ROR, project period, license -->
                 <div
-                  v-if="layout !== 'person' && hasDetails"
+                  v-if="hasDetails"
                   class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-(--ui-text-toned)"
                 >
                   <ULink
@@ -1219,58 +1354,8 @@ const citation = computed(() => {
               </div>
 
               <!-- Actions -->
-              <div
-                class="flex shrink-0 flex-col gap-3"
-                :class="layout === 'person' ? '' : 'lg:items-end'"
-              >
-                <div class="flex items-center gap-2">
-                  <UFieldGroup>
-                    <UTooltip
-                      :text="
-                        loggedIn
-                          ? starredStatus
-                            ? 'Remove your star'
-                            : 'Star this collection'
-                          : 'Sign in to star this collection'
-                      "
-                    >
-                      <UButton
-                        color="neutral"
-                        variant="outline"
-                        :icon="
-                          starredStatus
-                            ? 'i-material-symbols-star-rounded'
-                            : 'i-material-symbols-star-outline-rounded'
-                        "
-                        :loading="starLoading"
-                        :ui="{
-                          leadingIcon: starredStatus ? 'text-amber-400' : '',
-                        }"
-                        @click="toggleStar"
-                      >
-                        {{ starredStatus ? "Starred" : "Star" }}
-                      </UButton>
-                    </UTooltip>
-
-                    <UBadge
-                      color="neutral"
-                      variant="outline"
-                      size="lg"
-                      class="tabular-nums"
-                    >
-                      {{ displayAbbreviatedNumber(starCount) }}
-                    </UBadge>
-                  </UFieldGroup>
-
-                  <UButton
-                    color="neutral"
-                    variant="outline"
-                    icon="i-lucide-download"
-                    @click="exportCollection"
-                  >
-                    Export JSON
-                  </UButton>
-                </div>
+              <div class="flex shrink-0 flex-col gap-3 lg:items-end">
+                <ReuseActions />
               </div>
             </header>
 
@@ -1295,7 +1380,10 @@ const citation = computed(() => {
               </div>
 
               <!-- Keywords / research interests / research areas -->
-              <section v-if="keywords.length" class="mt-6 max-w-4xl">
+              <section
+                v-if="layout !== 'person' && keywords.length"
+                class="mt-6 max-w-4xl"
+              >
                 <h2
                   class="mb-2 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
                 >
