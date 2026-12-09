@@ -27,11 +27,6 @@ export default defineNuxtConfig({
   ],
 
   runtimeConfig: {
-    public: {
-      ENABLE_RESOURCES_SUBTYPE: process.env.FLAGS_ENABLE_RESOURCE_SUBTYPE
-        ? process.env.FLAGS_ENABLE_RESOURCE_SUBTYPE === "true"
-        : false,
-    },
     // Set NUXT_TRUST_PROXY=true only when running behind a reverse proxy that
     // sets X-Forwarded-For, so rate limiting sees the real client IP
     trustProxy: false,

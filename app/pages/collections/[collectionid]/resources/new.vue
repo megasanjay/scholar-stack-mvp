@@ -2,7 +2,6 @@
 import type { FormSubmitEvent, FormError } from "#ui/types";
 
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
-import RESOURCE_SUB_TYPE_JSON from "@/assets/json/resource-sub-type.json";
 
 definePageMeta({
   name: "resource:new",
@@ -12,13 +11,8 @@ definePageMeta({
 
 useSeoMeta({ title: "Add a new resource" });
 
-const config = useRuntimeConfig();
-
 const toast = useToast();
 const route = useRoute();
-
-const resourceTypeOptions = RESOURCE_TYPE_JSON;
-const resourceSubTypeOptions = RESOURCE_SUB_TYPE_JSON;
 
 const { collectionid } = route.params as {
   collectionid: string;
@@ -78,7 +72,7 @@ const state = reactive({
   description: mockResourceData.description,
   identifier: mockResourceData.identifier,
   identifierType: mockResourceData.identifierType,
-  resourceSubType: "",
+  resourceSubType: undefined as string | undefined,
   resourceType: mockResourceData.resourceType,
   versionLabel: mockResourceData.versionLabel,
 });
@@ -393,33 +387,11 @@ const disableEditing = computed(() => {
                   label="Resource type"
                   name="resourceType"
                   required
-                  help="The kind of resource you are linking to."
+                  help="Pick the most specific kind that fits."
                 >
-                  <USelectMenu
-                    v-model="state.resourceType"
-                    value-key="value"
-                    :items="resourceTypeOptions"
-                    :icon="selectedResourceType.icon"
-                    :search-input="{ placeholder: 'Search types...' }"
-                    placeholder="Select a type"
-                    class="w-full"
-                    size="lg"
-                  />
-                </UFormField>
-
-                <UFormField
-                  v-if="config.public.ENABLE_RESOURCES_SUBTYPE"
-                  label="Sub type"
-                  name="resourceSubType"
-                >
-                  <USelectMenu
-                    v-model="state.resourceSubType"
-                    value-key="value"
-                    :items="resourceSubTypeOptions"
-                    :search-input="{ placeholder: 'Search sub types...' }"
-                    placeholder="Optional"
-                    class="w-full"
-                    size="lg"
+                  <ResourceTypePicker
+                    v-model:type="state.resourceType"
+                    v-model:sub-type="state.resourceSubType"
                   />
                 </UFormField>
               </div>

@@ -239,7 +239,13 @@ export default defineEventHandler(async (event) => {
             identifier: resourceData.identifier,
             identifierType: resourceData.identifierType,
             resourceType: resourceData.resourceType || "other",
-            resourceSubType: resourceData.resourceSubType || null,
+            // Imports may carry retired or mismatched sub types; drop those
+            resourceSubType: isValidResourceSubType(
+              resourceData.resourceType,
+              resourceData.resourceSubType,
+            )
+              ? (resourceData.resourceSubType ?? null)
+              : null,
             versionLabel: resourceData.versionLabel || null,
             action: "create",
             canonicalId: newResourceId,

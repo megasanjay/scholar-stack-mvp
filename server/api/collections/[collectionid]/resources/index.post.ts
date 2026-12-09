@@ -20,7 +20,14 @@ export default defineEventHandler(async (event) => {
       resourceType: z.string().min(1),
       versionLabel: z.string().optional(),
     })
-    .strict();
+    .strict()
+    // A sub type is optional, but when given it must sit under the type
+    .refine(
+      (b) =>
+        !b.resourceSubType ||
+        isValidResourceSubType(b.resourceType, b.resourceSubType),
+      { message: "Sub type does not belong to the resource type" },
+    );
 
   const body = await readBody(event);
 

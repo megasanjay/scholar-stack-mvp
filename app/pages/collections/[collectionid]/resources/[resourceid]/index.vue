@@ -9,8 +9,6 @@ import { displayDateDifference, displayLongDate } from "~/utils/displayDates";
 
 definePageMeta({ layout: "app-layout", middleware: ["auth"] });
 
-const config = useRuntimeConfig();
-
 const toast = useToast();
 const route = useRoute();
 
@@ -92,11 +90,10 @@ const resourceType = computed(() =>
   selectResourceType(resource.value?.resourceType),
 );
 
-const resourceSubType = computed(
-  () =>
-    RESOURCE_SUBTYPE_JSON.find(
-      (i) => i.value === resource.value?.resourceSubType,
-    )?.label,
+const resourceSubType = computed(() =>
+  RESOURCE_SUBTYPE_JSON.find(
+    (i) => i.value === resource.value?.resourceSubType,
+  ),
 );
 
 const identifierType = computed(() =>
@@ -438,12 +435,8 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
               <span>
                 {{ resourceType.label }}
 
-                <template
-                  v-if="
-                    config.public.ENABLE_RESOURCES_SUBTYPE && resourceSubType
-                  "
-                >
-                  / {{ resourceSubType }}
+                <template v-if="resourceSubType">
+                  / {{ resourceSubType.label }}
                 </template>
               </span>
 
@@ -796,13 +789,18 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                   </dd>
                 </div>
 
-                <div
-                  v-if="config.public.ENABLE_RESOURCES_SUBTYPE"
-                  class="flex items-center justify-between gap-4"
-                >
+                <div class="flex items-center justify-between gap-4">
                   <dt class="text-(--ui-text-muted)">Sub type</dt>
 
-                  <dd class="font-medium">{{ resourceSubType || "—" }}</dd>
+                  <dd
+                    v-if="resourceSubType"
+                    class="flex items-center gap-1.5 font-medium"
+                  >
+                    <UIcon :name="resourceSubType.icon" class="size-4" />
+                    {{ resourceSubType.label }}
+                  </dd>
+
+                  <dd v-else class="font-medium">—</dd>
                 </div>
 
                 <div class="flex items-center justify-between gap-4">

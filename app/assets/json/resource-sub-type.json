@@ -2,439 +2,848 @@
   {
     "label": "Video Recording",
     "value": "VideoRecording",
-    "icon": "tdesign:video",
-    "parentType": "Audiovisual"
+    "icon": "lucide:video",
+    "parentType": "Audiovisual",
+    "keywords": "footage film clip mp4 youtube vimeo"
   },
   {
-    "label": "Audio Recording",
-    "value": "AudioRecording",
-    "icon": "tdesign:audio",
-    "parentType": "Audiovisual"
+    "label": "Video Lecture",
+    "value": "LectureRecording",
+    "icon": "lucide:tv",
+    "parentType": "Audiovisual",
+    "keywords": "talk recorded presentation class keynote youtube"
+  },
+  {
+    "label": "Animation",
+    "value": "Animation",
+    "icon": "lucide:film",
+    "parentType": "Audiovisual",
+    "keywords": "animated motion graphics 3d render explainer gif"
+  },
+  {
+    "label": "Video Interview",
+    "value": "VideoInterview",
+    "icon": "lucide:messages-square",
+    "parentType": "Audiovisual",
+    "keywords": "interview oral history testimony conversation qualitative"
+  },
+  {
+    "label": "Video Podcast",
+    "value": "VideoPodcast",
+    "icon": "lucide:square-play",
+    "parentType": "Audiovisual",
+    "keywords": "podcast vodcast episode show youtube"
   },
   {
     "label": "Research Grant",
     "value": "ResearchGrant",
-    "icon": "solar:hand-money-bold",
-    "parentType": "Award"
+    "icon": "lucide:hand-coins",
+    "parentType": "Award",
+    "keywords": "funding funded project award number nih nsf erc"
   },
   {
     "label": "Fellowship",
     "value": "Fellowship",
-    "icon": "solar:hand-money-bold",
-    "parentType": "Award"
+    "icon": "lucide:user-star",
+    "parentType": "Award",
+    "keywords": "funding postdoc postdoctoral predoctoral training"
   },
   {
     "label": "Scholarship",
     "value": "Scholarship",
-    "icon": "solar:hand-money-bold",
-    "parentType": "Award"
+    "icon": "lucide:school",
+    "parentType": "Award",
+    "keywords": "funding student studentship bursary tuition"
+  },
+  {
+    "label": "Prize",
+    "value": "Prize",
+    "icon": "lucide:trophy",
+    "parentType": "Award",
+    "keywords": "honor honour recognition medal best paper"
   },
   {
     "label": "Monograph",
     "value": "Monograph",
-    "icon": "material-symbols:book-5-rounded",
-    "parentType": "Book"
+    "icon": "lucide:book-open",
+    "parentType": "Book",
+    "keywords": "scholarly book single author research book"
   },
   {
     "label": "Textbook",
     "value": "Textbook",
-    "icon": "material-symbols:book-5-rounded",
-    "parentType": "Book"
+    "icon": "lucide:book-open-check",
+    "parentType": "Book",
+    "keywords": "course book teaching student"
   },
   {
     "label": "Edited Volume",
     "value": "EditedVolume",
-    "icon": "material-symbols:book-5-rounded",
-    "parentType": "Book"
+    "icon": "lucide:library-big",
+    "parentType": "Book",
+    "keywords": "edited book anthology collection proceedings editor"
   },
   {
-    "label": "Research Chapter",
-    "value": "ResearchChapter",
-    "icon": "ic:twotone-menu-book",
-    "parentType": "BookChapter"
+    "label": "Handbook",
+    "value": "Handbook",
+    "icon": "lucide:book-marked",
+    "parentType": "Book",
+    "keywords": "reference manual companion guide"
   },
   {
     "label": "Review Chapter",
     "value": "ReviewChapter",
-    "icon": "ic:twotone-menu-book",
-    "parentType": "BookChapter"
+    "icon": "lucide:book-search",
+    "parentType": "BookChapter",
+    "keywords": "chapter overview survey literature review"
   },
   {
-    "label": "Data Collection",
-    "value": "DataCollection",
-    "icon": "hugeicons:shape-collection",
-    "parentType": "Collection"
-  },
-  {
-    "label": "Artifact Collection",
-    "value": "ArtifactCollection",
-    "icon": "hugeicons:shape-collection",
-    "parentType": "Collection"
+    "label": "Encyclopedia Entry",
+    "value": "EncyclopediaEntry",
+    "icon": "lucide:book-a",
+    "parentType": "BookChapter",
+    "keywords": "reference work dictionary entry article"
   },
   {
     "label": "Jupyter Notebook",
     "value": "JupyterNotebook",
-    "icon": "fluent:notebook-lightning-20-regular",
-    "parentType": "ComputationalNotebook"
+    "icon": "lucide:notebook-pen",
+    "parentType": "ComputationalNotebook",
+    "keywords": "ipynb python jupyterlab colab notebook"
   },
   {
     "label": "R Markdown",
     "value": "RMarkdown",
-    "icon": "fluent:notebook-lightning-20-regular",
-    "parentType": "ComputationalNotebook"
+    "icon": "lucide:file-code",
+    "parentType": "ComputationalNotebook",
+    "keywords": "rmd r rstudio knitr"
   },
   {
-    "label": "Research Paper",
-    "value": "ResearchPaper",
-    "icon": "mingcute:paper-2-fill",
-    "parentType": "ConferencePaper"
+    "label": "Quarto Document",
+    "value": "QuartoDocument",
+    "icon": "lucide:file-code-corner",
+    "parentType": "ComputationalNotebook",
+    "keywords": "qmd quarto r python"
   },
   {
-    "label": "Poster",
-    "value": "Poster",
-    "icon": "mingcute:paper-2-fill",
-    "parentType": "ConferencePaper"
+    "label": "Full Paper",
+    "value": "FullPaper",
+    "icon": "lucide:file-text",
+    "parentType": "ConferencePaper",
+    "keywords": "proceedings long paper archival"
   },
   {
-    "label": "Conference Abstract",
-    "value": "ConferenceAbstract",
-    "icon": "mingcute:paper-2-fill",
-    "parentType": "ConferencePaper"
+    "label": "Short Paper",
+    "value": "ShortPaper",
+    "icon": "lucide:file-minus",
+    "parentType": "ConferencePaper",
+    "keywords": "proceedings poster paper late-breaking"
   },
   {
-    "label": "Proceedings Volume",
-    "value": "ProceedingsVolume",
-    "icon": "carbon:group-presentation",
-    "parentType": "ConferenceProceeding"
+    "label": "Workshop Paper",
+    "value": "WorkshopPaper",
+    "icon": "lucide:file-pen",
+    "parentType": "ConferencePaper",
+    "keywords": "proceedings workshop non-archival"
   },
   {
-    "label": "Conference Program",
-    "value": "ConferenceProgram",
-    "icon": "carbon:group-presentation",
-    "parentType": "ConferenceProceeding"
-  },
-  {
-    "label": "Data Description",
-    "value": "DataDescription",
-    "icon": "famicons:newspaper",
-    "parentType": "DataPaper"
-  },
-  {
-    "label": "Data Validation",
-    "value": "DataValidation",
-    "icon": "famicons:newspaper",
-    "parentType": "DataPaper"
+    "label": "Extended Abstract",
+    "value": "ExtendedAbstract",
+    "icon": "lucide:file-type",
+    "parentType": "ConferencePaper",
+    "keywords": "conference abstract proceedings summary"
   },
   {
     "label": "Survey Data",
     "value": "SurveyData",
-    "icon": "material-symbols:dataset",
-    "parentType": "Dataset"
+    "icon": "lucide:clipboard-list",
+    "parentType": "Dataset",
+    "keywords": "questionnaire responses poll respondents likert census qualtrics redcap"
   },
   {
     "label": "Experimental Data",
     "value": "ExperimentalData",
-    "icon": "material-symbols:dataset",
-    "parentType": "Dataset"
+    "icon": "lucide:flask-conical",
+    "parentType": "Dataset",
+    "keywords": "experiment lab measurements trial results raw data"
+  },
+  {
+    "label": "Observational Data",
+    "value": "ObservationalData",
+    "icon": "lucide:eye",
+    "parentType": "Dataset",
+    "keywords": "observations field data cohort longitudinal monitoring"
   },
   {
     "label": "Simulation Data",
     "value": "SimulationData",
-    "icon": "material-symbols:dataset",
-    "parentType": "Dataset"
+    "icon": "lucide:cpu",
+    "parentType": "Dataset",
+    "keywords": "simulated synthetic model output computational runs"
+  },
+  {
+    "label": "Clinical Data",
+    "value": "ClinicalData",
+    "icon": "lucide:stethoscope",
+    "parentType": "Dataset",
+    "keywords": "patient ehr emr health records medical cohort trial"
+  },
+  {
+    "label": "Genomic Data",
+    "value": "GenomicData",
+    "icon": "lucide:dna",
+    "parentType": "Dataset",
+    "keywords": "dna sequencing genome omics wgs wes fastq bam vcf assembly variants gwas snp"
+  },
+  {
+    "label": "Imaging Data",
+    "value": "ImagingData",
+    "icon": "lucide:scan",
+    "parentType": "Dataset",
+    "keywords": "scans mri ct pet fmri x-ray dicom nifti radiology microscopy"
+  },
+  {
+    "label": "Geospatial Data",
+    "value": "GeospatialData",
+    "icon": "lucide:map",
+    "parentType": "Dataset",
+    "keywords": "gis map spatial shapefile geojson raster satellite remote sensing coordinates"
+  },
+  {
+    "label": "Transcriptomics Data",
+    "value": "TranscriptomicsData",
+    "icon": "lucide:activity",
+    "parentType": "Dataset",
+    "keywords": "rna rna-seq scrna-seq single-cell gene expression microarray geo arrayexpress"
+  },
+  {
+    "label": "Proteomics Data",
+    "value": "ProteomicsData",
+    "icon": "mdi:helix",
+    "parentType": "Dataset",
+    "keywords": "protein mass spectrometry ms lc-ms pride proteomexchange peptides"
+  },
+  {
+    "label": "Metabolomics Data",
+    "value": "MetabolomicsData",
+    "icon": "lucide:pipette",
+    "parentType": "Dataset",
+    "keywords": "metabolites lipidomics mass spectrometry nmr metabolights metabolomics workbench"
+  },
+  {
+    "label": "Metagenomic Data",
+    "value": "MetagenomicData",
+    "icon": "healthicons:bacteria-outline-24px",
+    "parentType": "Dataset",
+    "keywords": "microbiome 16s amplicon shotgun microbial community mgnify"
+  },
+  {
+    "label": "Structural Data",
+    "value": "StructuralData",
+    "icon": "lucide:box",
+    "parentType": "Dataset",
+    "keywords": "protein structure pdb cryo-em crystallography x-ray nmr emdb"
+  },
+  {
+    "label": "Spectral Data",
+    "value": "SpectralData",
+    "icon": "lucide:chart-spline",
+    "parentType": "Dataset",
+    "keywords": "spectra spectroscopy nmr infrared ir raman uv-vis"
+  },
+  {
+    "label": "Chemical Data",
+    "value": "ChemicalData",
+    "icon": "mdi:molecule",
+    "parentType": "Dataset",
+    "keywords": "compound molecule chemistry bioassay bioactivity screening pubchem chembl smiles"
+  },
+  {
+    "label": "Neurophysiology Data",
+    "value": "NeurophysiologyData",
+    "icon": "lucide:brain",
+    "parentType": "Dataset",
+    "keywords": "neuroscience electrophysiology eeg meg ecog ephys spikes nwb dandi"
+  },
+  {
+    "label": "Biodiversity Data",
+    "value": "BiodiversityData",
+    "icon": "lucide:trees",
+    "parentType": "Dataset",
+    "keywords": "species occurrence taxonomy ecology gbif biodiversity field survey"
   },
   {
     "label": "PhD Dissertation",
     "value": "PhDThesis",
-    "icon": "jam:newspaper",
-    "parentType": "Dissertation"
+    "icon": "lucide:graduation-cap",
+    "parentType": "Dissertation",
+    "keywords": "doctoral thesis doctorate dphil"
   },
   {
     "label": "Master's Thesis",
     "value": "MastersThesis",
-    "icon": "jam:newspaper",
-    "parentType": "Dissertation"
+    "icon": "lucide:scroll",
+    "parentType": "Dissertation",
+    "keywords": "masters ms msc ma thesis graduate"
   },
   {
-    "label": "Workshop",
-    "value": "Workshop",
-    "icon": "carbon:calendar",
-    "parentType": "Event"
+    "label": "Bachelor's Thesis",
+    "value": "BachelorsThesis",
+    "icon": "lucide:notebook",
+    "parentType": "Dissertation",
+    "keywords": "undergraduate honors honours senior thesis capstone bsc ba"
   },
   {
     "label": "Conference",
     "value": "Conference",
-    "icon": "carbon:calendar",
-    "parentType": "Event"
+    "icon": "lucide:users",
+    "parentType": "Event",
+    "keywords": "meeting congress symposium annual meeting"
+  },
+  {
+    "label": "Workshop",
+    "value": "Workshop",
+    "icon": "lucide:hammer",
+    "parentType": "Event",
+    "keywords": "training hands-on session"
   },
   {
     "label": "Seminar",
     "value": "Seminar",
-    "icon": "carbon:calendar",
-    "parentType": "Event"
+    "icon": "lucide:presentation",
+    "parentType": "Event",
+    "keywords": "talk colloquium lecture series"
+  },
+  {
+    "label": "Webinar",
+    "value": "Webinar",
+    "icon": "lucide:monitor-play",
+    "parentType": "Event",
+    "keywords": "online virtual zoom livestream"
+  },
+  {
+    "label": "Hackathon",
+    "value": "Hackathon",
+    "icon": "lucide:code",
+    "parentType": "Event",
+    "keywords": "codefest datathon sprint"
+  },
+  {
+    "label": "Figure",
+    "value": "Figure",
+    "icon": "lucide:chart-column",
+    "parentType": "Image",
+    "keywords": "plot chart graph visualization"
   },
   {
     "label": "Photograph",
     "value": "Photograph",
-    "icon": "carbon:image",
-    "parentType": "Image"
+    "icon": "lucide:camera",
+    "parentType": "Image",
+    "keywords": "photo picture jpg"
   },
   {
     "label": "Diagram",
     "value": "Diagram",
-    "icon": "carbon:image",
-    "parentType": "Image"
+    "icon": "lucide:workflow",
+    "parentType": "Image",
+    "keywords": "schematic flowchart illustration drawing"
   },
   {
     "label": "Infographic",
     "value": "Infographic",
-    "icon": "carbon:image",
-    "parentType": "Image"
+    "icon": "lucide:chart-pie",
+    "parentType": "Image",
+    "keywords": "visual summary poster graphic"
   },
   {
-    "label": "Web Application",
-    "value": "WebApplication",
-    "icon": "mingcute:video-fill",
-    "parentType": "InteractiveResource"
-  },
-  {
-    "label": "Mobile App",
-    "value": "MobileApp",
-    "icon": "mingcute:video-fill",
-    "parentType": "InteractiveResource"
+    "label": "Microscopy Image",
+    "value": "MicroscopyImage",
+    "icon": "lucide:microscope",
+    "parentType": "Image",
+    "keywords": "micrograph confocal electron microscopy em histology slide"
   },
   {
     "label": "Laboratory Equipment",
     "value": "LaboratoryEquipment",
-    "icon": "mingcute:microscope-fill",
-    "parentType": "Instrument"
+    "icon": "lucide:flask-round",
+    "parentType": "Instrument",
+    "keywords": "lab apparatus device machine hardware"
   },
   {
-    "label": "Measurement Device",
-    "value": "MeasurementDevice",
-    "icon": "mingcute:microscope-fill",
-    "parentType": "Instrument"
+    "label": "Sensor",
+    "value": "Sensor",
+    "icon": "lucide:radio",
+    "parentType": "Instrument",
+    "keywords": "device wearable detector probe iot"
   },
   {
-    "label": "Research Journal",
-    "value": "ResearchJournal",
-    "icon": "mdi:journal",
-    "parentType": "Journal"
+    "label": "Dashboard",
+    "value": "Dashboard",
+    "icon": "lucide:layout-dashboard",
+    "parentType": "InteractiveResource",
+    "keywords": "interactive monitoring metrics shiny streamlit tableau"
   },
   {
-    "label": "Review Journal",
-    "value": "ReviewJournal",
-    "icon": "mdi:journal",
-    "parentType": "Journal"
+    "label": "Interactive Visualization",
+    "value": "InteractiveVisualization",
+    "icon": "lucide:chart-line",
+    "parentType": "InteractiveResource",
+    "keywords": "interactive chart explorer viewer d3 plotly"
   },
   {
-    "label": "Original Research",
-    "value": "OriginalResearch",
-    "icon": "ooui:journal-ltr",
-    "parentType": "JournalArticle"
+    "label": "Online Course",
+    "value": "OnlineCourse",
+    "icon": "lucide:laptop",
+    "parentType": "InteractiveResource",
+    "keywords": "mooc tutorial e-learning training class course"
+  },
+  {
+    "label": "Research Article",
+    "value": "ResearchArticle",
+    "icon": "lucide:newspaper",
+    "parentType": "JournalArticle",
+    "keywords": "original research primary research paper publication"
   },
   {
     "label": "Review Article",
     "value": "ReviewArticle",
-    "icon": "ooui:journal-ltr",
-    "parentType": "JournalArticle"
+    "icon": "lucide:file-search",
+    "parentType": "JournalArticle",
+    "keywords": "literature review narrative review overview survey"
+  },
+  {
+    "label": "Systematic Review",
+    "value": "SystematicReview",
+    "icon": "lucide:list-checks",
+    "parentType": "JournalArticle",
+    "keywords": "literature review scoping review prisma evidence synthesis cochrane"
+  },
+  {
+    "label": "Meta-analysis",
+    "value": "MetaAnalysis",
+    "icon": "lucide:chart-scatter",
+    "parentType": "JournalArticle",
+    "keywords": "meta analysis pooled analysis evidence synthesis"
   },
   {
     "label": "Case Study",
     "value": "CaseStudy",
-    "icon": "ooui:journal-ltr",
-    "parentType": "JournalArticle"
+    "icon": "lucide:briefcase-medical",
+    "parentType": "JournalArticle",
+    "keywords": "case report case series"
   },
   {
-    "label": "Mathematical Model",
-    "value": "MathematicalModel",
-    "icon": "carbon:model",
-    "parentType": "Model"
+    "label": "Letter",
+    "value": "Letter",
+    "icon": "lucide:mail",
+    "parentType": "JournalArticle",
+    "keywords": "correspondence brief communication short communication"
+  },
+  {
+    "label": "Editorial",
+    "value": "Editorial",
+    "icon": "lucide:pen-line",
+    "parentType": "JournalArticle",
+    "keywords": "editor's note introduction"
+  },
+  {
+    "label": "Commentary",
+    "value": "Commentary",
+    "icon": "lucide:message-square-text",
+    "parentType": "JournalArticle",
+    "keywords": "perspective opinion viewpoint essay"
+  },
+  {
+    "label": "Machine Learning Model",
+    "value": "MachineLearningModel",
+    "icon": "lucide:brain-circuit",
+    "parentType": "Model",
+    "keywords": "ml ai weights checkpoint neural network deep learning llm huggingface pytorch"
   },
   {
     "label": "Statistical Model",
     "value": "StatisticalModel",
-    "icon": "carbon:model",
-    "parentType": "Model"
+    "icon": "lucide:sigma",
+    "parentType": "Model",
+    "keywords": "regression bayesian statistics polygenic score"
   },
   {
     "label": "Simulation Model",
     "value": "SimulationModel",
-    "icon": "carbon:model",
-    "parentType": "Model"
+    "icon": "lucide:orbit",
+    "parentType": "Model",
+    "keywords": "agent-based simulation monte carlo computational"
+  },
+  {
+    "label": "Mathematical Model",
+    "value": "MathematicalModel",
+    "icon": "lucide:square-function",
+    "parentType": "Model",
+    "keywords": "equations differential equations ode pde theoretical"
+  },
+  {
+    "label": "Systems Biology Model",
+    "value": "SystemsBiologyModel",
+    "icon": "lucide:share-2",
+    "parentType": "Model",
+    "keywords": "sbml cellml kinetic metabolic pathway biomodels network"
   },
   {
     "label": "Data Management Plan",
     "value": "DataManagementPlan",
-    "icon": "solar:document-text-broken",
-    "parentType": "OutputManagementPlan"
+    "icon": "lucide:database-zap",
+    "parentType": "OutputManagementPlan",
+    "keywords": "dmp data sharing plan dmptool"
   },
   {
-    "label": "Project Management Plan",
-    "value": "ProjectManagementPlan",
-    "icon": "solar:document-text-broken",
-    "parentType": "OutputManagementPlan"
+    "label": "Software Management Plan",
+    "value": "SoftwareManagementPlan",
+    "icon": "lucide:clipboard-check",
+    "parentType": "OutputManagementPlan",
+    "keywords": "smp software sustainability plan"
   },
   {
-    "label": "Journal Review",
+    "label": "Manuscript Review",
     "value": "JournalReview",
-    "icon": "hugeicons:peer-to-peer-02",
-    "parentType": "PeerReview"
+    "icon": "lucide:file-check",
+    "parentType": "PeerReview",
+    "keywords": "referee report reviewer comments article review"
   },
   {
     "label": "Grant Review",
     "value": "GrantReview",
-    "icon": "hugeicons:peer-to-peer-02",
-    "parentType": "PeerReview"
-  },
-  {
-    "label": "Artifact",
-    "value": "Artifact",
-    "icon": "fluent:box-48-filled",
-    "parentType": "PhysicalObject"
+    "icon": "lucide:badge-check",
+    "parentType": "PeerReview",
+    "keywords": "proposal review funding panel"
   },
   {
     "label": "Specimen",
     "value": "Specimen",
-    "icon": "fluent:box-48-filled",
-    "parentType": "PhysicalObject"
+    "icon": "lucide:bug",
+    "parentType": "PhysicalObject",
+    "keywords": "voucher museum collection herbarium biological specimen"
   },
   {
-    "label": "Research Preprint",
-    "value": "ResearchPreprint",
-    "icon": "ri:article-fill",
-    "parentType": "Preprint"
+    "label": "Sample",
+    "value": "Sample",
+    "icon": "lucide:test-tube",
+    "parentType": "PhysicalObject",
+    "keywords": "biosample material sample tissue blood igsn"
   },
   {
-    "label": "Review Preprint",
-    "value": "ReviewPreprint",
-    "icon": "ri:article-fill",
-    "parentType": "Preprint"
+    "label": "Artifact",
+    "value": "Artifact",
+    "icon": "lucide:amphora",
+    "parentType": "PhysicalObject",
+    "keywords": "artefact object archaeology museum cultural heritage"
   },
   {
-    "label": "Research Project",
-    "value": "ResearchProject",
-    "icon": "octicon:project-template-16",
-    "parentType": "Project"
+    "label": "Cell Line",
+    "value": "CellLine",
+    "icon": "healthicons:cell-nuclei-outline-24px",
+    "parentType": "PhysicalObject",
+    "keywords": "cells culture cellosaurus atcc rrid stem cells"
   },
   {
-    "label": "Development Project",
-    "value": "DevelopmentProject",
-    "icon": "octicon:project-template-16",
-    "parentType": "Project"
+    "label": "Antibody",
+    "value": "Antibody",
+    "icon": "healthicons:antibody-outline-24px",
+    "parentType": "PhysicalObject",
+    "keywords": "reagent rrid immunology"
+  },
+  {
+    "label": "Plasmid",
+    "value": "Plasmid",
+    "icon": "lucide:dna",
+    "parentType": "PhysicalObject",
+    "keywords": "vector construct dna addgene cloning"
+  },
+  {
+    "label": "Organism Strain",
+    "value": "OrganismStrain",
+    "icon": "lucide:rat",
+    "parentType": "PhysicalObject",
+    "keywords": "mouse mice line model organism stock culture strain rrid"
+  },
+  {
+    "label": "Working Paper",
+    "value": "WorkingPaper",
+    "icon": "lucide:file-clock",
+    "parentType": "Preprint",
+    "keywords": "discussion paper draft manuscript ssrn"
   },
   {
     "label": "Technical Report",
     "value": "TechnicalReport",
-    "icon": "carbon:report",
-    "parentType": "Report"
+    "icon": "lucide:file-cog",
+    "parentType": "Report",
+    "keywords": "tech report internal report research report"
   },
   {
     "label": "Progress Report",
     "value": "ProgressReport",
-    "icon": "carbon:report",
-    "parentType": "Report"
+    "icon": "lucide:chart-no-axes-combined",
+    "parentType": "Report",
+    "keywords": "interim report annual report update"
   },
   {
     "label": "Final Report",
     "value": "FinalReport",
-    "icon": "carbon:report",
-    "parentType": "Report"
+    "icon": "lucide:file-check-corner",
+    "parentType": "Report",
+    "keywords": "completion report project report"
   },
   {
-    "label": "Web Service",
-    "value": "WebService",
-    "icon": "material-symbols:linked-services-outline",
-    "parentType": "Service"
+    "label": "White Paper",
+    "value": "WhitePaper",
+    "icon": "lucide:scroll-text",
+    "parentType": "Report",
+    "keywords": "position paper concept paper"
   },
   {
-    "label": "API Service",
+    "label": "Policy Brief",
+    "value": "PolicyBrief",
+    "icon": "lucide:landmark",
+    "parentType": "Report",
+    "keywords": "policy report recommendations government"
+  },
+  {
+    "label": "API",
     "value": "APIService",
-    "icon": "material-symbols:linked-services-outline",
-    "parentType": "Service"
+    "icon": "lucide:plug",
+    "parentType": "Service",
+    "keywords": "rest graphql endpoint web service"
   },
   {
-    "label": "Desktop Application",
-    "value": "DesktopApplication",
-    "icon": "eos-icons:application",
-    "parentType": "Software"
+    "label": "Data Portal",
+    "value": "DataPortal",
+    "icon": "lucide:server",
+    "parentType": "Service",
+    "keywords": "repository database archive data catalog knowledgebase"
   },
   {
     "label": "Library",
     "value": "Library",
-    "icon": "eos-icons:application",
-    "parentType": "Software"
+    "icon": "lucide:package",
+    "parentType": "Software",
+    "keywords": "package module pypi cran npm sdk"
   },
   {
     "label": "Framework",
     "value": "Framework",
-    "icon": "eos-icons:application",
-    "parentType": "Software"
+    "icon": "lucide:blocks",
+    "parentType": "Software",
+    "keywords": "platform toolkit"
+  },
+  {
+    "label": "Web Application",
+    "value": "WebApplication",
+    "icon": "lucide:globe",
+    "parentType": "Software",
+    "keywords": "web app website site browser"
+  },
+  {
+    "label": "Desktop Application",
+    "value": "DesktopApplication",
+    "icon": "lucide:monitor",
+    "parentType": "Software",
+    "keywords": "desktop app windows mac macos linux gui"
+  },
+  {
+    "label": "Mobile App",
+    "value": "MobileApp",
+    "icon": "lucide:smartphone",
+    "parentType": "Software",
+    "keywords": "ios android phone app"
+  },
+  {
+    "label": "Command-line Tool",
+    "value": "CommandLineTool",
+    "icon": "lucide:terminal",
+    "parentType": "Software",
+    "keywords": "cli terminal shell"
+  },
+  {
+    "label": "Analysis Code",
+    "value": "AnalysisCode",
+    "icon": "lucide:code-xml",
+    "parentType": "Software",
+    "keywords": "scripts code source code repository github gitlab"
+  },
+  {
+    "label": "Audio Recording",
+    "value": "AudioRecording",
+    "icon": "lucide:mic",
+    "parentType": "Sound",
+    "keywords": "audio sound recording mp3 wav field recording"
+  },
+  {
+    "label": "Podcast",
+    "value": "Podcast",
+    "icon": "lucide:podcast",
+    "parentType": "Sound",
+    "keywords": "audio show episode"
+  },
+  {
+    "label": "Audio Interview",
+    "value": "Interview",
+    "icon": "lucide:mic-vocal",
+    "parentType": "Sound",
+    "keywords": "interview oral history testimony conversation qualitative"
   },
   {
     "label": "Music",
     "value": "Music",
-    "icon": "subway:sound-2",
-    "parentType": "Sound"
+    "icon": "lucide:music",
+    "parentType": "Sound",
+    "keywords": "composition song score recording"
   },
   {
-    "label": "Interview",
-    "value": "Interview",
-    "icon": "subway:sound-2",
-    "parentType": "Sound"
+    "label": "Audio Lecture",
+    "value": "AudioLecture",
+    "icon": "lucide:headphones",
+    "parentType": "Sound",
+    "keywords": "lecture talk recording"
   },
   {
     "label": "Technical Standard",
     "value": "TechnicalStandard",
-    "icon": "material-symbols:document-scanner-outline",
-    "parentType": "Standard"
+    "icon": "lucide:ruler",
+    "parentType": "Standard",
+    "keywords": "specification protocol iso"
+  },
+  {
+    "label": "Metadata Schema",
+    "value": "MetadataSchema",
+    "icon": "lucide:braces",
+    "parentType": "Standard",
+    "keywords": "metadata schema json schema xml schema data model"
+  },
+  {
+    "label": "Ontology",
+    "value": "Ontology",
+    "icon": "lucide:network",
+    "parentType": "Standard",
+    "keywords": "vocabulary terminology taxonomy controlled vocabulary owl"
+  },
+  {
+    "label": "Reporting Guideline",
+    "value": "ReportingGuideline",
+    "icon": "lucide:list-todo",
+    "parentType": "Standard",
+    "keywords": "checklist consort prisma strobe arrive equator"
+  },
+  {
+    "label": "Data Format",
+    "value": "DataFormat",
+    "icon": "lucide:file-json",
+    "parentType": "Standard",
+    "keywords": "file format specification"
+  },
+  {
+    "label": "Clinical Trial Registration",
+    "value": "ClinicalTrial",
+    "icon": "lucide:hospital",
+    "parentType": "StudyRegistration",
+    "keywords": "clinicaltrials.gov nct isrctn trial registry"
+  },
+  {
+    "label": "Preregistration",
+    "value": "Preregistration",
+    "icon": "lucide:calendar-check",
+    "parentType": "StudyRegistration",
+    "keywords": "osf registered report aspredicted"
+  },
+  {
+    "label": "Observational Study Registration",
+    "value": "ObservationalStudy",
+    "icon": "lucide:binoculars",
+    "parentType": "StudyRegistration",
+    "keywords": "cohort study registration"
+  },
+  {
+    "label": "Systematic Review Registration",
+    "value": "SystematicReviewRegistration",
+    "icon": "lucide:clipboard-pen",
+    "parentType": "StudyRegistration",
+    "keywords": "prospero review protocol"
   },
   {
     "label": "Protocol",
     "value": "Protocol",
-    "icon": "material-symbols:document-scanner-outline",
-    "parentType": "Standard"
+    "icon": "lucide:list-ordered",
+    "parentType": "Text",
+    "keywords": "method methods procedure sop protocols.io"
   },
   {
-    "label": "Clinical Trial",
-    "value": "ClinicalTrial",
-    "icon": "fluent:document-catch-up-16-regular",
-    "parentType": "StudyRegistration"
+    "label": "Codebook",
+    "value": "Codebook",
+    "icon": "lucide:book-key",
+    "parentType": "Text",
+    "keywords": "data dictionary variables readme"
   },
   {
-    "label": "Observational Study",
-    "value": "ObservationalStudy",
-    "icon": "fluent:document-catch-up-16-regular",
-    "parentType": "StudyRegistration"
-  },
-  {
-    "label": "Research Note",
-    "value": "ResearchNote",
-    "icon": "material-symbols:text-snippet-sharp",
-    "parentType": "Text"
-  },
-  {
-    "label": "Technical Documentation",
+    "label": "Documentation",
     "value": "TechnicalDocumentation",
-    "icon": "material-symbols:text-snippet-sharp",
-    "parentType": "Text"
+    "icon": "lucide:book-text",
+    "parentType": "Text",
+    "keywords": "docs manual guide user guide readme"
   },
   {
-    "label": "Data Workflow",
+    "label": "Questionnaire",
+    "value": "Questionnaire",
+    "icon": "lucide:message-circle-question-mark",
+    "parentType": "Text",
+    "keywords": "survey instrument form scale"
+  },
+  {
+    "label": "Course Material",
+    "value": "CourseMaterial",
+    "icon": "lucide:backpack",
+    "parentType": "Text",
+    "keywords": "lecture notes syllabus teaching slides assignments"
+  },
+  {
+    "label": "Blog Post",
+    "value": "BlogPost",
+    "icon": "lucide:rss",
+    "parentType": "Text",
+    "keywords": "blog post newsletter web article"
+  },
+  {
+    "label": "Patent",
+    "value": "Patent",
+    "icon": "lucide:stamp",
+    "parentType": "Text",
+    "keywords": "uspto patent application invention intellectual property"
+  },
+  {
+    "label": "Lab Notebook",
+    "value": "LabNotebook",
+    "icon": "lucide:notebook-tabs",
+    "parentType": "Text",
+    "keywords": "eln electronic laboratory notebook"
+  },
+  {
+    "label": "Interview Transcript",
+    "value": "InterviewTranscript",
+    "icon": "lucide:message-square-quote",
+    "parentType": "Text",
+    "keywords": "interview oral history testimony transcription qualitative"
+  },
+  {
+    "label": "Data Pipeline",
     "value": "DataWorkflow",
-    "icon": "lucide:workflow",
-    "parentType": "Workflow"
+    "icon": "lucide:git-merge",
+    "parentType": "Workflow",
+    "keywords": "pipeline processing etl nextflow snakemake"
   },
   {
     "label": "Analysis Workflow",
     "value": "AnalysisWorkflow",
-    "icon": "lucide:workflow",
-    "parentType": "Workflow"
-  },
-  {
-    "label": "Unspecified",
-    "value": "Unspecified",
-    "icon": "material-symbols:other-admission-sharp",
-    "parentType": "Other"
+    "icon": "lucide:git-branch",
+    "parentType": "Workflow",
+    "keywords": "pipeline analysis steps galaxy cwl nextflow snakemake"
   }
 ]
