@@ -44,6 +44,8 @@ model User {
 
   MoveRequestsMade      CollectionMoveRequest[] @relation("MoveRequestRequester")
   MoveRequestsResponded CollectionMoveRequest[] @relation("MoveRequestResponder")
+
+  Feedback Feedback[]
 }
 
 model Notification {
@@ -391,4 +393,39 @@ model Starred {
 
   @@id([userId, collectionId])
   @@index([collectionId])
+}
+
+enum FeedbackCategory {
+  bug
+  feature
+  question
+  general
+}
+
+// Feedback sent from /feedback. Anyone can send it, signed in or not; userId
+// records who was signed in and is kept as null if that account is deleted.
+// Validated by feedbackSchema in shared/utils/feedback.ts.
+model Feedback {
+  id String @id @default(cuid())
+
+  category FeedbackCategory @default(general)
+  rating   Int?
+  area     String           @default("")
+
+  subject String
+  message String
+
+  // "" when sent anonymously
+  email        String  @default("")
+  allowContact Boolean @default(false)
+
+  userAgent String @default("")
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  created DateTime @default(now())
+
+  @@index([created])
+  @@index([userId])
 }
