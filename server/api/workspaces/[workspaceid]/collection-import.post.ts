@@ -29,7 +29,6 @@ export default defineEventHandler(async (event) => {
   const creatorSchema = z
     .object({
       affiliation: z.string(),
-      creatorIndex: z.number(),
       creatorName: z.string(),
       familyName: z.string(),
       givenName: z.string().min(1),
@@ -49,29 +48,56 @@ export default defineEventHandler(async (event) => {
       return true;
     });
 
+  // Exports carry dates as ISO datetimes; accept plain dates too
+  const dateSchema = z
+    .union([z.iso.datetime(), z.iso.date()])
+    .nullish()
+    .transform((value) => (value ? new Date(value) : null));
+
+  // Only JSON files from the collection page's "Download metadata" menu are
+  // accepted: they carry the format marker and no other fields
   const importSchema = z
     .object({
+      format: z.literal(COLLECTION_EXPORT_FORMAT),
+      formatVersion: z.literal(COLLECTION_EXPORT_FORMAT_VERSION),
       title: z.string().min(1),
-      description: z.string(),
-      type: z.string(),
+      // The exported version's name and notes; ignored, since imports always
+      // start a new draft with an empty changelog
       version: z.string().optional(),
       changelog: z.string().optional(),
+      description: z.string(),
+      type: z.string(),
       creators: z.array(creatorSchema).optional(),
-      // Only https images, so imports can't embed data: URIs or http
-      // tracking pixels
-      imageUrl: z
+      keywords: z.array(z.string().trim().min(1).max(100)).max(25).default([]),
+      license: z.string().trim().max(100).default(""),
+      websiteUrl: z
         .string()
-        .refine(
-          (value) => {
-            try {
-              return new URL(value).protocol === "https:";
-            } catch {
-              return false;
-            }
-          },
-          { message: "imageUrl must be an https URL" },
+        .trim()
+        .max(2000)
+        .refine((value) => value === "" || !!safeHttpUrl(value), {
+          message: "Website must be an http(s) URL",
+        })
+        .default(""),
+      startDate: dateSchema,
+      endDate: dateSchema,
+      fundingReferences: z
+        .array(
+          z
+            .object({
+              funderName: z.string().trim().min(1).max(500),
+              funderIdentifier: z.string().trim().max(500).default(""),
+              funderIdentifierType: z
+                .enum(["ROR", "Crossref Funder ID", "Other", ""])
+                .default(""),
+              awardNumber: z.string().trim().max(200).default(""),
+              awardTitle: z.string().trim().max(500).default(""),
+            })
+            .strict(),
         )
-        .optional(),
+        .max(25)
+        .default([]),
+      // The identifier type is derived from the collection type on import
+      subjectIdentifier: z.string().trim().max(200).nullish(),
       resources: z.array(
         z.object({
           id: z.string(),
@@ -80,8 +106,8 @@ export default defineEventHandler(async (event) => {
           identifier: z.string(),
           identifierType: z.string(),
           resourceType: z.string(),
-          resourceSubType: z.string().optional(),
-          versionLabel: z.string().optional(),
+          resourceSubType: z.string().nullish(),
+          versionLabel: z.string().nullish(),
         }),
       ),
       relations: z
@@ -92,7 +118,7 @@ export default defineEventHandler(async (event) => {
                 sourceId: z.string(),
                 targetId: z.string(),
                 type: z.string(),
-                resourceType: z.string().optional(),
+                resourceType: z.string().nullish(),
                 mirror: z.boolean().optional(),
               }),
             )
@@ -104,14 +130,39 @@ export default defineEventHandler(async (event) => {
                 target: z.string(),
                 targetType: z.string(),
                 type: z.string(),
-                resourceType: z.string().optional(),
+                resourceType: z.string().nullish(),
               }),
             )
             .optional(),
         })
         .optional(),
     })
-    .strict();
+    .strict()
+    .refine(
+      ({ endDate, startDate }) =>
+        !startDate || !endDate || endDate >= startDate,
+      { message: "End date must be on or after the start date" },
+    );
+
+  const isExportFile =
+    typeof importData === "object" &&
+    importData !== null &&
+    importData.format === COLLECTION_EXPORT_FORMAT;
+
+  if (!isExportFile) {
+    throw createError({
+      statusCode: 400,
+      statusMessage:
+        "This file isn't a collection export. Use Download metadata → JSON on a collection page to create one",
+    });
+  }
+
+  if (importData.formatVersion !== COLLECTION_EXPORT_FORMAT_VERSION) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "This export was made with an unsupported version",
+    });
+  }
 
   const parsedImportData = importSchema.safeParse(importData);
 
@@ -126,13 +177,30 @@ export default defineEventHandler(async (event) => {
     title,
     description,
     type,
-    version: versionName,
-    changelog,
     creators,
-    imageUrl,
+    keywords,
+    license,
+    websiteUrl,
+    startDate,
+    endDate,
+    fundingReferences,
+    subjectIdentifier,
     resources,
     relations,
   } = parsedImportData.data;
+
+  // Re-derive the subject identifier from the collection type, as edits do
+  const subject = normalizeSubjectIdentifier(type, subjectIdentifier ?? "");
+
+  if (subject === false) {
+    throw createError({
+      statusCode: 400,
+      statusMessage:
+        type === "person"
+          ? "The ORCID iD in the import file is not valid"
+          : "The ROR ID in the import file is not valid",
+    });
+  }
 
   // Validate identifiers and external targets before creating anything.
   // Drafts may be exported with an empty identifier, so only non-empty values are checked.
@@ -186,10 +254,10 @@ export default defineEventHandler(async (event) => {
               userId,
             },
           },
-          imageUrl:
-            imageUrl ||
-            `https://api.dicebear.com/11.x/squircles/svg?seed=${nanoid()}&animation=true`,
+          imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${nanoid()}&animation=true`,
           type: type || "other",
+          subjectIdentifier: subject?.identifier ?? null,
+          subjectIdentifierType: subject?.identifierType ?? null,
           workspaceId: workspaceid,
         },
       });
@@ -202,18 +270,33 @@ export default defineEventHandler(async (event) => {
       }
 
       // Create the version
-      const creatorsJson = creators
-        ? (creators as Prisma.JsonArray)
-        : ([] as Prisma.JsonArray);
+      // Exports leave out creatorIndex; the list order is the creator order
+      const creatorsJson = (creators ?? []).map((creator, creatorIndex) => ({
+        ...creator,
+        creatorIndex,
+      })) as Prisma.JsonArray;
 
       const version = await tx.version.create({
         data: {
           collectionId: created.id,
           collectionTitle: title,
           collectionDescription: description || "",
-          name: versionName || "Draft",
-          changelog: changelog || "",
+          // Imports always start as a fresh draft
+          name: "Draft",
+          changelog: "",
           creators: creatorsJson,
+          // Dedupe case-insensitively, keeping the first spelling
+          keywords: keywords.filter(
+            (keyword, index) =>
+              keywords.findIndex(
+                (other) => other.toLowerCase() === keyword.toLowerCase(),
+              ) === index,
+          ),
+          license,
+          websiteUrl,
+          startDate,
+          endDate,
+          fundingReferences,
           published: false,
         },
       });

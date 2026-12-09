@@ -16,6 +16,8 @@ const router = useRouter();
 
 // Star and export buttons, placed differently by each layout
 const [DefineActions, ReuseActions] = createReusableTemplate();
+// Version, views and publish date, for layouts with a sidebar
+const [DefineVersionDetails, ReuseVersionDetails] = createReusableTemplate();
 
 const { $dayjs } = useNuxtApp();
 
@@ -284,6 +286,11 @@ const layout = computed<LayoutKey>({
 
 const layoutConfig = computed(() => LAYOUTS[layout.value]);
 
+// Person and organization pages keep identity details in a sidebar
+const hasSidebar = computed(
+  () => layout.value === "person" || layout.value === "organization",
+);
+
 const layoutOptions = COLLECTION_TYPE_JSON.map((option) => ({
   label: option.label,
   value: option.value,
@@ -426,13 +433,7 @@ const funderUrl = (funding: FundingReference) => {
 };
 
 const hasDetails = computed(
-  () =>
-    !!(
-      website.value ||
-      license.value ||
-      projectPeriod.value ||
-      (layoutConfig.value.subject === "ror" && subject.value)
-    ),
+  () => !!(website.value || license.value || projectPeriod.value),
 );
 
 /** A resource that points at a person rather than a piece of work */
@@ -764,22 +765,41 @@ const downloadQRCode = () => {
   link.click();
 };
 
-const exportCollection = () => {
+const downloadFile = (contents: string, type: string, extension: string) => {
+  if (!data.value) return;
+
+  const blob = new Blob([contents], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `${data.value.collectionTitle}.${extension}`;
+  link.click();
+
+  // prevent issues with slower devices
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+};
+
+/** Full collection, including resource relations; the only format import accepts */
+const exportJson = () => {
   if (!data.value) return;
 
   const exportData = {
+    // Marks the file as a collection export; the importer rejects anything else
+    format: COLLECTION_EXPORT_FORMAT,
+    formatVersion: COLLECTION_EXPORT_FORMAT_VERSION,
     title: data.value.collectionTitle,
-    changelog: data.value.changelog,
-    creators: data.value.creators,
+    // Order in the list is the creator order; the stored index is redundant
+    creators: creators.value.map(
+      ({ creatorIndex: _creatorIndex, ...creator }) => creator,
+    ),
     description: data.value.collectionDescription,
     endDate: data.value.endDate,
     fundingReferences: data.value.fundingReferences,
-    imageUrl: data.value.collection.imageUrl,
     keywords: data.value.keywords,
     license: data.value.license,
     startDate: data.value.startDate,
     subjectIdentifier: data.value.collection.subjectIdentifier,
-    subjectIdentifierType: data.value.collection.subjectIdentifierType,
     relations: {
       external: externalRelations.value.map((relation) => ({
         resourceType: relation.resourceType,
@@ -803,27 +823,60 @@ const exportCollection = () => {
       identifier: resource.identifier,
       identifierType: resource.identifierType,
       resourceType: resource.resourceType,
+      resourceSubType: resource.resourceSubType,
       versionLabel: resource.versionLabel,
     })),
     type: data.value.collection.type,
     version: data.value.name,
+    changelog: data.value.changelog,
     websiteUrl: data.value.websiteUrl,
   };
 
-  const blob = new Blob([JSON.stringify(exportData, null, 2)], {
-    type: "application/json",
+  downloadFile(JSON.stringify(exportData, null, 2), "application/json", "json");
+};
+
+/** DataCite 4.5 record, for repositories and DOI registration */
+const exportXml = () => {
+  if (!data.value) return;
+
+  const xml = buildDataciteXml({
+    collectionDoi: collectionDoi.value,
+    collectionTypeLabel: collectionType(data.value.collection.type).label,
+    creators: creators.value,
+    description: data.value.collectionDescription,
+    doi: versionDoi.value,
+    endDate: data.value.endDate,
+    fundingReferences: Array.isArray(data.value.fundingReferences)
+      ? (data.value.fundingReferences as unknown as FundingReference[])
+      : [],
+    keywords: data.value.keywords,
+    license: data.value.license,
+    publishedOn: data.value.publishedOn,
+    publisher: "SciConnect",
+    resources: resources.value,
+    startDate: data.value.startDate,
+    title: data.value.collectionTitle,
+    version: data.value.name,
+    websiteUrl: data.value.websiteUrl,
   });
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = `${data.value.collectionTitle}.json`;
-  link.click();
-
-  // prevent issues with slower devices
-  setTimeout(() => URL.revokeObjectURL(url), 100);
+  downloadFile(xml, "application/xml", "xml");
 };
+
+const downloadMetadataItems = [
+  {
+    label: "JSON",
+    description: "Full collection; can be imported into a workspace",
+    icon: "i-lucide-file-json",
+    onSelect: exportJson,
+  },
+  {
+    label: "DataCite XML",
+    description: "Metadata record for repositories and DOIs",
+    icon: "i-lucide-file-code",
+    onSelect: exportXml,
+  },
+];
 
 /* -------------------------------------------------------------------------- */
 /*                               Cite and share                               */
@@ -994,22 +1047,84 @@ const citation = computed(() => {
                 </UBadge>
               </UFieldGroup>
 
-              <UButton
-                color="neutral"
-                variant="outline"
-                icon="i-lucide-download"
-                @click="exportCollection"
+              <UDropdownMenu
+                :items="downloadMetadataItems"
+                :content="{ align: 'end' }"
+                :ui="{ content: 'w-72' }"
               >
-                Export JSON
-              </UButton>
+                <UButton
+                  color="neutral"
+                  variant="outline"
+                  icon="i-lucide-download"
+                  trailing-icon="i-lucide-chevron-down"
+                >
+                  Download metadata
+                </UButton>
+              </UDropdownMenu>
             </div>
           </DefineActions>
+
+          <DefineVersionDetails>
+            <dl
+              class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-sm"
+            >
+              <dt class="flex items-center gap-2 text-(--ui-text-muted)">
+                <UIcon name="i-lucide-tag" class="size-4 shrink-0" />
+                Version
+              </dt>
+
+              <dd class="flex flex-wrap items-center justify-end gap-1.5">
+                <span class="font-mono text-(--ui-text-toned)">
+                  {{ data.name || "N/A" }}
+                </span>
+
+                <UBadge
+                  v-if="data.isLatestVersion"
+                  color="primary"
+                  variant="subtle"
+                  size="sm"
+                >
+                  Latest
+                </UBadge>
+              </dd>
+
+              <dt class="flex items-center gap-2 text-(--ui-text-muted)">
+                <UIcon name="i-lucide-eye" class="size-4 shrink-0" />
+                Views
+              </dt>
+
+              <dd class="text-right text-(--ui-text-toned) tabular-nums">
+                {{ displayAbbreviatedNumber(data.views || 0) }}
+              </dd>
+
+              <template v-if="data.publishedOn">
+                <dt class="flex items-center gap-2 text-(--ui-text-muted)">
+                  <UIcon name="i-lucide-calendar" class="size-4 shrink-0" />
+                  Published
+                </dt>
+
+                <dd class="text-right text-(--ui-text-toned)">
+                  <UTooltip
+                    :text="
+                      $dayjs(data.publishedOn).format('MMMM D, YYYY - h:mm A')
+                    "
+                  >
+                    <span>
+                      {{ $dayjs(data.publishedOn).format("MMM D, YYYY") }}
+                    </span>
+                  </UTooltip>
+                </dd>
+              </template>
+            </dl>
+          </DefineVersionDetails>
 
           <div
             :class="
               layout === 'person'
                 ? 'flex flex-col gap-10 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-14'
-                : ''
+                : layout === 'organization'
+                  ? 'flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-x-14 lg:gap-y-10'
+                  : ''
             "
           >
             <!-- Person: a profile sidebar -->
@@ -1102,58 +1217,67 @@ const citation = computed(() => {
                 </ul>
               </section>
 
-              <dl
-                class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2.5 border-t border-(--ui-border) pt-6 text-sm"
-              >
-                <dt class="flex items-center gap-2 text-(--ui-text-muted)">
-                  <UIcon name="i-lucide-tag" class="size-4 shrink-0" />
-                  Version
-                </dt>
-
-                <dd class="flex flex-wrap items-center justify-end gap-1.5">
-                  <span class="font-mono text-(--ui-text-toned)">
-                    {{ data.name || "N/A" }}
-                  </span>
-
-                  <UBadge
-                    v-if="data.isLatestVersion"
-                    color="primary"
-                    variant="subtle"
-                    size="sm"
-                  >
-                    Latest
-                  </UBadge>
-                </dd>
-
-                <dt class="flex items-center gap-2 text-(--ui-text-muted)">
-                  <UIcon name="i-lucide-eye" class="size-4 shrink-0" />
-                  Views
-                </dt>
-
-                <dd class="text-right text-(--ui-text-toned) tabular-nums">
-                  {{ displayAbbreviatedNumber(data.views || 0) }}
-                </dd>
-
-                <template v-if="data.publishedOn">
-                  <dt class="flex items-center gap-2 text-(--ui-text-muted)">
-                    <UIcon name="i-lucide-calendar" class="size-4 shrink-0" />
-                    Published
-                  </dt>
-
-                  <dd class="text-right text-(--ui-text-toned)">
-                    <UTooltip
-                      :text="
-                        $dayjs(data.publishedOn).format('MMMM D, YYYY - h:mm A')
-                      "
-                    >
-                      <span>
-                        {{ $dayjs(data.publishedOn).format("MMM D, YYYY") }}
-                      </span>
-                    </UTooltip>
-                  </dd>
-                </template>
-              </dl>
+              <div class="border-t border-(--ui-border) pt-6">
+                <ReuseVersionDetails />
+              </div>
             </aside>
+
+            <!-- Organization: logo, name and registry ID -->
+            <header
+              v-else-if="layout === 'organization'"
+              class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6 lg:col-span-2"
+            >
+              <div
+                class="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-(--ui-bg-elevated) ring-1 ring-(--ui-border) sm:size-28"
+              >
+                <NuxtImg
+                  v-if="data.collection.imageUrl"
+                  :src="
+                    withCacheBuster(
+                      data.collection.imageUrl,
+                      data.collection.updated,
+                    )
+                  "
+                  :alt="data.collectionTitle"
+                  class="size-full object-cover"
+                />
+
+                <UIcon
+                  v-else
+                  name="i-lucide-building-2"
+                  class="size-10 text-(--ui-text-muted)"
+                />
+              </div>
+
+              <div class="flex min-w-0 flex-1 flex-col gap-2">
+                <h1
+                  class="text-3xl font-bold text-pretty text-(--ui-text-highlighted) sm:text-4xl"
+                >
+                  {{ data.collectionTitle || "Untitled collection" }}
+                </h1>
+
+                <UTooltip
+                  v-if="subject"
+                  text="Research Organization Registry ID"
+                >
+                  <ULink
+                    :to="subject.url"
+                    target="_blank"
+                    class="flex items-center gap-1.5 self-start font-mono text-xs text-(--ui-text-toned)"
+                  >
+                    <UIcon
+                      name="i-lucide-landmark"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+                    ROR {{ subject.identifier }}
+                  </ULink>
+                </UTooltip>
+              </div>
+
+              <div class="shrink-0">
+                <ReuseActions />
+              </div>
+            </header>
 
             <!-- Header -->
             <header
@@ -1231,27 +1355,8 @@ const citation = computed(() => {
                   {{ data.collectionTitle || "Untitled collection" }}
                 </h1>
 
-                <!-- Organization: its members -->
-                <button
-                  v-if="layout === 'organization' && members.length"
-                  type="button"
-                  class="flex cursor-pointer items-center gap-3 self-start text-sm text-(--ui-text-muted) hover:text-(--ui-text-highlighted)"
-                  @click="activeTab = 'members'"
-                >
-                  <UAvatarGroup :max="6" size="sm">
-                    <UAvatar
-                      v-for="member in members"
-                      :key="member.key"
-                      :alt="member.name"
-                    />
-                  </UAvatarGroup>
-
-                  {{ members.length }}
-                  {{ members.length === 1 ? "member" : "members" }}
-                </button>
-
                 <ul
-                  v-else-if="creators.length"
+                  v-if="creators.length"
                   class="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm"
                 >
                   <li
@@ -1275,7 +1380,7 @@ const citation = computed(() => {
                   </li>
                 </ul>
 
-                <!-- At-a-glance details: website, ROR, project period, license -->
+                <!-- At-a-glance details: website, project period, license -->
                 <div
                   v-if="hasDetails"
                   class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-(--ui-text-toned)"
@@ -1294,23 +1399,6 @@ const citation = computed(() => {
 
                     <span class="max-w-72 truncate">{{ website.display }}</span>
                   </ULink>
-
-                  <UTooltip
-                    v-if="layoutConfig.subject === 'ror' && subject"
-                    text="Research Organization Registry ID"
-                  >
-                    <ULink
-                      :to="subject.url"
-                      target="_blank"
-                      class="flex items-center gap-1.5 font-mono text-xs"
-                    >
-                      <UIcon
-                        name="i-lucide-building-2"
-                        class="size-4 shrink-0 text-(--ui-text-muted)"
-                      />
-                      ROR {{ subject.identifier }}
-                    </ULink>
-                  </UTooltip>
 
                   <UTooltip v-if="projectPeriod" :text="projectPeriod.tooltip">
                     <span class="flex items-center gap-1.5">
@@ -1359,8 +1447,69 @@ const citation = computed(() => {
               </div>
             </header>
 
-            <div class="min-w-0">
-              <div class="max-w-4xl" :class="layout === 'person' ? '' : 'mt-6'">
+            <!-- Organization: website, research areas and version -->
+            <aside
+              v-if="layout === 'organization'"
+              class="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-2"
+            >
+              <section
+                v-if="website"
+                class="flex flex-col gap-2.5 border-t border-(--ui-border) pt-6 text-sm first:border-t-0 first:pt-0"
+              >
+                <h2
+                  class="text-xs font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                >
+                  {{ layoutConfig.websiteLabel }}
+                </h2>
+
+                <ULink
+                  :to="website.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex min-w-0 items-center gap-2 text-(--ui-text-toned)"
+                >
+                  <UIcon
+                    name="i-lucide-globe"
+                    class="size-4 shrink-0 text-(--ui-text-muted)"
+                  />
+
+                  <span class="truncate">{{ website.display }}</span>
+                </ULink>
+              </section>
+
+              <section
+                v-if="keywords.length"
+                class="flex flex-col gap-2.5 border-t border-(--ui-border) pt-6 first:border-t-0 first:pt-0"
+              >
+                <h2
+                  class="text-xs font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                >
+                  {{ layoutConfig.keywordsLabel }}
+                </h2>
+
+                <ul class="flex flex-wrap gap-1.5">
+                  <li v-for="keyword in keywords" :key="keyword">
+                    <UBadge color="neutral" variant="soft">
+                      {{ keyword }}
+                    </UBadge>
+                  </li>
+                </ul>
+              </section>
+
+              <div
+                class="border-t border-(--ui-border) pt-6 first:border-t-0 first:pt-0"
+              >
+                <ReuseVersionDetails />
+              </div>
+            </aside>
+
+            <div
+              class="min-w-0"
+              :class="
+                layout === 'organization' ? 'lg:col-start-1 lg:row-start-2' : ''
+              "
+            >
+              <div :class="hasSidebar ? 'max-w-4xl' : 'mt-6'">
                 <h2
                   v-if="layoutConfig.descriptionHeading"
                   class="mb-3 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
@@ -1380,10 +1529,7 @@ const citation = computed(() => {
               </div>
 
               <!-- Keywords / research interests / research areas -->
-              <section
-                v-if="layout !== 'person' && keywords.length"
-                class="mt-6 max-w-4xl"
-              >
+              <section v-if="!hasSidebar && keywords.length" class="mt-6">
                 <h2
                   class="mb-2 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
                 >
@@ -1400,14 +1546,14 @@ const citation = computed(() => {
               </section>
 
               <!-- Funding -->
-              <section v-if="fundingReferences.length" class="mt-8 max-w-4xl">
+              <section v-if="fundingReferences.length" class="mt-8">
                 <h2
                   class="mb-3 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
                 >
                   Funding
                 </h2>
 
-                <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ul class="flex flex-col gap-3">
                   <li
                     v-for="(funding, index) in fundingReferences"
                     :key="`${funding.funderName}-${funding.awardNumber}-${index}`"

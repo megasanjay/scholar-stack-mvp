@@ -174,6 +174,18 @@ const importCollection = async () => {
       return;
     }
 
+    if (importData?.format !== COLLECTION_EXPORT_FORMAT) {
+      toast.add({
+        title: "Not a collection export",
+        color: "error",
+        description:
+          "Only JSON files from a collection's Download metadata menu can be imported",
+        icon: "i-lucide-circle-alert",
+      });
+
+      return;
+    }
+
     const response = await $fetch<{
       collectionId: number;
       statusCode: number;
@@ -434,10 +446,12 @@ const deleteWorkspace = () => {
         </div>
 
         <p class="text-sm text-(--ui-text-muted)">
-          Restore a collection from a JSON file exported with the
-          <span class="font-medium text-(--ui-text)">Export</span> button on a
-          collection page. It will be added to this workspace as a new
-          collection.
+          Restore a collection from the JSON file downloaded with
+          <span class="font-medium text-(--ui-text)">Download metadata</span>
+
+          &rarr; <span class="font-medium text-(--ui-text)">JSON</span> on a
+          collection page. Other JSON files and XML exports can't be imported.
+          It will be added to this workspace as a new collection.
         </p>
       </div>
 
@@ -447,7 +461,7 @@ const deleteWorkspace = () => {
           accept="application/json,.json"
           icon="i-lucide-file-json"
           label="Drop your export file here"
-          description="JSON files only"
+          description="Collection export (.json) only"
           layout="list"
           :disabled="importLoading"
           class="min-h-40 w-full"
