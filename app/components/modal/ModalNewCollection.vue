@@ -23,6 +23,13 @@ const workspaceid = computed(
   () => props.workspaceid || (route.params.workspaceid as string),
 );
 
+const COLLECTION_TYPE_DESCRIPTIONS: Record<string, string> = {
+  organization: "Outputs from a lab, group or institution",
+  other: "Anything that doesn't fit the other types",
+  person: "One researcher's work across projects",
+  project: "Data, code and papers from a single study",
+};
+
 const collectionTypeOptions = COLLECTION_TYPE_JSON;
 
 const createForm = useTemplateRef("createForm");
@@ -31,7 +38,13 @@ const loading = ref(false);
 
 const schema = z.object({
   name: z.string().min(1, "Name is required"),
-  description: z.string().min(1, "Description is required"),
+  description: z
+    .string()
+    .min(1, "Description is required")
+    .max(
+      MAX_DESCRIPTION_LENGTH,
+      `Description must be ${MAX_DESCRIPTION_LENGTH} characters or fewer`,
+    ),
   type: z.string().min(1, "Collection type is required"),
 });
 
@@ -93,7 +106,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 <template>
   <UModal
     v-model:open="collectionStore.newCollectionModalIsOpen"
-    title="Create new collection"
+    title="Create a new collection"
+    description="Group related datasets, software and papers together."
+    :ui="{ footer: 'justify-end' }"
   >
     <template #body>
       <UForm
@@ -103,34 +118,78 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         class="flex flex-col gap-4"
         @submit="onSubmit"
       >
-        <UFormField label="Name" name="name">
-          <UInput v-model="state.name" placeholder="My awesome workspace" />
-        </UFormField>
-
-        <UFormField label="Description" name="description">
-          <UTextarea
-            v-model="state.description"
-            :maxrows="4"
-            placeholder="This is my awesome workspace!"
+        <UFormField label="Name" name="name" required>
+          <UInput
+            v-model="state.name"
+            placeholder="e.g. Retinal Imaging and Diabetes Study"
+            class="w-full"
+            autofocus
           />
         </UFormField>
 
-        <UFormField label="Collection Type" name="type">
-          <USelect
+        <UFormField label="Description" name="description" required>
+          <template #hint>
+            <span
+              class="text-xs tabular-nums"
+              :class="
+                state.description.length > MAX_DESCRIPTION_LENGTH
+                  ? 'text-error'
+                  : 'text-muted'
+              "
+            >
+              {{ state.description.length }}/{{ MAX_DESCRIPTION_LENGTH }}
+            </span>
+          </template>
+
+          <UTextarea
+            v-model="state.description"
+            placeholder="What this collection contains and why"
+            :rows="3"
+            :maxrows="5"
+            :maxlength="MAX_DESCRIPTION_LENGTH"
+            autoresize
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          label="Type"
+          name="type"
+          :help="COLLECTION_TYPE_DESCRIPTIONS[state.type]"
+          required
+        >
+          <URadioGroup
             v-model="state.type"
             :items="collectionTypeOptions"
-            placeholder="Select a collection type"
-            class="w-48"
+            variant="card"
+            indicator="hidden"
+            size="sm"
+            :ui="{
+              fieldset: 'grid grid-cols-2 gap-2 sm:grid-cols-4',
+              item: 'justify-center px-2 py-2.5',
+              icon: 'size-5 text-muted',
+            }"
           />
         </UFormField>
       </UForm>
     </template>
 
     <template #footer>
-      <UButton type="submit" :loading="loading" @click="createForm?.submit()">
-        <template #trailing>
-          <Icon name="i-heroicons-arrow-right-20-solid" size="20" />
-        </template>
+      <UButton
+        color="neutral"
+        variant="ghost"
+        :disabled="loading"
+        @click="collectionStore.hideNewCollectionModal()"
+      >
+        Cancel
+      </UButton>
+
+      <UButton
+        type="submit"
+        :loading="loading"
+        trailing-icon="i-heroicons-arrow-right-20-solid"
+        @click="createForm?.submit()"
+      >
         Create collection
       </UButton>
     </template>

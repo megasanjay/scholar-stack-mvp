@@ -263,6 +263,28 @@ const pickDomain = (): ResearchDomain => pick(DOMAINS);
 const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
 
+/** The API rejects collection and resource descriptions longer than this */
+export const MAX_DESCRIPTION_LENGTH = 350;
+
+/** Drops trailing sentences until the text fits within `max` characters */
+const fitSentences = (text: string, max = MAX_DESCRIPTION_LENGTH) => {
+  const sentences = text.split(/(?<=[.!?])\s+/);
+
+  let result = "";
+
+  for (const sentence of sentences) {
+    const next = result ? `${result} ${sentence}` : sentence;
+
+    if (next.length > max) {
+      break;
+    }
+
+    result = next;
+  }
+
+  return result || text.slice(0, max);
+};
+
 const slugify = (value: string) =>
   value
     .toLowerCase()
@@ -320,7 +342,9 @@ export const mockCollection = () => {
 
   return {
     name: domain.project,
-    description: `This collection brings together the data, code and publications of the ${domain.project}, which studies ${domain.topic}. It includes ${pick(domain.modalities)} and ${pick(domain.modalities)} data from ${domain.population}, the software used to process them, and the papers that report our findings. Resources are versioned so that every result can be traced back to the exact data and code that produced it.`,
+    description: fitSentences(
+      `Data, code and publications from the ${domain.project}, which studies ${domain.topic}. Includes ${pick(domain.modalities)} data from ${domain.population} and the software used to process it. Every resource is versioned so results can be traced to the exact data and code behind them.`,
+    ),
   };
 };
 
@@ -371,8 +395,11 @@ export const mockResource = () => {
     },
   ];
 
+  const resource = pick(options);
+
   return {
-    ...pick(options),
+    ...resource,
+    description: fitSentences(resource.description),
     versionLabel: mockVersionLabel(),
   };
 };
