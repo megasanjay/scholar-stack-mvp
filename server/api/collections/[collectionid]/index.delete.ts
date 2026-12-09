@@ -6,6 +6,8 @@ export default defineEventHandler(async (event) => {
   await protectRoute(event);
   await workspaceMinOwnerPermission(event);
 
+  const { user } = await requireUserSession(event);
+
   const { collectionid } = event.context.params as { collectionid: string };
   const { workspaceId: workspaceid } = await collectionContext(event);
 
@@ -37,23 +39,45 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Repeat the condition in the delete, so a publish that lands after the
-  // check above still blocks it
-  const { count } = await prisma.collection.deleteMany({
-    where: {
-      id: collectionId,
-      Version: { none: { published: true } },
-      workspaceId: workspaceid,
-    },
-  });
+  // Read these before the delete cascades the collection's access rows away
+  const [recipients, collectionTitle, workspace] = await Promise.all([
+    collectionTeamUserIds(collectionId, workspaceid, user.id),
+    latestCollectionTitle(collectionId),
+    prisma.workspace.findUniqueOrThrow({
+      select: { title: true },
+      where: { id: workspaceid },
+    }),
+  ]);
 
-  if (count === 0) {
-    throw createError({
-      message:
-        "Published collections cannot be deleted. You can hide the collection instead.",
-      statusCode: 400,
+  await prisma.$transaction(async (tx) => {
+    // Repeat the condition in the delete, so a publish that lands after the
+    // check above still blocks it
+    const { count } = await tx.collection.deleteMany({
+      where: {
+        id: collectionId,
+        Version: { none: { published: true } },
+        workspaceId: workspaceid,
+      },
     });
-  }
+
+    if (count === 0) {
+      throw createError({
+        message:
+          "Published collections cannot be deleted. You can hide the collection instead.",
+        statusCode: 400,
+      });
+    }
+
+    await tx.notification.createMany({
+      data: recipients.map((userId) => ({
+        title: "Collection deleted",
+        body: `"${collectionTitle}" was deleted from the ${workspace.title} workspace.`,
+        type: "warning",
+        url: `/workspaces/${workspaceid}`,
+        userId,
+      })),
+    });
+  });
 
   return {
     message: "Collection deleted",

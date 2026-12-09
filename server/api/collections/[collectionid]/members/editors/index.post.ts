@@ -79,20 +79,36 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Create or upgrade the collection access record
-  const editorAccess = await prisma.collectionAccess.upsert({
-    create: {
-      collectionId,
-      role: "editor",
-      userId: userid,
-    },
-    update: { role: "editor" },
-    where: {
-      userId_collectionId: {
+  const collectionTitle = await latestCollectionTitle(collectionId);
+
+  const editorAccess = await prisma.$transaction(async (tx) => {
+    // Create or upgrade the collection access record
+    const access = await tx.collectionAccess.upsert({
+      create: {
         collectionId,
+        role: "editor",
         userId: userid,
       },
-    },
+      update: { role: "editor" },
+      where: {
+        userId_collectionId: {
+          collectionId,
+          userId: userid,
+        },
+      },
+    });
+
+    await tx.notification.create({
+      data: {
+        title: "Added as a collection editor",
+        body: `You can now edit "${collectionTitle}".`,
+        type: "info",
+        url: `/collections/${collectionId}`,
+        userId: userid,
+      },
+    });
+
+    return access;
   });
 
   // get user details

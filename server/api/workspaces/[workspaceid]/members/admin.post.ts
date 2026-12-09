@@ -100,15 +100,32 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Update the workspace member to admin
-  await prisma.workspaceMember.updateMany({
-    data: {
-      role: "admin",
-    },
-    where: {
-      userId: userid,
-      workspaceId: workspaceid,
-    },
+  const workspace = await prisma.workspace.findUniqueOrThrow({
+    select: { title: true },
+    where: { id: workspaceid },
+  });
+
+  await prisma.$transaction(async (tx) => {
+    // Update the workspace member to admin
+    await tx.workspaceMember.updateMany({
+      data: {
+        role: "admin",
+      },
+      where: {
+        userId: userid,
+        workspaceId: workspaceid,
+      },
+    });
+
+    await tx.notification.create({
+      data: {
+        title: "You are now a workspace admin",
+        body: `You have been made an admin of the ${workspace.title} workspace. You can now manage its members and all of its collections.`,
+        type: "success",
+        url: `/workspaces/${workspaceid}`,
+        userId: userid,
+      },
+    });
   });
 
   return {

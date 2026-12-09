@@ -106,12 +106,32 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Delete the workspace member
-  await prisma.workspaceMember.deleteMany({
-    where: {
-      userId: userid,
-      workspaceId: workspaceid,
-    },
+  const workspace = await prisma.workspace.findUniqueOrThrow({
+    select: { title: true },
+    where: { id: workspaceid },
+  });
+
+  await prisma.$transaction(async (tx) => {
+    // Delete the workspace member
+    await tx.workspaceMember.deleteMany({
+      where: {
+        userId: userid,
+        workspaceId: workspaceid,
+      },
+    });
+
+    // No need to tell users who left on their own
+    if (userid !== loggedInUserId) {
+      await tx.notification.create({
+        data: {
+          title: "Removed from a workspace",
+          body: `You have been removed from the ${workspace.title} workspace.`,
+          type: "warning",
+          url: "/dashboard",
+          userId: userid,
+        },
+      });
+    }
   });
 
   return {

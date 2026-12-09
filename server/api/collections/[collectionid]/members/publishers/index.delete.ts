@@ -70,27 +70,44 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  if (!collectionRoleRecord) {
-    await prisma.collectionAccess.create({
-      data: {
-        collectionId,
-        role: "editor",
-        userId: userid,
-      },
-    });
-  } else {
-    await prisma.collectionAccess.update({
-      data: {
-        role: "editor",
-      },
-      where: {
-        userId_collectionId: {
+  const collectionTitle = await latestCollectionTitle(collectionId);
+
+  await prisma.$transaction(async (tx) => {
+    if (!collectionRoleRecord) {
+      await tx.collectionAccess.create({
+        data: {
           collectionId,
+          role: "editor",
           userId: userid,
         },
-      },
-    });
-  }
+      });
+    } else {
+      await tx.collectionAccess.update({
+        data: {
+          role: "editor",
+        },
+        where: {
+          userId_collectionId: {
+            collectionId,
+            userId: userid,
+          },
+        },
+      });
+    }
+
+    // Only tell users whose role actually went down
+    if (collectionRoleRecord?.role === "admin") {
+      await tx.notification.create({
+        data: {
+          title: "Collection admin access removed",
+          body: `You are no longer an admin of "${collectionTitle}". You can still edit it.`,
+          type: "warning",
+          url: `/collections/${collectionId}`,
+          userId: userid,
+        },
+      });
+    }
+  });
 
   return {
     message: "User removed from the collection publisher role",

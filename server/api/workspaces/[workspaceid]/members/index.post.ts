@@ -109,13 +109,30 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Create a new member
-  await prisma.workspaceMember.create({
-    data: {
-      role: "member",
-      userId: userExists.id,
-      workspaceId: workspaceid,
-    },
+  const workspace = await prisma.workspace.findUniqueOrThrow({
+    select: { title: true },
+    where: { id: workspaceid },
+  });
+
+  // Create a new member and let them know
+  await prisma.$transaction(async (tx) => {
+    await tx.workspaceMember.create({
+      data: {
+        role: "member",
+        userId: userExists.id,
+        workspaceId: workspaceid,
+      },
+    });
+
+    await tx.notification.create({
+      data: {
+        title: "Added to a workspace",
+        body: `You have been added to the ${workspace.title} workspace.`,
+        type: "info",
+        url: `/workspaces/${workspaceid}`,
+        userId: userExists.id,
+      },
+    });
   });
 
   return INVITED_RESPONSE;

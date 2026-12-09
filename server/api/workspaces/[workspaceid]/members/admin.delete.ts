@@ -100,17 +100,34 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Remove the admin permission from the user
-  await prisma.workspaceMember.update({
-    data: {
-      role: "member",
-    },
-    where: {
-      userId_workspaceId: {
-        userId: userid,
-        workspaceId: workspaceid,
+  const workspace = await prisma.workspace.findUniqueOrThrow({
+    select: { title: true },
+    where: { id: workspaceid },
+  });
+
+  await prisma.$transaction(async (tx) => {
+    // Remove the admin permission from the user
+    await tx.workspaceMember.update({
+      data: {
+        role: "member",
       },
-    },
+      where: {
+        userId_workspaceId: {
+          userId: userid,
+          workspaceId: workspaceid,
+        },
+      },
+    });
+
+    await tx.notification.create({
+      data: {
+        title: "Workspace admin access removed",
+        body: `You are no longer an admin of the ${workspace.title} workspace. You are still a member.`,
+        type: "warning",
+        url: `/workspaces/${workspaceid}`,
+        userId: userid,
+      },
+    });
   });
 
   return {

@@ -79,25 +79,41 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Update the user's role to admin/
-  // Using updateMany since update can't handle non unique conditions
-  const adminAccess = await prisma.collectionAccess.updateMany({
-    data: {
-      role: "admin",
-    },
-    where: {
-      collectionId,
-      userId: userid,
-    },
-  });
+  const collectionTitle = await latestCollectionTitle(collectionId);
 
-  // todo: might need to fail gracefully for different conditions here
-  if (!adminAccess || adminAccess.count === 0 || adminAccess.count > 1) {
-    throw createError({
-      message: "Failed to provide admin privileges to the user",
-      statusCode: 500,
+  const adminAccess = await prisma.$transaction(async (tx) => {
+    // Update the user's role to admin/
+    // Using updateMany since update can't handle non unique conditions
+    const access = await tx.collectionAccess.updateMany({
+      data: {
+        role: "admin",
+      },
+      where: {
+        collectionId,
+        userId: userid,
+      },
     });
-  }
+
+    // todo: might need to fail gracefully for different conditions here
+    if (!access || access.count === 0 || access.count > 1) {
+      throw createError({
+        message: "Failed to provide admin privileges to the user",
+        statusCode: 500,
+      });
+    }
+
+    await tx.notification.create({
+      data: {
+        title: "You are now a collection admin",
+        body: `You have been made an admin of "${collectionTitle}". You can now publish it and manage its team.`,
+        type: "success",
+        url: `/collections/${collectionId}`,
+        userId: userid,
+      },
+    });
+
+    return access;
+  });
 
   // get user details
   const user = await prisma.user.findFirst({

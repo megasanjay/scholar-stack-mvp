@@ -107,12 +107,29 @@ export default defineEventHandler(async (event) => {
     },
   };
 
-  // Keep the row as a viewer row if it still holds the user's hidden flag
-  if (collectionRoleRecord.hidden) {
-    await prisma.collectionAccess.update({ data: { role: "viewer" }, where });
-  } else {
-    await prisma.collectionAccess.delete({ where });
-  }
+  const collectionTitle = await latestCollectionTitle(collectionId);
+
+  await prisma.$transaction(async (tx) => {
+    // Keep the row as a viewer row if it still holds the user's hidden flag
+    if (collectionRoleRecord.hidden) {
+      await tx.collectionAccess.update({ data: { role: "viewer" }, where });
+    } else {
+      await tx.collectionAccess.delete({ where });
+    }
+
+    // No need to tell users who left on their own
+    if (userid !== loggedInUserId) {
+      await tx.notification.create({
+        data: {
+          title: "Removed as a collection editor",
+          body: `You can no longer edit "${collectionTitle}".`,
+          type: "warning",
+          url: `/workspaces/${workspaceid}`,
+          userId: userid,
+        },
+      });
+    }
+  });
 
   return {
     message: "User removed from the collection editor role",
