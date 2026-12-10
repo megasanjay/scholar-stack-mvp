@@ -584,7 +584,6 @@ const addEditor = async () => {
               v-else
               :items="generateManageOptions(member)"
               :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
-              :ui="{ content: 'min-w-56' }"
             >
               <UButton
                 icon="i-lucide-ellipsis-vertical"

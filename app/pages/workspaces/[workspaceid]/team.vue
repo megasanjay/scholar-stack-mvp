@@ -204,9 +204,11 @@ const generateManageOptions = (memberId: string) => {
           {
             color: "error" as const,
             description:
-              targetMember.role === "admin"
-                ? "Remove admin role first"
-                : undefined,
+              targetMember.role === "owner"
+                ? "The owner can't be removed"
+                : targetMember.role === "admin"
+                  ? "Remove admin role first"
+                  : undefined,
             disabled: targetMember.role !== "member",
             icon: "i-lucide-user-minus",
             key: "removeMember",
@@ -635,9 +637,6 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                         align: 'end',
                         side: 'bottom',
                         sideOffset: 8,
-                      }"
-                      :ui="{
-                        content: 'min-w-56',
                       }"
                     >
                       <UButton
