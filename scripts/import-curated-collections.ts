@@ -4,8 +4,8 @@
  * agent following dev/curated-collections/prompt.md; the workflow is in
  * dev/curated-collections/README.md.
  *
- *   pnpm scripts:curated:import scripts/data/curated/batches/2026-12-09-ai-readi.json
- *   pnpm scripts:curated:import scripts/data/curated/batches/*.json --dry-run
+ *   pnpm scripts:curated:import ~/Downloads/session-batch-3/*.json --dry-run
+ *   pnpm scripts:curated:import ~/Downloads/session-batch-3/*.json
  *   pnpm scripts:curated:import <file> --draft    # leave the changes unpublished
  *   pnpm scripts:curated:history                  # only rewrite history.md
  *   pnpm scripts:curated:schema                   # only rewrite batch.schema.json
@@ -26,7 +26,7 @@
  */
 import "dotenv/config";
 import { createHash } from "node:crypto";
-import { copyFile, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { createId } from "@paralleldrive/cuid2";
@@ -458,18 +458,29 @@ const readLedger = async (): Promise<Ledger> => {
   }
 };
 
+/** The folder each agent session writes its batches to, e.g. session-batch-3 */
+const SESSION_FOLDER = /^session-batch-\d+$/;
+
 /**
  * Copy a batch imported from outside the repository (LocalSend drops files in
- * ~/Downloads) into scripts/data/curated/batches/, so it can be committed
+ * ~/Downloads) into scripts/data/curated/batches/, so it can be committed. A
+ * batch from a session-batch-<n> folder keeps that folder.
  * @returns where the batch file is kept
  */
 const keepBatchFile = async (file: string, sha256: string) => {
   const source = path.resolve(file);
 
-  if (path.dirname(source) === BATCHES_DIR) return source;
+  if (!path.relative(BATCHES_DIR, source).startsWith("..")) return source;
+
+  const session = path.basename(path.dirname(source));
+  const folder = SESSION_FOLDER.test(session)
+    ? path.join(BATCHES_DIR, session)
+    : BATCHES_DIR;
+
+  await mkdir(folder, { recursive: true });
 
   const name = path.basename(source, ".json");
-  let target = path.join(BATCHES_DIR, `${name}.json`);
+  let target = path.join(folder, `${name}.json`);
 
   // Never overwrite a different batch that happens to share the name
   const existing = await readFile(target, "utf8").catch(() => undefined);
@@ -478,7 +489,7 @@ const keepBatchFile = async (file: string, sha256: string) => {
     existing !== undefined &&
     createHash("sha256").update(existing).digest("hex") !== sha256
   ) {
-    target = path.join(BATCHES_DIR, `${name}-${sha256.slice(0, 8)}.json`);
+    target = path.join(folder, `${name}-${sha256.slice(0, 8)}.json`);
   }
 
   await copyFile(source, target);

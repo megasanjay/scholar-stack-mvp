@@ -24,19 +24,19 @@ Whatever the topic, **the things in a collection must have real identifiers**: t
 
 By default, write **one batch** and stop.
 
-If the message that sent you here asks you to **keep going** (or gives a number of batches), then after each batch, start the next one without waiting. A run can be 10 batches or more, so keep your own record short:
+If the message that sent you here asks you to **keep going** (or gives a number of batches), then after each batch, start the next one without waiting. A run can be 100 batches, so keep your own record short:
 
-- **Keep a session log** at `~/sciconnect-batches/session-log.md`. After writing each batch, append to it: the file name, then one line per collection with its title and every resource identifier in it, as `type:identifier` (and `@versionLabel` when it has one). For example:
+- **Keep a session log** at `~/sciconnect-batches/session-batch-<x>/session-log.md`, in this session's folder. After writing each batch, append to it: the file name, then one line per collection with its title and every resource identifier in it, as `type:identifier` (and `@versionLabel` when it has one). For example:
 
   ```
-  ## 2026-12-09-prime-editing.json
+  ## 002-prime-editing.json
   - Prime editing (Liu lab): doi:10.1038/s41586-019-1711-4, addgene:132775, github:<owner>/<repo>@v1.2.0, ...
   ```
 
-- **Before each new batch, read `history.md` and the session log**, not your earlier batch files. `history.md` only changes when batches are imported on the other computer, so the log is your record of this session. Search it for each identifier before you add it, and don't repeat a topic, a collection or a resource from either.
-- To add to a collection you created earlier in this session (in the log, not yet in `history.md`), write a new collection entry with the same `title` instead of a `collectionId`.
+- **Before each new batch, check `history.md` and the session log**, never your earlier batch files. `history.md` only changes when your batches are imported, which happens after your session, so the log is your record of this session. Over a long run the log gets long: don't read it whole each time. List its headings and collection titles to choose a new topic (e.g. `grep -E '^(##|- )' ~/sciconnect-batches/session-batch-<x>/session-log.md | cut -d: -f1`), and search it for each identifier before you add it (e.g. `grep -i '10.1038/s41586-019-1711-4' ~/sciconnect-batches/session-batch-<x>/session-log.md`). Don't repeat a topic, a collection or a resource from either.
+- To add to a collection you created earlier in this session (in the log, not yet in `history.md`), write a new collection entry with the same `title` instead of a `collectionId`. Earlier sessions' folders may not be imported yet either: before choosing a topic, also list their logs' headings (`grep -h '^- ' ~/sciconnect-batches/session-batch-*/session-log.md | cut -d: -f1`) so you don't repeat their topics.
 - Write each batch to its own file, and after each one reply briefly as described under "The batch file".
-- Move to a new topic once the current one is covered (see "How big a topic"). Vary the fields as you go: don't spend ten batches in a row on one field.
+- Move to a new topic once the current one is covered (see "How big a topic"). Vary the fields as you go: don't spend more than a few batches in a row on one field.
 - Stop when you reach the number asked for, when asked to stop, or when you can't find anything more worth adding. Then reply with a list of every file you wrote.
 
 ## Where to read things
@@ -96,19 +96,20 @@ The live site is at **https://scholar-stack-mvp.vercel.app**. Published collecti
 
 One JSON document that validates against `batch.schema.json`. Use the `notes` field to tell the reviewer anything they should know (what you skipped and why, anything you were unsure of).
 
-**Save it as a file**, not only in your reply: the file is sent to another computer and imported there.
+**Save it as a file**, not only in your reply. That's all: don't send, upload or move the files anywhere. The person running you collects the session folder and imports it themselves.
 
-- Folder: `~/sciconnect-batches/` (create it if it doesn't exist).
-- Name: `<batch>.json`, where `batch` is today's date and a short topic, e.g. `~/sciconnect-batches/2026-12-09-alphafold.json`. Never overwrite an existing file there: pick another topic name.
+- Folder: **one folder per session**, `~/sciconnect-batches/session-batch-<x>/`, where `x` is the next number: one more than the highest `session-batch-*` folder already in `~/sciconnect-batches/` (start at `1`; create the folders as needed). Choose `x` once, when the session starts, and put every file of this session in that folder. Never write into an earlier session's folder.
+- Name: `<NNN>-<topic>.json`, where `NNN` is a three-digit number counting up through the session (`001`, `002`, ...) and `topic` is a few lowercase words joined by hyphens, e.g. `~/sciconnect-batches/session-batch-3/001-alphafold.json`. The number keeps the files in the order you wrote them, which is the order they must be imported in.
+- The `batch` field inside the file is `session-batch-<x>-<NNN>-<topic>`, e.g. `session-batch-3-001-alphafold`, so no two batches ever share a name.
 - UTF-8, pretty-printed with 2 spaces, nothing before or after the JSON (no code fences, no comments).
-- When you have tools to run commands, check it parses: `python3 -m json.tool ~/sciconnect-batches/<batch>.json > /dev/null`.
+- When you have tools to run commands, check it parses: `python3 -m json.tool ~/sciconnect-batches/session-batch-<x>/<NNN>-<topic>.json > /dev/null`.
 
 When you're done, reply with the file's full path, the collections in it (new or `collectionId`) and how many resources each has, and anything from `notes` the reviewer should see first.
 
 ```json
 {
   "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
-  "batch": "2026-12-09-alphafold",
+  "batch": "session-batch-3-001-alphafold",
   "notes": "Left out the AlphaFold Server terms page: not a research output.",
   "collections": [
     {

@@ -8,36 +8,38 @@ The ghost account hosts a **Curated Collections** workspace (ID `ghost-curated`)
 
    > Read https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/dev/curated-collections/prompt.md and follow it. Focus on: _&lt;optional topic, e.g. "open neuroscience datasets" or "grow collection 12"&gt;_
 
-   That makes one batch, and Hermes stops. To have one session make several, end the message with "Keep going for 10 batches" (or just "Keep going" until you tell it to stop). Each batch covers one topic completely. Hermes writes each batch to its own file, and keeps `~/sciconnect-batches/session-log.md` (the identifiers it has added this session) so it doesn't repeat itself before the batches are imported. Don't send the log over: it isn't a batch.
+   That makes one batch, and Hermes stops. To have one session make several, end the message with "Keep going for 100 batches" (or just "Keep going" until you tell it to stop). Each batch covers one topic completely. Hermes writes each batch to its own file, and keeps `session-log.md` (the identifiers it has added this session) so it doesn't repeat itself before the batches are imported. The log goes over with the folder; the import ignores it.
 
    If it can't fetch that link, paste the contents of [prompt.md](prompt.md) instead. Either way it reads `history.md` from GitHub, so push after every import (step 6) or it won't see what is already registered.
 
-2. Hermes saves the batch as `~/sciconnect-batches/<date>-<topic>.json`. Send that file to the dev machine with LocalSend (it lands in `~/Downloads` by default).
+2. Each session writes into a new folder, `~/sciconnect-batches/session-batch-<x>/` (`x` counts up from 1), holding the numbered batch files (`001-alphafold.json`, `002-...`) and `session-log.md`. When the session is done, send the whole folder to the dev machine with LocalSend (it lands in `~/Downloads` by default).
 
 ## On the dev machine
 
-3. Check it without writing anything:
+3. Check the session's batches without writing anything. The files are numbered, so a glob lists them in the order they must be imported (`session-log.md` isn't matched):
 
    ```bash
-   pnpm scripts:curated:import ~/Downloads/2026-12-09-alphafold.json --dry-run
+   pnpm scripts:curated:import ~/Downloads/session-batch-3/*.json --dry-run
    ```
+
+   Every file is checked before anything is imported, so one broken file stops the whole run: fix it, or move it aside and import it later.
 
    Errors name the collection and resource, e.g. a resolver link instead of a bare DOI, or a sub type under the wrong type. Fix them in the file, or send the error output back to Hermes in the same session and ask for a corrected file.
 
 4. Import it. Each changed collection gets a new published version. Add `--draft` to leave the changes in the draft and review them in the app first (**Sign in as ghost** on the login page, dev only).
 
    ```bash
-   pnpm scripts:curated:import ~/Downloads/2026-12-09-alphafold.json
+   pnpm scripts:curated:import ~/Downloads/session-batch-3/*.json
    ```
 
-   A batch imported from outside the repository is copied into `scripts/data/curated/batches/`, so the file in `~/Downloads` can be deleted afterwards.
+   Batches imported from outside the repository are copied into `scripts/data/curated/batches/session-batch-<x>/`, so the folder in `~/Downloads` can be deleted afterwards.
 
 5. Look over the result at `/workspaces/ghost-curated` (signed in as ghost) and fix anything by hand.
 
 6. Commit and push the batch, `history.md` and `imported.json`, so Hermes's next run builds on it:
 
    ```bash
-   git add scripts/data/curated && git commit -m "data: import curated batch 2026-12-09-alphafold" && git push
+   git add scripts/data/curated && git commit -m "data: import curated session-batch-3" && git push
    ```
 
 ## Good to know
