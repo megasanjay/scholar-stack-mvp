@@ -154,7 +154,7 @@ const generateManageOptions = (memberId: string) => {
     return [];
   }
 
-  return [
+  const roleOptions = [
     ...(canManage.value && targetMember.role === "member"
       ? [
           {
@@ -182,7 +182,9 @@ const generateManageOptions = (memberId: string) => {
           },
         ]
       : []),
+  ];
 
+  const destructiveOptions = [
     ...(targetMember.id === currentMember.id
       ? [
           {
@@ -201,6 +203,10 @@ const generateManageOptions = (memberId: string) => {
       ? [
           {
             color: "error" as const,
+            description:
+              targetMember.role === "admin"
+                ? "Remove admin role first"
+                : undefined,
             disabled: targetMember.role !== "member",
             icon: "i-lucide-user-minus",
             key: "removeMember",
@@ -212,6 +218,8 @@ const generateManageOptions = (memberId: string) => {
         ]
       : []),
   ];
+
+  return [roleOptions, destructiveOptions].filter((group) => group.length > 0);
 };
 
 const manageMember = async (key: string) => {
@@ -629,7 +637,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                         sideOffset: 8,
                       }"
                       :ui="{
-                        content: 'w-52',
+                        content: 'min-w-56',
                       }"
                     >
                       <UButton

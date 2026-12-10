@@ -106,6 +106,15 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  // Admins must be demoted to member before someone else can remove them.
+  // Admins can still leave on their own.
+  if (workspaceMember.role === "admin" && userid !== loggedInUserId) {
+    throw createError({
+      message: "Remove the admin role before removing this user",
+      statusCode: 400,
+    });
+  }
+
   const workspace = await prisma.workspace.findUniqueOrThrow({
     select: { title: true },
     where: { id: workspaceid },

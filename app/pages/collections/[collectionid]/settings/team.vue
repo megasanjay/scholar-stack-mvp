@@ -253,46 +253,54 @@ const removeEditor = (memberId: string) => {
 
 const generateManageOptions = (
   member: CollectionAccessUser,
-): DropdownMenuItem[] => {
+): DropdownMenuItem[][] => {
   const isSelf = member.id === user.value?.id;
 
   if (member.role === "collection-admin") {
     return [
-      {
-        disabled: !isAdmin.value,
-        icon: "i-lucide-shield-minus",
-        label: isSelf ? "Step down to editor" : "Remove administrator",
-        onSelect: () => removeAdmin(member.id),
-      },
+      [
+        {
+          disabled: !isAdmin.value,
+          icon: "i-lucide-shield-minus",
+          label: isSelf ? "Step down to editor" : "Remove administrator",
+          onSelect: () => removeAdmin(member.id),
+        },
+      ],
     ];
   }
 
   if (member.role === "collection-editor") {
+    if (isSelf) {
+      return [
+        [
+          {
+            color: "error",
+            icon: "i-lucide-log-out",
+            label: "Leave collection",
+            onSelect: () => removeEditor(member.id),
+          },
+        ],
+      ];
+    }
+
     return [
-      ...(!isSelf
-        ? [
-            {
-              disabled: !isAdmin.value,
-              icon: "i-lucide-shield-plus",
-              label: "Make administrator",
-              onSelect: () => makeAdmin(member.id),
-            },
-            {
-              color: "error" as const,
-              disabled: !isAdmin.value,
-              icon: "i-lucide-user-minus",
-              label: "Remove editor",
-              onSelect: () => removeEditor(member.id),
-            },
-          ]
-        : [
-            {
-              color: "error" as const,
-              icon: "i-lucide-log-out",
-              label: "Leave collection",
-              onSelect: () => removeEditor(member.id),
-            },
-          ]),
+      [
+        {
+          disabled: !isAdmin.value,
+          icon: "i-lucide-shield-plus",
+          label: "Make administrator",
+          onSelect: () => makeAdmin(member.id),
+        },
+      ],
+      [
+        {
+          color: "error",
+          disabled: !isAdmin.value,
+          icon: "i-lucide-user-minus",
+          label: "Remove editor",
+          onSelect: () => removeEditor(member.id),
+        },
+      ],
     ];
   }
 
@@ -576,7 +584,7 @@ const addEditor = async () => {
               v-else
               :items="generateManageOptions(member)"
               :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
-              :ui="{ content: 'w-52' }"
+              :ui="{ content: 'min-w-56' }"
             >
               <UButton
                 icon="i-lucide-ellipsis-vertical"
