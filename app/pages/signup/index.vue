@@ -122,6 +122,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       icon="i-lucide-lock"
     />
 
+    <AppOrcidButton label="Sign up with ORCID" />
+
     <UForm
       :schema="schema"
       :state="state"

@@ -19,6 +19,10 @@ useSeoMeta({
 const toast = useToast();
 const loading = ref(false);
 
+// Set by /api/auth/orcid when ORCID sign-in doesn't work out
+const route = useRoute();
+const orcidNotice = computed(() => orcidOutcomeNotice(route.query.orcid));
+
 const showPassword = ref(false);
 
 const schema = z.object({
@@ -97,6 +101,17 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       description="We're still in development and only allowing invited users for now."
       icon="i-lucide-lock"
     />
+
+    <UAlert
+      v-if="orcidNotice"
+      :color="orcidNotice.color"
+      variant="subtle"
+      :title="orcidNotice.title"
+      :description="orcidNotice.description"
+      icon="i-lucide-circle-alert"
+    />
+
+    <AppOrcidButton label="Sign in with ORCID" />
 
     <UForm
       :schema="schema"

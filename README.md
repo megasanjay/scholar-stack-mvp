@@ -57,12 +57,15 @@ SciConnect lets researchers group related outputs (datasets, software, papers an
 
 ### Environment variables
 
-| Variable                                                | Description                                                                                                                       |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                          | PostgreSQL connection string. The default in `.env.example` matches the local Docker database.                                    |
-| `NUXT_APP_SECRET`                                       | Secret used to seal session cookies. Required in production. Generate one with `openssl rand -base64 32`.                         |
-| `NUXT_TRUST_PROXY`                                      | Set to `true` only behind a reverse proxy that sets `X-Forwarded-For`, so login and signup rate limiting sees the real client IP. |
-| `BUNNY_STORAGE_ACCESS_KEY`, `BUNNY_STORAGE_BUCKET_NAME` | Bunny storage credentials. Reserved for file storage                                                                              |
+| Variable                                                | Description                                                                                                                                                                                                 |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                          | PostgreSQL connection string. The default in `.env.example` matches the local Docker database.                                                                                                              |
+| `NUXT_APP_SECRET`                                       | Secret used to seal session cookies. Required in production. Generate one with `openssl rand -base64 32`.                                                                                                   |
+| `NUXT_TRUST_PROXY`                                      | Set to `true` only behind a reverse proxy that sets `X-Forwarded-For`, so login and signup rate limiting sees the real client IP.                                                                           |
+| `NUXT_ORCID_CLIENT_ID`, `NUXT_ORCID_CLIENT_SECRET`      | Credentials for Sign in with ORCID, from [ORCID developer tools](https://orcid.org/developer-tools). Register `<site>/api/auth/orcid` as the redirect URI. The ORCID buttons are hidden until both are set. |
+| `NUXT_ORCID_ENDPOINT`                                   | `https://orcid.org` (default), or `https://sandbox.orcid.org` with sandbox credentials for testing.                                                                                                         |
+| `NUXT_ORCID_REDIRECT_URI`                               | Optional. The full URL of `/api/auth/orcid`, when the app can't work out its own public URL (behind some proxies).                                                                                          |
+| `BUNNY_STORAGE_ACCESS_KEY`, `BUNNY_STORAGE_BUCKET_NAME` | Bunny storage credentials. Reserved for file storage                                                                                                                                                        |
 
 ## Development
 

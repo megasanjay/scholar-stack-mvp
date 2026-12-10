@@ -26,8 +26,9 @@ model User {
   contactEmailAddress String @default("")
   website             String @default("")
 
-  emailAddress String @unique
-  password     String
+  emailAddress String  @unique
+  // Null for accounts created through ORCID, which sign in only through ORCID
+  password     String?
 
   emailVerified                 Boolean   @default(false)
   emailVerifiedAt               DateTime?
@@ -46,6 +47,27 @@ model User {
   MoveRequestsResponded CollectionMoveRequest[] @relation("MoveRequestResponder")
 
   Feedback Feedback[]
+
+  LinkedAccount LinkedAccount[]
+}
+
+// An external identity the user has proven they own by signing in with it.
+// One row per provider per user, and a given identity (an ORCID iD, say) can
+// belong to only one account.
+model LinkedAccount {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  provider          String // orcid
+  providerAccountId String // the ORCID iD, e.g. 0000-0002-1825-0097
+
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+
+  @@unique([provider, providerAccountId])
+  @@unique([userId, provider])
 }
 
 model Notification {

@@ -15,6 +15,12 @@ export default defineEventHandler(async (event) => {
       emailAddress: true,
       emailVerified: true,
       created: true,
+      // Read only to work out hasPassword below, never returned
+      password: true,
+      LinkedAccount: {
+        select: { providerAccountId: true },
+        where: { provider: "orcid" },
+      },
       _count: { select: { WorkspaceMember: true } },
     },
     where: { id: session.user.id },
@@ -27,10 +33,12 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const { _count, ...profile } = user;
+  const { _count, LinkedAccount, password, ...profile } = user;
 
   return {
     ...profile,
+    hasPassword: password !== null,
+    orcid: LinkedAccount[0]?.providerAccountId ?? null,
     workspaceCount: _count.WorkspaceMember,
   };
 });

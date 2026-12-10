@@ -137,6 +137,71 @@ const updateProfile = async (event: FormSubmitEvent<Schema>) => {
 };
 
 /**
+ * ORCID
+ */
+const route = useRoute();
+
+// Hidden when ORCID isn't set up on this server
+const { data: providers } = await useFetch("/api/auth/providers", {
+  key: "auth-providers",
+});
+
+onMounted(() => {
+  // Set by /api/auth/orcid after connecting ORCID from this page
+  const notice = orcidOutcomeNotice(route.query.orcid);
+
+  if (notice) {
+    toast.add({
+      ...notice,
+      icon:
+        notice.color === "success"
+          ? "i-lucide-circle-check"
+          : "i-lucide-circle-alert",
+    });
+  }
+
+  // Drop the query so a reload doesn't repeat the toast
+  if (route.query.orcid) {
+    navigateTo(
+      { query: { ...route.query, orcid: undefined } },
+      { replace: true },
+    );
+  }
+});
+
+const orcidUnlinkLoading = ref(false);
+
+const unlinkOrcid = async () => {
+  orcidUnlinkLoading.value = true;
+
+  try {
+    await $fetch("/api/user/linked-accounts/orcid", { method: "DELETE" });
+
+    await refresh();
+
+    toast.add({
+      title: "ORCID disconnected",
+      color: "success",
+      description: "You can no longer sign in with ORCID.",
+      icon: "i-lucide-circle-check",
+    });
+  } catch (err) {
+    console.error(err);
+
+    toast.add({
+      title: "ORCID not disconnected",
+      color: "error",
+      description:
+        (err as { data?: { statusMessage?: string } })?.data?.statusMessage ||
+        "We couldn't disconnect your ORCID iD",
+      icon: "i-lucide-circle-alert",
+    });
+  } finally {
+    orcidUnlinkLoading.value = false;
+  }
+};
+
+/**
  * Delete account
  */
 const deleteModalOpen = ref(false);
@@ -159,7 +224,11 @@ const deleteAccount = async () => {
 
   try {
     await $fetch("/api/user", {
-      body: { password: deletePassword.value },
+      // Accounts made through ORCID have no password and confirm with their
+      // login email address instead
+      body: profile.value?.hasPassword
+        ? { password: deletePassword.value }
+        : { emailAddress: deletePassword.value },
       method: "DELETE",
     });
 
@@ -410,6 +479,68 @@ const deleteAccount = async () => {
               </div>
 
               <div
+                class="flex flex-col gap-2 px-6 py-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <dt class="text-sm text-(--ui-text-muted)">ORCID</dt>
+
+                <dd
+                  v-if="!profile?.orcid && !providers?.orcid"
+                  class="text-sm text-(--ui-text-muted)"
+                >
+                  Not available
+                </dd>
+
+                <dd
+                  v-else-if="profile?.orcid"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <UIcon
+                    name="i-simple-icons-orcid"
+                    class="size-4 text-[#A6CE39]"
+                  />
+
+                  <a
+                    :href="orcidUrl(profile.orcid)"
+                    target="_blank"
+                    rel="noopener"
+                    class="font-mono text-sm font-medium hover:underline"
+                  >
+                    {{ orcidUrl(profile.orcid) }}
+                  </a>
+
+                  <UTooltip
+                    :disabled="profile.hasPassword"
+                    text="You sign in with ORCID, so it can't be disconnected"
+                  >
+                    <UButton
+                      color="neutral"
+                      variant="ghost"
+                      size="sm"
+                      :loading="orcidUnlinkLoading"
+                      :disabled="!profile.hasPassword"
+                      @click="unlinkOrcid"
+                    >
+                      Disconnect
+                    </UButton>
+                  </UTooltip>
+                </dd>
+
+                <dd v-else-if="providers?.orcid">
+                  <UButton
+                    to="/api/auth/orcid?intent=link"
+                    external
+                    color="neutral"
+                    variant="outline"
+                    size="sm"
+                    icon="i-simple-icons-orcid"
+                    :ui="{ leadingIcon: 'text-[#A6CE39]' }"
+                  >
+                    Connect ORCID
+                  </UButton>
+                </dd>
+              </div>
+
+              <div
                 class="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <dt class="text-sm text-(--ui-text-muted)">Member since</dt>
@@ -463,6 +594,7 @@ const deleteAccount = async () => {
                   />
 
                   <UFormField
+                    v-if="profile?.hasPassword"
                     label="Enter your password to confirm"
                     name="password"
                     :error="deleteError || undefined"
@@ -472,6 +604,20 @@ const deleteAccount = async () => {
                       type="password"
                       autocomplete="current-password"
                       placeholder="••••••••"
+                      class="w-full"
+                    />
+                  </UFormField>
+
+                  <UFormField
+                    v-else
+                    :label="`Type ${profile?.emailAddress} to confirm`"
+                    name="emailAddress"
+                    :error="deleteError || undefined"
+                  >
+                    <UInput
+                      v-model="deletePassword"
+                      type="email"
+                      autocomplete="off"
                       class="w-full"
                     />
                   </UFormField>

@@ -65,20 +65,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Create a new session for the user
-  const userData = {
-    id: user.id,
-    emailAddress: user.emailAddress,
-    emailVerified: user.emailVerified,
-    familyName: user.familyName,
-    givenName: user.givenName,
-  };
-
-  await setUserSession(event, {
-    loggedInAt: new Date(),
-    user: userData,
-    userSessionField: "",
-  });
+  await createUserSession(event, user);
 
   return sendRedirect(event, "/dashboard");
 });

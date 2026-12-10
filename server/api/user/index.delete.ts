@@ -1,10 +1,11 @@
 import { z } from "zod";
 
-const bodySchema = z
-  .object({
-    password: z.string().min(1),
-  })
-  .strict();
+// Accounts with a password confirm with it. Accounts made through ORCID have
+// none, so they confirm by typing their login email address instead.
+const bodySchema = z.union([
+  z.object({ password: z.string().min(1) }).strict(),
+  z.object({ emailAddress: z.string().trim().toLowerCase() }).strict(),
+]);
 
 /**
  * Delete the signed-in user's account. See deleteUserAccount for what happens
@@ -20,7 +21,7 @@ export default defineEventHandler(async (event) => {
   if (!body.success) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Your password is required to delete your account",
+      statusMessage: "Confirm with your password to delete your account",
     });
   }
 
@@ -32,20 +33,36 @@ export default defineEventHandler(async (event) => {
   });
 
   const user = await prisma.user.findUnique({
-    select: { password: true },
+    select: { emailAddress: true, password: true },
     where: { id: userId },
   });
 
-  const { valid } = await verifyUserPassword(
-    user?.password,
-    body.data.password,
-  );
+  if (!user) {
+    throw createError({ statusCode: 404, statusMessage: "User not found" });
+  }
 
-  if (!user || !valid) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Incorrect password",
-    });
+  if (user.password === null) {
+    if (
+      !("emailAddress" in body.data) ||
+      body.data.emailAddress !== user.emailAddress
+    ) {
+      throw createError({
+        statusCode: 401,
+        statusMessage: "That isn't your login email address",
+      });
+    }
+  } else {
+    const { valid } = await verifyUserPassword(
+      user.password,
+      "password" in body.data ? body.data.password : "",
+    );
+
+    if (!valid) {
+      throw createError({
+        statusCode: 401,
+        statusMessage: "Incorrect password",
+      });
+    }
   }
 
   await deleteUserAccount(userId);
