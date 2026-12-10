@@ -1,53 +1,62 @@
+/**
+ * Clear collection data from the database, keeping accounts and workspaces.
+ *
+ *   pnpm scripts:truncate:tables
+ *   pnpm scripts:truncate:tables --force   # allow a non-local DATABASE_URL
+ *
+ * Kept: User, LinkedAccount, Workspace, WorkspaceMember,
+ * WorkspaceSlugRedirect, Feedback.
+ *
+ * Cleared: Collection and everything that cascades from it (CollectionAccess,
+ * CollectionMoveRequest, Starred, Version, Resource, InternalRelation,
+ * ExternalRelation), plus Invite and Notification. One TRUNCATE statement, so
+ * either every table is cleared or none is.
+ *
+ * Workspace members are kept so `pnpm scripts:seed:demo` can seed straight
+ * afterwards.
+ */
 import "dotenv/config";
+import { parseArgs } from "node:util";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../shared/generated/client";
 
-const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+const LOCAL_HOSTS = new Set(["127.0.0.1", "::1", "[::1]", "localhost"]);
+
+const { values } = parseArgs({
+  options: { force: { default: false, type: "boolean" } },
 });
 
-const truncateTables = async () => {
-  console.log("Truncating tables...");
+const connectionString = process.env.DATABASE_URL;
 
-  console.log("Truncating table CollectionAccess...");
-  await prisma.$executeRaw`TRUNCATE TABLE "CollectionAccess" RESTART IDENTITY CASCADE`;
+if (!connectionString) {
+  console.error("DATABASE_URL is not set.");
+  process.exit(1);
+}
 
-  console.log("Truncating table Invite...");
-  await prisma.$executeRaw`TRUNCATE TABLE "Invite" RESTART IDENTITY CASCADE`;
+const host = new URL(connectionString).hostname;
 
-  console.log("Truncating table WorkspaceMember...");
-  await prisma.$executeRaw`TRUNCATE TABLE "WorkspaceMember" RESTART IDENTITY CASCADE`;
+if (!LOCAL_HOSTS.has(host) && !values.force) {
+  console.error(
+    `Refusing to truncate tables on non-local host "${host}". Pass --force to run anyway.`,
+  );
+  process.exit(1);
+}
 
-  // console.log("Truncating table Workspace...");
-  // await prisma.$executeRaw`TRUNCATE TABLE "Workspace" RESTART IDENTITY CASCADE`;
-
-  console.log("Truncating table Collection...");
-  await prisma.$executeRaw`TRUNCATE TABLE "Collection" RESTART IDENTITY CASCADE`;
-
-  console.log("Truncating table Version...");
-  await prisma.$executeRaw`TRUNCATE TABLE "Version" RESTART IDENTITY CASCADE`;
-
-  console.log("Truncating table InternalRelation...");
-  await prisma.$executeRaw`TRUNCATE TABLE "InternalRelation" RESTART IDENTITY CASCADE`;
-
-  console.log("Truncating table ExternalRelation...");
-  await prisma.$executeRaw`TRUNCATE TABLE "ExternalRelation" RESTART IDENTITY CASCADE`;
-
-  console.log("Truncating table Resource...");
-  await prisma.$executeRaw`TRUNCATE TABLE "Resource" RESTART IDENTITY CASCADE`;
-
-  console.log("Truncating table Notification...");
-  await prisma.$executeRaw`TRUNCATE TABLE "Notification" RESTART IDENTITY CASCADE`;
-
-  // console.log("Truncating table User...");
-  // await prisma.$executeRaw`TRUNCATE TABLE "User" RESTART IDENTITY CASCADE`;
-};
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString }),
+});
 
 const main = async () => {
-  await truncateTables();
+  console.log(`Truncating collection data on ${host}...`);
+
+  await prisma.$executeRaw`TRUNCATE TABLE "Collection", "Invite", "Notification" RESTART IDENTITY CASCADE`;
+
+  console.log("Done.");
 };
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());

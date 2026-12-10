@@ -1,0 +1,1740 @@
+[
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Baseline Color Fundus Photography Collection: Wave 1 Clinical Enrollment",
+    "description": "This dataset contains high-resolution color fundus images for 1,067 participants at their initial study visit. It includes raw image files and metadata for clinical laboratory values. The collection serves as the primary reference for longitudinal retinal change analysis."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Processed Fundus Images: Automated Quality Control and Segmentation Masks",
+    "description": "This release provides segmented retinal layers and quality assessment scores for the Wave 1 imaging cohort. It features binary masks for the optic nerve head and macula generated via vision transformer fine-tuning. The files are provided in NIfTI format for computational interoperability."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Longitudinal Retinal Imaging Subset: Two-Year Follow-up Wave",
+    "description": "This subset contains color fundus photographs for the subset of participants who completed the 24-month follow-up. It includes matched pairs of baseline and follow-up images for survival analysis of microvascular changes. The data is organized by participant ID to facilitate mixed-effects modeling."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Baseline OCT Volumetric Scans: Longitudinal Diabetes Cohort Wave 1",
+    "description": "This dataset contains raw volumetric OCT B-scans for 1,067 participants at their initial clinical visit. It includes original voxel data and metadata for retinal layer segmentation tasks. All files are provided in NIfTI format for high-resolution analysis."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Processed Retinal Nerve Fiber Layer Thickness Maps and Segmentation Masks",
+    "description": "This release provides segmented retinal layer thickness maps derived from the primary imaging wave. The data includes automated segmentation masks for the nerve fiber layer to support vision transformer fine-tuning. It contains 1,067 sets of 2D thickness maps in PNG format."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Harmonized Multi-Device OCT Feature Vectors for Machine Learning",
+    "description": "This subset contains processed feature embeddings extracted from OCT scans across multiple imaging devices. It is designed to facilitate cross-device harmonization and generalization studies. The data is provided as a flattened CSV file containing 512-dimensional vectors per scan."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Wave 1 Raw CGM Time-Series Data for Type 2 Diabetes Cohort",
+    "description": "This dataset contains high-frequency glucose readings from the first recruitment wave of 450 participants. It includes raw sensor data and timestamps for continuous glucose monitoring devices. The files are provided in parquet format for rapid ingestion into analysis pipelines."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Synchronized Glucose Traces and Clinical Laboratory Markers",
+    "description": "This release provides time-aligned glucose readings mapped to specific clinical laboratory visits. It is designed for analyzing the relationship between glycemic fluctuations and HbA1c levels. The data includes metadata for 1,067 clinical observations across two years."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Derived Glucose Variability and Glycemic Index Metrics",
+    "description": "This processed dataset contains calculated metrics including glucose variability and time-in-range indicators. These features were extracted from continuous monitoring to support mixed-effects modeling. It contains summary statistics for all study sites in CSV format."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Raw Accelerometry Streams for Longitudinal Wave 1 Participants",
+    "description": "This dataset contains high-frequency 3-axis accelerometer data for 1,067 participants during the initial 14-day observation period. It includes unprocessed time-series signals for activity intensity and sedentary behavior analysis. Files are provided in compressed parquet format."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Derived Sleep-Wake Cycles and Daily Step Counts from Wearable Sensors",
+    "description": "This release provides processed summary statistics extracted from continuous movement and heart rate data. It features daily step totals, sleep onset latency, and total sleep duration for the entire cohort. Data is structured as a long-form CSV optimized for mixed-effects modeling."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Standardized Physical Activity Metadata for Multi-Site Harmonization",
+    "description": "This subset contains device-specific metadata and calibration parameters for all wearable sensors used across the three study sites. It includes sampling rates, sensor orientations, and battery-life logs to assist in harmonizing disparate activity traces. The metadata follows the Dublin Core schema."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Baseline Clinical and Glucose Monitoring Profiles for Cohort A",
+    "description": "This dataset contains raw laboratory values and continuous glucose monitoring traces for the first 450 participants. It includes longitudinal glycemic markers and baseline HbA1c levels collected during the initial recruitment wave. All data is provided in a long-form CSV format."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Processed Retinal Microvascular Biomarkers and Metabolic Indicators",
+    "description": "This release provides derived features calculated from clinical lab results and retinal imaging segmentation. It focuses on the correlation between blood glucose variability and retinal nerve fiber layer thickness across 800 patient profiles. The data is structured as a single wide-format table for regression analysis."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Standardized Laboratory Metadata and Quality Control Metrics",
+    "description": "This supplementary dataset tracks the harmonization of clinical laboratory values across different testing sites. It contains error margins and normalization coefficients used to align glucose traces with clinic visits. The file is a JSON document detailing the preprocessing pipeline for the primary data releases."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "octalign: multi-device OCT scan harmonization",
+    "description": "This library provides algorithms to harmonize optical coherence tomography scans across different manufacturer hardware. It utilizes self-supervised representation learning to minimize inter-device variance in retinal layer measurements. The package is released under the Apache 2.0 license."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "glucoalign: temporal alignment of glucose and clinical data",
+    "description": "This tool synchronizes continuous glucose monitoring traces with discrete clinical laboratory visits and wearable activity timestamps. It uses interpolation and mixed-effects modeling to handle irregular sampling intervals in longitudinal datasets. The code includes a suite of validation tests for time-series alignment."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "oct-harmonize: multi-device OCT scan normalization tool",
+    "description": "This command-line utility aligns optical coherence tomography scans from different hardware manufacturers into a common coordinate space. It uses self-supervised representation learning to mitigate device-specific artifacts in retinal layer segmentation. The tool accepts raw DICOM files and outputs standardized volumetric tensors."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "glucose-align: temporal synchronization for wearable and clinical data",
+    "description": "This package synchronizes continuous glucose monitoring traces with discrete clinical laboratory visits and activity logs. It employs mixed-effects modeling to interpolate missing data points and handle irregular sampling intervals. It is designed for large-scale longitudinal datasets containing over one thousand participants."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "octharm: cross-device harmonization for retinal OCT scans",
+    "description": "This package implements self-supervised representation learning to align optical coherence tomography scans from different hardware manufacturers. It uses vision transformer fine-tuning to ensure feature consistency across heterogeneous datasets. The codebase includes preprocessing scripts for voxel-level normalization."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "glucofit: temporal alignment of continuous glucose traces",
+    "description": "This tool performs time-series registration to align high-frequency wearable glucose monitoring data with discrete clinical laboratory visits. It utilizes mixed-effects modeling to handle irregular sampling intervals in longitudinal diabetic datasets. The implementation is provided as a Python library for clinical researchers."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "retina-seg: automated retinal layer segmentation for OCT scans",
+    "description": "This web application performs automated segmentation of individual retinal layers from optical coherence tomography images. It utilizes a vision transformer fine-tuned on the Vesta dataset to identify the nerve fiber layer and photoreceptor zones. Users can upload raw DICOM files to generate thickness maps for clinical progression tracking."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "gluco-align: temporal synchronization of wearable and clinical glucose data",
+    "description": "This tool facilitates the alignment of continuous glucose monitoring traces with discrete clinical laboratory visits. It employs mixed-effects modeling to handle irregular sampling intervals in wearable activity tracking data. The interface allows researchers to export synchronized time-series datasets for survival analysis."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "oct-align: multi-device OCT scan harmonization for longitudinal studies",
+    "description": "This framework provides automated preprocessing and registration for optical coherence tomography data acquired from different hardware manufacturers. It uses self-supervised representation learning to align volumetric scans into a common coordinate space. The pipeline is designed to mitigate device-specific bias in retinal layer thickness measurements."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "gluco-sync: temporal alignment of continuous glucose traces and clinical metrics",
+    "description": "A specialized workflow for synchronizing high-frequency wearable glucose monitoring data with discrete clinical laboratory results. It utilizes mixed-effects modeling to handle irregular sampling intervals and missing data points. The tool is optimized for analyzing the impact of glycemic variability on microvascular biomarkers."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Retinal Nerve Fiber Layer Thinning as a Predictive Biomarker for HbA1c Fluctuations in Type 2 Diabetes",
+    "description": "This study evaluates the temporal relationship between structural retinal changes and systemic glucose control. Longitudinal optical coherence tomography data from 1,067 participants shows that nerve fiber layer thinning occurs prior to measurable shifts in HbA1c levels. The analysis utilizes mixed-effects modeling to account for individual variability."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Cross-Device Harmonization of Optical Coherence Tomography Scans using Self-Supervised Representation Learning",
+    "description": "We present a framework for standardizing OCT imaging data collected from multiple manufacturer devices. By applying self-supervised learning to a diverse dataset of retinal scans, the model achieves high generalization across different hardware profiles. This method reduces the performance gap observed when models are deployed in multi-center clinical settings."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Impact of Glucose Variability on Microvascular Retinal Changes: A Longitudinal Analysis",
+    "description": "This paper examines how continuous glucose monitoring traces correlate with microvascular alterations in the retina. Using survival analysis and clinical laboratory data, the study identifies specific glucose variability patterns linked to early retinal damage. The findings suggest that glycemic stability is more predictive of retinal health than mean glucose levels."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Automated Quality Control and Segmentation of Fundus Imagery using Fine-tuned Vision Transformers",
+    "description": "This research introduces an automated pipeline for the quality assessment and segmentation of color fundus photography. We fine-tuned a vision transformer architecture on a large dataset of retinal images to detect artifacts and segment vascular structures. The approach significantly improves the consistency of image processing for large-scale clinical cohorts."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Efficacy of Optical Coherence Tomography in Predicting Diabetic Retinopathy Progression: A Systematic Review",
+    "description": "This review evaluates the diagnostic accuracy of OCT thickness measurements for identifying early-stage microvascular changes. It synthesizes data from 24 clinical trials involving longitudinal retinal imaging. The analysis focuses on the predictive value of retinal nerve fiber layer thickness in patients with type 2 diabetes."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Correlation Between Continuous Glucose Monitoring Metrics and Retinal Microvascular Health: A Meta-Analysis",
+    "description": "This meta-analysis investigates the relationship between glycemic variability and retinal structural changes. It examines data from multiple cohort studies using wearable sensor data and color fundus photography. The study concludes how glucose fluctuations impact long-term retinal health outcomes."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Advances in Self-Supervised Learning for Retinal Layer Segmentation",
+    "description": "This review examines recent developments in self-supervised representation learning applied to automated retinal imaging. It evaluates how pretext tasks improve segmentation accuracy in optical coherence tomography scans without requiring extensive manual annotations. The text focuses on architectural performance across various pathological subtypes."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Cross-Device Harmonization Strategies for Optical Coherence Tomography",
+    "description": "This article analyzes methods for mitigating domain shift in multi-device OCT imaging datasets. It compares feature-level alignment techniques and generative adversarial approaches to ensure model stability across different hardware manufacturers. The discussion includes a quantitative assessment of error rates in longitudinal retinal thickness measurements."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Addressing domain shift in multi-center OCT segmentation",
+    "description": "This perspective explores the technical challenges of transferring vision transformer architectures across heterogeneous imaging hardware. The author details how feature-level harmonization mitigates performance drops when deploying models on data from different OCT manufacturers. It includes a discussion on implementing self-supervised pre-training to improve generalizability."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Longitudinal glucose variability and retinal nerve fiber layer thinning",
+    "description": "This commentary evaluates the relationship between continuous glucose monitoring traces and early microvascular changes. It highlights how survival analysis of retinal thinning provides earlier diagnostic signals than traditional HbA1c metrics. The text outlines the statistical framework used to align high-frequency wearable data with clinical visits."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Preprint",
+    "title": "Self-supervised representation learning for retinal layer segmentation in type 2 diabetes progression",
+    "description": "This preprint introduces a vision transformer-based approach for segmenting retinal layers using color fundus photography and OCT scans. The method is tested on a longitudinal dataset of 1,067 adults to identify early morphological changes. It provides pre-trained model weights for research use."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Preprint",
+    "title": "Harmonizing multi-device OCT scans to predict microvascular changes from glucose variability",
+    "description": "This study addresses domain shift in imaging data by applying harmonization techniques to optical coherence tomography scans. We use mixed-effects modeling to correlate continuous glucose monitoring traces with retinal thinning. The analysis focuses on longitudinal data from a cohort of diabetic and non-diabetic participants."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Self-supervised representation learning for automated retinal layer segmentation in type 2 diabetes",
+    "description": "This working paper presents a vision transformer architecture for segmenting retinal layers using optical coherence tomography. The study utilizes a dataset of 1,067 participants to demonstrate how self-supervised pre-training improves segmentation accuracy in diverse imaging environments. The full method and training weights are provided for peer review."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Impact of glucose variability on microvascular retinal changes: A longitudinal survival analysis",
+    "description": "This manuscript examines the relationship between continuous glucose monitoring data and retinal nerve fiber layer thinning. It employs mixed-effects modeling to correlate wearable activity tracking with clinical laboratory results over a two-year period. The results suggest that glucose fluctuations predict microvascular changes earlier than HbA1c levels."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Self-supervised Pre-training for Retinal Layer Segmentation on OCT Scans",
+    "description": "This notebook demonstrates a vision transformer fine-tuning pipeline for automated retinal layer segmentation. It provides a tutorial on applying self-supervised representation learning to a subset of 500 optical coherence tomography scans. Users can reproduce the segmentation masks and error metrics using the provided synthetic dataset."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Harmonization of Multi-Device OCT Scans for Longitudinal Analysis",
+    "description": "This tutorial implements a method for aligning OCT imaging data across different hardware manufacturers. It includes code for preprocessing raw scan data and applying mixed-effects modeling to account for device-specific variance. The notebook includes a visualization script to compare unaligned versus harmonized retinal thickness maps."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Retinal Nerve Fiber Layer Segmentation and Thinning Analysis",
+    "description": "This notebook implements a vision transformer fine-tuning pipeline to automate retinal layer segmentation in color fundus photography. It demonstrates how to identify thinning trends in the nerve fiber layer relative to HbA1c levels using a sample of 1,067 longitudinal imaging scans. The code includes pre-processing steps for quality control of raw fundus images."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Harmonizing Multi-Device OCT Scans via Self-Supervised Learning",
+    "description": "This tutorial provides a workflow for harmonizing heterogeneous optical coherence tomography data collected from different imaging devices. It uses self-supervised representation learning to create a unified latent space for retinal thickness measurements. The implementation includes mixed-effects modeling to account for variance across the cohort's clinical laboratory data."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Harmonizing Multi-Device OCT Scans Using Self-Supervised Representation Learning",
+    "description": "This notebook demonstrates a feature-based alignment method to minimize inter-device variability in optical coherence tomography scans. It implements a vision transformer fine-tuning workflow on a dataset of 1,067 participants to ensure cross-platform consistency. The code produces heatmaps showing residual variance between different imaging hardware models."
+  },
+  {
+    "project": "Retinal Imaging and Diabetes Progression Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Survival Analysis of Retinal Nerve Fiber Layer Thinning in Type 2 Diabetes Progression",
+    "description": "This tutorial implements a mixed-effects model to correlate longitudinal retinal nerve fiber layer thinning with continuous glucose monitoring data. It includes a workflow for aligning wearable glucose traces with clinical laboratory visits to calculate glycemic variability. The output includes Kaplan-Meier curves and forest plots for various microvascular risk factors."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Raw PM2.5 and PM10 Time-Series Data from Low-Cost Sensor Network",
+    "description": "This dataset contains raw hourly readings from 150 deployed particulate matter sensors across six metropolitan areas. It includes timestamped concentrations and sensor status logs for the initial twelve-month deployment period. Data is provided in CSV format for sensor calibration testing."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Calibrated Air Quality and Land Surface Temperature Data by Census Tract",
+    "description": "This release provides downscaled environmental metrics derived from satellite imagery and calibrated sensor arrays. It correlates neighborhood-level temperature readings with PM2.5 concentrations for 3,412 residential points. The files include spatial coordinates and estimated heat indices for urban microclimates."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Processed Exposure Estimates for Asthma-Related Clinical Encounters",
+    "description": "This subset links individual-level environmental exposure metrics to electronic health record timestamps. It contains processed lagged temperature and pollution values used for case-crossover analysis. The dataset is restricted to participants who recorded at least one emergency room visit during the study period."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "GeospatialData",
+    "title": "Satellite-Derived Land Surface Temperature Grids for Six Metropolitan Areas",
+    "description": "This dataset provides raw land surface temperature measurements obtained from satellite imagery. The data is organized by pixel coordinates and includes metadata for atmospheric correction. It serves as the primary source for all subsequent spatial downscaling tasks."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "GeospatialData",
+    "title": "Census-Tract Level Temperature Estimates for Urban Heat Exposure Analysis",
+    "description": "These derived tables contain interpolated temperature values downscaled to the census-tract level for urban administrative units. The values are adjusted using Bayesian spatial modeling to account for sub-pixel variations. This subset is formatted for integration with household survey locations."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "GeospatialData",
+    "title": "Daily Maximum Temperature Time-Series for Respiratory Health Case-Crossover Modeling",
+    "description": "This subset consists of daily maximum temperature values corresponding to the longitudinal study periods. It is pre-processed to align with electronic health record timestamps for use in distributed lag non-linear modeling. The file contains continuous time-series data for all six study sites."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Clinical Encounter Logs for Respiratory Distress by Metropolitan Site",
+    "description": "This dataset contains longitudinal electronic health records for asthma and COPD patients across six urban study areas. It includes timestamps for emergency department admissions and primary diagnostic codes. The data is provided in a flattened CSV format for direct integration with environmental exposure matrices."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Processed Asthma Emergency Visit Counts by Census Tract",
+    "description": "This derived dataset provides aggregated counts of acute respiratory events linked to specific geographic identifiers. It serves as the outcome variable for distributed lag non-linear modeling tasks. Each row represents a single census tract over a rolling 72-hour window during the study period."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Sub-sampled Patient Cohort for Case-Crossover Validation",
+    "description": "A curated subset of clinical records used to validate the relationship between temperature spikes and hospital admissions. It contains matched control days and event days for 1,200 selected participants. The file includes demographic variables and baseline respiratory function metrics from the household surveys."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Urban Heat Cohort Baseline Household Survey Responses",
+    "description": "This dataset contains raw responses from the initial baseline interview conducted across all six metropolitan study sites. It includes socioeconomic indicators, housing characteristics, and self-reported respiratory symptoms for the 3,412 participants. Data is provided in a long-format CSV file."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Wave 2 Longitudinal Symptom Tracking and Heat Exposure Logs",
+    "description": "This release contains follow-up survey data collected during the second study wave. It tracks changes in daily respiratory distress and perceived thermal discomfort relative to local temperature spikes. The dataset includes longitudinal identifiers for individual participants."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Aggregated Neighborhood-Level Environmental Risk Profiles",
+    "description": "This processed dataset merges household survey responses with localized satellite temperature and PM2.5 estimates. It provides neighborhood-level summaries of heat vulnerability and canopy cover for use in spatial modeling. All data is anonymized at the census-tract level."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "thermoscale: spatial downscaling of satellite land surface temperature",
+    "description": "This package implements Bayesian spatial modeling to downscale satellite thermal data to census-tract resolutions. It is optimized for processing high-resolution land surface temperature datasets for urban heat studies. The code is released under the MIT license."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "sensorcal: calibration of low-cost PM2.5 air quality sensors",
+    "description": "This toolkit provides algorithms to calibrate low-cost particulate matter sensors against regulatory-grade monitoring stations. It utilizes gradient-boosted exposure prediction to correct for humidity and temperature interference. The repository includes a suite of validation tests for sensor arrays."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "calibra: sensor calibration for low-cost PM2.5 monitors",
+    "description": "This tool applies linear and non-linear regression to correct drift in low-cost particulate matter sensors using reference-grade monitor data. It accepts CSV inputs of raw voltage or counts and outputs corrected concentration values for longitudinal analysis. The implementation uses a weighted least squares approach to account for humidity-driven sensor bias."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "thermoscale: satellite temperature downscaling via spatial interpolation",
+    "description": "This command-line utility transforms coarse-resolution satellite land surface temperature data into high-resolution census-tract estimates. It employs Bayesian spatial modeling to integrate localized weather station observations with pixel-based thermal imagery. The package is distributed as a Python-based environment suitable for large-scale geospatial datasets."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "sensorcal: low-cost PM2.5 sensor calibration routines",
+    "description": "This package provides scripts to calibrate low-cost particulate matter sensors against regulatory grade monitors. It includes a suite of regression models designed for high-frequency environmental sensor data. The code is released under an MIT license."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "tempdown: satellite temperature downscaling for census tracts",
+    "description": "This tool implements Bayesian spatial modeling to downscale land surface temperature data to the census-tract level. It processes satellite imagery to produce high-resolution heat exposure maps for urban studies. The workflow is implemented in Python for use in spatial analysis pipelines."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "precis: satellite temperature downscaling tool",
+    "description": "This interactive web app performs spatial downscaling of satellite land surface temperature data to the census-tract level. Users can upload NetCDF files and apply Bayesian spatial modeling to estimate hyper-local heat exposure. The tool is designed for urban planners analyzing neighborhood-level environmental disparities."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "sensorcal: low-cost PM2.5 calibration dashboard",
+    "description": "A web-based interface for calibrating low-cost air quality sensor readings against regulatory-grade monitors. The application utilizes gradient-boosted exposure prediction to correct for humidity and temperature interference. It outputs corrected time-series data formatted for distributed lag non-linear modeling."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "thermdown: satellite temperature downscaling for urban census tracts",
+    "description": "This workflow facilitates the downscaling of coarse satellite land surface temperature data to fine-scale census tract grids. It utilizes Bayesian spatial modeling to bridge the gap between satellite pixels and localized urban heat islands. The package is distributed as a Python library for environmental researchers."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "senscal: calibration framework for low-cost PM2.5 sensor networks",
+    "description": "A computational pipeline for correcting systematic bias in low-cost air quality sensors using regulatory monitor data. It implements gradient-boosted exposure prediction to account for humidity and temperature interference. The code includes a reference dataset from six metropolitan sensor arrays."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Association between extreme heat events and asthma-related emergency department visits in metropolitan corridors",
+    "description": "This study examines the relationship between prolonged high-temperature episodes and acute respiratory crises. The analysis uses case-crossover modeling on clinical data from 3,412 residents. Results indicate a significant rise in asthma admissions following two consecutive days exceeding 35 degrees Celsius."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Spatial distribution of urban heat islands and their impact on neighborhood-level air pollution exposure",
+    "description": "This paper investigates how varying levels of tree canopy cover influence localized temperature and pollutant concentrations. We apply Bayesian spatial modeling to satellite land surface temperature and low-cost sensor data. The findings highlight significant thermal inequities across different census tracts."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Calibration and validation of low-cost particulate matter sensors for urban environmental monitoring",
+    "description": "This technical report evaluates the accuracy of inexpensive air quality monitors compared to regulatory-grade stations. We utilize gradient-boosted exposure prediction to refine sensor readings across six metropolitan areas. The study provides a framework for deploying high-density sensor networks in urban settings."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "A distributed lag non-linear modeling approach to assess the delayed effects of heat and PM2.5 on respiratory health",
+    "description": "This research explores the temporal lag between environmental exposure and clinical respiratory encounters. The dataset integrates household surveys with electronic health records for a large metropolitan cohort. The method employs distributed lag non-linear models to capture complex exposure-response relationships."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Meta-analysis of low-cost particulate matter sensor performance in urban microenvironments",
+    "description": "This systematic review synthesizes performance metrics for consumer-grade PM2.5 sensors compared to federal reference monitors. The analysis evaluates calibration stability and error rates across varying humidity levels in twelve different metropolitan datasets."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Association between urban heat island intensity and emergency department visits for obstructive pulmonary disease",
+    "description": "This meta-analysis examines the relationship between land surface temperature anomalies and respiratory morbidity in global urban centers. It synthesizes outcomes from twenty-four longitudinal studies using distributed lag non-linear models to quantify acute thermal effects."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Assessing Calibration Accuracy of Low-Cost PM2.5 Sensors in Urban Microclimates",
+    "description": "This review examines the performance of portable sensor arrays compared to regulatory-grade monitoring stations. It discusses error correction techniques for humidity and temperature interference. The paper provides a framework for validating sensor data in dense metropolitan environments."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Spatiotemporal Downscaling of Satellite Land Surface Temperature for Public Health Analysis",
+    "description": "This article evaluates methods for converting coarse satellite thermal data into neighborhood-scale estimates. It focuses on using Bayesian spatial modeling to bridge the gap between pixel resolution and census-tract demographics. The text outlines integration strategies for combining thermal imagery with land-use features."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Spatial Inequity in Urban Thermal Environments and Public Health Risk",
+    "description": "This perspective examines how variations in neighborhood tree canopy correlate with localized heat islands. It discusses the implications of uneven temperature distribution for vulnerable populations in metropolitan areas. The analysis utilizes Bayesian spatial modeling to map these disparities."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Challenges in Integrating Low-Cost Sensor Networks with Clinical Records",
+    "description": "This piece outlines the technical requirements for calibrating inexpensive PM2.5 sensors against regulatory-grade monitoring stations. It explores the methodology for linking high-resolution air quality data with electronic health records. The text focuses on overcoming data latency in case-crossover studies."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Preprint",
+    "title": "Spatiotemporal modeling of PM2.5 and land surface temperature impacts on asthma-related emergency department visits",
+    "description": "This preprint analyzes the relationship between localized heat extremes and respiratory morbidity using a cohort of 3,412 urban residents. The study utilizes distributed lag non-linear models to evaluate how temperature spikes impact clinical encounters. Results are derived from a combination of satellite data and low-cost sensor networks across six metropolitan areas."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Preprint",
+    "title": "Machine learning approaches for downscaling satellite temperature data to census-tract levels in urban health studies",
+    "description": "This paper presents a gradient-boosted framework for predicting neighborhood-scale heat exposure based on satellite land surface temperature. It demonstrates high accuracy in reconciling low-cost air quality sensors with regulatory monitoring stations. The methodology is designed to improve the precision of exposure estimates in epidemiological cohorts."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Spatiotemporal downscaling of land surface temperature for neighborhood-level health exposure assessment",
+    "description": "This paper presents a Bayesian spatial modeling framework to downscale satellite temperature data to the census-tract level. It demonstrates how high-resolution thermal maps can better capture the heat disparities in urban environments with low canopy cover. The methodology is applied to a longitudinal dataset of 3,412 residents."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Lagged effects of extreme heat and PM2.5 concentrations on asthma-related emergency admissions in urban populations",
+    "description": "This study uses distributed lag non-linear modeling to examine the relationship between extreme heat events and respiratory distress. It specifically analyzes the impact of consecutive days exceeding 35 degrees Celsius on hospital visits. The analysis utilizes integrated data from electronic health records and low-cost air quality sensors."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Spatial Downscaling of Land Surface Temperature to Census-Tract Level",
+    "description": "This notebook implements a Bayesian spatial model to downscale satellite-derived temperature data to administrative units. It demonstrates how to integrate low-resolution thermal imagery with high-resolution neighborhood covariates to produce continuous heat maps. The code uses a Markov Chain Monte Carlo approach to account for spatial autocorrelation in urban heat islands."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Distributed Lag Non-Linear Modeling of Heat-Related Asthma Admissions",
+    "description": "A tutorial on applying distributed lag non-linear models to link extreme temperature events with respiratory emergency room visits. The workflow includes data cleaning for a cohort of 3,412 residents and provides code to visualize delayed biological effects of heatwaves. Results are modeled using a case-crossover design to control for time-varying confounders."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Spatial Downscaling of Land Surface Temperature for Census-Tract Exposure Mapping",
+    "description": "This notebook demonstrates the application of Bayesian spatial modeling to downscale satellite temperature data to neighborhood scales. It uses R to implement a hierarchical model that integrates satellite imagery with local meteorological station data. The code includes functions for interpolating thermal anomalies across irregular urban boundaries."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Distributed Lag Non-linear Modeling of Heatwaves and Asthma Emergency Admissions",
+    "description": "This R Markdown tutorial reproduces the core analysis of the relationship between extreme heat events and respiratory hospitalizations. It implements distributed lag non-linear models to identify delayed health effects following temperature spikes. The workflow includes data cleaning for the cohort of 3,412 residents and visualization of lag-response curves."
+  },
+  {
+    "project": "Urban Heat and Respiratory Health Cohort",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Distributed Lag Non-linear Modeling for Heat-Related Asthma Admissions",
+    "description": "This tutorial implements a distributed lag model to quantify the delayed effects of extreme heat on emergency department visits. It utilizes a case-crossover framework applied to a longitudinal dataset of 3,412 residents. The code provides a visualization of the dose-response curves for temperature thresholds exceeding 35 degrees Celsius."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "ChemicalData",
+    "title": "Raw Sediment Core Profiles: Coastal Wetland Wave 1",
+    "description": "This dataset contains high-resolution vertical profiles of organic carbon content from the initial sampling phase. It includes depth-specific concentrations measured from 48 salt marsh and mangrove sediment cores. Data is provided in CSV format with accompanying field site metadata."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "ChemicalData",
+    "title": "Geochronological Age-Depth Models for Mangrove Sediments",
+    "description": "This release provides derived age-depth profiles calculated for mangrove sites using lead-210 and cesium-137 dating methods. It features hierarchical Bayesian modeling outputs to estimate carbon accumulation rates. The data is optimized for longitudinal study of sea level rise impacts."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "ChemicalData",
+    "title": "Processed Soil Carbon Stocks and Vertical Distribution Tables",
+    "description": "This table summarizes the calculated total soil carbon stocks per hectare across all 48 study sites. It integrates raw core data with bulk density measurements to provide volumetric carbon estimates. The results are formatted for direct comparison between mangrove and salt marsh ecosystems."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "High-frequency eddy covariance flux data for mangrove sites Wave 1",
+    "description": "This dataset contains raw 30-minute interval CO2 and H2O exchange rates from the first seasonal deployment. It covers 12 mangrove locations across the northern coastline. The data is provided in NetCDF format for direct ingestion into flux modeling software."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Gap-filled net ecosystem exchange records for salt marsh monitoring",
+    "description": "This release provides processed carbon flux time-series after applying time-series decomposition to address nighttime gaps. It represents the continuous annual record for the 24 southern salt marsh stations. All records have been validated against local tide gauge measurements."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Derived soil carbon sequestration estimates from flux and sediment integration",
+    "description": "This table provides calculated annual net ecosystem exchange values paired with corresponding sediment core ages. It uses hierarchical Bayesian modeling to reconcile eddy covariance flux with field-based accumulation rates. The dataset is intended for validating long-term carbon storage models."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "SpectralData",
+    "title": "Multispectral Drone Orthomosaics for Salt Marsh Vegetation Mapping Wave 1",
+    "description": "This dataset contains high-resolution multispectral imagery captured via drone during the initial 2021 survey season. It covers 24 salt marsh sites across the northern coastline. The files are provided in raw GeoTIFF format for use in structure-from-motion photogrammetry workflows."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "SpectralData",
+    "title": "Derived Above-Ground Biomass Indices from Mangrove Canopy Imagery",
+    "description": "This collection provides processed vegetation indices and estimated biomass density maps for the mangrove subset of the study. It includes calculated NDVI and GNDVI layers derived from multispectral data. Users can validate these estimates against the provided field plot measurements."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "SpectralData",
+    "title": "Temporal Vegetation Change Metrics for Coastal Wetland Carbon Stocks",
+    "description": "This dataset contains time-series vegetation structure data extracted from drone imagery across three consecutive years. It focuses on changes in canopy height and density at 12 specific monitoring stations. The data is structured in a CSV format optimized for hierarchical Bayesian modeling."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "GeospatialData",
+    "title": "High-frequency tide gauge readings for mangrove sediment sites",
+    "description": "This dataset contains raw water level measurements from 12 specific mangrove monitoring stations. It includes sub-hourly interval data collected over a 24-month period. The files are provided in CSV format for time-series decomposition analysis."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "GeospatialData",
+    "title": "Processed relative sea level rise indices for salt marsh stations",
+    "description": "This release provides calculated sea level trends derived from tide gauge telemetry. It focuses exclusively on the 36 salt marsh sites included in the coastal network. The data undergoes hierarchical Bayesian modeling to account for tidal noise."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Dataset",
+    "resourceSubType": "GeospatialData",
+    "title": "Daily mean water level summaries for the entire monitoring network",
+    "description": "This dataset provides daily aggregated tide gauge data across all 48 study sites. It is designed to facilitate comparison between mangrove and salt marsh accretion rates. The values have been corrected for barometric pressure and storm surge events."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "fluxgap: gap-filling for eddy covariance flux records",
+    "description": "This package provides automated interpolation methods for missing data in high-frequency micrometeorological flux measurements. It implements time-series decomposition and random forest regression to maintain seasonal signal integrity. The library is optimized for datasets containing gaps shorter than six hours."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "biomass-sfm: biomass estimation from drone imagery",
+    "description": "This tool converts multispectral drone data into above-ground biomass estimates using structure-from-motion photogrammetry. It calculates volumetric vegetation metrics to compare aerial observations against field-based plot measurements. The package is released under the MIT license."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "biomass-sfm: estimation of above-ground biomass from drone multispectral imagery",
+    "description": "This command-line tool automates the conversion of structure-from-motion photogrammetry products into biomass density maps. It uses random forest regression to correlate multispectral vegetation indices with field-measured heights. The tool is compatible with standard orthomosaic and digital surface model formats."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "flux-gap: gap-filling for eddy covariance flux records in coastal environments",
+    "description": "This utility implements hierarchical Bayesian modeling to reconstruct missing data points in high-frequency carbon flux time series. It is designed to handle seasonal gaps caused by sensor maintenance or extreme weather events. Users can process raw flux data files through the provided python-based interface."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "fluxfill: eddy covariance gap-filling for salt marsh data",
+    "description": "This package implements a hierarchical Bayesian modeling framework to reconstruct missing flux data in high-frequency eddy covariance series. It is optimized for coastal datasets with high wind turbulence and intermittent sensor outages. The code is distributed under the MIT license and requires Python 3.9 or higher."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "biomass-sfm: structure-from-motion biomass estimation from drone imagery",
+    "description": "This tool calculates above-ground biomass by integrating multispectral drone imagery with structure-from-motion photogrammetry. It uses random forest regression to map vegetation height and density across mangrove and salt marsh landscapes. The script is designed to process large-scale spatial datasets in a distributed computing environment."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "fluxfill: eddy covariance gap-filling utility",
+    "description": "This web application automates the interpolation of missing meteorological and flux data within high-frequency eddy covariance datasets. It utilizes time-series decomposition to reconstruct missing periods for up to 48 monitoring sites. The tool produces standardized net ecosystem exchange estimates suitable for carbon accounting workflows."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "biomass-sfm: drone imagery biomass estimator",
+    "description": "This interactive tool processes multispectral drone imagery to estimate above-ground biomass in salt marsh and mangrove ecosystems. Users can upload structure-from-motion photogrammetry outputs to generate volumetric vegetation maps. The application provides statistical validation against field-measured plot data for accuracy assessment."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "fluxfix: eddy covariance gap-filling workflow",
+    "description": "This framework automates the reconstruction of missing flux data in high-frequency sensor records. It utilizes time-series decomposition and random forest regression to interpolate gaps caused by sensor downtime. The package is designed to process continuous datasets from eddy covariance towers."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "biomap: structure-from-motion biomass estimation",
+    "description": "This tool converts drone-derived multispectral imagery and photogrammetric models into high-resolution canopy measurements. It implements structure-from-motion workflows to estimate above-ground biomass across large-scale wetland landscapes. Users can validate outputs against field-measured plot data."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Comparative Analysis of Soil Organic Carbon Stocks in Mangrove and Salt Marsh Ecosystems",
+    "description": "This study quantifies carbon sequestration differences between mangrove and salt marsh environments across 48 coastal sites. Using sediment core data, the research demonstrates that mangrove ecosystems sequester approximately twice the soil carbon of neighboring salt marshes. Data is provided in CSV format for spatial modeling."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Evaluating Drone-Based Multispectral Imagery for Above-Ground Biomass Estimation",
+    "description": "This article assesses the accuracy of structure-from-motion photogrammetry in estimating coastal vegetation volume. The method achieves a 12% agreement rate with traditional field plot measurements across diverse canopy types. The dataset includes multispectral reflectance values and associated biomass measurements."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Assessing Carbon Accumulation Rates in Response to Moderate Sea Level Rise Scenarios",
+    "description": "This research investigates whether carbon burial in coastal wetlands can mitigate the impacts of rising tides. Using hierarchical Bayesian modeling on tide gauge and sediment data, the study finds that accumulation rates remain stable under moderate sea level rise. The output includes posterior distributions for sequestration rates."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "A Robust Framework for Gap-Filling Eddy Covariance Flux Records in Tidal Wetlands",
+    "description": "This paper presents a new time-series decomposition approach to address data gaps in coastal flux towers. The method utilizes random forest regression to reconstruct missing eddy covariance data points caused by sensor downtime or extreme weather. The code is provided for application to other high-frequency environmental sensors."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Comparative Meta-analysis of Blue Carbon Sequestration Rates in Tropical Mangrove and Salt Marsh Ecosystems",
+    "description": "This systematic review synthesizes global data on carbon burial rates across diverse intertidal zones. It evaluates the efficacy of different modeling approaches for predicting long-term soil carbon storage under varying inundation frequencies. The analysis compares data from 120 distinct sites to determine how vegetation type influences sequestration efficiency."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Accuracy Assessment of Remote Sensing Proxies for Above-ground Biomass Estimation in Coastal Wetlands",
+    "description": "This study evaluates the performance of multi-spectral drone imagery and satellite data against traditional field measurements. It examines the correlation between structure-from-motion photogrammetry and terrestrial LiDAR for biomass quantification. The review identifies error margins in high-density vegetation across five different coastal latitudes."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Comparative Analysis of Structure-from-Motion Photogrammetry and Field Sampling for Wetland Biomass Estimation",
+    "description": "This review evaluates the accuracy of drone-derived multispectral imagery against traditional field plot measurements in coastal ecosystems. It focuses on error margins in above-ground biomass estimation and the impact of vegetation density on photogrammetric resolution. The text discusses workflows for integrating structure-from-motion data into large-scale carbon monitoring networks."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Advanced Statistical Frameworks for Gap-Filling Eddy Covariance Flux Records in Tidal Estuaries",
+    "description": "This article examines the application of Hierarchical Bayesian modeling and Time-series decomposition to address missing data in high-frequency flux measurements. It addresses challenges posed by tidal influence and sensor downtime in salt marsh environments. The review provides a comparative summary of Random forest regression techniques for reconstructing continuous carbon sequestration rates."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Challenges in Integrating Multi-Scale Flux Measurements for Coastal Carbon Accounting",
+    "description": "This perspective piece discusses the technical difficulties of reconciling eddy covariance data with localized sediment core measurements. The author outlines a workflow for gap-filling flux records using hierarchical Bayesian modeling across 48 study sites."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Evaluating Remote Sensing Accuracy in Mangrove Biomass Estimation",
+    "description": "This commentary assesses the reliability of structure-from-motion photogrammetry for monitoring carbon sequestration. It compares drone-derived multispectral imagery against traditional field plot measurements to determine error margins in tidal zones."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Preprint",
+    "title": "Comparative soil carbon sequestration rates in mangrove and salt marsh ecosystems under accelerating sea level rise",
+    "description": "This preprint presents a longitudinal analysis of carbon storage across 48 distinct coastal sites. It utilizes Hierarchical Bayesian modeling to compare soil carbon density between mangrove and salt marsh habitats. The study indicates that mangrove systems maintain approximately double the carbon stocks of adjacent salt marshes under moderate inundation scenarios."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Preprint",
+    "title": "Integrating drone-based multispectral imagery and structure-from-motion photogrammetry for biomass estimation in tidal wetlands",
+    "description": "This technical report evaluates the accuracy of remote sensing methods for monitoring above-ground biomass in coastal zones. We apply random forest regression to multispectral drone data to estimate vegetation volume across various tidal elevations. Results demonstrate that photogrammetry-derived estimates align with manual field measurements within a 12% margin of error."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Comparative soil organic carbon sequestration rates in mangrove and salt marsh ecosystems under varying sea level rise scenarios",
+    "description": "This paper evaluates carbon storage differences between 48 coastal wetland sites across different tidal regimes. It utilizes Hierarchical Bayesian modeling to compare soil carbon stocks and provides preliminary findings on accumulation rates. The analysis is based on sediment core data collected over a five-year period."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Evaluating drone-derived multispectral imagery for estimating above-ground biomass in coastal vegetation",
+    "description": "This study assesses the accuracy of structure-from-motion photogrammetry and multispectral data for monitoring wetland biomass. Results demonstrate that drone-derived estimates align with field plot measurements within a 12% margin of error. The dataset includes high-resolution imagery and corresponding eddy covariance flux records."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Estimating Mangrove Above-Ground Biomass from Multispectral Drone Imagery",
+    "description": "This notebook provides a workflow for processing structure-from-motion photogrammetry data to calculate vegetation height. It implements a random forest regression model to map biomass across 48 sampling sites. Users can run the code using the provided sample multispectral datasets."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Hierarchical Bayesian Modeling of Carbon Accumulation in Coastal Sediments",
+    "description": "This tutorial demonstrates how to estimate carbon sequestration rates using dated sediment core data. It utilizes a hierarchical Bayesian framework to account for variability across salt marsh and mangrove ecosystems. The notebook includes code for time-series decomposition of tide gauge records."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Biomass Estimation via Structure-from-Motion Photogrammetry",
+    "description": "This notebook implements a random forest regression model to predict above-ground biomass from multispectral drone imagery. It includes a workflow for processing structure-from-motion point clouds and validating estimates against field plot measurements. The analysis is provided in R Markdown format for use with the project's canopy height datasets."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Hierarchical Bayesian Modeling of Carbon Accumulation Rates",
+    "description": "This tutorial demonstrates how to use hierarchical Bayesian modeling to estimate carbon sequestration rates from sediment core dating. It handles uncertainty in tidal gauge data and provides code for time-series decomposition of flux measurements. The notebook uses a sample of 48 salt marsh and mangrove sites to demonstrate the method."
+  },
+  {
+    "project": "Coastal Wetland Carbon Monitoring Network",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Hierarchical Bayesian Modeling of Sediment Carbon Accumulation Rates",
+    "description": "This tutorial provides a framework for modeling carbon sequestration rates across varying sea level rise scenarios. It uses hierarchical Bayesian inference to integrate dating results from sediment cores with tide gauge data. Users can reproduce the posterior distribution plots for carbon storage capacity in both salt marsh and mangrove ecosystems."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "TranscriptomicsData",
+    "title": "Raw scRNA-seq counts for fetal kidney samples from Wave 1",
+    "description": "This dataset contains the unprocessed count matrices for the first 20 fetal kidney samples collected during the initial study phase. It includes FASTQ files and raw UMI counts for all detected transcripts. Data is provided in MTX format for integration with standard pipelines."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "TranscriptomicsData",
+    "title": "Integrated spatial transcriptomics profiles of the neonatal nephrogenous zone",
+    "description": "This release provides spatially resolved gene expression profiles mapped onto histological sections from pediatric kidney biopsies. It contains processed coordinate matrices and gene expression values for the nephron progenitor niche. The data is optimized for visualization in Seurat and Squidpy frameworks."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "TranscriptomicsData",
+    "title": "Annotated cell type trajectories and differential expression tables for nephron progenitors",
+    "description": "This metadata package provides high-level annotations and trajectory inference results for transitional cell populations. It includes differential expression statistics and pseudotime scores for 62 individual samples. The output is formatted as a series of CSV files containing cluster-specific gene markers."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "TranscriptomicsData",
+    "title": "Spatial Transcriptomics Raw Counts: Fetal Kidney Cohort Wave 1",
+    "description": "This dataset contains the raw UMI counts for the first 15 spatial transcriptomics slices from the fetal tissue subgroup. It includes unprocessed imaging data and coordinate files for the Visium platform. The data covers the nephrogenic zone across developmental stages 8 to 12 weeks."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "TranscriptomicsData",
+    "title": "Spatial-to-Single-Cell Mapping Tables for Pediatric Kidney Samples",
+    "description": "This release provides processed probability matrices that map single-cell RNA sequencing profiles onto spatial coordinates. It uses a variational autoencoder to integrate expression data with histology-derived spatial features. The tables include localized gene expression scores for 22 distinct cell types."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "TranscriptomicsData",
+    "title": "Integrated Spatial Gene Expression Profiles: Multi-Center Batch Corrected",
+    "description": "This dataset provides normalized expression values for spatial transcripts across all six pediatric collection sites. It utilizes graph-based clustering and batch correction to remove sequencing center artifacts. The files include differential expression results for transitional nephron progenitor populations."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "GenomicData",
+    "title": "Single-cell ATAC-seq raw reads for fetal kidney samples wave 1",
+    "description": "This dataset contains the raw FASTQ files for chromatin accessibility sequencing from the first 20 fetal kidney samples. It covers early developmental stages ranging from 8 to 12 weeks of gestation. Data were generated using the Illumina NovaSeq 6000 platform."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "GenomicData",
+    "title": "Integrated chromatin accessibility profiles for pediatric nephron progenitors",
+    "description": "This release provides processed peak matrices and cell-level accessibility scores for the pediatric cohort. It uses a variational autoencoder to integrate data across three different sequencing sites. The files are provided in a compressed H5AD format for compatibility with Scanpy."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "GenomicData",
+    "title": "Differential accessibility analysis of nephron progenitor transitions",
+    "description": "This table contains statistical results for chromatin accessibility changes during nephron progenitor differentiation. It focuses on the regulatory elements identified in the transitional cell population. The data includes fold-change values and adjusted p-values for all tested genomic regions."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Histology Micrographs of Fetal Kidney Sections (Wave 1)",
+    "description": "High-resolution H&E stained tissue images from the first 20 pediatric kidney samples. These files include brightfield microscopy scans at 10x and 40x magnification for morphological validation. All images are provided in uncompressed TIFF format."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Spatial Transcriptomics Feature Matrix: Pediatric Cohort",
+    "description": "A processed count matrix containing spatial gene expression profiles for the pediatric subset of the atlas. This dataset integrates RNA-seq data onto tissue coordinates to resolve nephron progenitor boundaries. It is released under a Creative Commons Attribution license."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Dataset",
+    "resourceSubType": "ImagingData",
+    "title": "Annotated Cell Type Histology Profiles and Spatial Coordinates",
+    "description": "A derived table mapping single-cell transcriptomic identities to specific spatial coordinates in kidney tissue. This dataset provides the spatial localization of transitional nephron progenitor populations. The data is formatted as a large-scale CSV file for downstream visualization."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "cellmap: spatial transcriptomics mapping for single-cell atlases",
+    "description": "This package enables the projection of high-dimensional single-cell RNA sequencing profiles onto spatial transcriptomics slides. It utilizes a variational autoencoder to handle cross-modality alignment and resolves cell types via histological landmarks. The library is licensed under Apache 2.0."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "batchcorrect: integration of multi-center single-cell sequencing data",
+    "description": "This tool implements graph-based clustering and batch effect correction specifically for large-scale developmental datasets. It is designed to integrate data from multiple sequencing centers to stabilize trajectory inference. It supports standard AnnData object formats in Python."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "atlasalign: batch effect correction for single-cell datasets",
+    "description": "This command-line utility integrates multi-center RNA sequencing runs to mitigate technical variation. It uses variational autoencoder architectures to align latent spaces across disparate sequencing batches. The tool is optimized for high-dimensional datasets exceeding 500,000 cells."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "spatmap: spatial transcriptomics mapping tool",
+    "description": "This tool performs the projection of single-cell RNA profiles onto digitized histology slides. It employs a graph-based clustering method to resolve cell identities within spatial coordinates. Users can input processed feature-barcode matrices and high-resolution tissue images."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "atlas-integrate: batch correction for multi-center single-cell RNA sequencing",
+    "description": "This package implements variational autoencoder architectures to harmonize scRNA-seq data across multiple sequencing centers. It is specifically optimized to remove technical batch effects in datasets containing diverse fetal kidney tissue samples. The workflow is compatible with standard h5ad file formats."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "spatial-map: mapping single-cell profiles onto spatial transcriptomics data",
+    "description": "This toolkit enables the projection of high-resolution single-cell RNA sequencing profiles onto spatial transcriptomics tissue slices. It uses a graph-based alignment method to resolve cell type boundaries in renal histology. The implementation includes tools for visualizing cell type density across tissue coordinates."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "spatialmap: interactive spatial transcriptomics mapper",
+    "description": "This application enables the mapping of single-cell RNA sequencing profiles onto high-resolution histology images. Users can overlay cluster identities to visualize cell distribution within the renal architecture. It supports large datasets through tiled image loading for seamless zooming and panning."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "cellalign: batch correction and integration dashboard",
+    "description": "This tool facilitates the integration of heterogeneous single-cell datasets to remove technical batch effects. It utilizes a variational autoencoder framework to align unintegrated runs from different sequencing centers. The interface allows users to toggle between original and integrated latent spaces for quality assessment."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "nephroalign: batch correction and integration for kidney single-cell datasets",
+    "description": "This framework addresses significant batch effects found in multi-center sequencing data. It utilizes variational autoencoder architectures to integrate single-cell RNA sequencing profiles across different technical runs. The workflow is optimized for large-scale developmental atlases containing over 50 biological samples."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "spatiallymap: spatial transcriptomics mapping for single-cell profiles",
+    "description": "This tool performs the alignment of scRNA-seq data onto spatial transcriptomics coordinates. It employs graph-based clustering to resolve fine-grained cell types that are otherwise indistinguishable by expression levels alone. The package is compatible with both histological images and spatial gene expression matrices."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Identification of an early-emerging nephron progenitor population in human fetal kidney development",
+    "description": "This study uses single-cell RNA sequencing to define the temporal emergence of nephron precursors. Analysis of 62 fetal samples reveals a transient progenitor state that appears significantly earlier than established developmental models suggest."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Spatial transcriptomics resolves fine-scale cell type heterogeneity in the developing human kidney",
+    "description": "This paper presents the integration of spatial transcriptomics with single-cell RNA sequencing data to map cellular architecture. The method allows for the identification of distinct cell types that are otherwise indistinguishable by gene expression profiles alone."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "A variational autoencoder framework for batch correction in multi-omic kidney atlases",
+    "description": "We present a computational approach for integrating diverse sequencing datasets from multiple pediatric kidney samples. The variational autoencoder successfully removes dominant batch effects to enable reliable trajectory inference across different sequencing centers."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Multi-omic landscape of human kidney organogenesis through integrated ATAC and RNA sequencing",
+    "description": "This article explores the relationship between chromatin accessibility and gene expression during renal development. The dataset includes paired single-cell ATAC and RNA sequencing from pediatric kidney tissue to map regulatory networks."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Comparative Meta-analysis of Single-Cell RNA Sequencing Modalities in Human Organogenesis",
+    "description": "This review synthesizes results from thirty-five independent studies focusing on embryonic kidney and liver development. It evaluates the performance of variational autoencoder integration compared to traditional graph-based clustering. The analysis identifies systematic biases introduced by different sequencing centers during batch correction."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Spatial Transcriptomics vs Single-Cell Profiling: A Systematic Review of Spatial Resolution in Renal Development",
+    "description": "This meta-analysis compares the accuracy of cell type annotation using dissociated single-cell RNA sequencing against spatial transcriptomic mapping. It examines twenty-two datasets containing both modalities to determine the effectiveness of mapping profiles onto histological structures. The review provides a framework for assessing spatial resolution in developing tissue samples."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Comparative Assessment of Variational Autoencoders for Single-Cell Data Integration",
+    "description": "This review evaluates different deep learning architectures used to resolve batch effects in large-scale multi-center sequencing studies. It specifically compares VAE-based integration methods against traditional graph-based clustering across diverse tissue datasets. The analysis focuses on preserving biological variance while mitigating technical noise."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Computational Frameworks for Integrating Spatial Transcriptomics with Single-Cell RNA Sequencing",
+    "description": "This article examines current algorithmic approaches for mapping dissociated cell profiles onto intact histological structures. It reviews methods for resolving cell type identities through spatial context and trajectory inference in developing organs. The text provides a benchmarking of accuracy for different imputation techniques."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Resolving Nephron Progenitor Transitions through Spatial Transcriptomics",
+    "description": "This perspective piece explores how spatial mapping identifies transient cell states that are often lost in dissociated single-cell datasets. The author discusses how integrating histology with scRNA-seq data clarifies the timing of progenitor differentiation. It focuses on the technical necessity of spatial context for resolving lineage boundaries."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Overcoming Batch Effects in Multi-Center Kidney Atlases",
+    "description": "An analysis of the computational challenges encountered when integrating sequencing data from diverse pediatric clinical sites. The text details the application of variational autoencoders to mitigate technical noise across 62 samples. It provides a framework for maintaining biological signals during large-scale batch correction."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Preprint",
+    "title": "Spatiotemporal landscape of human nephrogenesis reveals early emergence of transitional nephron progenitor cells",
+    "description": "This preprint presents single-cell RNA sequencing and spatial transcriptomics data from 62 fetal and pediatric kidney samples. We identify a distinct transitional nephron progenitor population that appears earlier in development than previously documented. The study utilizes graph-based clustering and trajectory inference to map lineage progression."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Preprint",
+    "title": "Integration of single-cell RNA-seq and spatial transcriptomics for resolving cell type heterogeneity in the developing human kidney",
+    "description": "We demonstrate a computational framework for mapping scRNA-seq profiles onto spatial data to resolve ambiguous cell types. The analysis involves 62 kidney samples processed via ATAC sequencing and histology. Results show that spatial context identifies cell populations that are indistinguishable through expression-only methods."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Identification of early-stage transitional nephron progenitor populations through single-cell RNA sequencing",
+    "description": "This paper presents a longitudinal analysis of nephrogenesis using a dataset of 62 fetal and pediatric kidney samples. We employ trajectory inference and graph-based clustering to identify a novel transitional progenitor state. The results suggest these cells emerge significantly earlier than current developmental models indicate."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Spatial transcriptomics integration for resolving cell type heterogeneity in the developing human kidney",
+    "description": "We demonstrate a method for mapping single-cell RNA-seq and ATAC-seq profiles onto spatial transcriptomic data. The study uses variational autoencoder integration to overcome batch effects across multiple sequencing centers. Our analysis successfully resolves cell types that are indistinguishable when using expression data alone."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Integration of Single-Cell RNA-seq and Spatial Transcriptomics in Fetal Kidney Tissue",
+    "description": "This notebook demonstrates a workflow for mapping single-cell expression profiles onto spatial transcriptomic coordinates using a variational autoencoder. It provides a tutorial on resolving overlapping cell populations in nephron progenitors through spatial context. The code includes a step-by-step implementation of the integration algorithm applied to a subset of fetal kidney samples."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Batch Correction and Trajectory Inference for Kidney Progenitor Lineages",
+    "description": "This computational guide implements graph-based clustering and batch effect removal for heterogeneous datasets from multiple sequencing centers. It focuses on identifying the developmental trajectory of transitional nephron progenitors using pseudotime analysis. The notebook includes scripts to visualize differential expression across developmental stages using Python."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Integration and batch correction of single-cell RNA-seq data using variational autoencoders",
+    "description": "This notebook demonstrates how to integrate heterogeneous datasets from multiple sequencing centers. It implements a variational autoencoder to mitigate batch effects across 62 fetal and pediatric samples. The workflow includes graph-based clustering and visualization of the integrated manifold."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Spatial transcriptomics mapping and trajectory inference for nephron progenitor cells",
+    "description": "This tutorial provides a pipeline for mapping single-cell expression profiles onto spatial histology slides. It uses trajectory inference to identify the timing of transitional nephron progenitor populations. The code includes a method for resolving cell types through combined spatial and transcriptomic data."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Integration of scRNA-seq and Spatial Transcriptomics via Variational Autoencoders",
+    "description": "This notebook demonstrates a workflow for mapping single-cell RNA sequencing profiles onto spatial transcriptomics data using a deep learning framework. It provides a step-by-step implementation of batch correction and spatial alignment for the kidney atlas. The code is formatted as a Quarto document designed for Jupyter kernels."
+  },
+  {
+    "project": "Single-Cell Atlas of Human Kidney Development",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Trajectory Inference and Temporal Mapping of Nephron Progenitor Cells",
+    "description": "This tutorial implements graph-based clustering and pseudotime analysis to identify transitional cell states in fetal kidney samples. It focuses on reconstructing developmental trajectories from 62 patient samples using RNA velocity and differential expression. Users can reproduce the lineage mapping plots using the provided R environment settings."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Raw Actigraphy Time-Series Data: Wave 1 Longitudinal Collection",
+    "description": "This dataset contains unprocessed accelerometry signals recorded from 2,156 participants during the first baseline month. It includes high-frequency movement data used for sleep onset and offset detection. Files are provided in binary format for custom signal processing."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Processed Sleep Metrics and PHQ-9 Scores: Adolescent Cohort Subset",
+    "description": "This release contains derived sleep architecture metrics alongside validated mental health questionnaire scores. It maps calculated sleep duration and efficiency to individual PHQ-9 and GAD-7 results for the initial assessment phase. The data is provided in a flattened CSV structure for statistical modeling."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Nighttime Smartphone Usage and Sleep Onset Latency Correlation Matrix",
+    "description": "This derived dataset summarizes the relationship between smartphone log features and sleep onset patterns. It focuses on the mediating effects of night-time screen time on sleep latency across different age subgroups. The data is formatted as a series of aggregated contingency tables for latent class analysis."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "EMA Wave 1: Real-time Affect and Sleep Context Data",
+    "description": "This dataset contains raw ecological momentary assessment responses collected during the first two-week observation period. It includes timestamped entries for mood, perceived stress, and sleep onset latency across the initial cohort of 2,156 participants. Data is provided in long format with unique identifiers for each assessment prompt."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Processed EMA Summary Statistics: Night-time Smartphone Usage",
+    "description": "This subset contains derived metrics calculating the duration and frequency of smartphone interactions during pre-sleep windows. It aggregates raw phone log data and EMA self-reports to quantify nighttime digital engagement. The file is optimized for cross-lagged panel analysis and includes missingness indicators for each student."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "EMA Site-Specific Longitudinal Mood Trajectories",
+    "description": "This release provides localized EMA data collected from the urban school district subset of the study. It captures daily fluctuations in positive and negative affect alongside evening sleepiness scores. The dataset is structured to facilitate latent class analysis for identifying distinct emotional regulation patterns."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Raw Smartphone Usage Logs: Wave 1 Participant Logs",
+    "description": "This dataset contains granular timestamped logs of mobile application usage for the first cohort of 2,156 adolescents. It includes raw data on screen-on time and app categories across a seven-day window. Data is provided in CSV format for individual-level feature engineering."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Derived Screen-Time Feature Matrix: Adolescents Aged 13-18",
+    "description": "This processed table summarizes hourly and nightly smartphone usage patterns extracted from raw device logs. It includes calculated metrics such as nighttime app switching frequency and total duration of social media use. The data is structured for use in mediation analysis regarding anxiety scores."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "ObservationalData",
+    "title": "Nighttime Mobile Engagement Metrics: Weekend vs Weekday Subset",
+    "description": "This subset focuses specifically on mobile device activity occurring between 22:00 and 06:00 during school nights and weekends. It provides a comparative view of screen-time intensity to investigate the impact of weekend sleep patterns. The variables are aggregated at the participant level for latent class analysis."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Adolescent Mental Health Assessment Wave 1 Raw Responses",
+    "description": "This dataset contains the initial baseline responses for PHQ-9 and GAD-7 questionnaires administered to 2,156 participants. It includes raw item-level scoring and demographic variables for the first collection period. The data is provided in a long-format CSV for direct import into statistical software."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Longitudinal Psychological Symptom Scores: Waves 1 through 3",
+    "description": "This release provides longitudinal scores for depression and anxiety symptoms across three distinct assessment time points. The table includes calculated total scores and item-level variance for use in cross-lagged panel analysis. It is filtered to include only participants with complete questionnaire responses for all three waves."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Dataset",
+    "resourceSubType": "SurveyData",
+    "title": "Site-Specific Psychometric Distributions for Regional Clusters",
+    "description": "This subset contains aggregated psychometric data and frequency distributions for validated questionnaires across four different school districts. It provides summary statistics including mean and standard deviation for PHQ-9 and GAD-7 subscales. This processed dataset is intended for validating latent class analysis models."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "actiplan: automated sleep epoch detection from actigraphy",
+    "description": "This package automates the identification of sleep and wake episodes from raw accelerometry data. It implements signal-based thresholding algorithms to segment continuous light sensor streams. The library is optimized for large longitudinal datasets and includes functions for calculating sleep onset latency."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "logscale: feature extraction for smartphone usage logs",
+    "description": "A specialized toolkit designed to transform unstructured smartphone event logs into structured temporal features. It calculates metrics such as screen-on duration, application switching frequency, and nocturnal activity windows. The software is released under the MIT license and is compatible with pandas dataframes."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "acti-detect: automated sleep stage identification from actigraphy",
+    "description": "This command-line utility processes raw accelerometer data to identify distinct sleep and wakefulness episodes. It utilizes a window-based thresholding algorithm to segment light, deep, and REM-proxy stages for large datasets. The tool accepts CSV input and outputs timestamped activity logs."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "log-parse: smartphone usage feature extraction from system logs",
+    "description": "This tool transforms raw smartphone application usage logs into structured features for mental health modeling. It extracts specific metrics including nighttime screen-on time and total social media duration. Users can run it via a single command to generate a processed dataframe for regression analysis."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "acti-detect: automated sleep epoch identification from actigraphy data",
+    "description": "This package implements signal processing algorithms to detect discrete sleep episodes from raw accelerometry data. It is optimized for the 2,156-sample longitudinal dataset used in the adolescent sleep study. The code includes preprocessing steps for noise reduction and epoch-based scoring."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "screen-feat: feature engineering for smartphone usage and mental health logs",
+    "description": "This tool automates the derivation of sleep-disrupting features from raw smartphone usage logs. It calculates night-time screen activity durations and frequency of pickups during sleep windows. Users can run the scripts on CSV formatted telemetry data to prepare inputs for structural equation modeling."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "actiplot: actigraphy episode detection tool",
+    "description": "This web application automates the identification of sleep and wake cycles from raw actigraphy sensor data. Users upload CSV files containing light and motion data to generate visual epoch-by-epoch sleep stages. The tool uses a threshold-based algorithm to distinguish between nocturnal rest and daytime activity."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "psychscore: validated questionnaire scorer",
+    "description": "A specialized interface for calculating standardized clinical scores from adolescent psychometric assessments. It processes raw response patterns to output automated PHQ-9 and GAD-7 totals for large datasets. The application handles missing data via mean imputation and provides summary statistics for demographic cohorts."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "acti-detect: automated sleep episode segmentation from actigraphy",
+    "description": "This framework applies signal processing algorithms to raw actigraphy data to identify specific sleep stages. It includes pre-built functions for epoch-based event detection and provides outputs in standard EDF format. The package is optimized for longitudinal datasets with high-frequency sampling rates."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "psych-score: automated scoring for adolescent mental health scales",
+    "description": "This tool automates the processing of validated psychological instruments like the PHQ-9 and GAD-7. It handles missing data imputation and calculates aggregate scores from raw questionnaire inputs. The workflow is compatible with large-scale longitudinal survey datasets."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "The mediating role of nocturnal smartphone usage in the relationship between sleep deprivation and adolescent anxiety",
+    "description": "This study examines how nighttime screen time influences the link between poor sleep and anxiety levels. The researchers utilized longitudinal ecological momentary assessment and smartphone usage logs from 2,156 students. Results were analyzed using dynamic structural equation modeling."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Predicting next-day negative affect through school-night sleep onset latency in adolescents",
+    "description": "This paper investigates how delayed sleep onset on weekdays impacts emotional regulation the following day. The analysis relies on actigraphy data to detect precise sleep episodes across a sample of adolescents aged 13 to 18. The study employs multilevel modeling to account for individual variability."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "A latent class analysis of sleep patterns and mental health trajectories in middle school students",
+    "description": "This article identifies distinct clusters of sleep behavior and their association with psychological distress. The dataset includes validated PHQ-9 and GAD-7 questionnaire scores paired with actigraphy metrics. Researchers applied latent class analysis to categorize sleep-health profiles."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Assessing the efficacy of weekend catch-up sleep in mitigating weekday sleep debt and mood dysregulation",
+    "description": "This study investigates whether compensatory sleep on weekends offsets the psychological impact of weekday sleep loss. The research uses cross-lagged panel analysis to track longitudinal shifts in mood and sleep duration. All data were collected via smartphone logs and validated self-report scales."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Meta-analysis of the association between nocturnal smartphone use and adolescent sleep duration",
+    "description": "This systematic review synthesizes effect sizes from thirty-two longitudinal studies regarding blue light exposure and sleep latency. It provides a pooled estimate of the impact of late-night digital engagement on total sleep time across various age cohorts."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Systematic review of ecological momentary assessment methods in adolescent mental health research",
+    "description": "This paper evaluates the reliability and validity of real-time mobile sensing techniques compared to retrospective self-reports. It examines data collection protocols for mood tracking and physical activity sensors used in large-scale developmental studies."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Latent Class Analysis in Longitudinal Adolescent Development Research",
+    "description": "This review examines the application of latent class analysis for identifying distinct developmental trajectories in large-scale youth cohorts. It focuses on identifying unobserved subgroups within longitudinal datasets. The article provides a comparative overview of model selection criteria for complex developmental stages."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Advanced Structural Equation Modeling for Daily Diary Data",
+    "description": "This article evaluates the implementation of dynamic structural equation modeling in ecological momentary assessment designs. It addresses the challenges of analyzing time-varying predictors and outcomes in high-frequency sampling. The text includes a methodological guide for handling non-random missingness in smartphone-based logs."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "The mediation role of nocturnal smartphone use in adolescent anxiety",
+    "description": "This perspective piece explores how late-night screen time acts as a mechanism linking sleep onset delay to increased anxiety symptoms. It synthesizes findings from the ecological momentary assessment data collected from 2,156 participants. The discussion focuses on the potential for digital hygiene interventions to improve mental health outcomes."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Reevaluating weekend catch-up sleep strategies for adolescent well-being",
+    "description": "This commentary examines why extended weekend sleep does not mitigate the negative effects of weekday sleep deprivation on next-day affect. The author discusses the limitations of current sleep hygiene recommendations based on the longitudinal cross-lagged panel analysis results. It provides a framework for future school-based wellness programs."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Preprint",
+    "title": "The longitudinal impact of school night sleep onset on adolescent affect: A cross-lagged panel analysis",
+    "description": "This preprint examines the bidirectional relationship between sleep timing and emotional regulation in teenagers. The study utilizes data from 2,156 students aged 13 to 18 including actigraphy and EMA data. Results suggest that delayed sleep onset on school nights significantly predicts increased negative affect the following day."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Preprint",
+    "title": "Smartphone usage as a mediator between sleep duration and anxiety symptoms in adolescents",
+    "description": "This paper explores how nocturnal screen time influences the link between sleep patterns and mental health outcomes. Using dynamic structural equation modeling, the authors analyze smartphone usage logs and validated clinical questionnaires. The findings indicate that nighttime phone use partially mediates the association between sleep deprivation and anxiety."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "The mediating role of nocturnal smartphone usage in the relationship between adolescent sleep onset and anxiety",
+    "description": "This working paper examines how nighttime screen time influences the link between delayed sleep onset and anxiety levels in teenagers. It utilizes ecological momentary assessment data from 2,156 students to perform dynamic structural equation modeling. The analysis focuses on the longitudinal impact of device usage during sleep windows."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Longitudinal associations between weekday sleep deprivation and next-day affective states in adolescents",
+    "description": "This study investigates whether later sleep onset on school nights predicts immediate negative affect the following day. Researchers applied latent class analysis to actigraphy and questionnaire data to identify distinct sleep profiles. The findings suggest that weekend catch-up sleep provides insufficient recovery for weekday deficits."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Latent Class Analysis of Sleep-Wake Cycles in Adolescent Actigraphy Data",
+    "description": "This notebook demonstrates how to use latent class analysis to identify distinct sleep patterns within actigraphy datasets. It includes a preprocessing pipeline for raw accelerometer data and provides code to generate posterior probability plots for three identified sleep phenotypes."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Cross-Lagged Panel Modeling of Smartphone Usage and Affective Symptoms",
+    "description": "A tutorial on implementing dynamic structural equation modeling to assess the longitudinal relationship between screen time and mental health. The code reproduces the mediation analysis showing how night-time phone use influences next-day negative affect using a sample of 2,156 students."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Latent Class Analysis of Sleep-Mental Health Phenotypes",
+    "description": "This notebook implements latent class analysis to identify distinct subgroups of sleep patterns among 2,156 adolescents. It uses the full dataset including actigraphy and questionnaire scores to map behavioral clusters. The code provides instructions for parameter estimation using the lavaan package."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Time-Varying Mediation Model for Smartphone Use and Anxiety",
+    "description": "This tutorial reproduces a dynamic structural equation model examining how nighttime phone use mediates the relationship between sleep onset and anxiety. The analysis utilizes ecological momentary assessment data to track daily fluctuations. Users can run the complete workflow using the provided R Markdown template."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Automated Sleep Epoch Detection from Actigraphy Data",
+    "description": "This notebook demonstrates a signal processing pipeline for identifying sleep-wake transitions using wrist-worn actigraphy sensors. It includes a tutorial on implementing threshold-based algorithms and calculating sleep onset latency for adolescent cohorts. The workflow is compatible with raw accelerometer time-series files."
+  },
+  {
+    "project": "Sleep and Adolescent Mental Health Study",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Mediating Effects of Smartphone Usage on Adolescent Anxiety",
+    "description": "This computational document implements a dynamic structural equation model to test the relationship between nighttime phone use and GAD-7 scores. It utilizes data from 2,156 students to perform latent class analysis on sleep patterns. Users can reproduce the mediation analysis using the provided synthetic dataset."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Wave 1 De-identified Discharge Summaries: Raw Text and Diagnosis Codes",
+    "description": "This initial release contains 18,400 raw clinical notes paired with corresponding ICD-style diagnostic codes. The dataset is provided in JSON format for benchmarking text classification and entity recognition tasks."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Clinical Medication Mention Annotations: Expert-Labeled Subsets",
+    "description": "This dataset provides gold-standard labels for medication entities within hospital discharge summaries. It includes manual annotations from three clinicians to support research on few-shot prompting and medication extraction accuracy."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Temporal Expression Discrepancy Matrix: Inter-annotator Agreement Data",
+    "description": "This derived table contains scoring metrics for temporal expressions across various clinical linguistic patterns. It is designed to evaluate model calibration and human agreement levels during the annotation process."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Clinical Note Diagnostic Mapping Dataset Wave 1",
+    "description": "This release contains the initial 5,000 discharge summaries paired with their corresponding structured diagnosis codes. It includes raw expert annotations for medication mentions and primary diagnosis labels to support instruction tuning tasks."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Temporal Expression Discrepancy Metadata for Clinical Coding",
+    "description": "This subset focuses on the subset of entries where inter-annotator agreement was lowest regarding time-sensitive diagnoses. It provides the specific text segments and the conflicting expert labels used for calibrating model uncertainty."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ClinicalData",
+    "title": "Rare Diagnosis Calibration Error Log for Diagnostic Models",
+    "description": "A derived table mapping model confidence scores against actual structured diagnosis codes for low-frequency conditions. This dataset is formatted for evaluating the calibration error of retrieval-augmented generation systems in clinical settings."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ExperimentalData",
+    "title": "Clinical Entity Extraction Annotations: Medication Mentions Wave 1",
+    "description": "This dataset contains expert-labeled spans for medication names and dosages within the first 5,000 discharge summaries. It includes gold standard annotations for comparing few-shot prompting performance against baseline models. The data is provided in JSON format with inter-annotator agreement scores included."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ExperimentalData",
+    "title": "Temporal Expression Uncertainty Dataset for Clinical Text",
+    "description": "A specialized subset of annotations focusing on the extraction of time-sensitive clinical events and durations. This release highlights instances where human annotators reached low agreement, making it ideal for testing model calibration. It contains 3,200 de-identified segments mapped to structured diagnosis codes."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Dataset",
+    "resourceSubType": "ExperimentalData",
+    "title": "De-identification Validation Set: Site Alpha Release",
+    "description": "A processed collection of 12,000 clinical note fragments used to validate automated de-identification pipelines. The set includes expert markers for protected health information and corresponding structured identifiers. This release is intended for benchmarking model sensitivity in privacy-preserving tasks."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "medextract: medication entity recognition from discharge summaries",
+    "description": "This package implements instruction tuning and few-shot prompting to identify medication mentions in unstructured clinical text. It is tested on a dataset of 18,400 de-identified notes and provides confusion matrices for entity classification. The tool is released under the Apache 2.0 license."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "Library",
+    "title": "calibcheck: calibration evaluation for clinical diagnostic models",
+    "description": "This utility measures the alignment between model confidence scores and actual predictive accuracy for rare medical diagnoses. It includes methods for inter-annotator agreement analysis and error quantification in temporal expression extraction. The codebase is compatible with Python 3.9 and above."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "medextract: medication entity recognition from clinical notes",
+    "description": "A command-line tool for extracting medication mentions and dosages from de-identified discharge summaries. It utilizes instruction-tuned models to identify drug names within unstructured text. The utility is optimized for processing large batches of clinical notes via a configuration file."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "CommandLineTool",
+    "title": "calibcheck: clinical model calibration assessment",
+    "description": "This tool evaluates the calibration of model confidence scores against structured diagnosis codes. It calculates expected calibration error across varying diagnosis frequencies in the dataset. Users can run the assessment on local datasets using the provided Python script."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "med-extract: medication mention identification from clinical notes",
+    "description": "This package implements few-shot prompting workflows for extracting medication names from discharge summaries. It compares instruction-tuned models against general-purpose LLMs using a dataset of 18,400 de-identified notes. The code includes scripts for calculating inter-annotator agreement on extracted entities."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "AnalysisCode",
+    "title": "calib-eval: diagnostic confidence and calibration analysis tool",
+    "description": "This tool evaluates how well model confidence scores align with actual diagnostic accuracy in clinical text. It utilizes retrieval-augmented generation to measure error rates across various diagnosis frequency levels. Users can run the evaluation script on structured diagnosis codes and expert annotations."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "medextract: medication entity recognition interface",
+    "description": "This interactive tool allows users to test few-shot prompting strategies for extracting medication mentions from clinical text. It visualizes model confidence scores alongside expert annotations for 18,400 de-identified discharge summaries. The interface supports side-by-side comparisons of domain-adapted versus general language models."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "WebApplication",
+    "title": "calibview: clinical model calibration diagnostic tool",
+    "description": "This web application visualizes the relationship between model confidence and accuracy across various diagnostic categories. It focuses on identifying calibration errors in rare diagnosis predictions using retrieval-augmented generation. Users can interactively filter data by inter-annotator agreement levels for specific medical entities."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "medextract: a framework for clinical entity recognition",
+    "description": "This workflow automates the extraction of medication mentions from de-identified discharge summaries. It utilizes instruction tuning and few-shot prompting to improve precision in clinical contexts. The package includes evaluation scripts for comparing domain-adapted models against general-purpose language models."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Software",
+    "resourceSubType": "Framework",
+    "title": "calibcheck: a tool for assessing model uncertainty in healthcare",
+    "description": "This utility evaluates the calibration of model confidence scores when predicting structured diagnosis codes. It provides statistical metrics to detect systematic overconfidence in rare medical conditions. The framework supports inter-annotator agreement analysis to validate expert labels."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Comparative Performance of Domain-Adapted vs General Purpose Large Language Models for Medication Extraction in Clinical Discharge Summaries",
+    "description": "This study evaluates the efficacy of instruction-tuned models against general-purpose architectures for extracting pharmacological data from clinical text. The researchers utilized a dataset of 18,400 de-identified discharge summaries to compare extraction accuracy and F1 scores. The results demonstrate a significant performance advantage for models fine-tuned on medical corpora."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Calibration Analysis of Large Language Models on Rare Medical Diagnoses in De-identified Clinical Notes",
+    "description": "This article investigates the relationship between model confidence and diagnostic accuracy when processing infrequent clinical conditions. Through inter-annotator agreement analysis, the study finds that model calibration is significantly poorer for rare diagnoses compared to common ailments. The findings suggest a need for improved uncertainty quantification in clinical deployment."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Assessing Inter-Annotator Agreement in the Annotation of Temporal Expressions within Clinical Text",
+    "description": "This research examines the challenges of establishing consensus when labeling time-related linguistic features in medical records. Using a multi-annotator framework, the study identifies that temporal expressions represent the primary source of disagreement among clinical experts. The dataset includes structured diagnosis codes and expert-labeled text segments."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ResearchArticle",
+    "title": "Evaluating Retrieval-Augmented Generation for De-identification and Information Extraction in Healthcare Workflows",
+    "description": "This paper explores the utility of RAG frameworks to improve the accuracy of clinical entity recognition. The study tests various few-shot prompting strategies to determine their impact on de-identifying sensitive patient information while maintaining data utility. Experiments were conducted using a large-scale corpus of structured and unstructured clinical notes."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Comparative Performance of Large Language Models in Automated Medication Extraction from Clinical Narratives",
+    "description": "This systematic review evaluates the accuracy of various instruction-tuned models when extracting pharmaceutical entities from unstructured text. The analysis synthesizes results from twenty-two studies using a standardized metric for entity recall and precision. It specifically focuses on how few-shot prompting affects performance in high-stakes clinical environments."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "SystematicReview",
+    "title": "Calibration and Reliability of Neural Architectures for Diagnostic Code Mapping in Electronic Health Records",
+    "description": "This meta-analysis examines the consistency between model confidence scores and actual diagnostic accuracy across multiple clinical datasets. The study aggregates data from various retrieval-augmented generation frameworks to assess calibration errors in rare disease identification. It provides a quantitative summary of inter-annotator agreement trends in temporal expression labeling."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Comparative Analysis of Instruction Tuning and Few-Shot Prompting for Clinical Information Extraction",
+    "description": "This review examines the efficacy of instruction tuning versus zero-shot prompting in domain-specific language models. It analyzes performance metrics across 18,400 de-identified discharge summaries. The study evaluates how supervised fine-tuning impacts the extraction accuracy of medication mentions compared to prompting strategies."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "ReviewArticle",
+    "title": "Evaluation of Retrieval-Augmented Generation in Calibrating Model Confidence for Rare Clinical Diagnoses",
+    "description": "This article investigates the use of RAG architectures to improve the reliability of clinical entity recognition. The authors assess model calibration specifically for rare medical codes where uncertainty is high. Results are based on inter-annotator agreement analysis and expert-labeled datasets from the Open Benchmark project."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "Challenges in temporal expression annotation in clinical NLP",
+    "description": "This commentary examines why inter-annotator agreement remains low when labeling time-sensitive medical data. It discusses the complexity of extracting temporal expressions from 18,400 discharge summaries and suggests new labeling protocols for future clinical benchmarks."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "JournalArticle",
+    "resourceSubType": "Commentary",
+    "title": "The calibration gap in domain-adapted clinical language models",
+    "description": "This piece analyzes the discrepancy between model confidence and diagnostic accuracy for rare conditions. It provides a technical overview of how retrieval-augmented generation impacts calibration scores during medication extraction tasks."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Preprint",
+    "title": "Evaluating Domain Adaptation and Calibration in Large Language Models for Clinical Information Extraction",
+    "description": "This study assesses the performance of instruction-tuned models versus general-purpose models using 18,400 de-identified discharge summaries. We analyze medication extraction accuracy and model calibration across a range of diagnostic frequencies. Results indicate that while domain adaptation improves entity recognition, model confidence remains poorly calibrated for rare clinical conditions."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Preprint",
+    "title": "Benchmarking Retrieval-Augmented Generation for Temporal Expression Extraction in Clinical Summaries",
+    "description": "We investigate the efficacy of few-shot prompting and RAG architectures for extracting structured clinical data from unstructured text. The dataset includes expert annotations and structured diagnosis codes to measure inter-annotator agreement. Findings show that temporal expressions present the highest difficulty for automated extraction and human annotators alike."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Benchmarking Clinical Information Extraction Performance via Instruction Tuning and RAG",
+    "description": "This paper evaluates the performance of domain-adapted language models against general-purpose models in extracting medication mentions from clinical text. The study utilizes a dataset of 18,400 de-identified discharge summaries to assess extraction accuracy. It specifically compares instruction tuning and retrieval-augmented generation methods."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "Preprint",
+    "resourceSubType": "WorkingPaper",
+    "title": "Calibration Error and Inter-annotator Agreement in Clinical Language Model Evaluation",
+    "description": "This research investigates model confidence calibration and human annotation reliability during the evaluation of clinical text. Using expert annotations, the study identifies significant calibration gaps in models when predicting rare diagnoses. It also provides a detailed analysis of agreement variance regarding temporal expressions in medical notes."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Baseline Evaluation of Zero-Shot Medication Extraction in Discharge Summaries",
+    "description": "This notebook provides a step-by-step tutorial on using few-shot prompting to extract medication entities from clinical text. It uses a subset of the 18,400 de-identified discharge summaries to compare zero-shot performance against instructor-tuned baselines. The code includes preprocessing functions for handling structured diagnosis codes and calculating F1 scores."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "JupyterNotebook",
+    "title": "Calibration Analysis of Clinical Model Confidence for Rare Diagnoses",
+    "description": "This notebook reproduces the calibration curves used to assess model certainty across different diagnostic categories. It contains the implementation for calculating Expected Calibration Error (ECE) and plotting reliability diagrams. The analysis focuses on the discrepancy between model confidence and expert annotations for low-frequency medical terms."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Reproducing Medication Extraction Performance via Few-Shot Prompting",
+    "description": "This notebook replicates the comparison between domain-adapted models and general-purpose LLMs for identifying drug mentions. It provides the R code to process 18,400 de-identified discharge summaries and generates a confusion matrix for medication entities. The workflow uses a sample subset of 500 clinical notes for verification."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "RMarkdown",
+    "title": "Inter-Annotator Agreement Analysis for Temporal Clinical Expressions",
+    "description": "This tutorial demonstrates the statistical methods used to calculate Cohen's Kappa for expert annotations in clinical text. It includes a visualization of agreement rates across different linguistic features like dates and durations. The script processes raw annotation metadata to identify specific areas of high variance."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Benchmarking Medication Extraction via Instruction Tuning",
+    "description": "This notebook demonstrates how domain-adapted models improve entity extraction performance compared to general-purpose baselines. It includes a comparative analysis of F1 scores across 18,400 de-identified discharge summaries. Users can replicate the few-shot prompting workflow using the provided clinical text dataset."
+  },
+  {
+    "project": "Open Benchmark for Clinical Language Models",
+    "resourceType": "ComputationalNotebook",
+    "resourceSubType": "QuartoDocument",
+    "title": "Calibration Analysis of Model Confidence in Rare Diagnosis Recognition",
+    "description": "This tutorial implements inter-annotator agreement analysis to evaluate the reliability of model predictions. It focuses on quantifying calibration errors in clinical notes containing rare diagnostic codes. The code provides a visualization of expected versus observed accuracy for low-frequency medical terms."
+  }
+]

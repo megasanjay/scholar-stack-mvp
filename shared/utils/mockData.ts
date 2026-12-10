@@ -10,7 +10,7 @@ import { MAX_DESCRIPTION_LENGTH } from "./limits";
  * Organizations are fictional on purpose.
  */
 
-interface ResearchDomain {
+export interface ResearchDomain {
   /** Short name for the project, used in collection titles */
   project: string;
   /** What the project studies */
@@ -29,7 +29,7 @@ interface ResearchDomain {
   toolStems: string[];
 }
 
-const DOMAINS: ResearchDomain[] = [
+export const DOMAINS: ResearchDomain[] = [
   {
     project: "Retinal Imaging and Diabetes Progression Study",
     topic: "how retinal changes track the progression of type 2 diabetes",
@@ -235,7 +235,8 @@ const GITHUB_ORGS = [
 
 const pick = <T>(items: readonly T[]): T => faker.helpers.arrayElement(items);
 
-const pickDomain = (): ResearchDomain => pick(DOMAINS);
+/** A random research domain, to keep several mock items on one topic */
+export const pickDomain = (): ResearchDomain => pick(DOMAINS);
 
 const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
@@ -311,9 +312,7 @@ export const mockIdentifier = (): MockIdentifier =>
   ])();
 
 /** A collection title and description */
-export const mockCollection = () => {
-  const domain = pickDomain();
-
+export const mockCollection = (domain: ResearchDomain = pickDomain()) => {
   return {
     name: domain.project,
     description: fitSentences(
@@ -322,28 +321,114 @@ export const mockCollection = () => {
   };
 };
 
-/** A resource with a title, description, type and a matching identifier */
-export const mockResource = () => {
-  const domain = pickDomain();
+interface MockResource extends MockIdentifier {
+  title: string;
+  description: string;
+  resourceType: string;
+  /** Left out when no sub type fits, as users often do */
+  resourceSubType?: string;
+}
+
+/** The dataset sub type for each kind of data the domains collect */
+export const MODALITY_SUB_TYPES: Record<string, string> = {
+  "ATAC sequencing": "GenomicData",
+  actigraphy: "ObservationalData",
+  "clinical laboratory": "ClinicalData",
+  "clinical note": "ClinicalData",
+  "color fundus photography": "ImagingData",
+  "continuous glucose monitoring": "ClinicalData",
+  "drone multispectral": "SpectralData",
+  "ecological momentary assessment": "SurveyData",
+  "eddy covariance flux": "ObservationalData",
+  "electronic health record": "ClinicalData",
+  "expert annotation": "ExperimentalData",
+  histology: "ImagingData",
+  "household survey": "SurveyData",
+  "low-cost air quality sensor": "ObservationalData",
+  "optical coherence tomography": "ImagingData",
+  "satellite land surface temperature": "GeospatialData",
+  "sediment core": "ChemicalData",
+  "single-cell RNA sequencing": "TranscriptomicsData",
+  "smartphone usage log": "ObservationalData",
+  "spatial transcriptomics": "TranscriptomicsData",
+  "structured diagnosis code": "ClinicalData",
+  "tide gauge": "GeospatialData",
+  "validated questionnaire": "SurveyData",
+  "wearable activity tracking": "ObservationalData",
+};
+
+export const SOFTWARE_KINDS = [
+  {
+    description: "Python library",
+    noun: "an open-source Python package",
+    subType: "Library",
+  },
+  {
+    description: "command-line tool",
+    noun: "a command-line tool",
+    subType: "CommandLineTool",
+  },
+  {
+    description: "set of analysis scripts",
+    noun: "analysis code",
+    subType: "AnalysisCode",
+  },
+  {
+    description: "web application",
+    noun: "an interactive web app",
+    subType: "WebApplication",
+  },
+  {
+    description: "pipeline framework",
+    noun: "a workflow framework",
+    subType: "Framework",
+  },
+];
+
+export const NOTEBOOK_KINDS = [
+  {
+    description: "A Jupyter notebook",
+    extension: "ipynb",
+    subType: "JupyterNotebook",
+  },
+  {
+    description: "An R Markdown document",
+    extension: "Rmd",
+    subType: "RMarkdown",
+  },
+  {
+    description: "A Quarto document",
+    extension: "qmd",
+    subType: "QuartoDocument",
+  },
+];
+
+/** A resource with a title, description, type, sub type and a matching identifier */
+export const mockResource = (domain: ResearchDomain = pickDomain()) => {
   const modality = pick(domain.modalities);
   const task = pick(domain.tasks);
   const method = pick(domain.methods);
   const finding = pick(domain.findings);
   const tool = `${pick(domain.toolStems)}${pick(["", "py", "kit", "flow"])}`;
 
-  const options = [
+  const software = pick(SOFTWARE_KINDS);
+  const notebook = pick(NOTEBOOK_KINDS);
+
+  const options: MockResource[] = [
     {
       title: `${capitalize(modality)} data from ${domain.population}`,
       description: `De-identified ${modality} data collected as part of the ${domain.project}. Files are organized by participant and visit, and include a data dictionary, collection protocols and quality control flags. Access is managed under a data use agreement.`,
       identifier: mockZenodoDoi(),
       identifierType: "doi",
+      resourceSubType: MODALITY_SUB_TYPES[modality],
       resourceType: "Dataset",
     },
     {
-      title: `${tool}: an open-source Python package for ${task}`,
-      description: `${tool} provides a tested, documented pipeline for ${task}. It was developed for the ${domain.project} and is released under the MIT license. Installation instructions, example notebooks and the full API reference are available in the repository.`,
+      title: `${tool}: ${software.noun} for ${task}`,
+      description: `${tool} provides a tested, documented ${software.description} for ${task}. It was developed for the ${domain.project} and is released under the MIT license. Installation instructions and examples are available in the repository.`,
       identifier: mockRepository(domain),
       identifierType: "github",
+      resourceSubType: software.subType,
       resourceType: "Software",
     },
     {
@@ -351,20 +436,58 @@ export const mockResource = () => {
       description: `We applied ${method.toLowerCase()} to data from ${domain.population} to study ${domain.topic}. Our results suggest that ${finding}. We discuss the implications for future studies and release all code and derived data.`,
       identifier: mockArticleDoi(),
       identifierType: "doi",
+      resourceSubType: "ResearchArticle",
       resourceType: "JournalArticle",
     },
-    {
-      title: `${method} for ${task}: a preprint`,
-      description: `This preprint describes how we used ${method.toLowerCase()} for ${task} in the ${domain.project}. It has not yet been peer reviewed.`,
-      identifier: mockPreprintDoi(),
-      identifierType: "doi",
-      resourceType: "Preprint",
-    },
+    pick([
+      {
+        title: `${method} for ${task}: a systematic review`,
+        description: `We systematically searched the literature for studies that used ${method.toLowerCase()} for ${task}, and summarize their designs, data and reported performance. The protocol was registered before the search began.`,
+        identifier: mockArticleDoi(),
+        identifierType: "doi",
+        resourceSubType: "SystematicReview",
+        resourceType: "JournalArticle",
+      },
+      {
+        title: `${capitalize(task)}: a review of current methods`,
+        description: `A narrative review of approaches to ${task}, written for researchers new to the ${domain.project}. We compare the main methods, their assumptions and the open problems that remain.`,
+        identifier: mockArticleDoi(),
+        identifierType: "doi",
+        resourceSubType: "ReviewArticle",
+        resourceType: "JournalArticle",
+      },
+      {
+        title: `Lessons from the ${domain.project}: a commentary on ${task}`,
+        description: `A short commentary on what the ${domain.project} learned about ${task}, and what other studies of ${domain.topic} could do differently.`,
+        identifier: mockArticleDoi(),
+        identifierType: "doi",
+        resourceSubType: "Commentary",
+        resourceType: "JournalArticle",
+      },
+    ]),
+    pick([
+      {
+        title: `${method} for ${task}: a preprint`,
+        description: `This preprint describes how we used ${method.toLowerCase()} for ${task} in the ${domain.project}. It has not yet been peer reviewed.`,
+        identifier: mockPreprintDoi(),
+        identifierType: "doi",
+        resourceType: "Preprint",
+      },
+      {
+        title: `${capitalize(task)} in the ${domain.project}: a working paper`,
+        description: `A working paper on our approach to ${task}, shared for comment before submission. Figures and conclusions may change in later drafts.`,
+        identifier: mockPreprintDoi(),
+        identifierType: "doi",
+        resourceSubType: "WorkingPaper",
+        resourceType: "Preprint",
+      },
+    ]),
     {
       title: `Notebook: reproducing the main figures for ${task}`,
-      description: `A Jupyter notebook that downloads the published ${modality} data, runs the analysis end to end and regenerates every figure in the paper. Expected runtime is about 20 minutes on a laptop.`,
-      identifier: `https://github.com/${mockRepository(domain)}/blob/main/notebooks/figures.ipynb`,
+      description: `${notebook.description} that downloads the published ${modality} data, runs the analysis end to end and regenerates every figure in the paper. Expected runtime is about 20 minutes on a laptop.`,
+      identifier: `https://github.com/${mockRepository(domain)}/blob/main/notebooks/figures.${notebook.extension}`,
       identifierType: "url",
+      resourceSubType: notebook.subType,
       resourceType: "ComputationalNotebook",
     },
   ];
@@ -479,8 +602,10 @@ const toDateValue = (date: Date) => date.toISOString().slice(0, 10);
  * person, a ROR ID for an organization, and empty otherwise. The project runs
  * from a few years back to a few years ahead so it reads as active.
  */
-export const mockCollectionDetails = (collectionType: string) => {
-  const domain = pickDomain();
+export const mockCollectionDetails = (
+  collectionType: string,
+  domain: ResearchDomain = pickDomain(),
+) => {
   const slug = slugify(domain.project).split("-").slice(0, 4).join("-");
 
   const keywords = faker.helpers.arrayElements(

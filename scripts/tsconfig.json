@@ -5,5 +5,5 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["./**/*.ts"]
+  "include": ["./**/*.ts", "../shared/types/modules.d.ts"]
 }
