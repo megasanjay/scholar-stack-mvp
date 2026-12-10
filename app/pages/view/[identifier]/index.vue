@@ -1001,7 +1001,7 @@ const citation = computed(() => {
 
           <!-- Star and export, shared by every layout -->
           <DefineActions>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <UFieldGroup>
                 <UTooltip
                   :text="
@@ -1050,6 +1050,7 @@ const citation = computed(() => {
                   variant="outline"
                   icon="i-lucide-download"
                   trailing-icon="i-lucide-chevron-down"
+                  class="whitespace-nowrap"
                 >
                   Download metadata
                 </UButton>
