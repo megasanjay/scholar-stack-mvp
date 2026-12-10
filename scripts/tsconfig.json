@@ -1,0 +1,9 @@
+{
+  // Standalone Node scripts run with tsx. Nuxt's generated configs set
+  // "types": [] and don't include scripts/, so opt into Node types here.
+  "extends": "../.nuxt/tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts"]
+}
