@@ -40,7 +40,7 @@ const emailVerified = computed(
               <UButton label="Log in" size="lg" />
             </NuxtLink>
 
-            <NuxtLink v-if="!loggedIn" to="/register">
+            <NuxtLink v-if="!loggedIn" to="/signup">
               <UButton label="Get started" color="neutral" size="lg" />
             </NuxtLink>
 

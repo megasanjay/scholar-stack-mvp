@@ -181,7 +181,6 @@ export default defineEventHandler(async (event) => {
       await tx.internalRelation.createMany({
         data: internalRelations.map((relation) => ({
           action: "create",
-          mirror: relation.mirror,
           originalRelationId: null,
           resourceType: relation.resourceType,
           sourceId: created.id,

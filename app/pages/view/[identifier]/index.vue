@@ -78,14 +78,8 @@ const externalRelations = computed(
     [],
 );
 
-// Each internal relation is stored twice (once as its mirror), so only list
-// the original when counting or listing them
-const listedInternalRelations = computed(() =>
-  internalRelations.value.filter((relation) => !relation.mirror),
-);
-
 const relationCount = computed(
-  () => listedInternalRelations.value.length + externalRelations.value.length,
+  () => internalRelations.value.length + externalRelations.value.length,
 );
 
 /* -------------------------------------------------------------------------- */
@@ -809,7 +803,6 @@ const exportJson = () => {
         type: relation.type,
       })),
       internal: internalRelations.value.map((relation) => ({
-        mirror: relation.mirror,
         resourceType: relation.resourceType,
         sourceId: relation.sourceId,
         targetId: relation.targetId,
@@ -1986,7 +1979,7 @@ const citation = computed(() => {
                             class="flex items-center gap-4 text-xs text-(--ui-text-muted) tabular-nums"
                           >
                             <span>
-                              {{ listedInternalRelations.length }} within the
+                              {{ internalRelations.length }} within the
                               collection
                             </span>
 
@@ -2014,7 +2007,7 @@ const citation = computed(() => {
 
                       <ul class="divide-y divide-(--ui-border) text-sm">
                         <li
-                          v-for="relation in listedInternalRelations"
+                          v-for="relation in internalRelations"
                           :key="relation.id"
                           class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4 sm:px-6"
                         >

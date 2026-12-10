@@ -117,16 +117,12 @@ const getRelationName = (relationType: string) =>
 /* -------------------------------------------------------------------------- */
 
 const remappedRelations = [
-  // Each internal relation is stored twice (once as its mirror); drawing both
-  // would put two opposing arrows between every pair of resources
-  ...props.relations.internal
-    .filter((relation) => !relation.mirror)
-    .map((relation) => ({
-      id: relation.id,
-      label: relation.type,
-      source: relation.sourceId,
-      target: relation.targetId,
-    })),
+  ...props.relations.internal.map((relation) => ({
+    id: relation.id,
+    label: relation.type,
+    source: relation.sourceId,
+    target: relation.targetId,
+  })),
   ...props.relations.external.map((relation) => ({
     id: relation.id,
     label: relation.type,

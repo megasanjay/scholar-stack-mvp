@@ -119,6 +119,8 @@ export default defineEventHandler(async (event) => {
                 targetId: z.string(),
                 type: z.string(),
                 resourceType: z.string().nullish(),
+                // Exports made when each relation was stored twice mark the
+                // reverse copy with mirror: true. Those rows are skipped
                 mirror: z.boolean().optional(),
               }),
             )
@@ -386,6 +388,8 @@ export default defineEventHandler(async (event) => {
       // Create internal relations
       if (relations?.internal) {
         for (const relationData of relations.internal) {
+          if (relationData.mirror) continue;
+
           const newSourceId = resourceIdMap[relationData.sourceId];
           const newTargetId = resourceIdMap[relationData.targetId];
 
@@ -402,7 +406,6 @@ export default defineEventHandler(async (event) => {
               targetId: newTargetId,
               type: relationData.type,
               resourceType: relationData.resourceType || null,
-              mirror: relationData.mirror || false,
               action: "create",
               versionId: version.id,
             },

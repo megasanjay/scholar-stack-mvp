@@ -63,8 +63,7 @@ export default defineEventHandler(async (event) => {
   // before the first publish, when everything is new
   let changedDetails: CollectionDetailField[] = [];
 
-  // Relations added, updated or removed in the draft, by action. Each internal
-  // relation is stored twice (once as its mirror), so only originals count
+  // Relations added, updated or removed in the draft, by action
   const changedRelations: Record<string, number> = {};
 
   if (draft && !publishedVersion) {
@@ -81,7 +80,7 @@ export default defineEventHandler(async (event) => {
     const [internalRelationEdits, externalRelationEdits] = await Promise.all([
       prisma.internalRelation.groupBy({
         _count: { _all: true },
-        by: ["action", "mirror"],
+        by: ["action"],
         where: editedFilter,
       }),
       prisma.externalRelation.groupBy({
@@ -91,10 +90,7 @@ export default defineEventHandler(async (event) => {
       }),
     ]);
 
-    for (const row of [
-      ...internalRelationEdits.filter((row) => !row.mirror),
-      ...externalRelationEdits,
-    ]) {
+    for (const row of [...internalRelationEdits, ...externalRelationEdits]) {
       if (!row.action) continue;
 
       changedRelations[row.action] =

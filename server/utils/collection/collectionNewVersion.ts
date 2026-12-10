@@ -180,7 +180,6 @@ async function createDraft(
       data: originalInternalRelations.map((internalRelation) => {
         return {
           action: "clone",
-          mirror: internalRelation.mirror,
           originalRelationId: internalRelation.id,
           resourceType: internalRelation.resourceType,
           sourceId: getClonedResourceId(internalRelation.sourceId),

@@ -340,6 +340,9 @@ model Resource {
 
   ExternalRelationSource ExternalRelation[]
 
+  // Target of the composite foreign keys on InternalRelation and
+  // ExternalRelation, which keep a relation in its resources' version
+  @@unique([id, versionId])
   @@index([versionId])
 }
 
@@ -349,21 +352,23 @@ model InternalRelation {
   originalRelation   InternalRelation? @relation("OriginalInternalRelation", fields: [originalRelationId], references: [id])
   originalRelationId String?
 
+  // source and target are keyed on (id, versionId) as well as id, so the
+  // database guarantees both resources belong to the relation's version
   sourceId String
-  source   Resource @relation("SourceRelation", fields: [sourceId], references: [id], onDelete: Cascade)
+  source   Resource @relation("SourceRelation", fields: [sourceId, versionId], references: [id, versionId], onDelete: Cascade)
 
   targetId String
-  target   Resource @relation("TargetRelation", fields: [targetId], references: [id], onDelete: Cascade)
+  target   Resource @relation("TargetRelation", fields: [targetId, versionId], references: [id, versionId], onDelete: Cascade)
 
   type         String // isCitedBy, etc 
   resourceType String? // Book, Article, etc
 
   action String? // delete
 
-  mirror Boolean @default(false)
-
-  versionId Int?
-  version   Version? @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  // Stored once: the reverse (B IsCitedBy A for A Cites B) is derived from
+  // the type's mirror in relation-type.json, never stored as its own row
+  versionId Int
+  version   Version @relation(fields: [versionId], references: [id], onDelete: Cascade)
 
   created DateTime @default(now())
   updated DateTime @updatedAt
@@ -378,8 +383,9 @@ model InternalRelation {
 model ExternalRelation {
   id String @id @default(cuid())
 
+  // Keyed on (id, versionId) so the source must belong to the relation's version
   sourceId String
-  source   Resource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  source   Resource @relation(fields: [sourceId, versionId], references: [id, versionId], onDelete: Cascade)
 
   originalRelation   ExternalRelation? @relation("OriginalExternalRelation", fields: [originalRelationId], references: [id])
   originalRelationId String?
@@ -392,8 +398,8 @@ model ExternalRelation {
 
   action String? // delete | clone | ...
 
-  versionId Int?
-  version   Version? @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  versionId Int
+  version   Version @relation(fields: [versionId], references: [id], onDelete: Cascade)
 
   created DateTime @default(now())
   updated DateTime @updatedAt

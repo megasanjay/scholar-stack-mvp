@@ -54,7 +54,6 @@ interface CatalogInternalRelation {
   type: string;
   resourceType: string;
   action: null;
-  mirror: boolean;
   created: Date;
   updated: Date;
 }
