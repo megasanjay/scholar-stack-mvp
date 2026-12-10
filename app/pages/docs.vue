@@ -222,7 +222,7 @@ const faq = [
             class="bg-elevated overflow-x-auto rounded-lg p-4 text-sm"
           ><code>Title:       Survey responses, wave 1
 Type:        Dataset
-Identifier:  doi:10.5281/zenodo.1234567</code></pre>
+Identifier:  doi:10.9898/zenodo.1234567</code></pre>
         </section>
 
         <USeparator />

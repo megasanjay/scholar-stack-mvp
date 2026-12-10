@@ -135,10 +135,10 @@ const SITE_URL = "https://sciconnect.io";
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
 const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
 const collectionDoi = computed(
-  () => `10.5281/sciconnect.${collectionId.value}`,
+  () => `10.9898/sciconnect.${collectionId.value}`,
 );
 const versionDoi = computed(
-  () => `10.5281/sciconnect.${collectionId.value}.${data.value?.id}`,
+  () => `10.9898/sciconnect.${collectionId.value}.${data.value?.id}`,
 );
 
 /* -------------------------------------------------------------------------- */

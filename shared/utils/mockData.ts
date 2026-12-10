@@ -276,7 +276,7 @@ export const mockVersionLabel = () =>
 
 /** A Zenodo-style DOI, the kind most datasets and software releases get */
 const mockZenodoDoi = () =>
-  `10.5281/zenodo.${faker.number.int({ max: 15999999, min: 10000000 })}`;
+  `10.9898/zenodo.${faker.number.int({ max: 15999999, min: 10000000 })}`;
 
 /** A bioRxiv/medRxiv-style DOI */
 const mockPreprintDoi = () => {
