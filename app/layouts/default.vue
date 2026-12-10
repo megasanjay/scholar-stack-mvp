@@ -1,5 +1,12 @@
 <script setup lang="ts">
-const { loggedIn, user } = useUserSession();
+const { clear, loggedIn, user } = useUserSession();
+
+const logout = async () => {
+  // Awaited: until the session is cleared, /login still sees a signed-in user
+  // and sends them back to the dashboard
+  await clear();
+  await navigateTo("/login");
+};
 
 const devMode = process.env.NODE_ENV !== "production";
 
@@ -41,7 +48,13 @@ const emailVerified = computed(
               <UButton label="Dashboard" color="neutral" size="lg" />
             </NuxtLink>
 
-            <UButton label="Logout" color="neutral" size="lg" />
+            <UButton
+              v-if="loggedIn"
+              label="Logout"
+              color="neutral"
+              size="lg"
+              @click="logout"
+            />
 
             <button
               data-collapse-toggle="mobile-menu-2"

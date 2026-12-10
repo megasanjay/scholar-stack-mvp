@@ -16,7 +16,9 @@ const currentWorkspaceId = computed(() => {
 });
 
 const logout = async () => {
-  clear();
+  // Awaited: until the session is cleared, /login still sees a signed-in user
+  // and sends them back to the dashboard
+  await clear();
   await navigateTo("/login");
 };
 
