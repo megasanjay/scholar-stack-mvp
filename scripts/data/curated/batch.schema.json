@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "batch": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of this batch, e.g. 2026-12-09-ai-readi"
+    },
+    "notes": {
+      "description": "Anything the reviewer should know. Not imported",
+      "type": "string"
+    },
+    "collections": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "description": "To add to a collection that already exists, its id from history.md. Leave out for a new collection",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "type": {
+            "type": "string",
+            "enum": ["person", "project", "organization", "other"]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 350
+          },
+          "subjectIdentifier": {
+            "description": "Who the collection is about: the ORCID iD for a person collection, the ROR ID for an organization collection",
+            "type": "string",
+            "maxLength": 200
+          },
+          "websiteUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "format": "uri"
+          },
+          "keywords": {
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "license": {
+            "description": "SPDX identifier for the collection's metadata, usually CC0-1.0 or CC-BY-4.0",
+            "type": "string",
+            "maxLength": 100
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fundingReferences": {
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "funderName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "funderIdentifier": {
+                  "default": "",
+                  "description": "https://ror.org/<id> or a Crossref Funder ID",
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "funderIdentifierType": {
+                  "default": "",
+                  "type": "string",
+                  "enum": ["ROR", "Crossref Funder ID", "Other", ""]
+                },
+                "awardNumber": {
+                  "default": "",
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "awardTitle": {
+                  "default": "",
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "required": ["funderName"],
+              "additionalProperties": false
+            }
+          },
+          "creators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nameType": {
+                  "type": "string",
+                  "enum": ["Personal", "Organizational"]
+                },
+                "givenName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Given name, or the organization's full name"
+                },
+                "familyName": {
+                  "default": "",
+                  "description": "Empty for organizations",
+                  "type": "string"
+                },
+                "affiliation": {
+                  "default": "",
+                  "type": "string"
+                },
+                "identifier": {
+                  "default": "",
+                  "description": "Bare ORCID iD for a person (0000-0002-1825-0097), bare ROR ID for an organization (03yrm5c26). Leave empty rather than guess",
+                  "type": "string"
+                }
+              },
+              "required": ["nameType", "givenName"],
+              "additionalProperties": false
+            }
+          },
+          "changelog": {
+            "description": "Markdown for this version's changelog. Written for you from the changes when left out",
+            "type": "string",
+            "maxLength": 5000
+          },
+          "resources": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "description": "Short handle to point relations at this resource, unique in the collection, e.g. paper-main. Defaults to the identifier",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "identifierType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "`value` of an entry in app/assets/json/prefix.json (doi, github, arxiv, pubmed, pmc, clinicaltrials, swh, rrid, ...), or url"
+                },
+                "identifier": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048,
+                  "description": "The bare identifier that matches the type's pattern, not a resolver link: 10.1038/s41586-021-03819-2, not https://doi.org/10.1038/..."
+                },
+                "versionLabel": {
+                  "description": "Release of the resource, e.g. v2.1.0. Needed on both ends of IsNewVersionOf, IsPreviousVersionOf and IsVersionOf",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "description": {
+                  "default": "",
+                  "description": "Plain text, from the resource's own abstract or README",
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "resourceType": {
+                  "type": "string",
+                  "enum": [
+                    "Audiovisual",
+                    "Award",
+                    "Book",
+                    "BookChapter",
+                    "Collection",
+                    "ComputationalNotebook",
+                    "ConferencePaper",
+                    "ConferenceProceeding",
+                    "DataPaper",
+                    "Dataset",
+                    "Dissertation",
+                    "Event",
+                    "Image",
+                    "Instrument",
+                    "InteractiveResource",
+                    "Journal",
+                    "JournalArticle",
+                    "Model",
+                    "OutputManagementPlan",
+                    "PeerReview",
+                    "PhysicalObject",
+                    "Poster",
+                    "Preprint",
+                    "Presentation",
+                    "Project",
+                    "Report",
+                    "Service",
+                    "Software",
+                    "Sound",
+                    "Standard",
+                    "StudyRegistration",
+                    "Text",
+                    "Workflow",
+                    "Other"
+                  ],
+                  "description": "DataCite resourceTypeGeneral"
+                },
+                "resourceSubType": {
+                  "description": "Finer type; must belong to resourceType (parentType in resource-sub-type.json)",
+                  "type": "string",
+                  "enum": [
+                    "VideoRecording",
+                    "LectureRecording",
+                    "Animation",
+                    "VideoInterview",
+                    "VideoPodcast",
+                    "ResearchGrant",
+                    "Fellowship",
+                    "Scholarship",
+                    "Prize",
+                    "Monograph",
+                    "Textbook",
+                    "EditedVolume",
+                    "Handbook",
+                    "ReviewChapter",
+                    "EncyclopediaEntry",
+                    "JupyterNotebook",
+                    "RMarkdown",
+                    "QuartoDocument",
+                    "FullPaper",
+                    "ShortPaper",
+                    "WorkshopPaper",
+                    "ExtendedAbstract",
+                    "SurveyData",
+                    "ExperimentalData",
+                    "ObservationalData",
+                    "SimulationData",
+                    "ClinicalData",
+                    "GenomicData",
+                    "ImagingData",
+                    "GeospatialData",
+                    "TranscriptomicsData",
+                    "ProteomicsData",
+                    "MetabolomicsData",
+                    "MetagenomicData",
+                    "StructuralData",
+                    "SpectralData",
+                    "ChemicalData",
+                    "NeurophysiologyData",
+                    "BiodiversityData",
+                    "PhDThesis",
+                    "MastersThesis",
+                    "BachelorsThesis",
+                    "Conference",
+                    "Workshop",
+                    "Seminar",
+                    "Webinar",
+                    "Hackathon",
+                    "Figure",
+                    "Photograph",
+                    "Diagram",
+                    "Infographic",
+                    "MicroscopyImage",
+                    "LaboratoryEquipment",
+                    "Sensor",
+                    "Dashboard",
+                    "InteractiveVisualization",
+                    "OnlineCourse",
+                    "ResearchArticle",
+                    "ReviewArticle",
+                    "SystematicReview",
+                    "MetaAnalysis",
+                    "CaseStudy",
+                    "Letter",
+                    "Editorial",
+                    "Commentary",
+                    "MachineLearningModel",
+                    "StatisticalModel",
+                    "SimulationModel",
+                    "MathematicalModel",
+                    "SystemsBiologyModel",
+                    "DataManagementPlan",
+                    "SoftwareManagementPlan",
+                    "JournalReview",
+                    "GrantReview",
+                    "Specimen",
+                    "Sample",
+                    "Artifact",
+                    "CellLine",
+                    "Antibody",
+                    "Plasmid",
+                    "OrganismStrain",
+                    "WorkingPaper",
+                    "TechnicalReport",
+                    "ProgressReport",
+                    "FinalReport",
+                    "WhitePaper",
+                    "PolicyBrief",
+                    "APIService",
+                    "DataPortal",
+                    "Library",
+                    "Framework",
+                    "WebApplication",
+                    "DesktopApplication",
+                    "MobileApp",
+                    "CommandLineTool",
+                    "AnalysisCode",
+                    "AudioRecording",
+                    "Podcast",
+                    "Interview",
+                    "Music",
+                    "AudioLecture",
+                    "TechnicalStandard",
+                    "MetadataSchema",
+                    "Ontology",
+                    "ReportingGuideline",
+                    "DataFormat",
+                    "ClinicalTrial",
+                    "Preregistration",
+                    "ObservationalStudy",
+                    "SystematicReviewRegistration",
+                    "Protocol",
+                    "Codebook",
+                    "TechnicalDocumentation",
+                    "Questionnaire",
+                    "CourseMaterial",
+                    "BlogPost",
+                    "Patent",
+                    "LabNotebook",
+                    "InterviewTranscript",
+                    "DataWorkflow",
+                    "AnalysisWorkflow"
+                  ]
+                },
+                "newVersionOf": {
+                  "description": "The earlier release this one replaces. Adds an IsNewVersionOf relation and keeps both in one lineage. Both need a versionLabel",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sources": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "description": "Pages where you confirmed the identifier resolves and the metadata is right. Checked by a person, not imported"
+                }
+              },
+              "required": [
+                "identifierType",
+                "identifier",
+                "title",
+                "resourceType",
+                "sources"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "relations": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A resource of this collection: the ref of a resource in this batch, or the identifier of one already in the collection (see history.md). Write identifier@versionLabel when the identifier is listed with more than one version label"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "IsCitedBy",
+                    "Cites",
+                    "IsSupplementTo",
+                    "IsSupplementedBy",
+                    "IsContinuedBy",
+                    "Continues",
+                    "Describes",
+                    "IsDescribedBy",
+                    "HasMetadata",
+                    "IsMetadataFor",
+                    "HasVersion",
+                    "IsVersionOf",
+                    "IsNewVersionOf",
+                    "IsPreviousVersionOf",
+                    "IsPartOf",
+                    "HasPart",
+                    "IsPublishedIn",
+                    "IsReferencedBy",
+                    "References",
+                    "IsDocumentedBy",
+                    "Documents",
+                    "IsCompiledBy",
+                    "Compiles",
+                    "IsVariantFormOf",
+                    "IsOriginalFormOf",
+                    "IsIdenticalTo",
+                    "IsReviewedBy",
+                    "Reviews",
+                    "IsDerivedFrom",
+                    "IsSourceOf",
+                    "IsRequiredBy",
+                    "Requires",
+                    "Obsoletes",
+                    "IsObsoletedBy"
+                  ],
+                  "description": "DataCite relation type, read as <source> <type> <target>: a paper References a dataset, a dataset IsDescribedBy a paper, software IsDocumentedBy a paper"
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A resource of this collection: the ref of a resource in this batch, or the identifier of one already in the collection (see history.md). Write identifier@versionLabel when the identifier is listed with more than one version label"
+                }
+              },
+              "required": ["source", "type", "target"],
+              "additionalProperties": false
+            }
+          },
+          "externalRelations": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A resource of this collection: the ref of a resource in this batch, or the identifier of one already in the collection (see history.md). Write identifier@versionLabel when the identifier is listed with more than one version label"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "IsCitedBy",
+                    "Cites",
+                    "IsSupplementTo",
+                    "IsSupplementedBy",
+                    "IsContinuedBy",
+                    "Continues",
+                    "Describes",
+                    "IsDescribedBy",
+                    "HasMetadata",
+                    "IsMetadataFor",
+                    "HasVersion",
+                    "IsVersionOf",
+                    "IsNewVersionOf",
+                    "IsPreviousVersionOf",
+                    "IsPartOf",
+                    "HasPart",
+                    "IsPublishedIn",
+                    "IsReferencedBy",
+                    "References",
+                    "IsDocumentedBy",
+                    "Documents",
+                    "IsCompiledBy",
+                    "Compiles",
+                    "IsVariantFormOf",
+                    "IsOriginalFormOf",
+                    "IsIdenticalTo",
+                    "IsReviewedBy",
+                    "Reviews",
+                    "IsDerivedFrom",
+                    "IsSourceOf",
+                    "IsRequiredBy",
+                    "Requires",
+                    "Obsoletes",
+                    "IsObsoletedBy"
+                  ],
+                  "description": "DataCite relation type, read as <source> <type> <target>: a paper References a dataset, a dataset IsDescribedBy a paper, software IsDocumentedBy a paper"
+                },
+                "targetType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Identifier type of the target, as for resources"
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048,
+                  "description": "Bare identifier of something outside the collection"
+                },
+                "resourceType": {
+                  "type": "string",
+                  "enum": [
+                    "Audiovisual",
+                    "Award",
+                    "Book",
+                    "BookChapter",
+                    "Collection",
+                    "ComputationalNotebook",
+                    "ConferencePaper",
+                    "ConferenceProceeding",
+                    "DataPaper",
+                    "Dataset",
+                    "Dissertation",
+                    "Event",
+                    "Image",
+                    "Instrument",
+                    "InteractiveResource",
+                    "Journal",
+                    "JournalArticle",
+                    "Model",
+                    "OutputManagementPlan",
+                    "PeerReview",
+                    "PhysicalObject",
+                    "Poster",
+                    "Preprint",
+                    "Presentation",
+                    "Project",
+                    "Report",
+                    "Service",
+                    "Software",
+                    "Sound",
+                    "Standard",
+                    "StudyRegistration",
+                    "Text",
+                    "Workflow",
+                    "Other"
+                  ],
+                  "description": "What the target is"
+                }
+              },
+              "required": [
+                "source",
+                "type",
+                "targetType",
+                "target",
+                "resourceType"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "remove": {
+            "default": [],
+            "description": "Resources already in the collection to take out (retracted, superseded with no new release, wrongly added)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A resource of this collection: the ref of a resource in this batch, or the identifier of one already in the collection (see history.md). Write identifier@versionLabel when the identifier is listed with more than one version label"
+            }
+          }
+        },
+        "required": ["type", "title", "description"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["batch", "collections"],
+  "additionalProperties": false
+}

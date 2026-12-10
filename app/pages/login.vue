@@ -40,6 +40,29 @@ const state = reactive({
   password: isDev ? "Radium-Polonium-1898!" : "",
 });
 
+// Development only: the ghost account hosts the curated collections
+const ghostLoading = ref(false);
+
+async function signInAsGhost() {
+  ghostLoading.value = true;
+
+  await $fetch("/api/auth/dev/ghost", { method: "POST" })
+    .then(() => {
+      window.location.href = "/workspaces/ghost-curated";
+    })
+    .catch((error) => {
+      toast.add({
+        title: "Could not sign in as the ghost account",
+        color: "error",
+        description: error.data?.statusMessage,
+        icon: "i-lucide-circle-alert",
+      });
+    })
+    .finally(() => {
+      ghostLoading.value = false;
+    });
+}
+
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   const body = {
     emailAddress: event.data.emailAddress,
@@ -173,6 +196,19 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         Sign in
       </UButton>
     </UForm>
+
+    <UButton
+      v-if="isDev"
+      color="neutral"
+      variant="outline"
+      size="lg"
+      block
+      icon="i-lucide-ghost"
+      :loading="ghostLoading"
+      @click="signInAsGhost"
+    >
+      Sign in as ghost (dev only)
+    </UButton>
 
     <p class="text-dimmed text-center text-xs">
       By signing in, you agree to our

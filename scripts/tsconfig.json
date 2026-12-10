@@ -3,7 +3,12 @@
   // "types": [] and don't include scripts/, so opt into Node types here.
   "extends": "../.nuxt/tsconfig.node.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    // Scripts reuse a few server utils (ghostUser.ts), which import through
+    // Nuxt's #shared alias. tsx strips their type-only imports at runtime.
+    "paths": {
+      "#shared/*": ["../shared/*"]
+    }
   },
   "include": ["./**/*.ts", "../shared/types/modules.d.ts"]
 }

@@ -25,11 +25,14 @@ import { parseArgs } from "node:util";
 import { faker } from "@faker-js/faker";
 import { createId } from "@paralleldrive/cuid2";
 import { PrismaPg } from "@prisma/adapter-pg";
-import calver from "calver";
-import RELATION_TYPE_JSON from "../app/assets/json/relation-type.json";
 import DEMO_RESOURCES from "./data/demo-resources.json";
+import {
+  cloneNextDraft,
+  identifierKey,
+  publishDraft,
+  type Tx,
+} from "./lib/drafts";
 import { type Prisma, PrismaClient } from "../shared/generated/client";
-import { validateIdentifier } from "../shared/utils/identifier";
 import { MAX_DESCRIPTION_LENGTH } from "../shared/utils/limits";
 import {
   mockAffiliation,
@@ -42,20 +45,11 @@ import {
   pickDomain,
   type ResearchDomain,
 } from "../shared/utils/mockData";
-import {
-  isValidResourceSubType,
-  isValidResourceType,
-} from "../shared/utils/resourceType";
-import {
-  isValidCollectionType,
-  isValidRelationType,
-} from "../shared/utils/vocabulary";
+import { isValidCollectionType } from "../shared/utils/vocabulary";
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
-
-type Tx = Prisma.TransactionClient;
 
 type DraftResource = Prisma.ResourceGetPayload<object>;
 
@@ -64,16 +58,6 @@ class UsageError extends Error {}
 const pick = <T>(items: readonly T[]): T => faker.helpers.arrayElement(items);
 
 const int = (min: number, max: number) => faker.number.int({ max, min });
-
-const MIRRORS = new Map(
-  RELATION_TYPE_JSON.map((type) => [type.value, type.mirror ?? ""]),
-);
-
-const VERSION_RELATION_TYPES = new Set([
-  "IsNewVersionOf",
-  "IsPreviousVersionOf",
-  "IsVersionOf",
-]);
 
 /*
  * ---------------------------------------------------------------------------
@@ -245,13 +229,6 @@ const mockCollectionContent = (
  * Draft editing, the way the API does it
  * ---------------------------------------------------------------------------
  */
-
-const identifierKey = (r: {
-  identifier: string;
-  identifierType: string;
-  versionLabel: string | null;
-}) =>
-  `${r.identifierType}:${r.identifier.trim().toLowerCase()}:${r.versionLabel?.trim().toLowerCase()}`;
 
 /**
  * Tracks one draft's resources and relations while it is being changed, so
@@ -585,310 +562,6 @@ const evolveVersion = async (draft: Draft) => {
 
 /*
  * ---------------------------------------------------------------------------
- * Validate, publish and clone, the way the API does it
- * ---------------------------------------------------------------------------
- */
-
-/**
- * The checks of server/utils/collection/validateCollectionDraftVersion.ts,
- * plus the per-field checks the API runs when items are created
- */
-const validateDraft = async (tx: Tx, versionId: number) => {
-  const version = await tx.version.findUniqueOrThrow({
-    include: { ExternalRelation: true, InternalRelation: true, Resource: true },
-    where: { id: versionId },
-  });
-
-  const errors: string[] = [];
-  const identifiers = new Set<string>();
-  const byId = new Map(version.Resource.map((r) => [r.id, r]));
-
-  for (const r of version.Resource) {
-    if (!r.title || !r.identifier || !r.identifierType || !r.resourceType) {
-      errors.push(`Resource ${r.id} is missing a required field`);
-    }
-
-    if (!isValidResourceType(r.resourceType)) {
-      errors.push(`Resource ${r.id} has unknown type ${r.resourceType}`);
-    }
-
-    if (
-      r.resourceSubType &&
-      !isValidResourceSubType(r.resourceType, r.resourceSubType)
-    ) {
-      errors.push(
-        `Resource ${r.id}: sub type ${r.resourceSubType} does not belong to ${r.resourceType}`,
-      );
-    }
-
-    const identifierError = validateIdentifier(r.identifierType, r.identifier);
-
-    if (identifierError) {
-      errors.push(`Resource ${r.id}: ${identifierError} (${r.identifier})`);
-    }
-
-    const key = identifierKey(r);
-
-    if (identifiers.has(key)) {
-      errors.push(`Resource ${r.id}: identifier is not unique`);
-    }
-
-    identifiers.add(key);
-  }
-
-  const seen = new Set<string>();
-
-  for (const r of version.InternalRelation) {
-    if (!isValidRelationType(r.type)) {
-      errors.push(`Relation ${r.id} has unknown type ${r.type}`);
-    }
-
-    if (r.sourceId === r.targetId) {
-      errors.push(`Relation ${r.id} has the same source and target`);
-    }
-
-    const key = `${r.sourceId}:${r.targetId}:${r.type}`;
-    const flipped = `${r.targetId}:${r.sourceId}:${r.type}`;
-
-    if (seen.has(key) || seen.has(flipped)) {
-      errors.push(`Relation ${r.id} is a duplicate`);
-    }
-
-    seen.add(key);
-    seen.add(flipped);
-
-    if (
-      VERSION_RELATION_TYPES.has(r.type) &&
-      (!byId.get(r.sourceId)?.versionLabel ||
-        !byId.get(r.targetId)?.versionLabel)
-    ) {
-      errors.push(`Relation ${r.id} needs a version label on both resources`);
-    }
-
-    const mirror = MIRRORS.get(r.type);
-
-    if (
-      mirror &&
-      version.InternalRelation.some(
-        (other) =>
-          other.sourceId === r.targetId &&
-          other.targetId === r.sourceId &&
-          other.type === mirror,
-      )
-    ) {
-      errors.push(`Relation ${r.id} has a mirror relation`);
-    }
-  }
-
-  seen.clear();
-
-  for (const r of version.ExternalRelation) {
-    if (!isValidRelationType(r.type) || !isValidResourceType(r.resourceType)) {
-      errors.push(`External relation ${r.id} has an unknown type`);
-    }
-
-    const identifierError = validateIdentifier(r.targetType, r.target);
-
-    if (identifierError) {
-      errors.push(
-        `External relation ${r.id}: ${identifierError} (${r.target})`,
-      );
-    }
-
-    const key = `${r.sourceId}:${r.target}:${r.type}`;
-
-    if (seen.has(key)) {
-      errors.push(`External relation ${r.id} is a duplicate`);
-    }
-
-    seen.add(key);
-
-    if (
-      VERSION_RELATION_TYPES.has(r.type) &&
-      !byId.get(r.sourceId)?.versionLabel
-    ) {
-      errors.push(
-        `External relation ${r.id} needs a version label on its source`,
-      );
-    }
-  }
-
-  if (errors.length > 0) {
-    throw new Error(
-      `Draft version ${versionId} is not valid:\n  ${errors.join("\n  ")}`,
-    );
-  }
-};
-
-/** server/api/collections/[collectionid]/publish.post.ts, without the new draft */
-const publishDraft = async (
-  tx: Tx,
-  collectionId: number,
-  changelog: string,
-) => {
-  const draft = await tx.version.findFirstOrThrow({
-    include: { ExternalRelation: true, InternalRelation: true, Resource: true },
-    where: { collectionId, published: false },
-  });
-
-  await validateDraft(tx, draft.id);
-
-  const lastPublished = await tx.version.findFirst({
-    orderBy: { publishedOn: "desc" },
-    where: { collectionId, published: true },
-  });
-
-  const name = calver.inc(
-    "yyyy.ww.minor",
-    lastPublished?.name || "",
-    "calendar.minor",
-  );
-
-  await tx.version.update({
-    data: {
-      changelog,
-      name,
-      published: true,
-      publishedOn: new Date(),
-      views: int(20, 600),
-    },
-    where: { id: draft.id },
-  });
-
-  await tx.resource.deleteMany({
-    where: {
-      id: {
-        in: draft.Resource.filter((r) => r.action === "delete").map(
-          (r) => r.id,
-        ),
-      },
-    },
-  });
-
-  // Seed a few clicks on the published resources; drafts' clicks are never shown
-  for (const resource of draft.Resource.filter((r) => r.action !== "delete")) {
-    await tx.resource.update({
-      data: { action: null, clicks: int(0, 150), originalResourceId: null },
-      where: { id: resource.id },
-    });
-  }
-
-  await tx.externalRelation.deleteMany({
-    where: {
-      id: {
-        in: draft.ExternalRelation.filter((r) => r.action === "delete").map(
-          (r) => r.id,
-        ),
-      },
-    },
-  });
-
-  await tx.internalRelation.deleteMany({
-    where: {
-      id: {
-        in: draft.InternalRelation.filter((r) => r.action === "delete").map(
-          (r) => r.id,
-        ),
-      },
-    },
-  });
-
-  return name;
-};
-
-/** server/utils/collection/collectionNewVersion.ts, for a collection whose latest version is published */
-const cloneNextDraft = async (tx: Tx, collectionId: number) => {
-  const latest = await tx.version.findFirstOrThrow({
-    include: { ExternalRelation: true, InternalRelation: true, Resource: true },
-    orderBy: { created: "desc" },
-    where: { collectionId },
-  });
-
-  if (!latest.published) {
-    throw new Error(`Collection ${collectionId} already has a draft`);
-  }
-
-  const draft = await tx.version.create({
-    data: {
-      name: "Draft",
-      changelog: "",
-      collectionId,
-      collectionDescription: latest.collectionDescription,
-      collectionTitle: latest.collectionTitle,
-      creators: latest.creators ?? [],
-      endDate: latest.endDate,
-      fundingReferences: latest.fundingReferences ?? [],
-      keywords: latest.keywords,
-      license: latest.license,
-      startDate: latest.startDate,
-      websiteUrl: latest.websiteUrl,
-    },
-  });
-
-  const cloneIds = new Map<string, string>();
-
-  await tx.resource.createMany({
-    data: latest.Resource.map((r) => {
-      const id = createId();
-
-      cloneIds.set(r.id, id);
-
-      return {
-        id,
-        title: r.title,
-        action: "clone",
-        canonicalId: r.canonicalId,
-        description: r.description,
-        identifier: r.identifier,
-        identifierType: r.identifierType,
-        lineageId: r.lineageId,
-        originalResourceId: r.id,
-        resourceSubType: r.resourceSubType,
-        resourceType: r.resourceType,
-        versionId: draft.id,
-        versionLabel: r.versionLabel,
-      };
-    }),
-  });
-
-  const cloneOf = (id: string) => {
-    const clone = cloneIds.get(id);
-
-    if (!clone) throw new Error(`Resource ${id} was not cloned`);
-
-    return clone;
-  };
-
-  await tx.externalRelation.createMany({
-    data: latest.ExternalRelation.map((r) => ({
-      action: "clone",
-      originalRelationId: r.id,
-      resourceType: r.resourceType,
-      sourceId: cloneOf(r.sourceId),
-      target: r.target,
-      targetType: r.targetType,
-      type: r.type,
-      versionId: draft.id,
-    })),
-  });
-
-  await tx.internalRelation.createMany({
-    data: latest.InternalRelation.map((r) => ({
-      action: "clone",
-      originalRelationId: r.id,
-      resourceType: r.resourceType,
-      sourceId: cloneOf(r.sourceId),
-      targetId: cloneOf(r.targetId),
-      type: r.type,
-      versionId: draft.id,
-    })),
-  });
-
-  return draft.id;
-};
-
-/*
- * ---------------------------------------------------------------------------
  * Collections
  * ---------------------------------------------------------------------------
  */
@@ -956,7 +629,12 @@ const seedCollection = async (
     const changelog =
       v === 0 ? await buildFirstVersion(draft) : await evolveVersion(draft);
 
-    names.push(await publishDraft(tx, collection.id, changelog));
+    names.push(
+      await publishDraft(tx, collection.id, changelog, {
+        clicks: () => int(0, 150),
+        views: () => int(20, 600),
+      }),
+    );
 
     versionId = await cloneNextDraft(tx, collection.id);
   }

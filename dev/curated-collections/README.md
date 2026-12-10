@@ -1,0 +1,57 @@
+# Curated collections
+
+The ghost account hosts a **Curated Collections** workspace (ID `ghost-curated`) of real, published research outputs. An agent with web access (Hermes on LM Studio, on the AI machine) finds them and writes them to a batch file, which is sent to the dev machine with [LocalSend](https://localsend.org) and imported here.
+
+## On the AI machine
+
+1. Start a new Hermes session with web access and give it this message:
+
+   > Read https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/dev/curated-collections/prompt.md and follow it. Focus on: _&lt;optional topic, e.g. "open neuroscience datasets" or "grow collection 12"&gt;_
+
+   That makes one batch, and Hermes stops. To have one session make several, end the message with "Keep going for 10 batches" (or just "Keep going" until you tell it to stop). Each batch covers one topic completely. Hermes writes each batch to its own file, and keeps `~/sciconnect-batches/session-log.md` (the identifiers it has added this session) so it doesn't repeat itself before the batches are imported. Don't send the log over: it isn't a batch.
+
+   If it can't fetch that link, paste the contents of [prompt.md](prompt.md) instead. Either way it reads `history.md` from GitHub, so push after every import (step 6) or it won't see what is already registered.
+
+2. Hermes saves the batch as `~/sciconnect-batches/<date>-<topic>.json`. Send that file to the dev machine with LocalSend (it lands in `~/Downloads` by default).
+
+## On the dev machine
+
+3. Check it without writing anything:
+
+   ```bash
+   pnpm scripts:curated:import ~/Downloads/2026-12-09-alphafold.json --dry-run
+   ```
+
+   Errors name the collection and resource, e.g. a resolver link instead of a bare DOI, or a sub type under the wrong type. Fix them in the file, or send the error output back to Hermes in the same session and ask for a corrected file.
+
+4. Import it. Each changed collection gets a new published version. Add `--draft` to leave the changes in the draft and review them in the app first (**Sign in as ghost** on the login page, dev only).
+
+   ```bash
+   pnpm scripts:curated:import ~/Downloads/2026-12-09-alphafold.json
+   ```
+
+   A batch imported from outside the repository is copied into `scripts/data/curated/batches/`, so the file in `~/Downloads` can be deleted afterwards.
+
+5. Look over the result at `/workspaces/ghost-curated` (signed in as ghost) and fix anything by hand.
+
+6. Commit and push the batch, `history.md` and `imported.json`, so Hermes's next run builds on it:
+
+   ```bash
+   git add scripts/data/curated && git commit -m "data: import curated batch 2026-12-09-alphafold" && git push
+   ```
+
+## Good to know
+
+The import goes to the database in `DATABASE_URL`, and `history.md` is written from that database, so import into the one the deployed site uses if Hermes should build on what is live. A batch is imported once per database (`imported.json`); `--force` imports it again. A collection whose draft has unpublished edits is skipped unless you pass `--draft`. After changing the batch format, run `pnpm scripts:curated:schema` to rewrite `batch.schema.json`.
+
+## Files
+
+| Path                                                                                   | What it is                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [prompt.md](prompt.md)                                                                 | The prompt for Hermes                                               |
+| [scripts/import-curated-collections.ts](../../scripts/import-curated-collections.ts)   | The importer (`pnpm scripts:curated:import`, `:history`, `:schema`) |
+| [scripts/data/curated/batch.schema.json](../../scripts/data/curated/batch.schema.json) | JSON Schema of a batch file, generated from the importer            |
+| [scripts/data/curated/history.md](../../scripts/data/curated/history.md)               | What is registered, written after each import for Hermes to read    |
+| [scripts/data/curated/imported.json](../../scripts/data/curated/imported.json)         | Batches already imported, per database                              |
+| [scripts/data/curated/batches/](../../scripts/data/curated/batches/)                   | Every imported batch file                                           |
+| [server/api/auth/dev/ghost.post.ts](../../server/api/auth/dev/ghost.post.ts)           | Dev-only sign-in as the ghost account                               |

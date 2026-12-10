@@ -91,16 +91,21 @@ The schema is in [prisma/schema.prisma](prisma/schema.prisma), and the generated
 
 ### Scripts
 
-| Command                                                              | What it does                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `pnpm lint`                                                          | Run ESLint and Prettier checks                                       |
-| `pnpm lint:fix`                                                      | Format and fix lint issues                                           |
-| `pnpm build`                                                         | Generate the Prisma client and build for production                  |
-| `pnpm preview`                                                       | Preview the production build                                         |
-| `pnpm scripts:sync:identifiers [--dry-run]`                          | Sync `app/assets/json/prefix.json` with the identifiers.org registry |
-| `pnpm scripts:assign:workspace:slug <workspaceId> <slug \| --clear>` | Set, change or clear an organization workspace's public slug         |
-| `pnpm scripts:truncate:tables`                                       | Empty all tables in the database (destructive)                       |
-| `pnpm reset`                                                         | Remove `node_modules` and build output, then reinstall               |
+| Command                                                              | What it does                                                                                                             |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm lint`                                                          | Run ESLint and Prettier checks                                                                                           |
+| `pnpm lint:fix`                                                      | Format and fix lint issues                                                                                               |
+| `pnpm build`                                                         | Generate the Prisma client and build for production                                                                      |
+| `pnpm preview`                                                       | Preview the production build                                                                                             |
+| `pnpm scripts:sync:identifiers [--dry-run]`                          | Sync `app/assets/json/prefix.json` with the identifiers.org registry                                                     |
+| `pnpm scripts:assign:workspace:slug <workspaceId> <slug \| --clear>` | Set, change or clear an organization workspace's public slug                                                             |
+| `pnpm scripts:truncate:tables`                                       | Empty all tables in the database (destructive)                                                                           |
+| `pnpm scripts:curated:import <batch.json>... [--dry-run] [--draft]`  | Import curated collections of real outputs into the ghost account's workspace ([how](dev/curated-collections/README.md)) |
+| `pnpm reset`                                                         | Remove `node_modules` and build output, then reinstall                                                                   |
+
+### Curated collections
+
+The ghost account hosts a **Curated Collections** workspace of real research outputs that an agent finds on the web. [dev/curated-collections/README.md](dev/curated-collections/README.md) has the step-by-step workflow.
 
 ### Dependencies
 
