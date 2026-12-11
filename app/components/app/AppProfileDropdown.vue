@@ -15,6 +15,9 @@ const currentWorkspaceId = computed(() => {
   return route.params.collectionid ? workspaceStore.currentWorkspaceId : "";
 });
 
+// Log in returns to this page
+const loginLink = computed(() => loginPath(route.fullPath));
+
 const logout = async () => {
   // Awaited: until the session is cleared, /login still sees a signed-in user
   // and sends them back to the dashboard
@@ -76,7 +79,12 @@ const items = computed<DropdownMenuItem[][]>(() => [
   <AuthState>
     <template #default="{ loggedIn }">
       <div v-if="!loggedIn" class="flex items-center gap-2">
-        <UButton to="/login" label="Log in" color="neutral" variant="ghost" />
+        <UButton
+          :to="loginLink"
+          label="Log in"
+          color="neutral"
+          variant="ghost"
+        />
 
         <UButton to="/signup" label="Get started" />
       </div>

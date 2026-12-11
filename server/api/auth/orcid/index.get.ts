@@ -9,7 +9,8 @@ import type { OrcidFlow } from "../../../utils/orcidSignIn";
  * cancel. nuxt-auth-utils' OpenID Connect handler does the state, PKCE and
  * nonce checks.
  *
- * Query on the way out: intent (signin | link).
+ * Query on the way out: intent (signin | link), and for signin, redirect: the
+ * page to return to afterwards.
  *
  * Accounts are never matched by email, so an ORCID iD only ever reaches an
  * account it was deliberately connected to.
@@ -21,15 +22,19 @@ export default defineEventHandler(async (event) => {
 
   if (!returning) {
     const intent: OrcidIntent = query.intent === "link" ? "link" : "signin";
+    const redirect =
+      intent === "signin" ? safeRedirectPath(query.redirect) : undefined;
 
-    if (!config) return sendOutcome(event, intent, "unavailable");
+    if (!config) return sendOutcome(event, intent, "unavailable", redirect);
 
     const { user } = await getUserSession(event);
 
-    if (intent === "link" && !user) return sendRedirect(event, "/login");
-    if (intent === "signin" && user) return sendRedirect(event, "/dashboard");
+    if (intent === "link" && !user) {
+      return sendRedirect(event, loginPath("/profile"));
+    }
+    if (intent === "signin" && user) return sendRedirect(event, redirect!);
 
-    await startOrcidFlow(event, { intent, userId: user?.id });
+    await startOrcidFlow(event, { intent, redirect, userId: user?.id });
   } else if (!config) {
     return sendOutcome(event, "signin", "unavailable");
   }
@@ -80,8 +85,9 @@ function sendOutcome(
   event: H3Event,
   intent: OrcidIntent,
   outcome: OrcidOutcome,
+  redirect?: string,
 ) {
-  return sendRedirect(event, orcidOutcomePath(intent, outcome));
+  return sendRedirect(event, orcidOutcomePath(intent, outcome, redirect));
 }
 
 async function failOrcidSignIn(event: H3Event, error: unknown) {
@@ -102,7 +108,7 @@ async function failOrcidSignIn(event: H3Event, error: unknown) {
 
   await clearOrcidFlow(event);
 
-  return sendOutcome(event, intent, outcome);
+  return sendOutcome(event, intent, outcome, flow?.redirect);
 }
 
 async function completeOrcidSignIn(
@@ -124,7 +130,7 @@ async function completeOrcidSignIn(
 
   if (flow.intent === "link") return linkOrcid(event, flow, orcid);
 
-  return signInWithOrcid(event, { ...identity, orcid });
+  return signInWithOrcid(event, { ...identity, orcid }, flow.redirect);
 }
 
 async function linkOrcid(event: H3Event, flow: OrcidFlow, orcid: string) {
@@ -190,6 +196,7 @@ async function createLink(
 async function signInWithOrcid(
   event: H3Event,
   identity: { familyName: string; givenName: string; orcid: string },
+  redirect = DEFAULT_AFTER_SIGN_IN,
 ) {
   const { orcid } = identity;
 
@@ -207,7 +214,7 @@ async function signInWithOrcid(
     await createUserSession(event, account.user);
     await clearOrcidFlow(event);
 
-    return sendRedirect(event, "/dashboard");
+    return sendRedirect(event, safeRedirectPath(redirect));
   }
 
   // A new person: ORCID doesn't share an email address by default, and every
@@ -223,5 +230,10 @@ async function signInWithOrcid(
     stage: "signup",
   });
 
-  return sendRedirect(event, "/signup/orcid");
+  return sendRedirect(
+    event,
+    redirect === DEFAULT_AFTER_SIGN_IN
+      ? "/signup/orcid"
+      : `/signup/orcid?redirect=${encodeURIComponent(redirect)}`,
+  );
 }

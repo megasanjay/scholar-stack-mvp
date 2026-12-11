@@ -816,7 +816,8 @@ if (starStatusData.value) {
 
 const toggleStar = async () => {
   if (!loggedIn.value) {
-    await navigateTo("/login");
+    // Back to this page once signed in, to star it from there
+    await navigateTo(loginPath(route.fullPath));
 
     return;
   }

@@ -3,9 +3,13 @@ import { z } from "zod";
 import type { FormSubmitEvent } from "#ui/types";
 
 const { loggedIn } = useUserSession();
+const route = useRoute();
+
+// The page that sent them here, checked so it can only be on this site
+const redirectTo = computed(() => safeRedirectPath(route.query.redirect));
 
 if (loggedIn.value) {
-  await navigateTo("/dashboard");
+  await navigateTo(redirectTo.value);
 }
 
 definePageMeta({
@@ -20,7 +24,6 @@ const toast = useToast();
 const loading = ref(false);
 
 // Set by /api/auth/orcid when ORCID sign-in doesn't work out
-const route = useRoute();
 const orcidNotice = computed(() => orcidOutcomeNotice(route.query.orcid));
 
 const showPassword = ref(false);
@@ -83,7 +86,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         icon: "i-lucide-circle-check",
       });
 
-      window.location.href = "/dashboard";
+      window.location.href = redirectTo.value;
     })
     .catch((error) => {
       console.error(error.data);
@@ -134,7 +137,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       icon="i-lucide-circle-alert"
     />
 
-    <AppOrcidButton label="Sign in with ORCID" />
+    <AppOrcidButton
+      label="Sign in with ORCID"
+      :redirect="route.query.redirect"
+    />
 
     <UForm
       :schema="schema"

@@ -3,9 +3,13 @@ import { z } from "zod";
 import type { FormSubmitEvent } from "#ui/types";
 
 const { loggedIn } = useUserSession();
+const route = useRoute();
+
+// The page they were on before signing in with ORCID
+const redirectTo = computed(() => safeRedirectPath(route.query.redirect));
 
 if (loggedIn.value) {
-  await navigateTo("/dashboard");
+  await navigateTo(redirectTo.value);
 }
 
 definePageMeta({
@@ -58,7 +62,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       });
 
       // A full load so the app picks up the new session
-      window.location.href = "/dashboard";
+      window.location.href = redirectTo.value;
     })
     .catch((error) => {
       console.error(error.data);

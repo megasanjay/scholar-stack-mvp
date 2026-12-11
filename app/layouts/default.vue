@@ -8,6 +8,11 @@ const logout = async () => {
   await navigateTo("/login");
 };
 
+const route = useRoute();
+
+// Log in returns to this page
+const loginLink = computed(() => loginPath(route.fullPath));
+
 const devMode = process.env.NODE_ENV !== "production";
 
 // Showing an alert for now but can redirect to a verification page later if needed
@@ -36,7 +41,7 @@ const emailVerified = computed(
           <div class="flex items-center gap-3 lg:order-2">
             <UColorModeButton />
 
-            <NuxtLink v-if="!loggedIn" to="/login">
+            <NuxtLink v-if="!loggedIn" :to="loginLink">
               <UButton label="Log in" size="lg" />
             </NuxtLink>
 

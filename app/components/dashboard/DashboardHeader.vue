@@ -6,6 +6,11 @@ const emailVerified = computed(
   () => loggedIn.value && user.value?.emailVerified,
 );
 
+const route = useRoute();
+
+// Sign in returns to this page
+const loginLink = computed(() => loginPath(route.fullPath));
+
 const sidebarCollapsed = ref(false);
 
 const logout = async () => {
@@ -64,7 +69,7 @@ const toggleSidebar = () => {
           </UButton>
 
           <div v-else class="flex items-center justify-center gap-3">
-            <UButton to="/login" color="neutral" variant="outline">
+            <UButton :to="loginLink" color="neutral" variant="outline">
               Sign in
             </UButton>
 

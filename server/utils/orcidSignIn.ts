@@ -44,6 +44,8 @@ export type OrcidFlow = {
   intent: OrcidIntent;
   // link: the signed-in account the iD is being added to
   userId?: string;
+  // signin: the page to return to afterwards, already checked
+  redirect?: string;
   // Set when ORCID sends a new person back
   stage?: "signup";
   orcid?: string;
@@ -108,11 +110,24 @@ export async function clearOrcidFlow(event: H3Event) {
   await clearSession(event, await flowConfig());
 }
 
-/** Where to send someone with an outcome: back to the page they started on */
-export function orcidOutcomePath(intent: OrcidIntent, outcome: OrcidOutcome) {
-  return intent === "link"
-    ? `/profile?orcid=${outcome}`
-    : `/login?orcid=${outcome}`;
+/**
+ * Where to send someone with an outcome: back to the page they started on,
+ * keeping the page to return to so trying again still gets them there
+ */
+export function orcidOutcomePath(
+  intent: OrcidIntent,
+  outcome: OrcidOutcome,
+  redirect?: string,
+) {
+  if (intent === "link") return `/profile?orcid=${outcome}`;
+
+  const query = new URLSearchParams({ orcid: outcome });
+
+  if (redirect && redirect !== DEFAULT_AFTER_SIGN_IN) {
+    query.set("redirect", redirect);
+  }
+
+  return `/login?${query}`;
 }
 
 const orcidEmailsSchema = z.object({
