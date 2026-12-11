@@ -1,0 +1,503 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-2-017-radio-astronomy-eht",
+  "notes": "Radio astronomy & the Event Horizon Telescope. EHT landmark papers (M87 Results I/II/VI/VII, Sgr A* Results I) verified via Crossref; observatory description papers (VLA, EVLA, VLASS, LOFAR, MWA, ASKAP, Effelsberg, GBT, VLBI catalogs) verified via Crossref/OpenAlex. GitHub repos and tags confirmed (eht-imaging v1.3.2, casacore v3.8.2, pyuvdata v3.2.9, mwa_hyperdrive v0.10.0). ROR confirmed via v1 /organizations endpoint (NRAO 04m24yn62, MPIfR 04jvemc39, ALMA 01adx8c71). The Event Horizon Telescope Collaboration has no confirmable ROR ID, so none is asserted. Karl Guthe Jansky (Q319212) included as a person-concept item via Wikidata.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Radio Astronomy & the Event Horizon Telescope",
+      "description": "Radio astronomy and the Event Horizon Telescope: the EHT black-hole image papers, the major radio observatories and their description papers, and the open software used to calibrate, image and analyse interferometric data.",
+      "websiteUrl": "https://eventhorizontelescope.org/",
+      "keywords": [
+        "radio astronomy",
+        "event horizon telescope",
+        "black hole",
+        "interferometry",
+        "very-long-base interferometry",
+        "VLBI",
+        "M87",
+        "Sagittarius A*",
+        "radio telescope",
+        "Square Kilometre Array",
+        "ALMA",
+        "LOFAR",
+        "VLA",
+        "imaging"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "National Radio Astronomy Observatory",
+          "identifier": "04m24yn62"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Max Planck Institute for Radio Astronomy",
+          "identifier": "04jvemc39"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Atacama Large Millimeter Array",
+          "identifier": "01adx8c71"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "eht-m87-i",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0ec7",
+          "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+          "description": "When surrounded by a transparent emission region, black holes are expected to reveal a dark shadow caused by gravitational light bending and photon capture at the event horizon. To image and study this phenomenon, we have assembled the Event Horizon Telescope, a global very long baseline interferometry array observing at a wavelength of 1.3 mm. This allows us to reconstruct event-horizon-scale images of the supermassive black hole candidate in the center of the giant elliptical galaxy M87. We have resolved the central compact radio source as an asymmetric bright emission ring with a diameter of 42 ± 3 μ as, which is circular and encompasses a central depression in brightness with a flux ratio ≳10:1. The emission ring is recovered using different calibration and imaging schemes, with its diameter and width remaining stable over four different observations carried out in different days. Overall, the observed image is consistent with expectations for the shadow of a Kerr black hole as pr…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0ec7"
+          ]
+        },
+        {
+          "ref": "eht-m87-ii",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0c96",
+          "title": "First M87 Event Horizon Telescope Results. II. Array and Instrumentation",
+          "description": "The Event Horizon Telescope (EHT) is a very long baseline interferometry (VLBI) array that comprises millimeter- and submillimeter-wavelength telescopes separated by distances comparable to the diameter of the Earth. At a nominal operating wavelength of ∼1.3 mm, EHT angular resolution (λ / D) is ∼25 μ as, which is sufficient to resolve nearby supermassive black hole candidates on spatial and temporal scales that correspond to their event horizons. With this capability, the EHT scientific goals are to probe general relativistic effects in the strong-field regime and to study accretion and relativistic jet formation near the black hole boundary. In this Letter we describe the system design of the EHT, detail the technology and instrumentation that enable observations, and provide measures of its performance. Meeting the EHT science objectives has required several key developments that have facilitated the robust extension of the VLBI technique to EHT observing wavelengths and the produc…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0c96"
+          ]
+        },
+        {
+          "ref": "eht-m87-vi",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab1141",
+          "title": "First M87 Event Horizon Telescope Results. VI. The Shadow and Mass of the Black Hole",
+          "description": "We present measurements of the properties of the central radio source in M87 using Event Horizon Telescope data obtained during the 2017 campaign. We develop and fit geometric crescent models (asymmetric rings with interior brightness depressions) using two independent sampling algorithms that consider distinct representations of the visibility data. We show that the crescent family of models is statistically preferred over other comparably complex geometric models that we explore. We calibrate the geometric model parameters using general relativistic magnetohydrodynamic (GRMHD) models of the emission region and estimate physical properties of the source. We further fit images generated from GRMHD models directly to the data. We compare the derived emission region and black hole parameters from these analyses with those recovered from reconstructed images. There is a remarkable consistency among all methods and data sets. We find that >50% of the total flux at arcsecond scales comes f…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab1141"
+          ]
+        },
+        {
+          "ref": "eht-m87-vii",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/abe71d",
+          "title": "First M87 Event Horizon Telescope Results. VII. Polarization of the Ring",
+          "description": "In 2017 April, the Event Horizon Telescope (EHT) observed the near-horizon region around the supermassive black hole at the core of the M87 galaxy. These 1.3 mm wavelength observations revealed a compact asymmetric ring-like source morphology. This structure originates from synchrotron emission produced by relativistic plasma located in the immediate vicinity of the black hole. Here we present the corresponding linear-polarimetric EHT images of the center of M87. We find that only a part of the ring is significantly polarized. The resolved fractional linear polarization has a maximum located in the southwest part of the ring, where it rises to the level of ∼15%. The polarization position angles are arranged in a nearly azimuthal pattern. We perform quantitative measurements of relevant polarimetric properties of the compact emission and find evidence for the temporal evolution of the polarized source structure over one week of EHT observations. The details of the polarimetric data red…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/abe71d"
+          ]
+        },
+        {
+          "ref": "eht-sgra-i",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ac6674",
+          "title": "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in Sagittarius A*",
+          "description": "We present the first Event Horizon Telescope (EHT) observations of Sagittarius A* (Sgr A*), the Galactic center source associated with a supermassive black hole. These observations were conducted in 2017 using a global interferometric array of eight telescopes operating at a wavelength of λ = 1.3 mm. The EHT data resolve a compact emission region with intrahour variability. A variety of imaging and modeling analyses all support an image that is dominated by a bright, thick ring with a diameter of 51.8 ± 2.3 μ as (68% credible interval). The ring has modest azimuthal brightness asymmetry and a comparatively dim interior. Using a large suite of numerical simulations, we demonstrate that the EHT images of Sgr A* are consistent with the expected appearance of a Kerr black hole with mass ∼4 × 10 6 M ⊙, which is inferred to exist at this location based on previous infrared observations of individual stellar orbits, as well as maser proper-motion studies. Our model comparisons disfavor scena…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ac6674"
+          ]
+        },
+        {
+          "ref": "vla-1980",
+          "identifierType": "doi",
+          "identifier": "10.1086/190688",
+          "title": "The Very Large Array",
+          "description": "Radio-astronomy instrument / survey description.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1086/190688"
+          ]
+        },
+        {
+          "ref": "evla-2009",
+          "identifierType": "doi",
+          "identifier": "10.1109/jproc.2009.2015470",
+          "title": "The Expanded Very Large Array",
+          "description": "In almost 30 years of operation, the Very Large Array (VLA) has proved to be a remarkably flexible and productive radio telescope. However, the basic capabilities of the VLA have changed little since it was designed. A major expansion utilizing modern technology is currently under way to improve the capabilities of the VLA by at least an order of magnitude in both sensitivity and in frequency coverage. The primary elements of the Expanded Very Large Array (EVLA) project include new or upgraded receivers for continuous frequency coverage from 1 to 50 GHz, new local oscillator, intermediate frequency, and wide bandwidth data transmission systems to carry signals with 16 GHz total bandwidth from each antenna, and a new digital correlator with the capability to process this bandwidth with an unprecedented number of frequency channels for an imaging array. Also included are a new monitor and control system and new software that will provide telescope ease of use. Scheduled for completion i…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1109/jproc.2009.2015470"
+          ]
+        },
+        {
+          "ref": "vlass-2020",
+          "identifierType": "doi",
+          "identifier": "10.1088/1538-3873/ab63eb",
+          "title": "The Karl G. Jansky Very Large Array Sky Survey (VLASS). Science cases and survey design",
+          "description": "The Very Large Array Sky Survey (VLASS) is a synoptic, all-sky radio sky survey with a unique combination of high angular resolution (≈2.\"5), sensitivity (a 1σ goal of 70 μJy/beam in the coadded data), full linear Stokes polarimetry, time domain coverage, and wide bandwidth (2–4 GHz). The first observations began in 2017 September, and observing for the survey will finish in 2024. VLASS will use approximately 5500 hr of time on the Karl G. Jansky Very Large Array (VLA) to cover the whole sky visible to the VLA (decl. > −40°), a total of 33 885 deg². The data will be taken in three epochs to allow the discovery of variable and transient radio sources. The survey is designed to engage radio astronomy experts, multi-wavelength astronomers, and citizen scientists alike. By utilizing an \"on the fly\" interferometry mode, the observing overheads are much reduced compared to a conventional pointed survey. In this paper, we present the science case and observational strategy for the survey, an…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1088/1538-3873/ab63eb"
+          ]
+        },
+        {
+          "ref": "lofar-2013",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/201220873",
+          "title": "LOFAR: The LOw-Frequency ARray",
+          "description": "LOFAR, the LOw-Frequency ARray, is a new-generation radio interferometer constructed in the north of the Netherlands and across europe. Utilizing a novel phased-array design, LOFAR covers the largely unexplored low-frequency range from 10–240 MHz and provides a number of unique observing capabilities. Spreading out from a core located near the village of Exloo in the northeast of the Netherlands, a total of 40 LOFAR stations are nearing completion. A further five stations have been deployed throughout Germany, and one station has been built in each of France, Sweden, and the UK. Digital beam-forming techniques make the LOFAR system agile and allow for rapid repointing of the telescope as well as the potential for multiple simultaneous observations. With its dense core array and long interferometric baselines, LOFAR achieves unparalleled sensitivity and angular resolution in the low-frequency radio regime. The LOFAR facilities are jointly operated by the International LOFAR Telescope (…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/201220873"
+          ]
+        },
+        {
+          "ref": "mwa-2013",
+          "identifierType": "doi",
+          "identifier": "10.1017/pas.2013.009",
+          "title": "Science with the Murchison Widefield Array",
+          "description": "Significant new opportunities for astrophysics and cosmology have been identified at low radio frequencies. The Murchison Widefield Array is the first telescope in the southern hemisphere designed specifically to explore the low-frequency astronomical sky between 80 and 300 MHz with arcminute angular resolution and high survey efficiency. The telescope will enable new advances along four key science themes, including searching for redshifted 21-cm emission from the EoR in the early Universe; Galactic and extragalactic all-sky southern hemisphere surveys; time-domain astrophysics; and solar, heliospheric, and ionospheric science and space weather. The Murchison Widefield Array is located in Western Australia at the site of the planned Square Kilometre Array (SKA) low-band telescope and is the only low-frequency SKA precursor facility. In this paper, we review the performance properties of the Murchison Widefield Array and describe its primary scientific objectives.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1017/pas.2013.009"
+          ]
+        },
+        {
+          "ref": "effelsberg-1973",
+          "identifierType": "doi",
+          "identifier": "10.1109/proc.1973.9262",
+          "title": "The 100-meter radio telescope at Effelsberg",
+          "description": "The 100-m fully steerable radio telescope of the Max-Planck-Institut für Radioastronomie (MPIfR) has now been in service for over a year. The telescope was designed to allow observations in the decimeter and centimeter wavelength regions, with the vastly improved resolution given by the 100-m diameter. During construction of the telescope measurements were made at a wavelength of 75 cm. Since the completion of the adjustments, tests and observations were made at 11-cm and 2.8-cm wavelengths. In particular, at the 2.8-cm wavelength, tests have fully confirmed the design goals. In fact, we hope to extend the operational range of the telescope at least to the wavelength of 1.2 cm. A number of problems, new in this field, had to be solved in the construction of an instrument of this size and precision. Measuring methods are described which allowed adjustment of the surface to ±1 mm. A computer-controlled servo loop allows setting of the telescope to 5\". Experience of operation under vario…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1109/proc.1973.9262"
+          ]
+        },
+        {
+          "ref": "gbt-2009",
+          "identifierType": "doi",
+          "identifier": "10.1109/jproc.2009.2015467",
+          "title": "The Green Bank Telescope",
+          "description": "The Robert C. Byrd Green Bank Telescope of the National Radio Astronomy Observatory is the world's premiere single-dish radio telescope operating at centimeter to long millimeter wavelengths. This paper describes the history, construction, and main technical features of the telescope.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1109/jproc.2009.2015467"
+          ]
+        },
+        {
+          "ref": "aska-2021",
+          "identifierType": "doi",
+          "identifier": "10.1017/pasa.2021.1",
+          "title": "Australian square kilometre array pathfinder: I. system description",
+          "description": "In this paper, we describe the system design and capabilities of the Australian Square Kilometre Array Pathfinder (ASKAP) radio telescope at the conclusion of its construction project and commencement of science operations. ASKAP is one of the first radio telescopes to deploy phased array feed (PAF) technology on a large scale, giving it an instantaneous field of view that covers $31\\,\\textrm{deg}^{2}$ at $800\\,\\textrm{MHz}$. As a two-dimensional array of 36 $\\times$ 12 m antennas, with baselines ranging from 22 m to 6 km, ASKAP also has excellent snapshot imaging capability and 10 arcsec resolution. This, combined with 288 MHz of instantaneous bandwidth and a unique third axis of rotation on each antenna, gives ASKAP the capability to create high dynamic range images of large sky areas very quickly. It is an excellent telescope for surveys between 700 and $1800\\,\\textrm{MHz}$ and is expected to facilitate great advances in our understanding of galaxy formation, cosmology, and radio t…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1017/pasa.2021.1"
+          ]
+        },
+        {
+          "ref": "vlbi-catalog-2014",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/201424477",
+          "title": "Comparison of VLBI radio source catalogs",
+          "description": "Radio-astronomy instrument / survey description.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/201424477"
+          ]
+        },
+        {
+          "ref": "radio-catalogs-1980",
+          "identifierType": "doi",
+          "identifier": "10.1007/bf01228801",
+          "title": "Astrometric radio source catalogs",
+          "description": "Radio-astronomy instrument / survey description.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1007/bf01228801"
+          ]
+        },
+        {
+          "ref": "eht-imaging",
+          "identifierType": "github",
+          "identifier": "achael/eht-imaging",
+          "versionLabel": "v1.3.2",
+          "title": "eht-imaging",
+          "description": "Imaging, analysis, and simulation software for radio interferometry, developed for the Event Horizon Telescope.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/achael/eht-imaging"
+          ]
+        },
+        {
+          "ref": "casacore",
+          "identifierType": "github",
+          "identifier": "casacore/casacore",
+          "versionLabel": "v3.8.2",
+          "title": "casacore",
+          "description": "Suite of C++ libraries for radio astronomy data processing, used by CASA and other telescopes.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/casacore/casacore"
+          ]
+        },
+        {
+          "ref": "pyuvdata",
+          "identifierType": "github",
+          "identifier": "RadioAstronomySoftwareGroup/pyuvdata",
+          "versionLabel": "v3.2.9",
+          "title": "pyuvdata",
+          "description": "A pythonic interface for radio astronomy interferometry data (UVData), used by the RA Software Group tools.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/RadioAstronomySoftwareGroup/pyuvdata"
+          ]
+        },
+        {
+          "ref": "mwa-hyperdrive",
+          "identifierType": "github",
+          "identifier": "MWATelescope/mwa_hyperdrive",
+          "versionLabel": "v0.10.0",
+          "title": "mwa_hyperdrive",
+          "description": "Calibration and imaging software for the Murchison Widefield Array, written in Rust.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/MWATelescope/mwa_hyperdrive"
+          ]
+        },
+        {
+          "ref": "wd-eht",
+          "identifierType": "wikidata",
+          "identifier": "Q3944788",
+          "title": "Event Horizon Telescope",
+          "description": "project to create a global interferometric telescope array",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3944788.json"
+          ]
+        },
+        {
+          "ref": "wd-ska",
+          "identifierType": "wikidata",
+          "identifier": "Q258499",
+          "title": "Square Kilometre Array",
+          "description": "large multi radio telescope project aimed to be built in Australia and South Africa",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q258499.json"
+          ]
+        },
+        {
+          "ref": "wd-alma",
+          "identifierType": "wikidata",
+          "identifier": "Q725364",
+          "title": "Atacama Large Millimeter Array",
+          "description": "66 radio telescopes in the Atacama Desert of northern Chile",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q725364.json"
+          ]
+        },
+        {
+          "ref": "wd-vla",
+          "identifierType": "wikidata",
+          "identifier": "Q461382",
+          "title": "Karl G. Jansky Very Large Array",
+          "description": "radio astronomy observatory located on the Plains of San Agustin",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q461382.json"
+          ]
+        },
+        {
+          "ref": "wd-lofar",
+          "identifierType": "wikidata",
+          "identifier": "Q1192324",
+          "title": "LOFAR",
+          "description": "large radio telescope network between Ireland and Poland, located mainly in the Netherlands",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1192324.json"
+          ]
+        },
+        {
+          "ref": "wd-radio-astronomy",
+          "identifierType": "wikidata",
+          "identifier": "Q4306",
+          "title": "radio astronomy",
+          "description": "subfield of astronomy that studies celestial objects at radio frequencies",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q4306.json"
+          ]
+        },
+        {
+          "ref": "wd-black-hole",
+          "identifierType": "wikidata",
+          "identifier": "Q589",
+          "title": "black hole",
+          "description": "astronomical object so massive, that anything falling into it, including light, cannot escape its gravity",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q589.json"
+          ]
+        },
+        {
+          "ref": "wd-jansky",
+          "identifierType": "wikidata",
+          "identifier": "Q319212",
+          "title": "Karl Guthe Jansky",
+          "description": "American physicist and radio engineer",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q319212.json"
+          ]
+        },
+        {
+          "ref": "wd-radio-telescope",
+          "identifierType": "wikidata",
+          "identifier": "Q184356",
+          "title": "radio telescope",
+          "description": "form of directional radio antenna used in radio astronomy",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q184356.json"
+          ]
+        },
+        {
+          "ref": "wd-carma",
+          "identifierType": "wikidata",
+          "identifier": "Q787802",
+          "title": "Combined Array for Research in Millimeter-wave Astronomy",
+          "description": "astronomical instrument",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q787802.json"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "eht-m87-i",
+          "type": "Describes",
+          "target": "wd-eht"
+        },
+        {
+          "source": "eht-m87-ii",
+          "type": "Describes",
+          "target": "wd-eht"
+        },
+        {
+          "source": "eht-m87-vi",
+          "type": "Describes",
+          "target": "wd-eht"
+        },
+        {
+          "source": "eht-m87-vii",
+          "type": "Describes",
+          "target": "wd-eht"
+        },
+        {
+          "source": "eht-sgra-i",
+          "type": "Describes",
+          "target": "wd-eht"
+        },
+        {
+          "source": "eht-sgra-i",
+          "type": "Cites",
+          "target": "eht-m87-i"
+        },
+        {
+          "source": "eht-imaging",
+          "type": "Describes",
+          "target": "wd-eht"
+        },
+        {
+          "source": "vla-1980",
+          "type": "Describes",
+          "target": "wd-vla"
+        },
+        {
+          "source": "evla-2009",
+          "type": "Describes",
+          "target": "wd-vla"
+        },
+        {
+          "source": "vlass-2020",
+          "type": "Describes",
+          "target": "wd-vla"
+        },
+        {
+          "source": "lofar-2013",
+          "type": "Describes",
+          "target": "wd-lofar"
+        },
+        {
+          "source": "mwa-2013",
+          "type": "Describes",
+          "target": "wd-ska"
+        },
+        {
+          "source": "aska-2021",
+          "type": "Describes",
+          "target": "wd-ska"
+        },
+        {
+          "source": "casacore",
+          "type": "Describes",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "pyuvdata",
+          "type": "Describes",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "mwa-hyperdrive",
+          "type": "Describes",
+          "target": "wd-ska"
+        },
+        {
+          "source": "wd-eht",
+          "type": "IsPartOf",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "wd-vla",
+          "type": "IsPartOf",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "wd-lofar",
+          "type": "IsPartOf",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "wd-ska",
+          "type": "IsPartOf",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "wd-alma",
+          "type": "IsPartOf",
+          "target": "wd-radio-astronomy"
+        },
+        {
+          "source": "wd-carma",
+          "type": "IsPartOf",
+          "target": "wd-radio-astronomy"
+        }
+      ]
+    }
+  ]
+}

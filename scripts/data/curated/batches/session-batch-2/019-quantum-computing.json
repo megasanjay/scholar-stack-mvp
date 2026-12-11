@@ -1,0 +1,721 @@
+{
+ "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+ "batch": "session-batch-2-019-quantum-computing",
+ "notes": "Quantum computing. 15 papers verified via Crossref (titles/venues/years); Arute 2019 Cites edges (Shor 1994, Shor 1995, Preskill NISQ, Peruzzo VQE) verified via its Crossref reference list; 8 GitHub repos with live tags via api.github.com; 20 Wikidata entities via EntityData; 10 organizational creators with individually verified ROR ids (IBM 05hh8d621, Microsoft 00d0nc645, Alphabet 02e9yx751, D-Wave 01mmn7c12, IonQ 02ft1jb97, Xanadu 05qj0n416, PsiQ 02yw0nw49, Atom Computing 05vxfdm89, QuEra 01njdjw78, IQM 0203dhb90). ROR trap avoided: 05cvwmm92 is Jupiter Ionics (Australia), not Oxford Ionics. Q420142 does not exist; Q17995793 is the quantum computing item. arXiv 1411.4028 (QAOA) verified via export API.",
+ "collections": [
+  {
+   "type": "project",
+   "title": "Quantum Computing",
+   "description": "Quantum computing: the algorithms and error-correction foundations (Shor, Grover, Steane, DiVincenzo), the hardware platforms racing to scale (superconducting, trapped-ion, spin, photonic, neutral atom), the supremacy milestone, and the open-source SDKs (Qiskit, Cirq, PennyLane, ProjectQ, Q#) that program the machines.",
+   "websiteUrl": "https://arxiv.org/archive/quant-ph",
+   "keywords": [
+    "quantum computing",
+    "quantum algorithms",
+    "quantum error correction",
+    "qubit",
+    "superconducting qubits",
+    "trapped ions",
+    "quantum supremacy",
+    "NISQ",
+    "quantum key distribution",
+    "quantum simulation",
+    "quantum machine learning",
+    "boson sampling",
+    "topological quantum computation",
+    "Shor's algorithm",
+    "Grover's algorithm",
+    "Qiskit",
+    "Cirq",
+    "PennyLane",
+    "ProjectQ",
+    "Q#",
+    "quantum information",
+    "decoherence",
+    "quantum annealing",
+    "variational quantum eigensolver",
+    "one-way quantum computer"
+   ],
+   "license": "CC0-1.0",
+   "creators": [
+    {
+     "nameType": "Organizational",
+     "givenName": "IBM",
+     "identifier": "05hh8d621"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "Microsoft",
+     "identifier": "00d0nc645"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "Alphabet",
+     "identifier": "02e9yx751"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "D-Wave Systems",
+     "identifier": "01mmn7c12"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "IonQ",
+     "identifier": "02ft1jb97"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "Xanadu Quantum Technologies",
+     "identifier": "05qj0n416"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "PsiQuantum",
+     "identifier": "02yw0nw49"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "Atom Computing",
+     "identifier": "05vxfdm89"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "QuEra Computing",
+     "identifier": "01njdjw78"
+    },
+    {
+     "nameType": "Organizational",
+     "givenName": "IQM",
+     "identifier": "0203dhb90"
+    }
+   ],
+   "resources": [
+    {
+     "ref": "shor-1994",
+     "identifierType": "doi",
+     "identifier": "10.1109/SFCS.1994.365700",
+     "title": "Algorithms for quantum computation: discrete logarithms and factoring",
+     "description": "Peter Shor's FOCS 1994 paper introducing the quantum algorithm that factors integers and computes discrete logarithms in polynomial time, the result that launched the field by showing a large cryptanalytic problem tractable on a quantum computer.",
+     "resourceType": "ConferencePaper",
+     "resourceSubType": "FullPaper",
+     "sources": [
+      "https://api.crossref.org/works/10.1109/SFCS.1994.365700"
+     ]
+    },
+    {
+     "ref": "grover-1996",
+     "identifierType": "doi",
+     "identifier": "10.1145/237814.237866",
+     "title": "A fast quantum mechanical algorithm for database search",
+     "description": "Lov Grover's STOC 1996 paper giving the quantum algorithm for unstructured search with O(sqrt(N)) queries, a quadratic speedup over classical brute force that applies to any problem with a black-box oracle.",
+     "resourceType": "ConferencePaper",
+     "resourceSubType": "FullPaper",
+     "sources": [
+      "https://api.crossref.org/works/10.1145/237814.237866"
+     ]
+    },
+    {
+     "ref": "divincenzo-2000",
+     "identifierType": "doi",
+     "identifier": "10.1002/1521-3978(200009)48:9/11<771::aid-prop771>3.0.co;2-e",
+     "title": "The Physical Implementation of Quantum Computation",
+     "description": "David DiVincenzo's 2000 formulation of the five criteria a physical system must satisfy to be used as a quantum computer, the standard checklist still used to compare hardware platforms.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1002/1521-3978(200009)48:9/11<771::aid-prop771>3.0.co;2-e"
+     ]
+    },
+    {
+     "ref": "shor-1995",
+     "identifierType": "doi",
+     "identifier": "10.1103/physreva.52.r2493",
+     "title": "Scheme for reducing decoherence in quantum computer memory",
+     "description": "Peter Shor's 1995 Physical Review A rapid communication showing how encoded logical qubits can suppress decoherence in quantum memory, an early error-suppression scheme predating full fault-tolerant codes.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1103/physreva.52.r2493"
+     ]
+    },
+    {
+     "ref": "steane-1996-a",
+     "identifierType": "doi",
+     "identifier": "10.1103/physreva.54.4741",
+     "title": "Simple quantum error-correcting codes",
+     "description": "Andrew Steane's 1996 Physical Review A paper presenting simple quantum error-correcting codes built from classical linear codes over GF(2), the Steane 7-qubit code among them.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1103/physreva.54.4741"
+     ]
+    },
+    {
+     "ref": "steane-1996-b",
+     "identifierType": "doi",
+     "identifier": "10.1103/physrevlett.77.793",
+     "title": "Error Correcting Codes in Quantum Theory",
+     "description": "Andrew Steane's 1996 Physical Review Letters paper establishing the theory of error-correcting codes in quantum computing, complementing his companion PRA paper of the same year.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1103/physrevlett.77.793"
+     ]
+    },
+    {
+     "ref": "ekert-1991",
+     "identifierType": "doi",
+     "identifier": "10.1103/physrevlett.67.661",
+     "title": "Quantum cryptography based on Bell’s theorem",
+     "description": "Artur Ekert's 1991 Physical Review Letters paper proposing quantum key distribution based on Bell's theorem, the E91 protocol in which entanglement itself provides the key and eavesdropping detection.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1103/physrevlett.67.661"
+     ]
+    },
+    {
+     "ref": "kielpinski-2002",
+     "identifierType": "doi",
+     "identifier": "10.1038/nature00784",
+     "title": "Architecture for a large-scale ion-trap quantum computer",
+     "description": "Kielpinski, Wineland and collaborators' 2002 Nature paper describing an architecture for a large-scale trapped-ion quantum computer using ion shuttling, the blueprint for scalable ion-trap machines.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1038/nature00784"
+     ]
+    },
+    {
+     "ref": "loss-1998",
+     "identifierType": "doi",
+     "identifier": "10.1103/physreva.57.120",
+     "title": "Quantum computation with quantum dots",
+     "description": "Daniel Loss and David DiVincenzo's 1998 Physical Review A paper proposing quantum computation with semiconductor quantum dot spins, initiating the spin-qubit platform.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1103/physreva.57.120"
+     ]
+    },
+    {
+     "ref": "peruzzo-2014",
+     "identifierType": "doi",
+     "identifier": "10.1038/ncomms5213",
+     "title": "A variational eigenvalue solver on a photonic quantum processor",
+     "description": "Peruzzo et al.'s 2014 Nature Communications paper introducing the variational eigenvalue solver (VQE), a hybrid quantum-classical algorithm for molecular ground-state energies run on a photonic processor.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1038/ncomms5213"
+     ]
+    },
+    {
+     "ref": "arute-2019",
+     "identifierType": "doi",
+     "identifier": "10.1038/s41586-019-1666-5",
+     "title": "Quantum supremacy using a programmable superconducting processor",
+     "description": "Arute et al.'s 2019 Nature paper reporting quantum supremacy with a 53-qubit programmable superconducting processor, executing a random circuit sampling task in 200 seconds versus estimated classical infeasibility.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.1038/s41586-019-1666-5"
+     ]
+    },
+    {
+     "ref": "preskill-2018",
+     "identifierType": "doi",
+     "identifier": "10.22331/q-2018-08-06-79",
+     "title": "Quantum Computing in the NISQ era and beyond",
+     "description": "Noisy Intermediate-Scale Quantum (NISQ) technology will be available in the near future. Quantum computers with 50-100 qubits may be able to perform tasks which surpass the capabilities of today's classical digital computers, but noise in quantum gates will limit the size of quantum circuits that can be executed reliably. NISQ devices will be useful tools for exploring many-body quantum physics, and may have other useful applications, but the 100-qubit quantum computer will not change the world right away - we should regard it as a significant step toward the more powerful quantum technologies of the future. Quantum technologists should continue to strive for more accurate quantum gates and, eventually, fully fault-tolerant quantum computing.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.22331/q-2018-08-06-79"
+     ]
+    },
+    {
+     "ref": "projectq-2018",
+     "identifierType": "doi",
+     "identifier": "10.22331/q-2018-01-31-49",
+     "title": "ProjectQ: an open source software framework for quantum computing",
+     "description": "We introduce ProjectQ, an open source software effort for quantum computing. The first release features a compiler framework capable of targeting various types of hardware, a high-performance simulator with emulation capabilities, and compiler plug-ins for circuit drawing and resource estimation. We introduce our Python-embedded domain-specific language, present the features, and provide example implementations for quantum algorithms. The framework allows testing of quantum algorithms through simulation and enables running them on actual quantum hardware using a back-end connecting to the IBM Quantum Experience cloud service. Through extension mechanisms, users can provide back-ends to further quantum hardware, and scientists working on quantum compilation can provide plug-ins for additional compilation, optimization, gate synthesis, and layout strategies.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.22331/q-2018-01-31-49"
+     ]
+    },
+    {
+     "ref": "raussendorf-2002",
+     "identifierType": "doi",
+     "identifier": "10.26421/qic2.6-3",
+     "title": "Computational model underlying the one-way quantum computer",
+     "description": "In this paper we present the computational model underlying the one-way quantum computer which we introduced recently [Phys. Rev. Lett. {\\bf{86}}, 5188 (2001)]. The one-way quantum computer has the property that any quantum logic network can be simulated on it. Conversely, not all ways of quantum information processing that are possible with the one-way quantum computer can be understood properly in network model terms. We show that the logical depth is, for certain algorithms, lower than has so far been known for networks. For example, every quantum circuit in the Clifford group can be performed on the one-way quantum computer in a single step.",
+     "resourceType": "JournalArticle",
+     "resourceSubType": "ResearchArticle",
+     "sources": [
+      "https://api.crossref.org/works/10.26421/qic2.6-3"
+     ]
+    },
+    {
+     "ref": "nielsen-chuang-2012",
+     "identifierType": "doi",
+     "identifier": "10.1017/CBO9780511976667",
+     "title": "Quantum Computation and Quantum Information",
+     "description": "One of the most cited books in physics of all time, Quantum Computation and Quantum Information remains the best textbook in this exciting field of science. This 10th anniversary edition includes an introduction from the authors setting the work in context. This comprehensive textbook describes such remarkable effects as fast quantum algorithms, quantum teleportation, quantum cryptography and quantum error-correction. Quantum mechanics and computer science are introduced before moving on to describe what a quantum computer is, how it can be used to solve problems faster than 'classical' computers and its real-world implementation. It concludes with an in-depth treatment of quantum information. Containing a wealth of figures and exercises, this well-known textbook is ideal for courses on the subject, and will interest beginning graduate students and researchers in physics, computer science, mathematics, and electrical engineering.",
+     "resourceType": "Book",
+     "resourceSubType": "Monograph",
+     "sources": [
+      "https://api.crossref.org/works/10.1017/CBO9780511976667"
+     ]
+    },
+    {
+     "ref": "qaoa-arxiv",
+     "identifierType": "arxiv",
+     "identifier": "1411.4028",
+     "title": "A Quantum Approximate Optimization Algorithm",
+     "description": "We introduce a quantum algorithm that produces approximate solutions for combinatorial optimization problems. The algorithm depends on a positive integer p and the quality of the approximation improves as p is increased. The quantum circuit that implements the algorithm consists of unitary gates whose locality is at most the locality of the objective function whose optimum is sought. The depth of the circuit grows linearly with p times (at worst) the number of constraints. If p is fixed, that is, independent of the input size, the algorithm makes use of efficient classical preprocessing. If p grows with the input size a different strategy is proposed. We study the algorithm as applied to MaxCut on regular graphs and analyze its performance on 2-regular and 3-regular graphs for fixed p. For p = 1, on 3-regular graphs the quantum algorithm always finds a cut that is at least 0.6924 times the size of the optimal cut.",
+     "resourceType": "Preprint",
+     "sources": [
+      "https://arxiv.org/abs/1411.4028"
+     ]
+    },
+    {
+     "ref": "qiskit-repo",
+     "identifierType": "github",
+     "identifier": "Qiskit/qiskit",
+     "title": "qiskit",
+     "description": "Qiskit is an open-source SDK for working with quantum computers at the level of extended quantum circuits, operators, and primitives.",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/Qiskit/qiskit"
+     ],
+     "versionLabel": "2.6.3"
+    },
+    {
+     "ref": "cirq-repo",
+     "identifierType": "github",
+     "identifier": "quantumlib/Cirq",
+     "title": "Cirq",
+     "description": "Python framework for creating, editing, and running Noisy Intermediate-Scale Quantum (NISQ) circuits.",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/quantumlib/Cirq"
+     ],
+     "versionLabel": "v1.7.0"
+    },
+    {
+     "ref": "pennylane-repo",
+     "identifierType": "github",
+     "identifier": "PennyLaneAI/pennylane",
+     "title": "pennylane",
+     "description": "PennyLane is an open-source quantum software platform for quantum computing, quantum machine learning, and quantum chemistry. Create meaningful quantum algorithms, from inspiration to implementation.",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/PennyLaneAI/pennylane"
+     ],
+     "versionLabel": "v0.45.1"
+    },
+    {
+     "ref": "projectq-repo",
+     "identifierType": "github",
+     "identifier": "ProjectQ-Framework/ProjectQ",
+     "title": "ProjectQ",
+     "description": "ProjectQ: An open source software framework for quantum computing",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/ProjectQ-Framework/ProjectQ"
+     ],
+     "versionLabel": "v0.8.0"
+    },
+    {
+     "ref": "qsharp-compiler-repo",
+     "identifierType": "github",
+     "identifier": "microsoft/qsharp-compiler",
+     "title": "qsharp-compiler",
+     "description": "Q# compiler, command line tool, and Q# language server",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/microsoft/qsharp-compiler"
+     ],
+     "versionLabel": "release/v0.28.302812"
+    },
+    {
+     "ref": "qsharp-runtime-repo",
+     "identifierType": "github",
+     "identifier": "microsoft/qsharp-runtime",
+     "title": "qsharp-runtime",
+     "description": "Runtime components for Q#",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/microsoft/qsharp-runtime"
+     ],
+     "versionLabel": "release/v0.28.302812"
+    },
+    {
+     "ref": "qsharp-language-repo",
+     "identifierType": "github",
+     "identifier": "microsoft/qsharp-language",
+     "title": "qsharp-language",
+     "description": "Official repository for design of the quantum programming language Q# and its core libraries",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/microsoft/qsharp-language"
+     ]
+    },
+    {
+     "ref": "pennylane-lightning-repo",
+     "identifierType": "github",
+     "identifier": "PennyLaneAI/pennylane-lightning",
+     "title": "pennylane-lightning",
+     "description": "The Lightning plugin ecosystem provides fast quantum state-vector and tensor network simulators written in C++ for use with PennyLane.",
+     "resourceType": "Software",
+     "resourceSubType": "Library",
+     "sources": [
+      "https://api.github.com/repos/PennyLaneAI/pennylane-lightning"
+     ],
+     "versionLabel": "v0.45.0"
+    },
+    {
+     "ref": "wd-quantum-computing",
+     "identifierType": "wikidata",
+     "identifier": "Q17995793",
+     "title": "quantum computing",
+     "description": "study of a model of computation",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q17995793.json"
+     ]
+    },
+    {
+     "ref": "wd-shors-algorithm",
+     "identifierType": "wikidata",
+     "identifier": "Q940334",
+     "title": "Shor's algorithm",
+     "description": "quantum algorithm for integer factorization",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q940334.json"
+     ]
+    },
+    {
+     "ref": "wd-grovers-algorithm",
+     "identifierType": "wikidata",
+     "identifier": "Q1028292",
+     "title": "Grover's algorithm",
+     "description": "quantum unstructured search algorithm that finds with high probability the unique input to a black box function that produces a particular output value using 𝑂(𝑁) evaluations",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q1028292.json"
+     ]
+    },
+    {
+     "ref": "wd-entanglement",
+     "identifierType": "wikidata",
+     "identifier": "Q215675",
+     "title": "quantum entanglement",
+     "description": "correlation between measurements of quantum subsystems, even when spatially separated",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q215675.json"
+     ]
+    },
+    {
+     "ref": "wd-qec",
+     "identifierType": "wikidata",
+     "identifier": "Q1536431",
+     "title": "quantum error correction",
+     "description": "techniques that enable reliable delivery of quantum data over unreliable quantum communication channels",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q1536431.json"
+     ]
+    },
+    {
+     "ref": "wd-superconducting-qc",
+     "identifierType": "wikidata",
+     "identifier": "Q7643176",
+     "title": "superconducting quantum computing",
+     "description": "quantum computing implementation",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q7643176.json"
+     ]
+    },
+    {
+     "ref": "wd-trapped-ion",
+     "identifierType": "wikidata",
+     "identifier": "Q7835639",
+     "title": "trapped ion quantum computer",
+     "description": "quantum computer using trapped ions as qubits",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q7835639.json"
+     ]
+    },
+    {
+     "ref": "wd-quantum-supremacy",
+     "identifierType": "wikidata",
+     "identifier": "Q39086255",
+     "title": "quantum supremacy",
+     "description": "potential ability of quantum computing devices to solve problems efficiently that classical computers practically cannot solve efficiently",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q39086255.json"
+     ]
+    },
+    {
+     "ref": "wd-qubit",
+     "identifierType": "wikidata",
+     "identifier": "Q378201",
+     "title": "qubit",
+     "description": "unit of quantum information, analogous to the classical bit",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q378201.json"
+     ]
+    },
+    {
+     "ref": "wd-quantum-circuit",
+     "identifierType": "wikidata",
+     "identifier": "Q2122210",
+     "title": "quantum circuit",
+     "description": "model of quantum computing",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q2122210.json"
+     ]
+    },
+    {
+     "ref": "wd-bells-theorem",
+     "identifierType": "wikidata",
+     "identifier": "Q388525",
+     "title": "Bell's theorem",
+     "description": "in quantum physics, the theorem that locally causal hidden-variable theories cannot reproduce correlations predicted by quantum mechanics",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q388525.json"
+     ]
+    },
+    {
+     "ref": "wd-quantum-computer",
+     "identifierType": "wikidata",
+     "identifier": "Q176555",
+     "title": "quantum computer",
+     "description": "computational device relying on quantum mechanics",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q176555.json"
+     ]
+    },
+    {
+     "ref": "wd-qml",
+     "identifierType": "wikidata",
+     "identifier": "Q18811578",
+     "title": "quantum machine learning",
+     "description": "Quantum Machine Learning combines quantum computing and ML to enhance algorithms, leveraging unique quantum properties, like superposition and entanglement , for efficient problem-solving.",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q18811578.json"
+     ]
+    },
+    {
+     "ref": "wd-boson-sampling",
+     "identifierType": "wikidata",
+     "identifier": "Q23020230",
+     "title": "boson sampling",
+     "description": "restricted model of non-universal quantum computation",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q23020230.json"
+     ]
+    },
+    {
+     "ref": "wd-quantum-simulation",
+     "identifierType": "wikidata",
+     "identifier": "Q59426471",
+     "title": "Quantum simulation",
+     "description": "",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q59426471.json"
+     ]
+    },
+    {
+     "ref": "wd-projectq-paper",
+     "identifierType": "wikidata",
+     "identifier": "Q59446678",
+     "title": "ProjectQ: an open source software framework for quantum computing",
+     "description": "",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q59446678.json"
+     ]
+    },
+    {
+     "ref": "wd-qiskit",
+     "identifierType": "wikidata",
+     "identifier": "Q70490607",
+     "title": "Qiskit",
+     "description": "framework",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q70490607.json"
+     ]
+    },
+    {
+     "ref": "wd-cirq",
+     "identifierType": "wikidata",
+     "identifier": "Q65079041",
+     "title": "Cirq",
+     "description": "free software library for editing and simulating quantum circuits",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q65079041.json"
+     ]
+    },
+    {
+     "ref": "wd-ibm-quantum-platform",
+     "identifierType": "wikidata",
+     "identifier": "Q30686704",
+     "title": "IBM Quantum Platform",
+     "description": "online platform",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q30686704.json"
+     ]
+    },
+    {
+     "ref": "wd-ibm-q-system-one",
+     "identifierType": "wikidata",
+     "identifier": "Q60626630",
+     "title": "IBM Q System One",
+     "description": "world's first-ever circuit-based commercial quantum computer",
+     "resourceType": "Project",
+     "sources": [
+      "https://www.wikidata.org/wiki/Special:EntityData/Q60626630.json"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "shor-1994",
+     "type": "Describes",
+     "target": "wd-shors-algorithm"
+    },
+    {
+     "source": "grover-1996",
+     "type": "Describes",
+     "target": "wd-grovers-algorithm"
+    },
+    {
+     "source": "shor-1995",
+     "type": "Describes",
+     "target": "wd-qec"
+    },
+    {
+     "source": "steane-1996-a",
+     "type": "Describes",
+     "target": "wd-qec"
+    },
+    {
+     "source": "steane-1996-b",
+     "type": "Describes",
+     "target": "wd-qec"
+    },
+    {
+     "source": "ekert-1991",
+     "type": "Describes",
+     "target": "wd-bells-theorem"
+    },
+    {
+     "source": "arute-2019",
+     "type": "Describes",
+     "target": "wd-quantum-supremacy"
+    },
+    {
+     "source": "preskill-2018",
+     "type": "Describes",
+     "target": "wd-quantum-computing"
+    },
+    {
+     "source": "loss-1998",
+     "type": "Describes",
+     "target": "wd-qubit"
+    },
+    {
+     "source": "kielpinski-2002",
+     "type": "Describes",
+     "target": "wd-trapped-ion"
+    },
+    {
+     "source": "peruzzo-2014",
+     "type": "Describes",
+     "target": "wd-quantum-circuit"
+    },
+    {
+     "source": "qaoa-arxiv",
+     "type": "Describes",
+     "target": "wd-quantum-circuit"
+    },
+    {
+     "source": "divincenzo-2000",
+     "type": "Describes",
+     "target": "wd-quantum-computer"
+    },
+    {
+     "source": "nielsen-chuang-2012",
+     "type": "Describes",
+     "target": "wd-quantum-computing"
+    },
+    {
+     "source": "raussendorf-2002",
+     "type": "Describes",
+     "target": "wd-quantum-computing"
+    },
+    {
+     "source": "qiskit-repo",
+     "type": "Describes",
+     "target": "wd-qiskit"
+    },
+    {
+     "source": "cirq-repo",
+     "type": "Describes",
+     "target": "wd-cirq"
+    },
+    {
+     "source": "arute-2019",
+     "type": "Cites",
+     "target": "shor-1994"
+    },
+    {
+     "source": "arute-2019",
+     "type": "Cites",
+     "target": "shor-1995"
+    },
+    {
+     "source": "arute-2019",
+     "type": "Cites",
+     "target": "preskill-2018"
+    },
+    {
+     "source": "arute-2019",
+     "type": "Cites",
+     "target": "peruzzo-2014"
+    },
+    {
+     "source": "wd-qubit",
+     "type": "IsPartOf",
+     "target": "wd-quantum-computer"
+    }
+   ]
+  }
+ ]
+}

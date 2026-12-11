@@ -1,0 +1,180 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-2-015-openstreetmap",
+  "notes": "OpenStreetMap collection. The OSM Foundation has no confirmable ROR ID (the ROR query returned HOT, Humanitarian OpenStreetMap Team, 02dxhv267), so the creator is listed without an identifier. Wikidata Q116859711 ('OpenStreetMap database') was left out as redundant with Q936 plus the planet.osm dataset. openstreetmap-website has no GitHub releases (only a 'community-thread' tag), so no versionLabel. OSMnx's CITATION.cff names 10.1111/gean.70009 (Boeing 2025) as its official reference paper; the original 2017 OSMnx paper (10.1016/j.compenvurbsys.2017.05.004) is also included.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "OpenStreetMap",
+      "description": "The collaborative, crowdsourced world map: the project, its planet-wide geographic database, the core website and analysis software, and the research literature on volunteered geographic information.",
+      "websiteUrl": "https://www.openstreetmap.org/",
+      "keywords": [
+        "openstreetmap",
+        "volunteered geographic information",
+        "citizen science",
+        "geospatial data",
+        "crowdsourced mapping",
+        "open data",
+        "cartography",
+        "OSM",
+        "geographic information science",
+        "openstreetmap foundation"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "OpenStreetMap Foundation"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "osm-project",
+          "identifierType": "wikidata",
+          "identifier": "Q936",
+          "title": "OpenStreetMap",
+          "description": "The collaborative project creating a free, editable map of the world; volunteers map roads, buildings and other features from GPS traces, aerial imagery and local knowledge. Started in 2004 and maintained as open, freely reusable geospatial data.",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q936.json",
+            "https://www.openstreetmap.org/"
+          ]
+        },
+        {
+          "ref": "osm-planet",
+          "identifierType": "url",
+          "identifier": "https://planet.openstreetmap.org/",
+          "title": "Planet OSM",
+          "description": "Official distribution point for regular extracts of the complete OpenStreetMap database: the full history and current state of the world's crowdsourced geographic data, downloadable as .osm.pbf and other formats.",
+          "resourceType": "Dataset",
+          "resourceSubType": "GeospatialData",
+          "sources": [
+            "https://planet.openstreetmap.org/"
+          ]
+        },
+        {
+          "ref": "osm-website",
+          "identifierType": "github",
+          "identifier": "openstreetmap/openstreetmap-website",
+          "title": "openstreetmap-website",
+          "description": "The Ruby on Rails web application that powers the openstreetmap.org website: map rendering and editing, user accounts, the API and the community tools around the OpenStreetMap database.",
+          "resourceType": "Software",
+          "resourceSubType": "WebApplication",
+          "sources": [
+            "https://api.github.com/repos/openstreetmap/openstreetmap-website"
+          ]
+        },
+        {
+          "ref": "osmnx",
+          "identifierType": "github",
+          "identifier": "gboeing/osmnx",
+          "versionLabel": "v2.2.0",
+          "title": "OSMnx",
+          "description": "Python package for downloading, modeling, analyzing and visualizing street networks and other geospatial features from OpenStreetMap. Used across geography, urban planning, transport engineering and computer science.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/gboeing/osmnx",
+            "https://raw.githubusercontent.com/gboeing/osmnx/main/CITATION.cff"
+          ]
+        },
+        {
+          "ref": "goodchild-2007",
+          "identifierType": "doi",
+          "identifier": "10.1007/s10708-007-9111-y",
+          "title": "Citizens as sensors: the world of volunteered geography",
+          "description": "Michael Goodchild's GeoJournal paper that framed crowdsourced geographic data as 'volunteered geographic information' (VGI), arguing that ordinary people act as sensors of change in the world. A foundational text for the study of OpenStreetMap and similar projects.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1007/s10708-007-9111-y"
+          ]
+        },
+        {
+          "ref": "haklay-2008",
+          "identifierType": "doi",
+          "identifier": "10.1109/mprv.2008.80",
+          "title": "OpenStreetMap: User-Generated Street Maps",
+          "description": "The OpenStreetMap project is a knowledge collective that provides user-generated street maps. OSM follows the peer production model that created Wikipedia; its aim is to create a set of map data that's free to use, editable, and licensed under new copyright schemes. A considerable number of contributors edit the world map collaboratively using the OSM technical infrastructure, and a core group, estimated at approximately 40 volunteers, dedicate their time to creating and improving OSM's infrastructure, including maintaining the server, writing the core software that handles the transactions with the server, and creating cartographical outputs. There's also a growing community of software developers who develop software tools to make OSM data available for further use across different application domains, software platforms, and hardware devices. The OSM project's hub is the main OSM Web site.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1109/mprv.2008.80"
+          ]
+        },
+        {
+          "ref": "haklay-2010",
+          "identifierType": "doi",
+          "identifier": "10.1068/b35097",
+          "title": "How Good is Volunteered Geographical Information? A Comparative Study of OpenStreetMap and Ordnance Survey Datasets",
+          "description": "Within the framework of Web 2.0 mapping applications, the most striking example of a geographical application is the OpenStreetMap (OSM) project. OSM aims to create a free digital map of the world and is implemented through the engagement of participants in a mode similar to software development in Open Source projects. The information is collected by many participants, collated on a central database, and distributed in multiple digital formats through the World Wide Web. This type of information was termed ‘Volunteered Geographical Information’ (VGI) by Goodchild, 2007. However, to date there has been no systematic analysis of the quality of VGI. This study aims to fill this gap by analysing OSM information. The examination focuses on analysis of its quality through a comparison with Ordnance Survey (OS) datasets. The analysis focuses on London and England, since OSM started in London in August 2004 and therefore the study of these geographies provides the best understanding of the a…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1068/b35097"
+          ]
+        },
+        {
+          "ref": "boeing-2017",
+          "identifierType": "doi",
+          "identifier": "10.1016/j.compenvurbsys.2017.05.004",
+          "title": "OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks",
+          "description": "Geoff Boeing's Computers, Environment and Urban Systems paper introducing OSMnx, with methods for downloading, constructing, analyzing and visualizing complex street networks from OpenStreetMap.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1016/j.compenvurbsys.2017.05.004"
+          ]
+        },
+        {
+          "ref": "boeing-2025",
+          "identifierType": "doi",
+          "identifier": "10.1111/gean.70009",
+          "title": "Modeling and Analyzing Urban Networks and Amenities With OSMnx",
+          "description": "OSMnx is a Python package for downloading, modeling, analyzing, and visualizing urban networks and any other geospatial features from OpenStreetMap data. A large and growing body of literature uses it to conduct scientific studies across the disciplines of geography, urban planning, transport engineering, computer science, and others. The OSMnx project has recently developed and implemented many new features, modeling capabilities, and analytical methods. The package now encompasses substantially more functionality than was previously documented in the literature. This article introduces OSMnx's modern capabilities, usage, and design—in addition to the scientific theory and logic underlying them. It shares lessons learned in geospatial software development and reflects on open science's implications for urban modeling and analysis.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1111/gean.70009"
+          ]
+        },
+        {
+          "ref": "mooney-2017",
+          "identifierType": "doi",
+          "identifier": "10.5334/bbf.c",
+          "title": "A Review of OpenStreetMap Data",
+          "description": "While there is now a considerable variety of sources of Volunteered Geographic Information (VGI) available, discussion of this domain is often exemplified by and focused around OpenStreetMap (OSM). In a little over a decade OSM has become the leading example of VGI on the Internet. OSM is not just a crowdsourced spatial database of VGI; rather, it has grown to become a vast ecosystem of data, software systems and applications, tools, and Web-based information stores such as wikis. An increasing number of developers, industry actors, researchers and other end users are making use of OSM in their applications. OSM has been shown to compare favourably with other sources of spatial data in terms of data quality. In addition to this, a very large OSM community updates data within OSM on a regular basis. This chapter provides an introduction to and review of OSM and the ecosystem which has grown to support the mission of creating a free, editable map of the whole world. The chapter is espec…",
+          "resourceType": "BookChapter",
+          "resourceSubType": "ReviewChapter",
+          "sources": [
+            "https://api.crossref.org/works/10.5334/bbf.c"
+          ]
+        },
+        {
+          "ref": "osm-giscience-2015",
+          "identifierType": "doi",
+          "identifier": "10.1007/978-3-319-14280-7",
+          "title": "OpenStreetMap in GIScience: Experiences, Research, and Applications",
+          "description": "Edited volume (Jokar Arsanjani, Zipf and Mooney, eds.) collecting research on OpenStreetMap from the GIScience community: data quality, applications and the experiences of the project.",
+          "resourceType": "Book",
+          "resourceSubType": "EditedVolume",
+          "sources": [
+            "https://api.crossref.org/works/10.1007/978-3-319-14280-7"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "osmnx",
+          "type": "IsDocumentedBy",
+          "target": "boeing-2025"
+        },
+        {
+          "source": "osmnx",
+          "type": "IsDocumentedBy",
+          "target": "boeing-2017"
+        }
+      ]
+    }
+  ]
+}

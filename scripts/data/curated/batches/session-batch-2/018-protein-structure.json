@@ -1,0 +1,680 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-2-018-protein-structure",
+  "notes": "Protein structure & structural biology. 18 papers verified via Crossref (titles/abstracts) + Europe PMC; 7 GitHub repos and latest tags confirmed via api.github.com; 16 Wikidata entities via EntityData API (Q219563 label confirmed via wbsearchentities). AF3 paper cites AF2 and RoseTTAFold papers verified via Crossref reference lists. ROR ids 02catss52 (EBI), 00tw3jy02 (MRC LMB), 04tnbqb63 (Crick), 00971b260 (DeepMind) individually verified; ROR traps 05aem0d44 (Francis Hospital) and 04bd6je18 (T&F) avoided.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Protein Structure & Structural Biology",
+      "description": "Protein structure and structural biology: the experimental pillars of structure determination (X-ray crystallography, cryo-EM, NMR), the prediction breakthroughs from CASP and Rosetta to AlphaFold, the archives that store determined structures (PDB, EMDB), and the open software behind them.",
+      "websiteUrl": "https://www.rcsb.org/",
+      "keywords": [
+        "protein structure",
+        "structural biology",
+        "protein structure prediction",
+        "protein folding",
+        "cryo-EM",
+        "X-ray crystallography",
+        "NMR spectroscopy",
+        "AlphaFold",
+        "CASP",
+        "Rosetta",
+        "Protein Data Bank",
+        "EMDB",
+        "Foldit",
+        "DeepMind",
+        "molecular biophysics"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "EMBL European Bioinformatics Institute",
+          "identifier": "02catss52"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "MRC Laboratory of Molecular Biology",
+          "identifier": "00tw3jy02"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "The Francis Crick Institute",
+          "identifier": "04tnbqb63"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Google DeepMind",
+          "identifier": "00971b260"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "af2-paper",
+          "identifierType": "doi",
+          "identifier": "10.1038/s41586-021-03819-2",
+          "title": "Highly accurate protein structure prediction with AlphaFold.",
+          "description": "Proteins are essential to life, and understanding their structure can facilitate a mechanistic understanding of their function. Through an enormous experimental effort1-4, the structures of around 100,000 unique proteins have been determined5, but this represents a small fraction of the billions of known protein sequences6,7. Structural coverage is bottlenecked by the months to years of painstaking effort required to determine a single protein structure. Accurate computational approaches are needed to address this gap and to enable large-scale structural bioinformatics. Predicting the three-dimensional structure that a protein will adopt based solely on its amino acid sequence-the structure prediction component of the 'protein folding problem'8-has been an important open research problem for more than 50 years9. Despite recent progress10-14, existing methods fall far short of atomic accuracy, especially when no homologous structure is available. Here we provide the first computational",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/s41586-021-03819-2"
+          ]
+        },
+        {
+          "ref": "af3-paper",
+          "identifierType": "doi",
+          "identifier": "10.1038/s41586-024-07487-w",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "description": "1. Nature. 2024 Jun;630(8016):493-500. doi: 10.1038/s41586-024-07487-w. Epub 2024\n May 8.\n\nAccurate structure prediction of biomolecular interactions with AlphaFold 3.\n\nAbramson J(#)(1), Adler J(#)(1), Dunger J(#)(1), Evans R(#)(1), Green T(#)(1), \nPritzel A(#)(1), Ronneberger O(#)(1), Willmore L(#)(1), Ballard AJ(1), Bambrick \nJ(2), Bodenstein SW(1), Evans DA(1), Hung CC(2), O'Neill M(1), Reiman D(1), \nTunyasuvunakool K(1), Wu Z(1), Žemgulytė A(1), Arvaniti E(3), Beattie C(3), \nBertolli O(3), Bridgland A(3), Cherepanov A(4), Congreve M(4), Cowen-Rivers \nAI(3), Cowie A(3), Figurnov M(3), Fuchs FB(3), Gladman H(3), Jain R(3), Khan \nYA(3)(5), Low CMR(4), Perlin K(3), Potapenko A(3), Savy P(4), Singh S(3), \nStecula A(4), Thillaisundaram A(3), Tong C(4), Yakneen S(4), Zhong ED(3)(6), \nZielinski M(3), Žídek A(3), Bapst V(1), Kohli P(1), Jaderberg M(7), Hassabis \nD(8)(9), Jumper JM(10).\n\nAuthor information:\n(1)Core Contributor, Google DeepMind, London, UK.\n(2)Core Contributor, Isomorphic",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/s41586-024-07487-w"
+          ]
+        },
+        {
+          "ref": "afdb-2022-paper",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkab1061",
+          "title": "AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models.",
+          "description": "The AlphaFold Protein Structure Database (AlphaFold DB, https://alphafold.ebi.ac.uk) is an openly accessible, extensive database of high-accuracy protein-structure predictions. Powered by AlphaFold v2.0 of DeepMind, it has enabled an unprecedented expansion of the structural coverage of the known protein-sequence space. AlphaFold DB provides programmatic access to and interactive visualization of predicted atomic coordinates, per-residue and pairwise model-confidence estimates and predicted aligned errors. The initial release of AlphaFold DB contains over 360,000 predicted structures across 21 model-organism proteomes, which will soon be expanded to cover most of the (over 100 million) representative sequences from the UniRef90 data set.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkab1061"
+          ]
+        },
+        {
+          "ref": "afdb-2024-paper",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkad1011",
+          "title": "AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences.",
+          "description": "The AlphaFold Database Protein Structure Database (AlphaFold DB, https://alphafold.ebi.ac.uk) has significantly impacted structural biology by amassing over 214 million predicted protein structures, expanding from the initial 300k structures released in 2021. Enabled by the groundbreaking AlphaFold2 artificial intelligence (AI) system, the predictions archived in AlphaFold DB have been integrated into primary data resources such as PDB, UniProt, Ensembl, InterPro and MobiDB. Our manuscript details subsequent enhancements in data archiving, covering successive releases encompassing model organisms, global health proteomes, Swiss-Prot integration, and a host of curated protein datasets. We detail the data access mechanisms of AlphaFold DB, from direct file access via FTP to advanced queries using Google Cloud Public Datasets and the programmatic access endpoints of the database. We also discuss the improvements and services added since its initial release, including enhancements to the",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkad1011"
+          ]
+        },
+        {
+          "ref": "pdb-paper",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/28.1.235",
+          "title": "The Protein Data Bank.",
+          "description": "The Protein Data Bank (PDB; http://www.rcsb.org/pdb/ ) is the single worldwide archive of structural data of biological macromolecules. This paper describes the goals of the PDB, the systems in place for data deposition and access, how to obtain further information, and near-term plans for the future development of the resource.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/28.1.235"
+          ]
+        },
+        {
+          "ref": "emdb-paper",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkad1019",
+          "title": "EMDB—the Electron Microscopy Data Bank",
+          "description": "1. Nucleic Acids Res. 2024 Jan 5;52(D1):D456-D465. doi: 10.1093/nar/gkad1019.\n\nEMDB-the Electron Microscopy Data Bank.\n\nwwPDB Consortium.\n\nCollaborators: Turner J, Abbott S, Fonseca N, Pye R, Carrijo L, Duraisamy AK, \nSalih O, Wang Z, Kleywegt GJ, Morris KL, Patwardhan A, Burley SK, Crichlow G, \nFeng Z, Flatt JW, Ghosh S, Hudson BP, Lawson CL, Liang Y, Peisach E, Persikova \nI, Sekharan M, Shao C, Young J, Velankar S, Armstrong D, Bage M, Bueno WM, Evans \nG, Gaborova R, Ganguly S, Gupta D, Harrus D, Tanweer A, Bansal M, Rangannan V, \nKurisu G, Cho H, Ikegawa Y, Kengaku Y, Kim JY, Niwa S, Sato J, Takuwa A, Yu J, \nHoch JC, Baskaran K, Xu W, Zhang W, Ma X.\n\nErratum in\n    Nucleic Acids Res. 2024 Jan 5;52(D1):D1701. doi: 10.1093/nar/gkad1199.\n\nThe Electron Microscopy Data Bank (EMDB) is the global public archive of \nthree-dimensional electron microscopy (3DEM) maps of biological specimens \nderived from transmission electron microscopy experiments. As of 2021, EMDB is \nmanaged by the",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkad1019"
+          ]
+        },
+        {
+          "ref": "rosettafold-paper",
+          "identifierType": "doi",
+          "identifier": "10.1126/science.abj8754",
+          "title": "Accurate prediction of protein structures and interactions using a 3-track neural network",
+          "description": "Deep learning takes on protein folding In 1972, Anfinsen won a Nobel prize for demonstrating a connection between a protein's amino acid sequence and its three-dimensional structure. Since 1994, scientists have competed in the biannual Critical Assessment of Structure Prediction (CASP) protein-folding challenge. Deep learning methods took center stage at CASP14, with DeepMind's Alphafold2 achieving remarkable accuracy. Baek et al. explored network architectures based on the DeepMind framework. They used a three-track network to process sequence, distance, and coordinate information simultaneously and achieved accuracies approaching those of DeepMind. The method, RoseTTA fold, can solve challenging x-ray crystallography and cryo–electron microscopy modeling problems and generate accurate models of protein-protein complexes. Science, abj8754, this issue p. 871 Protein structure modeling enables the rapid solution of protein structures and provides insights into function. DeepMind",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1126/science.abj8754"
+          ]
+        },
+        {
+          "ref": "esm-paper",
+          "identifierType": "doi",
+          "identifier": "10.1073/pnas.2016239118",
+          "title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
+          "description": "1. Proc Natl Acad Sci U S A. 2021 Apr 13;118(15):e2016239118. doi: \n10.1073/pnas.2016239118.\n\nBiological structure and function emerge from scaling unsupervised learning to \n250 million protein sequences.\n\nRives A(1)(2), Meier J(3), Sercu T(3), Goyal S(3), Lin Z(2), Liu J(3), Guo D(4), \nOtt M(3), Zitnick CL(3), Ma J(5)(6), Fergus R(2).\n\nAuthor information:\n(1)Facebook AI Research, New York, NY 10003; arives@cs.nyu.edu.\n(2)Department of Computer Science, New York University, New York, NY 10012.\n(3)Facebook AI Research, New York, NY 10003.\n(4)Harvard University, Cambridge, MA 02138.\n(5)Booth School of Business, University of Chicago, Chicago, IL 60637.\n(6)Yale Law School, New Haven, CT 06511.\n\nIn the field of artificial intelligence, a combination of scale in data and \nmodel capacity enabled by unsupervised learning has led to major advances in \nrepresentation learning and statistical generation. In the life sciences, the \nanticipated growth of sequencing promises unprecedented data on",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1073/pnas.2016239118"
+          ]
+        },
+        {
+          "ref": "esmfold-paper",
+          "identifierType": "doi",
+          "identifier": "10.1126/science.ade2574",
+          "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model.",
+          "description": "Recent advances in machine learning have leveraged evolutionary information in multiple sequence alignments to predict protein structure. We demonstrate direct inference of full atomic-level protein structure from primary sequence using a large language model. As language models of protein sequences are scaled up to 15 billion parameters, an atomic-resolution picture of protein structure emerges in the learned representations. This results in an order-of-magnitude acceleration of high-resolution structure prediction, which enables large-scale structural characterization of metagenomic proteins. We apply this capability to construct the ESM Metagenomic Atlas by predicting structures for >617 million metagenomic protein sequences, including >225 million that are predicted with high confidence, which gives a view into the vast breadth and diversity of natural proteins.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1126/science.ade2574"
+          ]
+        },
+        {
+          "ref": "colabfold-paper",
+          "identifierType": "doi",
+          "identifier": "10.1038/s41592-022-01488-1",
+          "title": "ColabFold: making protein folding accessible to all.",
+          "description": "ColabFold offers accelerated prediction of protein structures and complexes by combining the fast homology search of MMseqs2 with AlphaFold2 or RoseTTAFold. ColabFold's 40-60-fold faster search and optimized model utilization enables prediction of close to 1,000 structures per day on a server with one graphics processing unit. Coupled with Google Colaboratory, ColabFold becomes a free and accessible platform for protein folding. ColabFold is open-source software available at https://github.com/sokrypton/ColabFold and its novel environmental databases are available at https://colabfold.mmseqs.com .",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/s41592-022-01488-1"
+          ]
+        },
+        {
+          "ref": "relion-paper",
+          "identifierType": "doi",
+          "identifier": "10.1016/j.jsb.2012.09.006",
+          "title": "RELION: Implementation of a Bayesian approach to cryo-EM structure determination",
+          "description": "1. J Struct Biol. 2012 Dec;180(3):519-30. doi: 10.1016/j.jsb.2012.09.006. Epub\n2012  Sep 19.\n\nRELION: implementation of a Bayesian approach to cryo-EM structure \ndetermination.\n\nScheres SH(1).\n\nAuthor information:\n(1)MRC Laboratory of Molecular Biology, Hills Road, Cambridge CB2 0QH, UK. \nscheres@mrc-lmb.cam.ac.uk\n\nRELION, for REgularized LIkelihood OptimizatioN, is an open-source computer \nprogram for the refinement of macromolecular structures by single-particle \nanalysis of electron cryo-microscopy (cryo-EM) data. Whereas alternative \napproaches often rely on user expertise for the tuning of parameters, RELION \nuses a Bayesian approach to infer parameters of a statistical model from the \ndata. This paper describes developments that reduce the computational costs of \nthe underlying maximum a posteriori (MAP) algorithm, as well as statistical \nconsiderations that yield new insights into the accuracy with which the relative \norientations of individual particles may be determined. A",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1016/j.jsb.2012.09.006"
+          ]
+        },
+        {
+          "ref": "casp-xiv-paper",
+          "identifierType": "doi",
+          "identifier": "10.1002/prot.26237",
+          "title": "Critical Assessment of Methods of Protein Structure Prediction (CASP) – Round XIV",
+          "description": "Critical assessment of structure prediction (CASP) is a community experiment to advance methods of computing three‐dimensional protein structure from amino acid sequence. Core components are rigorous blind testing of methods and evaluation of the results by independent assessors. In the most recent experiment (CASP14), deep‐learning methods from one research group consistently delivered computed structures rivaling the corresponding experimental ones in accuracy. In this sense, the results represent a solution to the classical protein‐folding problem, at least for single proteins. The models have already been shown to be capable of providing solutions for problematic crystal structures, and there are broad implications for the rest of structural biology. Other research groups also substantially improved performance. Here, we describe these results and outline some of the many implications. Other related areas of CASP, including modeling of protein complexes, structure refinement,",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1002/prot.26237"
+          ]
+        },
+        {
+          "ref": "casp-xiii-paper",
+          "identifierType": "doi",
+          "identifier": "10.1002/prot.25823",
+          "title": "Critical assessment of methods of protein structure prediction (CASP)-Round XIII.",
+          "description": "CASP (critical assessment of structure prediction) assesses the state of the art in modeling protein structure from amino acid sequence. The most recent experiment (CASP13 held in 2018) saw dramatic progress in structure modeling without use of structural templates (historically \"ab initio\" modeling). Progress was driven by the successful application of deep learning techniques to predict inter-residue distances. In turn, these results drove dramatic improvements in three-dimensional structure accuracy: With the proviso that there are an adequate number of sequences known for the protein family, the new methods essentially solve the long-standing problem of predicting the fold topology of monomeric proteins. Further, the number of sequences required in the alignment has fallen substantially. There is also substantial improvement in the accuracy of template-based models. Other areas-model refinement, accuracy estimation, and the structure of protein assemblies-have again yielded",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1002/prot.25823"
+          ]
+        },
+        {
+          "ref": "rosetta-paper",
+          "identifierType": "doi",
+          "identifier": "10.1016/s0076-6879(04)83004-0",
+          "title": "Protein Structure Prediction Using Rosetta",
+          "description": "1. Methods Enzymol. 2004;383:66-93. doi: 10.1016/S0076-6879(04)83004-0.\n\nProtein structure prediction using Rosetta.\n\nRohl CA(1), Strauss CE, Misura KM, Baker D.\n\nAuthor information:\n(1)Department of Biochemistry and Howard Hughes Medical Institute, University of \nWashington, Seattle, Washington 98195, USA.\n\nDOI: 10.1016/S0076-6879(04)83004-0\nPMID: 15063647",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1016/s0076-6879%2804%2983004-0"
+          ]
+        },
+        {
+          "ref": "foldit-paper",
+          "identifierType": "doi",
+          "identifier": "10.1038/nsmb.2119",
+          "title": "Crystal structure of a monomeric retroviral protease solved by protein folding game players.",
+          "description": "Following the failure of a wide range of attempts to solve the crystal structure of M-PMV retroviral protease by molecular replacement, we challenged players of the protein folding game Foldit to produce accurate models of the protein. Remarkably, Foldit players were able to generate models of sufficient quality for successful molecular replacement and subsequent structure determination. The refined structure provides new insights for the design of antiretroviral drugs.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/nsmb.2119"
+          ]
+        },
+        {
+          "ref": "cryoem-resolution-paper",
+          "identifierType": "doi",
+          "identifier": "10.1038/s41586-020-2833-4",
+          "title": "Atomic-resolution protein structure determination by cryo-EM",
+          "description": "1. Nature. 2020 Nov;587(7832):157-161. doi: 10.1038/s41586-020-2833-4. Epub 2020 \nOct 21.\n\nAtomic-resolution protein structure determination by cryo-EM.\n\nYip KM(1), Fischer N(1), Paknia E(1), Chari A(1), Stark H(2).\n\nAuthor information:\n(1)Department of Structural Dynamics, MPI for Biophysical Chemistry, Göttingen, \nGermany.\n(2)Department of Structural Dynamics, MPI for Biophysical Chemistry, Göttingen, \nGermany. hstark1@gwdg.de.\n\nComment in\n    Nature. 2020 Nov;587(7832):39-40. doi: 10.1038/d41586-020-02924-y.\n    Nat Methods. 2020 Dec;17(12):1175. doi: 10.1038/s41592-020-01014-1.\n    Trends Biochem Sci. 2021 Apr;46(4):253-254. doi: 10.1016/j.tibs.2021.01.001.\n\nSingle-particle electron cryo-microscopy (cryo-EM) is a powerful method for \nsolving the three-dimensional structures of biological macromolecules. The \ntechnological development of transmission electron microscopes, detectors and \nautomated procedures in combination with user-friendly image processing software \nand",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/s41586-020-2833-4"
+          ]
+        },
+        {
+          "ref": "cryoem-review-paper",
+          "identifierType": "doi",
+          "identifier": "10.1016/j.molcel.2015.02.019",
+          "title": "Cryo-EM: A Unique Tool for the Visualization of Macromolecular Complexity.",
+          "description": "3D cryo-electron microscopy (cryo-EM) is an expanding structural biology technique that has recently undergone a quantum leap progression in its achievable resolution and its applicability to the study of challenging biological systems. Because crystallization is not required, only small amounts of sample are needed, and because images can be classified in a computer, the technique has the potential to deal with compositional and conformational mixtures. Therefore, cryo-EM can be used to investigate complete and fully functional macromolecular complexes in different functional states, providing a richness of biological insight. In this review, we underlie some of the principles behind the cryo-EM methodology of single particle analysis and discuss some recent results of its application to challenging systems of paramount biological importance. We place special emphasis on new methodological developments that are leading to an explosion of new studies, many of which are reaching",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1016/j.molcel.2015.02.019"
+          ]
+        },
+        {
+          "ref": "nmr-paper",
+          "identifierType": "doi",
+          "identifier": "10.1016/s1367-5931(98)80084-7",
+          "title": "NMR structure determination of proteins and protein complexes larger than 20 kDa",
+          "description": "1. Curr Opin Chem Biol. 1998 Oct;2(5):564-70. doi: 10.1016/s1367-5931(98)80084-7.\n\nNMR structure determination of proteins and protein complexes larger than 20 \nkDa.\n\nClore GM(1), Gronenborn AM.\n\nAuthor information:\n(1)Laboratory of Chemical Physics, National Institute of Diabetes and Digestive \nand Kidney Diseases, National Institutes of Health, Bethesda, MD 20892-0520, \nUSA.\n\nRecent advances in multidimensional nuclear magnetic resonance methodology to \nobtain 1H, 15N and 13C resonance assignments, interproton distance and torsion \nangle restraints, and restraints that characterize long-range order, coupled \nwith new methods of structure refinement and novel methods for reducing \nlinewidths, have permitted three-dimensional solution structures of single chain \nproteins in excess of 250 residues and multimeric protein in excess of 40 kDa to \nbe solved. These developments may permit the determination by nuclear magnetic \nresonance of macromolecular structures up to molecular weights",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1016/s1367-5931%2898%2980084-7"
+          ]
+        },
+        {
+          "ref": "alphafold-repo",
+          "identifierType": "github",
+          "identifier": "google-deepmind/alphafold",
+          "versionLabel": "v2.3.2",
+          "title": "alphafold",
+          "description": "Open source code for AlphaFold 2.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/google-deepmind/alphafold"
+          ]
+        },
+        {
+          "ref": "alphafold3-repo",
+          "identifierType": "github",
+          "identifier": "google-deepmind/alphafold3",
+          "versionLabel": "v3.0.5",
+          "title": "alphafold3",
+          "description": "AlphaFold 3 inference pipeline.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/google-deepmind/alphafold3"
+          ]
+        },
+        {
+          "ref": "openfold-repo",
+          "identifierType": "github",
+          "identifier": "aqlaboratory/openfold",
+          "versionLabel": "v2.2.0",
+          "title": "openfold",
+          "description": "Trainable, memory-efficient, and GPU-friendly PyTorch reproduction of AlphaFold 2",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/aqlaboratory/openfold"
+          ]
+        },
+        {
+          "ref": "colabfold-repo",
+          "identifierType": "github",
+          "identifier": "sokrypton/ColabFold",
+          "versionLabel": "v1.6.3",
+          "title": "ColabFold",
+          "description": "Making Protein folding accessible to all!",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/sokrypton/ColabFold"
+          ]
+        },
+        {
+          "ref": "rosettafold-repo",
+          "identifierType": "github",
+          "identifier": "RosettaCommons/RoseTTAFold",
+          "versionLabel": "v1.1.0",
+          "title": "RoseTTAFold",
+          "description": "This package contains deep learning models and related scripts for RoseTTAFold",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/RosettaCommons/RoseTTAFold"
+          ]
+        },
+        {
+          "ref": "esm-repo",
+          "identifierType": "github",
+          "identifier": "Biohub/esm-archive",
+          "versionLabel": "v2.0.0",
+          "title": "esm-archive",
+          "description": "Evolutionary Scale Modeling (esm): Pretrained language models for proteins",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/Biohub/esm-archive"
+          ]
+        },
+        {
+          "ref": "pdb-tools-repo",
+          "identifierType": "github",
+          "identifier": "haddocking/pdb-tools",
+          "versionLabel": "v2.7.1",
+          "title": "pdb-tools",
+          "description": "A dependency-free cross-platform swiss army knife for PDB files.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/haddocking/pdb-tools"
+          ]
+        },
+        {
+          "ref": "wd-protein-structure",
+          "identifierType": "wikidata",
+          "identifier": "Q735188",
+          "title": "protein structure",
+          "description": "three-dimensional arrangement of atoms in an amino acid-chain molecule",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q735188.json"
+          ]
+        },
+        {
+          "ref": "wd-protein-structure-prediction",
+          "identifierType": "wikidata",
+          "identifier": "Q899656",
+          "title": "protein structure prediction",
+          "description": "constructing an atomic-resolution model of a protein from its amino acid sequence",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q899656.json"
+          ]
+        },
+        {
+          "ref": "wd-cryo-em",
+          "identifierType": "wikidata",
+          "identifier": "Q5190506",
+          "title": "cryogenic electron microscopy",
+          "description": "form of transmission electron microscopy (TEM) where the sample is studied at cryogenic temperatures",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5190506.json"
+          ]
+        },
+        {
+          "ref": "wd-xray-crystallography",
+          "identifierType": "wikidata",
+          "identifier": "Q826582",
+          "title": "X-ray crystallography",
+          "description": "technique used for determining the atomic or molecular structure of a crystal, in which the ordered atoms cause a beam of incident X-rays to diffract into specific directions",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q826582.json"
+          ]
+        },
+        {
+          "ref": "wd-nmr",
+          "identifierType": "wikidata",
+          "identifier": "Q10359898",
+          "title": "NMR spectroscopy",
+          "description": "nuclear magnetic resonance spectroscopy",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q10359898.json"
+          ]
+        },
+        {
+          "ref": "wd-pdb",
+          "identifierType": "wikidata",
+          "identifier": "Q766195",
+          "title": "Protein Data Bank",
+          "description": "international open access database of protein and nucleic acid structures",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q766195.json"
+          ]
+        },
+        {
+          "ref": "wd-emdb",
+          "identifierType": "wikidata",
+          "identifier": "Q5323651",
+          "title": "Electron Microscopy Data Bank",
+          "description": "Database",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5323651.json"
+          ]
+        },
+        {
+          "ref": "wd-alphafold",
+          "identifierType": "wikidata",
+          "identifier": "Q60827595",
+          "title": "AlphaFold",
+          "description": "software by DeepMind that has predicated how every protein folds",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q60827595.json"
+          ]
+        },
+        {
+          "ref": "wd-alphafold2",
+          "identifierType": "wikidata",
+          "identifier": "Q107711739",
+          "title": "AlphaFold2",
+          "description": "computer software to predict 3D protein structures",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q107711739.json"
+          ]
+        },
+        {
+          "ref": "wd-foldit",
+          "identifierType": "wikidata",
+          "identifier": "Q581771",
+          "title": "Foldit",
+          "description": "2008 Protein Modelling video game",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q581771.json"
+          ]
+        },
+        {
+          "ref": "wd-deepmind",
+          "identifierType": "wikidata",
+          "identifier": "Q15733006",
+          "title": "Google DeepMind",
+          "description": "artificial intelligence company owned by Google",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15733006.json"
+          ]
+        },
+        {
+          "ref": "wd-embl",
+          "identifierType": "wikidata",
+          "identifier": "Q695267",
+          "title": "European Molecular Biology Laboratory",
+          "description": "molecular biology research institution (1974-)",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q695267.json"
+          ]
+        },
+        {
+          "ref": "wd-ebi",
+          "identifierType": "wikidata",
+          "identifier": "Q1341845",
+          "title": "EMBL's European Bioinformatics Institute",
+          "description": "scientific research centre based in the United Kingdom",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1341845.json"
+          ]
+        },
+        {
+          "ref": "wd-mrc-lmb",
+          "identifierType": "wikidata",
+          "identifier": "Q185800",
+          "title": "Laboratory of Molecular Biology",
+          "description": "research institute in Cambridge, England",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q185800.json"
+          ]
+        },
+        {
+          "ref": "wd-crick",
+          "identifierType": "wikidata",
+          "identifier": "Q326044",
+          "title": "Francis Crick Institute",
+          "description": "biomedical research centre in London",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q326044.json"
+          ]
+        },
+        {
+          "ref": "wd-uw",
+          "identifierType": "wikidata",
+          "identifier": "Q219563",
+          "title": "University of Washington",
+          "description": "public research university in Seattle, Washington, United States",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q219563.json"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "af2-paper",
+          "type": "Describes",
+          "target": "wd-alphafold2"
+        },
+        {
+          "source": "af3-paper",
+          "type": "Describes",
+          "target": "wd-alphafold"
+        },
+        {
+          "source": "afdb-2022-paper",
+          "type": "Describes",
+          "target": "wd-alphafold"
+        },
+        {
+          "source": "afdb-2024-paper",
+          "type": "Describes",
+          "target": "wd-alphafold"
+        },
+        {
+          "source": "casp-xiii-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "casp-xiv-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "rosetta-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "rosettafold-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "esm-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "esmfold-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "colabfold-paper",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "foldit-paper",
+          "type": "Describes",
+          "target": "wd-foldit"
+        },
+        {
+          "source": "relion-paper",
+          "type": "Describes",
+          "target": "wd-cryo-em"
+        },
+        {
+          "source": "cryoem-resolution-paper",
+          "type": "Describes",
+          "target": "wd-cryo-em"
+        },
+        {
+          "source": "cryoem-review-paper",
+          "type": "Describes",
+          "target": "wd-cryo-em"
+        },
+        {
+          "source": "nmr-paper",
+          "type": "Describes",
+          "target": "wd-nmr"
+        },
+        {
+          "source": "pdb-paper",
+          "type": "Describes",
+          "target": "wd-pdb"
+        },
+        {
+          "source": "emdb-paper",
+          "type": "Describes",
+          "target": "wd-emdb"
+        },
+        {
+          "source": "alphafold-repo",
+          "type": "Describes",
+          "target": "wd-alphafold2"
+        },
+        {
+          "source": "alphafold3-repo",
+          "type": "Describes",
+          "target": "wd-alphafold"
+        },
+        {
+          "source": "openfold-repo",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "colabfold-repo",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "rosettafold-repo",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "esm-repo",
+          "type": "Describes",
+          "target": "wd-protein-structure-prediction"
+        },
+        {
+          "source": "pdb-tools-repo",
+          "type": "Describes",
+          "target": "wd-pdb"
+        },
+        {
+          "source": "af3-paper",
+          "type": "Cites",
+          "target": "af2-paper"
+        },
+        {
+          "source": "af3-paper",
+          "type": "Cites",
+          "target": "rosettafold-paper"
+        },
+        {
+          "source": "wd-ebi",
+          "type": "IsPartOf",
+          "target": "wd-embl"
+        }
+      ]
+    }
+  ]
+}

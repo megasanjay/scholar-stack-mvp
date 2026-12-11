@@ -1,0 +1,444 @@
+{
+  "batch": "session-batch-2-014-ligo-virgo-kagra",
+  "notes": "All identifiers verified resolving on 2026-12-10: 17 journal DOIs via OpenAlex (titles+abstracts) and Crossref, arXiv:2605.27090 via the arXiv API, three GitHub repos with release tags via the GitHub API, ROR IDs via the ROR API, Wikidata Q135739295 (GWOSC), and four GWTC catalog dataset DOIs via the doi.org handle API and the GWOSC catalog API. Citation relations (GWTC-1<-2<-3<-4.0, GWTC-2.1->2/3, GWTC-1->discovery papers, multimessenger->GW170817) verified against Crossref reference lists. Deliberately left out: GWTC-4.0 companion papers (methods, population properties, GR tests, lensing), the IAS-O3a independent reanalysis (zenodo:10.5281/zenodo.15061562) and the O4 discovery-papers catalog (no DOI), to keep the collection focused.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "LIGO-Virgo-KAGRA gravitational-wave observations",
+      "description": "Papers, catalogs, open data and analysis software of the LIGO-Virgo-KAGRA gravitational-wave detector network: the first detection GW150914, the binary neutron star merger GW170817 and its multi-messenger follow-up, the GWTC transient catalogs and their open data releases, detector design papers, and the open-source tools PyCBC, GWpy and Bilby.",
+      "websiteUrl": "https://gwosc.org",
+      "keywords": [
+        "gravitational waves",
+        "gravitational-wave astronomy",
+        "LIGO",
+        "Virgo",
+        "KAGRA",
+        "multi-messenger astronomy",
+        "compact binary coalescence",
+        "binary black holes",
+        "binary neutron stars",
+        "open data",
+        "Bayesian inference",
+        "laser interferometry",
+        "transient catalogs"
+      ],
+      "license": "CC-BY-4.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "LIGO Scientific Collaboration",
+          "identifier": "0518wrr32"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Virgo",
+          "identifier": "02g61p297"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "KAGRA",
+          "identifier": "033tx3651"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "gw150914",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevlett.116.061102",
+          "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+          "description": "On September 14, 2015 at 09:50:45 UTC the two detectors of the Laser Interferometer Gravitational-Wave Observatory simultaneously observed a transient gravitational-wave signal. The signal sweeps upwards in frequency from 35 to 250 Hz with a peak gravitational-wave strain of 1.0×10(-21). It matches the waveform predicted by general relativity for the inspiral and merger of a pair of black holes and the ringdown of the resulting single black hole. The signal was observed with a matched-filter signal-to-noise ratio of 24 and a false alarm rate estimated to be less than 1 event per 203,000 years, equivalent to a significance greater than 5.1σ. The source lies at a luminosity distance of 410(-180)(+160) Mpc corresponding to a redshift z=0.09(-0.04)(+0.03). In the source frame, the initial black hole masses are 36(-4)(+5)M⊙ and 29(-4)(+4)M⊙, and the final black hole mass is 62(-4)(+4)M⊙, with 3.0(-0.5)(+0.5)M⊙c(2) radiated in gravitational …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevlett.116.061102"
+          ]
+        },
+        {
+          "ref": "gw170817",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevlett.119.161101",
+          "title": "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral",
+          "description": "On August 17, 2017 at 12∶41:04 UTC the Advanced LIGO and Advanced Virgo gravitational-wave detectors made their first observation of a binary neutron star inspiral. The signal, GW170817, was detected with a combined signal-to-noise ratio of 32.4 and a false-alarm-rate estimate of less than one per 8.0×10^{4} years. We infer the component masses of the binary to be between 0.86 and 2.26 M_{⊙}, in agreement with masses of known neutron stars. Restricting the component spins to the range inferred in binary neutron stars, we find the component masses to be in the range 1.17-1.60 M_{⊙}, with the total mass of the system 2.74_{-0.01}^{+0.04}M_{⊙}. The source was localized within a sky region of 28 deg^{2} (90% probability) and had a luminosity distance of 40_{-14}^{+8} Mpc, the closest and most precisely localized gravitational-wave signal yet. The association with the γ-ray burst GRB 170817A, detected by Fermi-GBM 1.7 s after the …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevlett.119.161101"
+          ]
+        },
+        {
+          "ref": "multimessenger",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/aa91c9",
+          "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+          "description": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of ∼ 1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg 2 at a luminosity distance of 40 − 8 + 8 Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 M ⊙. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at ∼ 40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.3847/2041-8213/aa91c9",
+            "https://api.crossref.org/works/10.3847/2041-8213/aa91c9"
+          ]
+        },
+        {
+          "ref": "gw170817-props",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevx.9.011001",
+          "title": "Properties of the Binary Neutron Star Merger GW170817",
+          "description": "On August 17, 2017, the Advanced LIGO and Advanced Virgo gravitational-wave detectors observed a low-mass compact binary inspiral. The initial sky localization of the source of the gravitational-wave signal, GW170817, allowed electromagnetic observatories to identify NGC 4993 as the host galaxy. In this work, we improve initial estimates of the binary’s properties, including component masses, spins, and tidal parameters, using the known source location, improved modeling, and recalibrated Virgo data. We extend the range of gravitational-wave frequencies considered down to 23 Hz, compared to 30 Hz in the initial analysis. We also compare results inferred using several signal models, which are more accurate and incorporate additional physical effects as compared to the initial analysis. We improve the localization of the gravitational-wave source to a 90% credible region of 16 deg 2. We find tighter constraints on the masses, spins, and …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevx.9.011001"
+          ]
+        },
+        {
+          "ref": "gwtc1",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevx.9.031040",
+          "title": "GWTC-1: A Gravitational-Wave Transient Catalog of Compact Binary Mergers Observed by LIGO and Virgo during the First and Second Observing Runs",
+          "description": "We present the results from three gravitational-wave searches for coalescing compact binaries with component masses above 1 M ⊙ during the first and second observing runs of the advanced gravitational-wave detector network. During the first observing run (O 1), from September 12, 2015 to January 19, 2016, gravitational waves from three binary black hole mergers were detected. The second observing run (O 2), which ran from November 30, 2016 to August 25, 2017, saw the first detection of gravitational waves from a binary neutron star inspiral, in addition to the observation of gravitational waves from a total of seven binary black hole mergers, four of which we report here for the first time: GW170729, GW170809, GW170818, and GW170823. For all significant gravitational-wave events, we provide estimates of the source properties. The detected binary black holes have total masses between 18.6 − 0.7 + 3.2 M ⊙ and 84.4 − 11.1 + 15.8 M ⊙ and …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevx.9.031040",
+            "https://api.crossref.org/works/10.1103/physrevx.9.031040"
+          ]
+        },
+        {
+          "ref": "gwtc2",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevx.11.021053",
+          "title": "GWTC-2: Compact Binary Coalescences Observed by LIGO and Virgo during the First Half of the Third Observing Run",
+          "description": "We report on gravitational-wave discoveries from compact binary coalescences detected by Advanced LIGO and Advanced Virgo in the first half of the third observing run (O3a) between 1 April 2019 15 ∶ 00 UTC and 1 October 2019 15 ∶ 00 UTC. By imposing a false-alarm-rate threshold of two per year in each of the four search pipelines that constitute our search, we present 39 candidate gravitational-wave events. At this threshold, we expect a contamination fraction of less than 10%. Of these, 26 candidate events were reported previously in near-real time through gamma-ray coordinates network notices and circulars; 13 are reported here for the first time. The catalog contains events whose sources are black hole binary mergers up to a redshift of approximately 0.8, as well as events whose components cannot be unambiguously identified as black holes or neutron stars. For the latter group, we are unable to determine the nature based on …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevx.11.021053",
+            "https://api.crossref.org/works/10.1103/physrevx.11.021053"
+          ]
+        },
+        {
+          "ref": "gwtc21",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevd.109.022001",
+          "title": "GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run",
+          "description": "GWTC-2.1 is a catalog of gravitational wave events from compact binary coalescences from the first half of the third observing run of Advanced LIGO and Advanced Virgo. It improves on GWTC-2, which covered the same period but with less refined analysis methods. GWTC-2.1 identifies 8 new events, all identified as sourced by binary black holes with one exception identified as a neutron star-black hole coalescence. These events expand significantly on the parameters characterizing the sources of observed gravitational-wave transients.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevd.109.022001",
+            "https://api.crossref.org/works/10.1103/physrevd.109.022001"
+          ]
+        },
+        {
+          "ref": "gwtc3",
+          "identifierType": "doi",
+          "identifier": "10.1103/physrevx.13.041039",
+          "title": "GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo during the Second Part of the Third Observing Run",
+          "description": "The third Gravitational-Wave Transient Catalog contains 90 probable gravitational-wave candidates, including binary black holes, binary neutron stars, and black hole--neutron star binaries across a wide range of masses.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1103/physrevx.13.041039",
+            "https://api.crossref.org/works/10.1103/physrevx.13.041039"
+          ]
+        },
+        {
+          "ref": "gwtc4",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ae0c06",
+          "title": "GWTC-4.0: An Introduction to Version 4.0 of the Gravitational-Wave Transient Catalog",
+          "description": "The Gravitational-Wave Transient Catalog (GWTC) is a collection of short-duration (transient) gravitational-wave signals identified by the LIGO–Virgo–KAGRA Collaboration in gravitational-wave data produced by the eponymous detectors. The catalog provides information about the identified candidates, such as the arrival time and amplitude of the signal and properties of the signal’s source as inferred from the observational data. GWTC is the data release of this dataset, and version 4.0 extends the catalog to include observations made during the first part of the fourth LIGO–Virgo–KAGRA observing run up until 2024 January 31. This Letter marks an introduction to a collection of articles related to this version of the catalog, GWTC-4.0. The collection of articles accompanying the catalog provides documentation of the methods used to analyze the data, summaries of the catalog of events, observational measurements drawn from the population, …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.3847/2041-8213/ae0c06",
+            "https://api.crossref.org/works/10.3847/2041-8213/ae0c06"
+          ]
+        },
+        {
+          "ref": "opendata-o3",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-4365/acdc9f",
+          "title": "Open Data from the Third Observing Run of LIGO, Virgo, KAGRA, and GEO",
+          "description": "The global network of gravitational-wave observatories now includes five detectors, namely LIGO Hanford, LIGO Livingston, Virgo, KAGRA, and GEO 600. These detectors collected data during their third observing run, O3, composed of three phases: O3a starting in 2019 April and lasting six months, O3b starting in 2019 November and lasting five months, and O3GK starting in 2020 April and lasting two weeks. In this paper we describe these data and various other science products that can be freely accessed through the Gravitational Wave Open Science Center at https://gwosc.org . The main data set, consisting of the gravitational-wave strain time series that contains the astrophysical signals, is released together with supporting data useful for their analysis and documentation, tutorials, as well as analysis software packages.",
+          "resourceType": "DataPaper",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.3847/1538-4365/acdc9f"
+          ]
+        },
+        {
+          "ref": "opendata-o4",
+          "identifierType": "arxiv",
+          "identifier": "2605.27090",
+          "title": "Open Data from LIGO, Virgo, and KAGRA through the Second Part of the Fourth Observing Run",
+          "description": "Preprint announcing the open data release for the second part of the fourth LIGO-Virgo-KAGRA observing run (O4b), distributed through the Gravitational Wave Open Science Center; the peer-reviewed version has not yet appeared.",
+          "resourceType": "Preprint",
+          "sources": [
+            "https://export.arxiv.org/api/query?id_list=2605.27090",
+            "https://arxiv.org/abs/2605.27090"
+          ]
+        },
+        {
+          "ref": "aligo-detector",
+          "identifierType": "doi",
+          "identifier": "10.1088/0264-9381/32/7/074001",
+          "title": "Advanced LIGO",
+          "description": "The Advanced LIGO gravitational wave detectors are second-generation instruments designed and built for the two LIGO observatories in Hanford, WA and Livingston, LA, USA. The two instruments are identical in design, and are specialized versions of a Michelson interferometer with 4 km long arms. As in Initial LIGO, Fabry–Perot cavities are used in the arms to increase the interaction time with a gravitational wave, and power recycling is used to increase the effective laser power. Signal recycling has been added in Advanced LIGO to improve the frequency response. In the most sensitive frequency region around 100 Hz, the design strain sensitivity is a factor of 10 better than Initial LIGO. In addition, the low frequency end of the sensitivity band is moved from 40 Hz down to 10 Hz. All interferometer components have been replaced with improved technologies to achieve this sensitivity gain. Much better seismic isolation and test mass …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1088/0264-9381/32/7/074001",
+            "https://api.crossref.org/works/10.1088/0264-9381/32/7/074001"
+          ]
+        },
+        {
+          "ref": "avirgo-detector",
+          "identifierType": "doi",
+          "identifier": "10.1088/0264-9381/32/2/024001",
+          "title": "Advanced Virgo: a second-generation interferometric gravitational wave detector",
+          "description": "Advanced Virgo is the project to upgrade the Virgo interferometric detector of gravitational waves, with the aim of increasing the number of observable galaxies (and thus the detection rate) by three orders of magnitude. The project is now in an advanced construction phase and the assembly and integration will be completed by the end of 2015. Advanced Virgo will be part of a network, alongside the two Advanced LIGO detectors in the US and GEO HF in Germany, with the goal of contributing to the early detection of gravitational waves and to opening a new window of observation on the universe. In this paper we describe the main features of the Advanced Virgo detector and outline the status of the construction.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1088/0264-9381/32/2/024001",
+            "https://api.crossref.org/works/10.1088/0264-9381/32/2/024001"
+          ]
+        },
+        {
+          "ref": "kagra-overview",
+          "identifierType": "doi",
+          "identifier": "10.1093/ptep/ptaa125",
+          "title": "Overview of KAGRA: Detector design and construction history",
+          "description": "KAGRA is a newly built gravitational-wave telescope, a laser interferometer comprising arms with a length of 3 km, located in Kamioka, Gifu, Japan. KAGRA was constructed under the ground and it is operated using cryogenic mirrors that help in reducing the seismic and thermal noise. Both technologies are expected to provide directions for the future of gravitational-wave telescopes. In 2019, KAGRA finished all installations with the designed configuration, which we call the baseline KAGRA. For this occasion, we present an overview of the baseline KAGRA from various viewpoints in a series of articles. In this article, we introduce the design configurations of KAGRA with its historical background.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1093/ptep/ptaa125"
+          ]
+        },
+        {
+          "ref": "prospects-review",
+          "identifierType": "doi",
+          "identifier": "10.1007/s41114-020-00026-9",
+          "title": "Prospects for observing and localizing gravitational-wave transients with Advanced LIGO, Advanced Virgo and KAGRA",
+          "description": "We present our current best estimate of the plausible observing scenarios for the Advanced LIGO, Advanced Virgo and KAGRA gravitational-wave detectors over the next several years, with the intention of providing information to facilitate planning for multi-messenger astronomy with gravitational waves. We estimate the sensitivity of the network to transient gravitational-wave signals for the third (O3), fourth (O4) and fifth observing (O5) runs, including the planned upgrades of the Advanced LIGO and Advanced Virgo detectors. We study the capability of the network to determine the sky location of the source for gravitational-wave signals from the inspiral of binary systems of compact objects, that is binary neutron star, neutron star-black hole, and binary black hole systems. The ability to localize the sources is given as a sky-area probability, luminosity distance, and comoving volume. The median sky localization area (90% credible …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ReviewArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1007/s41114-020-00026-9"
+          ]
+        },
+        {
+          "ref": "bilby-paper",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-4365/ab06fc",
+          "title": "Bilby: A User-friendly Bayesian Inference Library for Gravitational-wave Astronomy",
+          "description": "Bayesian parameter estimation is fast becoming the language of gravitational-wave astronomy. It is the method by which gravitational-wave data is used to infer the sources’ astrophysical properties. We introduce a user-friendly Bayesian inference library for gravitational-wave astronomy, B ilby. This P ython code provides expert-level parameter estimation infrastructure with straightforward syntax and tools that facilitate use by beginners. It allows users to perform accurate and reliable gravitational-wave parameter estimation on both real, freely available data from LIGO/Virgo and simulated data. We provide a suite of examples for the analysis of compact binary mergers and other types of signal models, including supernovae and the remnants of binary neutron star mergers. These examples illustrate how to change the signal model, implement new likelihood functions, and add new detectors. B ilby has additional functionality to do …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.3847/1538-4365/ab06fc"
+          ]
+        },
+        {
+          "ref": "gwpy-paper",
+          "identifierType": "doi",
+          "identifier": "10.1016/j.softx.2021.100657",
+          "title": "GWpy: A Python package for gravitational-wave astrophysics",
+          "description": "GWpy is a Python software package that provides an intuitive, object-oriented interface through which to access, process, and visualise data from gravitational-wave detectors. GWpy provides a number of new utilities for studying data, as well as an improved user interface for a number of existing tools. The ease-of-use, along with extensive online documentation and examples, has resulted in widespread adoption of GWpy as a basis for Python software development in the international gravitational-wave community.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1016/j.softx.2021.100657"
+          ]
+        },
+        {
+          "ref": "pycbc-search-paper",
+          "identifierType": "doi",
+          "identifier": "10.1088/0264-9381/33/21/215004",
+          "title": "The PyCBC search for gravitational waves from compact binary coalescence",
+          "description": "We describe the PyCBC search for gravitational waves from compact-object binary coalescences in advanced gravitational-wave detector data. The search was used in the first Advanced Laser Interferometer Gravitational-wave Observatory (LIGO) observing run and unambiguously identified two black hole binary mergers, GW150914 and GW151226. At its core, the PyCBC search performs a matched-filter search for binary merger signals using a bank of gravitational-wave template waveforms. We provide a complete description of the search pipeline including the steps used to mitigate the effects of noise transients in the data, identify candidate events and measure their statistical significance. The analysis is able to measure false-alarm rates as low as one per million years, required for confident detection of signals. Using data from initial LIGO's sixth science run, we show that the new analysis reduces the background noise in the search, giving …",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.openalex.org/works/doi:10.1088/0264-9381/33/21/215004"
+          ]
+        },
+        {
+          "ref": "pycbc-software",
+          "identifierType": "github",
+          "identifier": "gwastro/pycbc",
+          "title": "PyCBC",
+          "description": "Python package for detecting gravitational waves from compact binary coalescences in interferometer data: matched filtering, search pipelines and parameter estimation tools used by the LIGO Scientific Collaboration for the GWTC catalogs.",
+          "resourceType": "Software",
+          "resourceSubType": "AnalysisCode",
+          "versionLabel": "v2.12.1",
+          "sources": [
+            "https://api.github.com/repos/gwastro/pycbc",
+            "https://api.github.com/repos/gwastro/pycbc/releases/latest"
+          ]
+        },
+        {
+          "ref": "gwpy-software",
+          "identifierType": "github",
+          "identifier": "gwpy/gwpy",
+          "title": "GWpy",
+          "description": "A collaborative core package of open-source tools for gravitational-wave astrophysics, cosmology and fundamental physics, written in pure Python: time-frequency spectrograms, calibration, signal processing and data access utilities.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "versionLabel": "v3.0.9",
+          "sources": [
+            "https://api.github.com/repos/gwpy/gwpy",
+            "https://api.github.com/repos/gwpy/gwpy/releases/latest"
+          ]
+        },
+        {
+          "ref": "bilby-software",
+          "identifierType": "github",
+          "identifier": "bilby-dev/bilby",
+          "title": "Bilby",
+          "description": "A unified framework for stochastic sampling packages and gravitational-wave inference in Python, wrapping nested sampling and MCMC backends behind a common interface for compact-binary parameter estimation.",
+          "resourceType": "Software",
+          "resourceSubType": "Framework",
+          "versionLabel": "v2.8.3",
+          "sources": [
+            "https://api.github.com/repos/bilby-dev/bilby",
+            "https://api.github.com/repos/bilby-dev/bilby/releases/latest"
+          ]
+        },
+        {
+          "ref": "gwosc",
+          "identifierType": "wikidata",
+          "identifier": "Q135739295",
+          "title": "Gravitational Wave Open Science Center",
+          "description": "The public portal (gwosc.org) through which the LIGO-Virgo-KAGRA Collaboration distributes gravitational-wave strain data, event catalogs and analysis products from the observing runs, including the O3 and O4 open data releases.",
+          "resourceType": "Service",
+          "resourceSubType": "DataPortal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q135739295",
+            "https://www.wikidata.org/wiki/Special:EntityData/Q135739295.json"
+          ]
+        },
+        {
+          "ref": "gwtc1-dataset",
+          "identifierType": "doi",
+          "identifier": "10.7935/82H3-HH23",
+          "title": "GWTC-1 catalog dataset",
+          "description": "Confident and marginal detections from the first and second observing runs (O1+O2) of Advanced LIGO and Advanced Virgo, as published in the GWTC-1 paper; includes parameter estimation samples and skymaps linked from the release documentation.",
+          "resourceType": "Dataset",
+          "resourceSubType": "ObservationalData",
+          "sources": [
+            "https://gwosc.org/api/v2/catalogs?format=json",
+            "https://doi.org/10.7935/82H3-HH23"
+          ]
+        },
+        {
+          "ref": "gwtc40-dataset",
+          "identifierType": "doi",
+          "identifier": "10.7935/aes8-px89",
+          "title": "GWTC-4.0 catalog dataset",
+          "description": "Confident gravitational-wave candidate events from the first part of the fourth LIGO-Virgo-KAGRA observing run (O4a), described in the GWTC-4.0 catalog paper; includes event strain data, parameter estimation and sky localization products.",
+          "resourceType": "Dataset",
+          "resourceSubType": "ObservationalData",
+          "sources": [
+            "https://gwosc.org/api/v2/catalogs?format=json",
+            "https://doi.org/10.7935/aes8-px89"
+          ]
+        },
+        {
+          "ref": "gwtc41-dataset",
+          "identifierType": "doi",
+          "identifier": "10.7935/6xqf-ba54",
+          "title": "GWTC-4.1 catalog dataset",
+          "description": "Confident gravitational-wave candidate events from the O4a observing run of LIGO and Virgo, maintained in the GWOSC online catalog with probability-of-astrophysical-origin and false-alarm-rate information.",
+          "resourceType": "Dataset",
+          "resourceSubType": "ObservationalData",
+          "sources": [
+            "https://gwosc.org/api/v2/catalogs?format=json",
+            "https://doi.org/10.7935/6xqf-ba54"
+          ]
+        },
+        {
+          "ref": "gwtc50-dataset",
+          "identifierType": "doi",
+          "identifier": "10.7935/bk00-6a89",
+          "title": "GWTC-5.0 catalog dataset",
+          "description": "Confident gravitational-wave candidate events from the second part of the fourth observing run (O4b) of LIGO and Virgo, maintained in the GWOSC online catalog.",
+          "resourceType": "Dataset",
+          "resourceSubType": "ObservationalData",
+          "sources": [
+            "https://gwosc.org/api/v2/catalogs?format=json",
+            "https://doi.org/10.7935/bk00-6a89"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "gwtc2",
+          "type": "Cites",
+          "target": "gwtc1"
+        },
+        {
+          "source": "gwtc3",
+          "type": "Cites",
+          "target": "gwtc2"
+        },
+        {
+          "source": "gwtc4",
+          "type": "Cites",
+          "target": "gwtc3"
+        },
+        {
+          "source": "gwtc21",
+          "type": "Cites",
+          "target": "gwtc2"
+        },
+        {
+          "source": "gwtc21",
+          "type": "Cites",
+          "target": "gwtc3"
+        },
+        {
+          "source": "gwtc1",
+          "type": "Cites",
+          "target": "gw150914"
+        },
+        {
+          "source": "gwtc1",
+          "type": "Cites",
+          "target": "gw170817"
+        },
+        {
+          "source": "multimessenger",
+          "type": "Cites",
+          "target": "gw170817"
+        },
+        {
+          "source": "pycbc-software",
+          "type": "IsDocumentedBy",
+          "target": "pycbc-search-paper"
+        },
+        {
+          "source": "bilby-software",
+          "type": "IsDocumentedBy",
+          "target": "bilby-paper"
+        },
+        {
+          "source": "gwpy-software",
+          "type": "IsDocumentedBy",
+          "target": "gwpy-paper"
+        },
+        {
+          "source": "gwtc1-dataset",
+          "type": "IsDescribedBy",
+          "target": "gwtc1"
+        },
+        {
+          "source": "gwtc40-dataset",
+          "type": "IsDescribedBy",
+          "target": "gwtc4"
+        }
+      ]
+    }
+  ]
+}

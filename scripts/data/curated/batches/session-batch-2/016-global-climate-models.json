@@ -1,0 +1,408 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-2-016-global-climate-models",
+  "notes": "Global climate & Earth-system models. Description papers verified via Crossref/OpenAlex; GitHub repos and tags confirmed via the GitHub API (CESM release-cesm2.2.2, E3SM v3.2.0, WRF v4.8.1, ece2cmor3 v2.5.0). ROR IDs confirmed via the ROR v1 /organizations endpoint (MPI-M 05esem239, ECMWF 014w0fd65, NCAR 05cvfcr44, PNNL 05h992307). Note: the ROR v2 endpoint rejects the 'limit' query parameter; use v1. The EC-Earth main model repo was not separately located, so ece2cmor3 (the CMORization tool) represents the EC-Earth effort.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Global Climate Models",
+      "description": "The major global climate and Earth-system models — their description papers, source code and the intercomparison frameworks that coordinate them: CESM, E3SM, WRF, EC-Earth, MPI-ESM and the ECMWF Integrated Forecasting System, plus CMIP.",
+      "websiteUrl": "https://www.wmo.int/",
+      "keywords": [
+        "climate model",
+        "earth system model",
+        "general circulation model",
+        "CESM",
+        "E3SM",
+        "WRF",
+        "EC-Earth",
+        "MPI-ESM",
+        "ECMWF",
+        "CMIP",
+        "climate simulation",
+        "numerical weather prediction"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "National Center for Atmospheric Research",
+          "identifier": "05cvfcr44"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Max Planck Institute for Meteorology",
+          "identifier": "05esem239"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "European Centre for Medium-Range Weather Forecasts",
+          "identifier": "014w0fd65"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Pacific Northwest National Laboratory",
+          "identifier": "05h992307"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "mauritsen-2019",
+          "identifierType": "doi",
+          "identifier": "10.1029/2018MS001400",
+          "title": "Developments in the MPI-M Earth System Model version 1.2 (MPI-ESM1.2) and experimental design",
+          "description": "A new release of the Max Planck Institute for Meteorology Earth System Model version 1.2 (MPI-ESM1.2) is presented. The development focused on correcting errors in and improving the physical processes representation, as well as improving the computational performance, versatility, and overall user friendliness. In addition to new radiation and aerosol parameterizations of the atmosphere, several relatively large, but partly compensating, coding errors in the model's cloud, convection, and turbulence parameterizations were corrected. The representation of land processes was refined by introducing a multilayer soil hydrology scheme, extending the land biogeochemistry to include the nitrogen cycle, replacing the soil and litter decomposition model and improving the representation of wildfires. The ocean biogeochemistry now represents cyanobacteria prognostically in order to capture the response of nitrogen fixation to changing climate conditions and further includes improved detritus set…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1029/2018MS001400"
+          ]
+        },
+        {
+          "ref": "muller-2018",
+          "identifierType": "doi",
+          "identifier": "10.1029/2017MS001217",
+          "title": "A Higher-resolution Version of the Max Planck Institute Earth System Model (MPI-ESM1.2-HR)",
+          "description": "Müller et al., 2018, Journal of Advances in Modeling Earth Systems.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1029/2017MS001217"
+          ]
+        },
+        {
+          "ref": "gutjahr-2019",
+          "identifierType": "doi",
+          "identifier": "10.5194/gmd-12-3241-2019",
+          "title": "Max Planck Institute Earth System Model (MPI-ESM1.2) for the High-Resolution Model Intercomparison Project (HighResMIP)",
+          "description": "Gutjahr et al., 2019, Geoscientific Model Development.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.5194/gmd-12-3241-2019"
+          ]
+        },
+        {
+          "ref": "danabasoglu-2020",
+          "identifierType": "doi",
+          "identifier": "10.1029/2019MS001916",
+          "title": "The Community Earth System Model Version 2 (CESM2)",
+          "description": "An overview of the Community Earth System Model Version 2 (CESM2) is provided, including a discussion of the challenges encountered during its development and how they were addressed. In addition, an evaluation of a pair of CESM2 long preindustrial control and historical ensemble simulations is presented. These simulations were performed using the nominal 1° horizontal resolution configuration of the coupled model with both the “low‐top” (40 km, with limited chemistry) and “high‐top” (130 km, with comprehensive chemistry) versions of the atmospheric component. CESM2 contains many substantial science and infrastructure improvements and new capabilities since its previous major release, CESM1, resulting in improved historical simulations in comparison to CESM1 and available observations. These include major reductions in low‐latitude precipitation and shortwave cloud forcing biases; better representation of the Madden‐Julian Oscillation; better El Niño‐Southern Oscillation‐related telec…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1029/2019MS001916"
+          ]
+        },
+        {
+          "ref": "hurrell-2013",
+          "identifierType": "doi",
+          "identifier": "10.1175/BAMS-D-12-00121.1",
+          "title": "The Community Earth System Model: A Framework for Collaborative Research",
+          "description": "The Community Earth System Model (CESM) is a flexible and extensible community tool used to investigate a diverse set of Earth system interactions across multiple time and space scales. This global coupled model significantly extends its predecessor, the Community Climate System Model, by incorporating new Earth system simulation capabilities. These comprise the ability to simulate biogeochemical cycles, including those of carbon and nitrogen, a variety of atmospheric chemistry options, the Greenland Ice Sheet, and an atmosphere that extends to the lower thermosphere. These and other new model capabilities are enabling investigations into a wide range of pressing scientific questions, providing new foresight into possible future climates and increasing our collective knowledge about the behavior and interactions of the Earth system. Simulations with numerous configurations of the CESM have been provided to phase 5 of the Coupled Model Intercomparison Project (CMIP5) and are being anal…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1175/BAMS-D-12-00121.1"
+          ]
+        },
+        {
+          "ref": "eyring-2016",
+          "identifierType": "doi",
+          "identifier": "10.5194/gmd-9-1937-2016",
+          "title": "Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization",
+          "description": "By coordinating the design and distribution of global climate model simulations of the past, current, and future climate, the Coupled Model Intercomparison Project (CMIP) has become one of the foundational elements of climate science. However, the need to address an ever-expanding range of scientific questions arising from more and more research communities has made it necessary to revise the organization of CMIP. After a long and wide community consultation, a new and more federated structure has been put in place. It consists of three major elements: (1) a handful of common experiments, the DECK (Diagnostic, Evaluation and Characterization of Klima) and CMIP historical simulations (1850–near present) that will maintain continuity and help document basic characteristics of models across different phases of CMIP; (2) common standards, coordination, infrastructure, and documentation that will facilitate the distribution of model outputs and the characterization of the model ensemble; a…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.5194/gmd-9-1937-2016"
+          ]
+        },
+        {
+          "ref": "rasch-2019",
+          "identifierType": "doi",
+          "identifier": "10.1029/2019MS001629",
+          "title": "An Overview of the Atmospheric Component of the Energy Exascale Earth System Model (E3SM)",
+          "description": "The Energy Exascale Earth System Model Atmosphere Model version 1, the atmospheric component of the Department of Energy's Energy Exascale Earth System Model is described. The model began as a fork of the well‐known Community Atmosphere Model, but it has evolved in new ways, and coding, performance, resolution, physical processes (primarily cloud and aerosols formulations), testing and development procedures now differ significantly. Vertical resolution was increased (from 30 to 72 layers), and the model top extended to 60 km (~0.1 hPa). A simple ozone photochemistry predicts stratospheric ozone, and the model now supports increased and more realistic variability in the upper troposphere and stratosphere. An optional improved treatment of light‐absorbing particle deposition to snowpack and ice is available, and stronger connections with Earth system biogeochemistry can be used for some science problems. Satellite and ground‐based cloud and aerosol simulators were implemented to facili…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1029/2019MS001629"
+          ]
+        },
+        {
+          "ref": "powers-2017",
+          "identifierType": "doi",
+          "identifier": "10.1175/BAMS-D-15-00308.1",
+          "title": "The Weather Research and Forecasting Model: Overview, System Efforts, and Future Directions",
+          "description": "Since its initial release in 2000, the Weather Research and Forecasting (WRF) Model has become one of the world’s most widely used numerical weather prediction models. Designed to serve both research and operational needs, it has grown to offer a spectrum of options and capabilities for a wide range of applications. In addition, it underlies a number of tailored systems that address Earth system modeling beyond weather. While the WRF Model has a centralized support effort, it has become a truly community model, driven by the developments and contributions of an active worldwide user base. The WRF Model sees significant use for operational forecasting, and its research implementations are pushing the boundaries of finescale atmospheric simulation. Future model directions include developments in physics, exploiting emerging compute technologies, and ever-innovative applications. From its contributions to research, forecasting, educational, and commercial efforts worldwide, the WRF Model…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1175/BAMS-D-15-00308.1"
+          ]
+        },
+        {
+          "ref": "hazeleger-2011",
+          "identifierType": "doi",
+          "identifier": "10.1007/s00382-011-1228-5",
+          "title": "EC-Earth V2.2: description and validation of a new seamless earth system prediction model",
+          "description": "Hazeleger et al., 2011, Climate Dynamics.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1007/s00382-011-1228-5"
+          ]
+        },
+        {
+          "ref": "roberts-2018",
+          "identifierType": "doi",
+          "identifier": "10.5194/gmd-11-3681-2018",
+          "title": "Climate model configurations of the ECMWF Integrated Forecasting System (ECMWF-IFS) for different combinations of ocean and atmosphere resolution",
+          "description": "This paper presents atmosphere-only and coupled climate model configurations of the European Centre for Medium-Range Weather Forecasts Integrated Forecasting System (ECMWF-IFS) for different combinations of ocean and atmosphere resolution. These configurations are used to perform multi-decadal ensemble experiments following the protocols of the High Resolution Model Intercomparison Project (HighResMIP) and phase 6 of the Coupled Model Intercomparison Project (CMIP6). These experiments are used to evaluate the sensitivity of major biases in the atmosphere, ocean, and cryosphere to changes in atmosphere and ocean resolution. All configurations successfully reproduce the observed long-term trends in global mean surface temperature. Furthermore, following an adjustment to account for drift in the subsurface ocean, coupled configurations of ECMWF-IFS realistically reproduce observation-based estimates of ocean heat content change since 1950. Climatological surface biases in ECMWF-IFS are r…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.5194/gmd-11-3681-2018"
+          ]
+        },
+        {
+          "ref": "johnson-2019",
+          "identifierType": "doi",
+          "identifier": "10.5194/gmd-12-1087-2019",
+          "title": "SEAS5: the new ECMWF seasonal forecast system",
+          "description": "In this paper we describe SEAS5, ECMWF's fifth generation seasonal forecast system, which became operational in November 2017. Compared to its predecessor, System 4, SEAS5 is a substantially changed forecast system. It includes upgraded versions of the atmosphere and ocean models at higher resolutions, and adds a prognostic sea-ice model. Here, we describe the configuration of SEAS5 and summarise the most noticeable results from a set of diagnostics including biases, variability, teleconnections and forecast skill. An important improvement in SEAS5 is the reduction of the equatorial Pacific cold tongue bias, which is accompanied by a more realistic El Niño amplitude and an improvement in El Niño prediction skill over the central-west Pacific. Improvements in 2 m temperature skill are also clear over the tropical Pacific. Sea-surface temperature (SST) biases in the northern extratropics change due to increased ocean resolution, especially in regions associated with western boundary cur…",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.5194/gmd-12-1087-2019"
+          ]
+        },
+        {
+          "ref": "reick-2013",
+          "identifierType": "doi",
+          "identifier": "10.1002/jame.20022",
+          "title": "Representation of natural and anthropogenic land cover change in MPI-ESM",
+          "description": "Reick et al., 2013, Journal of Advances in Modeling Earth Systems.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1002/jame.20022"
+          ]
+        },
+        {
+          "ref": "cesm-code",
+          "identifierType": "github",
+          "identifier": "ESCOMP/CESM",
+          "versionLabel": "release-cesm2.2.2",
+          "title": "CESM (Community Earth System Model)",
+          "description": "The source code of the Community Earth System Model, a fully coupled global climate model developed at NCAR.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/ESCOMP/CESM"
+          ]
+        },
+        {
+          "ref": "e3sm-code",
+          "identifierType": "github",
+          "identifier": "E3SM-Project/E3SM",
+          "versionLabel": "v3.2.0",
+          "title": "E3SM (Energy Exascale Earth System Model)",
+          "description": "Source code of the Energy Exascale Earth System Model, the U.S. Department of Energy's global climate model.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/E3SM-Project/E3SM"
+          ]
+        },
+        {
+          "ref": "wrf-code",
+          "identifierType": "github",
+          "identifier": "wrf-model/WRF",
+          "versionLabel": "v4.8.1",
+          "title": "WRF (Weather Research and Forecasting Model)",
+          "description": "The official repository of the Weather Research and Forecasting Model, a widely used numerical weather prediction system.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/wrf-model/WRF"
+          ]
+        },
+        {
+          "ref": "ece2cmor3-code",
+          "identifierType": "github",
+          "identifier": "EC-Earth/ece2cmor3",
+          "versionLabel": "v2.5.0",
+          "title": "ece2cmor3",
+          "description": "Post-processing and CMORization tool that prepares EC-Earth model output for CMIP6.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/EC-Earth/ece2cmor3"
+          ]
+        },
+        {
+          "ref": "wd-cesm",
+          "identifierType": "wikidata",
+          "identifier": "Q23579713",
+          "title": "Community Earth System Model",
+          "description": "numerical simulation of Earth systems",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q23579713.json"
+          ]
+        },
+        {
+          "ref": "wd-ccsm",
+          "identifierType": "wikidata",
+          "identifier": "Q5154682",
+          "title": "Community Climate System Model",
+          "description": "the predecessor of the Community Earth System Model",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5154682.json"
+          ]
+        },
+        {
+          "ref": "wd-gcm",
+          "identifierType": "wikidata",
+          "identifier": "Q650994",
+          "title": "general circulation model",
+          "description": "type of climate model",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q650994.json"
+          ]
+        },
+        {
+          "ref": "wd-climate-model",
+          "identifierType": "wikidata",
+          "identifier": "Q620920",
+          "title": "climate model",
+          "description": "quantitative methods used to simulate climate",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q620920.json"
+          ]
+        },
+        {
+          "ref": "wd-cmip",
+          "identifierType": "wikidata",
+          "identifier": "Q5178021",
+          "title": "Coupled model intercomparison project",
+          "description": "Collaboration for climate change study",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5178021.json"
+          ]
+        },
+        {
+          "ref": "wd-ecmwf",
+          "identifierType": "wikidata",
+          "identifier": "Q1274195",
+          "title": "European Centre for Medium-Range Weather Forecasts",
+          "description": "European intergovernmental meteorological organization",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1274195.json"
+          ]
+        },
+        {
+          "ref": "wd-mpim",
+          "identifierType": "wikidata",
+          "identifier": "Q1912080",
+          "title": "Max Planck Institute for Meteorology",
+          "description": "Meteorological research institute",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1912080.json"
+          ]
+        },
+        {
+          "ref": "wd-ipcc",
+          "identifierType": "wikidata",
+          "identifier": "Q171183",
+          "title": "Intergovernmental Panel on Climate Change",
+          "description": "scientific intergovernmental body",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q171183.json"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "hurrell-2013",
+          "type": "Describes",
+          "target": "cesm-code"
+        },
+        {
+          "source": "danabasoglu-2020",
+          "type": "Describes",
+          "target": "cesm-code"
+        },
+        {
+          "source": "danabasoglu-2020",
+          "type": "Cites",
+          "target": "hurrell-2013"
+        },
+        {
+          "source": "rasch-2019",
+          "type": "Describes",
+          "target": "e3sm-code"
+        },
+        {
+          "source": "powers-2017",
+          "type": "Describes",
+          "target": "wrf-code"
+        },
+        {
+          "source": "hazeleger-2011",
+          "type": "Describes",
+          "target": "ece2cmor3-code"
+        },
+        {
+          "source": "roberts-2018",
+          "type": "Describes",
+          "target": "wd-ecmwf"
+        },
+        {
+          "source": "johnson-2019",
+          "type": "Describes",
+          "target": "wd-ecmwf"
+        },
+        {
+          "source": "mauritsen-2019",
+          "type": "Describes",
+          "target": "wd-mpim"
+        },
+        {
+          "source": "muller-2018",
+          "type": "Describes",
+          "target": "wd-mpim"
+        },
+        {
+          "source": "gutjahr-2019",
+          "type": "Describes",
+          "target": "wd-mpim"
+        },
+        {
+          "source": "reick-2013",
+          "type": "Describes",
+          "target": "wd-mpim"
+        },
+        {
+          "source": "eyring-2016",
+          "type": "Describes",
+          "target": "wd-cmip"
+        },
+        {
+          "source": "wd-cesm",
+          "type": "Obsoletes",
+          "target": "wd-ccsm"
+        }
+      ]
+    }
+  ]
+}

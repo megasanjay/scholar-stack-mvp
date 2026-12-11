@@ -103,6 +103,54 @@
       "file": "scripts/data/curated/batches/session-batch-1/013-flatiron.json",
       "importedAt": "2026-12-11T03:50:53.089Z",
       "sha256": "5f5425af8159ebc541c825c7a5c69a629c623f1d877ceff0b382ff8d60d2eddf"
+    },
+    "session-batch-2-014-ligo-virgo-kagra": {
+      "collections": [
+        55
+      ],
+      "file": "scripts/data/curated/batches/session-batch-2/014-ligo-virgo-kagra.json",
+      "importedAt": "2026-12-11T06:09:05.789Z",
+      "sha256": "3eb30ebafe529c53b4ca25d77e5b25878ef23706d144d2f3a51079f87eef53b6"
+    },
+    "session-batch-2-015-openstreetmap": {
+      "collections": [
+        56
+      ],
+      "file": "scripts/data/curated/batches/session-batch-2/015-openstreetmap.json",
+      "importedAt": "2026-12-11T06:09:07.497Z",
+      "sha256": "4ef5d1868ca09cf79ffb0ce67cf7d559d6d664c234b70eaf655688b102c41653"
+    },
+    "session-batch-2-016-global-climate-models": {
+      "collections": [
+        57
+      ],
+      "file": "scripts/data/curated/batches/session-batch-2/016-global-climate-models.json",
+      "importedAt": "2026-12-11T06:09:10.124Z",
+      "sha256": "89b432ffdd28838b0c98e47b1c6420d9ea6f36445bc5f1749aabd2d89b5174f5"
+    },
+    "session-batch-2-017-radio-astronomy-eht": {
+      "collections": [
+        58
+      ],
+      "file": "scripts/data/curated/batches/session-batch-2/017-radio-astronomy-eht.json",
+      "importedAt": "2026-12-11T06:09:13.092Z",
+      "sha256": "e5b7c793a337652c2618a77ff840936cd2dfd9f0202d8b073b270be45592bb1f"
+    },
+    "session-batch-2-018-protein-structure": {
+      "collections": [
+        59
+      ],
+      "file": "scripts/data/curated/batches/session-batch-2/018-protein-structure.json",
+      "importedAt": "2026-12-11T06:09:16.749Z",
+      "sha256": "3332c119af1fd3b76fbafe6a860107f533034cf5ec39957e7f70698d96ebc41c"
+    },
+    "session-batch-2-019-quantum-computing": {
+      "collections": [
+        60
+      ],
+      "file": "scripts/data/curated/batches/session-batch-2/019-quantum-computing.json",
+      "importedAt": "2026-12-11T06:09:20.581Z",
+      "sha256": "d6ba99629eb9b061e404b8f734abf015db3afa6830d35d56fd39d6497d89da4e"
     }
   }
 }

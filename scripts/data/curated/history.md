@@ -6,7 +6,7 @@ Written by `pnpm scripts:curated:import` and `pnpm scripts:curated:history` from
 - Do not propose a resource whose identifier is listed under any collection below unless it belongs in another collection too.
 - Point relations at a listed resource by its identifier (identifier@versionLabel when it has one).
 
-13 collection(s), 85 resource(s).
+19 collection(s), 260 resource(s).
 
 ## Event Horizon Telescope M87 black hole imaging
 
@@ -275,6 +275,271 @@ Written by `pnpm scripts:curated:import` and `pnpm scripts:curated:history` from
 | JournalArticle / ResearchArticle | doi:10.3847/1538-4357/abf7ba |  | The CAMELS Project: Cosmology and Astrophysics with Machine-learning Simulations |
 | JournalArticle / ResearchArticle | doi:10.3847/1538-4365/ab9d82 |  | The Quijote Simulations |
 
+## LIGO-Virgo-KAGRA gravitational-wave observations
+
+- collectionId: 55
+- type: project
+- page: /view/c55
+- latest published version: 2026.50.0 (2026-12-11)
+- website: https://gwosc.org
+- keywords: gravitational waves, gravitational-wave astronomy, LIGO, Virgo, KAGRA, multi-messenger astronomy, compact binary coalescence, binary black holes, binary neutron stars, open data, Bayesian inference, laser interferometry, transient catalogs
+- 13 relation(s) between resources, 0 to outside identifiers
+
+> Papers, catalogs, open data and analysis software of the LIGO-Virgo-KAGRA gravitational-wave detector network: the first detection GW150914, the binary neutron star merger GW170817 and its multi-messenger follow-up, the GWTC transient catalogs and their open data releases, detector design papers, and the open-source tools PyCBC, GWpy and Bilby.
+
+| Type | Identifier | Version | Title |
+| --- | --- | --- | --- |
+| DataPaper | doi:10.3847/1538-4365/acdc9f |  | Open Data from the Third Observing Run of LIGO, Virgo, KAGRA, and GEO |
+| Dataset / ObservationalData | doi:10.7935/82H3-HH23 |  | GWTC-1 catalog dataset |
+| Dataset / ObservationalData | doi:10.7935/aes8-px89 |  | GWTC-4.0 catalog dataset |
+| Dataset / ObservationalData | doi:10.7935/6xqf-ba54 |  | GWTC-4.1 catalog dataset |
+| Dataset / ObservationalData | doi:10.7935/bk00-6a89 |  | GWTC-5.0 catalog dataset |
+| JournalArticle / ResearchArticle | doi:10.1088/0264-9381/32/7/074001 |  | Advanced LIGO |
+| JournalArticle / ResearchArticle | doi:10.1088/0264-9381/32/2/024001 |  | Advanced Virgo: a second-generation interferometric gravitational wave detector |
+| JournalArticle / ResearchArticle | doi:10.3847/1538-4365/ab06fc |  | Bilby: A User-friendly Bayesian Inference Library for Gravitational-wave Astronomy |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevlett.119.161101 |  | GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral |
+| JournalArticle / ResearchArticle | doi:10.1016/j.softx.2021.100657 |  | GWpy: A Python package for gravitational-wave astrophysics |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevx.9.031040 |  | GWTC-1: A Gravitational-Wave Transient Catalog of Compact Binary Mergers Observed by LIGO and Virgo during the First and Second Observing Runs |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevx.11.021053 |  | GWTC-2: Compact Binary Coalescences Observed by LIGO and Virgo during the First Half of the Third Observing Run |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevd.109.022001 |  | GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevx.13.041039 |  | GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo during the Second Part of the Third Observing Run |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/ae0c06 |  | GWTC-4.0: An Introduction to Version 4.0 of the Gravitational-Wave Transient Catalog |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/aa91c9 |  | Multi-messenger Observations of a Binary Neutron Star Merger |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevlett.116.061102 |  | Observation of Gravitational Waves from a Binary Black Hole Merger |
+| JournalArticle / ResearchArticle | doi:10.1093/ptep/ptaa125 |  | Overview of KAGRA: Detector design and construction history |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevx.9.011001 |  | Properties of the Binary Neutron Star Merger GW170817 |
+| JournalArticle / ReviewArticle | doi:10.1007/s41114-020-00026-9 |  | Prospects for observing and localizing gravitational-wave transients with Advanced LIGO, Advanced Virgo and KAGRA |
+| JournalArticle / ResearchArticle | doi:10.1088/0264-9381/33/21/215004 |  | The PyCBC search for gravitational waves from compact binary coalescence |
+| Preprint | arxiv:2605.27090 |  | Open Data from LIGO, Virgo, and KAGRA through the Second Part of the Fourth Observing Run |
+| Service / DataPortal | wikidata:Q135739295 |  | Gravitational Wave Open Science Center |
+| Software / Framework | github:bilby-dev/bilby | v2.8.3 | Bilby |
+| Software / Library | github:gwpy/gwpy | v3.0.9 | GWpy |
+| Software / AnalysisCode | github:gwastro/pycbc | v2.12.1 | PyCBC |
+
+## OpenStreetMap
+
+- collectionId: 56
+- type: project
+- page: /view/c56
+- latest published version: 2026.50.0 (2026-12-11)
+- website: https://www.openstreetmap.org/
+- keywords: openstreetmap, volunteered geographic information, citizen science, geospatial data, crowdsourced mapping, open data, cartography, OSM, geographic information science, openstreetmap foundation
+- 2 relation(s) between resources, 0 to outside identifiers
+
+> The collaborative, crowdsourced world map: the project, its planet-wide geographic database, the core website and analysis software, and the research literature on volunteered geographic information.
+
+| Type | Identifier | Version | Title |
+| --- | --- | --- | --- |
+| Book / EditedVolume | doi:10.1007/978-3-319-14280-7 |  | OpenStreetMap in GIScience: Experiences, Research, and Applications |
+| BookChapter / ReviewChapter | doi:10.5334/bbf.c |  | A Review of OpenStreetMap Data |
+| Dataset / GeospatialData | url:https://planet.openstreetmap.org/ |  | Planet OSM |
+| JournalArticle / ResearchArticle | doi:10.1007/s10708-007-9111-y |  | Citizens as sensors: the world of volunteered geography |
+| JournalArticle / ResearchArticle | doi:10.1068/b35097 |  | How Good is Volunteered Geographical Information? A Comparative Study of OpenStreetMap and Ordnance Survey Datasets |
+| JournalArticle / ResearchArticle | doi:10.1111/gean.70009 |  | Modeling and Analyzing Urban Networks and Amenities With OSMnx |
+| JournalArticle / ResearchArticle | doi:10.1109/mprv.2008.80 |  | OpenStreetMap: User-Generated Street Maps |
+| JournalArticle / ResearchArticle | doi:10.1016/j.compenvurbsys.2017.05.004 |  | OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks |
+| Project | wikidata:Q936 |  | OpenStreetMap |
+| Software / WebApplication | github:openstreetmap/openstreetmap-website |  | openstreetmap-website |
+| Software / Library | github:gboeing/osmnx | v2.2.0 | OSMnx |
+
+## Global Climate Models
+
+- collectionId: 57
+- type: project
+- page: /view/c57
+- latest published version: 2026.50.0 (2026-12-11)
+- website: https://www.wmo.int/
+- keywords: climate model, earth system model, general circulation model, CESM, E3SM, WRF, EC-Earth, MPI-ESM, ECMWF, CMIP, climate simulation, numerical weather prediction
+- 14 relation(s) between resources, 0 to outside identifiers
+
+> The major global climate and Earth-system models — their description papers, source code and the intercomparison frameworks that coordinate them: CESM, E3SM, WRF, EC-Earth, MPI-ESM and the ECMWF Integrated Forecasting System, plus CMIP.
+
+| Type | Identifier | Version | Title |
+| --- | --- | --- | --- |
+| JournalArticle / ResearchArticle | doi:10.1029/2017MS001217 |  | A Higher-resolution Version of the Max Planck Institute Earth System Model (MPI-ESM1.2-HR) |
+| JournalArticle / ResearchArticle | doi:10.1029/2019MS001629 |  | An Overview of the Atmospheric Component of the Energy Exascale Earth System Model (E3SM) |
+| JournalArticle / ResearchArticle | doi:10.5194/gmd-11-3681-2018 |  | Climate model configurations of the ECMWF Integrated Forecasting System (ECMWF-IFS) for different combinations of ocean and atmosphere resolution |
+| JournalArticle / ResearchArticle | doi:10.1029/2018MS001400 |  | Developments in the MPI-M Earth System Model version 1.2 (MPI-ESM1.2) and experimental design |
+| JournalArticle / ResearchArticle | doi:10.1007/s00382-011-1228-5 |  | EC-Earth V2.2: description and validation of a new seamless earth system prediction model |
+| JournalArticle / ResearchArticle | doi:10.5194/gmd-12-3241-2019 |  | Max Planck Institute Earth System Model (MPI-ESM1.2) for the High-Resolution Model Intercomparison Project (HighResMIP) |
+| JournalArticle / ResearchArticle | doi:10.5194/gmd-9-1937-2016 |  | Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization |
+| JournalArticle / ResearchArticle | doi:10.1002/jame.20022 |  | Representation of natural and anthropogenic land cover change in MPI-ESM |
+| JournalArticle / ResearchArticle | doi:10.5194/gmd-12-1087-2019 |  | SEAS5: the new ECMWF seasonal forecast system |
+| JournalArticle / ResearchArticle | doi:10.1029/2019MS001916 |  | The Community Earth System Model Version 2 (CESM2) |
+| JournalArticle / ResearchArticle | doi:10.1175/BAMS-D-12-00121.1 |  | The Community Earth System Model: A Framework for Collaborative Research |
+| JournalArticle / ResearchArticle | doi:10.1175/BAMS-D-15-00308.1 |  | The Weather Research and Forecasting Model: Overview, System Efforts, and Future Directions |
+| Project | wikidata:Q620920 |  | climate model |
+| Project | wikidata:Q5154682 |  | Community Climate System Model |
+| Project | wikidata:Q23579713 |  | Community Earth System Model |
+| Project | wikidata:Q5178021 |  | Coupled model intercomparison project |
+| Project | wikidata:Q1274195 |  | European Centre for Medium-Range Weather Forecasts |
+| Project | wikidata:Q650994 |  | general circulation model |
+| Project | wikidata:Q171183 |  | Intergovernmental Panel on Climate Change |
+| Project | wikidata:Q1912080 |  | Max Planck Institute for Meteorology |
+| Software / Library | github:ESCOMP/CESM | release-cesm2.2.2 | CESM (Community Earth System Model) |
+| Software / Library | github:E3SM-Project/E3SM | v3.2.0 | E3SM (Energy Exascale Earth System Model) |
+| Software / Library | github:EC-Earth/ece2cmor3 | v2.5.0 | ece2cmor3 |
+| Software / Library | github:wrf-model/WRF | v4.8.1 | WRF (Weather Research and Forecasting Model) |
+
+## Radio Astronomy & the Event Horizon Telescope
+
+- collectionId: 58
+- type: project
+- page: /view/c58
+- latest published version: 2026.50.0 (2026-12-11)
+- website: https://eventhorizontelescope.org/
+- keywords: radio astronomy, event horizon telescope, black hole, interferometry, very-long-base interferometry, VLBI, M87, Sagittarius A*, radio telescope, Square Kilometre Array, ALMA, LOFAR, VLA, imaging
+- 22 relation(s) between resources, 0 to outside identifiers
+
+> Radio astronomy and the Event Horizon Telescope: the EHT black-hole image papers, the major radio observatories and their description papers, and the open software used to calibrate, image and analyse interferometric data.
+
+| Type | Identifier | Version | Title |
+| --- | --- | --- | --- |
+| JournalArticle / ResearchArticle | doi:10.1007/bf01228801 |  | Astrometric radio source catalogs |
+| JournalArticle / ResearchArticle | doi:10.1017/pasa.2021.1 |  | Australian square kilometre array pathfinder: I. system description |
+| JournalArticle / ResearchArticle | doi:10.1051/0004-6361/201424477 |  | Comparison of VLBI radio source catalogs |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/ab0ec7 |  | First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/ab0c96 |  | First M87 Event Horizon Telescope Results. II. Array and Instrumentation |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/ab1141 |  | First M87 Event Horizon Telescope Results. VI. The Shadow and Mass of the Black Hole |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/abe71d |  | First M87 Event Horizon Telescope Results. VII. Polarization of the Ring |
+| JournalArticle / ResearchArticle | doi:10.3847/2041-8213/ac6674 |  | First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in Sagittarius A* |
+| JournalArticle / ResearchArticle | doi:10.1051/0004-6361/201220873 |  | LOFAR: The LOw-Frequency ARray |
+| JournalArticle / ResearchArticle | doi:10.1017/pas.2013.009 |  | Science with the Murchison Widefield Array |
+| JournalArticle / ResearchArticle | doi:10.1109/proc.1973.9262 |  | The 100-meter radio telescope at Effelsberg |
+| JournalArticle / ResearchArticle | doi:10.1109/jproc.2009.2015470 |  | The Expanded Very Large Array |
+| JournalArticle / ResearchArticle | doi:10.1109/jproc.2009.2015467 |  | The Green Bank Telescope |
+| JournalArticle / ResearchArticle | doi:10.1088/1538-3873/ab63eb |  | The Karl G. Jansky Very Large Array Sky Survey (VLASS). Science cases and survey design |
+| JournalArticle / ResearchArticle | doi:10.1086/190688 |  | The Very Large Array |
+| Project | wikidata:Q725364 |  | Atacama Large Millimeter Array |
+| Project | wikidata:Q589 |  | black hole |
+| Project | wikidata:Q787802 |  | Combined Array for Research in Millimeter-wave Astronomy |
+| Project | wikidata:Q3944788 |  | Event Horizon Telescope |
+| Project | wikidata:Q461382 |  | Karl G. Jansky Very Large Array |
+| Project | wikidata:Q319212 |  | Karl Guthe Jansky |
+| Project | wikidata:Q1192324 |  | LOFAR |
+| Project | wikidata:Q4306 |  | radio astronomy |
+| Project | wikidata:Q184356 |  | radio telescope |
+| Project | wikidata:Q258499 |  | Square Kilometre Array |
+| Software / Library | github:casacore/casacore | v3.8.2 | casacore |
+| Software / Library | github:achael/eht-imaging | v1.3.2 | eht-imaging |
+| Software / Library | github:MWATelescope/mwa_hyperdrive | v0.10.0 | mwa_hyperdrive |
+| Software / Library | github:RadioAstronomySoftwareGroup/pyuvdata | v3.2.9 | pyuvdata |
+
+## Protein Structure & Structural Biology
+
+- collectionId: 59
+- type: project
+- page: /view/c59
+- latest published version: 2026.50.0 (2026-12-11)
+- website: https://www.rcsb.org/
+- keywords: protein structure, structural biology, protein structure prediction, protein folding, cryo-EM, X-ray crystallography, NMR spectroscopy, AlphaFold, CASP, Rosetta, Protein Data Bank, EMDB, Foldit, DeepMind, molecular biophysics
+- 28 relation(s) between resources, 0 to outside identifiers
+
+> Protein structure and structural biology: the experimental pillars of structure determination (X-ray crystallography, cryo-EM, NMR), the prediction breakthroughs from CASP and Rosetta to AlphaFold, the archives that store determined structures (PDB, EMDB), and the open software behind them.
+
+| Type | Identifier | Version | Title |
+| --- | --- | --- | --- |
+| JournalArticle / ResearchArticle | doi:10.1126/science.abj8754 |  | Accurate prediction of protein structures and interactions using a 3-track neural network |
+| JournalArticle / ResearchArticle | doi:10.1038/s41586-024-07487-w |  | Accurate structure prediction of biomolecular interactions with AlphaFold 3 |
+| JournalArticle / ResearchArticle | doi:10.1093/nar/gkad1011 |  | AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences. |
+| JournalArticle / ResearchArticle | doi:10.1093/nar/gkab1061 |  | AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. |
+| JournalArticle / ResearchArticle | doi:10.1038/s41586-020-2833-4 |  | Atomic-resolution protein structure determination by cryo-EM |
+| JournalArticle / ResearchArticle | doi:10.1073/pnas.2016239118 |  | Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences |
+| JournalArticle / ResearchArticle | doi:10.1038/s41592-022-01488-1 |  | ColabFold: making protein folding accessible to all. |
+| JournalArticle / ResearchArticle | doi:10.1002/prot.26237 |  | Critical Assessment of Methods of Protein Structure Prediction (CASP) – Round XIV |
+| JournalArticle / ResearchArticle | doi:10.1002/prot.25823 |  | Critical assessment of methods of protein structure prediction (CASP)-Round XIII. |
+| JournalArticle / ResearchArticle | doi:10.1016/j.molcel.2015.02.019 |  | Cryo-EM: A Unique Tool for the Visualization of Macromolecular Complexity. |
+| JournalArticle / ResearchArticle | doi:10.1038/nsmb.2119 |  | Crystal structure of a monomeric retroviral protease solved by protein folding game players. |
+| JournalArticle / ResearchArticle | doi:10.1093/nar/gkad1019 |  | EMDB—the Electron Microscopy Data Bank |
+| JournalArticle / ResearchArticle | doi:10.1126/science.ade2574 |  | Evolutionary-scale prediction of atomic-level protein structure with a language model. |
+| JournalArticle / ResearchArticle | doi:10.1038/s41586-021-03819-2 |  | Highly accurate protein structure prediction with AlphaFold. |
+| JournalArticle / ResearchArticle | doi:10.1016/s1367-5931(98)80084-7 |  | NMR structure determination of proteins and protein complexes larger than 20 kDa |
+| JournalArticle / ResearchArticle | doi:10.1016/s0076-6879(04)83004-0 |  | Protein Structure Prediction Using Rosetta |
+| JournalArticle / ResearchArticle | doi:10.1016/j.jsb.2012.09.006 |  | RELION: Implementation of a Bayesian approach to cryo-EM structure determination |
+| JournalArticle / ResearchArticle | doi:10.1093/nar/28.1.235 |  | The Protein Data Bank. |
+| Project | wikidata:Q60827595 |  | AlphaFold |
+| Project | wikidata:Q107711739 |  | AlphaFold2 |
+| Project | wikidata:Q5190506 |  | cryogenic electron microscopy |
+| Project | wikidata:Q5323651 |  | Electron Microscopy Data Bank |
+| Project | wikidata:Q1341845 |  | EMBL's European Bioinformatics Institute |
+| Project | wikidata:Q695267 |  | European Molecular Biology Laboratory |
+| Project | wikidata:Q581771 |  | Foldit |
+| Project | wikidata:Q326044 |  | Francis Crick Institute |
+| Project | wikidata:Q15733006 |  | Google DeepMind |
+| Project | wikidata:Q185800 |  | Laboratory of Molecular Biology |
+| Project | wikidata:Q10359898 |  | NMR spectroscopy |
+| Project | wikidata:Q766195 |  | Protein Data Bank |
+| Project | wikidata:Q735188 |  | protein structure |
+| Project | wikidata:Q899656 |  | protein structure prediction |
+| Project | wikidata:Q219563 |  | University of Washington |
+| Project | wikidata:Q826582 |  | X-ray crystallography |
+| Software / Library | github:google-deepmind/alphafold | v2.3.2 | alphafold |
+| Software / Library | github:google-deepmind/alphafold3 | v3.0.5 | alphafold3 |
+| Software / Library | github:sokrypton/ColabFold | v1.6.3 | ColabFold |
+| Software / Library | github:Biohub/esm-archive | v2.0.0 | esm-archive |
+| Software / Library | github:aqlaboratory/openfold | v2.2.0 | openfold |
+| Software / Library | github:haddocking/pdb-tools | v2.7.1 | pdb-tools |
+| Software / Library | github:RosettaCommons/RoseTTAFold | v1.1.0 | RoseTTAFold |
+
+## Quantum Computing
+
+- collectionId: 60
+- type: project
+- page: /view/c60
+- latest published version: 2026.50.0 (2026-12-11)
+- website: https://arxiv.org/archive/quant-ph
+- keywords: quantum computing, quantum algorithms, quantum error correction, qubit, superconducting qubits, trapped ions, quantum supremacy, NISQ, quantum key distribution, quantum simulation, quantum machine learning, boson sampling, topological quantum computation, Shor's algorithm, Grover's algorithm, Qiskit, Cirq, PennyLane, ProjectQ, Q#, quantum information, decoherence, quantum annealing, variational quantum eigensolver, one-way quantum computer
+- 22 relation(s) between resources, 0 to outside identifiers
+
+> Quantum computing: the algorithms and error-correction foundations (Shor, Grover, Steane, DiVincenzo), the hardware platforms racing to scale (superconducting, trapped-ion, spin, photonic, neutral atom), the supremacy milestone, and the open-source SDKs (Qiskit, Cirq, PennyLane, ProjectQ, Q#) that program the machines.
+
+| Type | Identifier | Version | Title |
+| --- | --- | --- | --- |
+| Book / Monograph | doi:10.1017/CBO9780511976667 |  | Quantum Computation and Quantum Information |
+| ConferencePaper / FullPaper | doi:10.1145/237814.237866 |  | A fast quantum mechanical algorithm for database search |
+| ConferencePaper / FullPaper | doi:10.1109/SFCS.1994.365700 |  | Algorithms for quantum computation: discrete logarithms and factoring |
+| JournalArticle / ResearchArticle | doi:10.1038/ncomms5213 |  | A variational eigenvalue solver on a photonic quantum processor |
+| JournalArticle / ResearchArticle | doi:10.1038/nature00784 |  | Architecture for a large-scale ion-trap quantum computer |
+| JournalArticle / ResearchArticle | doi:10.26421/qic2.6-3 |  | Computational model underlying the one-way quantum computer |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevlett.77.793 |  | Error Correcting Codes in Quantum Theory |
+| JournalArticle / ResearchArticle | doi:10.22331/q-2018-01-31-49 |  | ProjectQ: an open source software framework for quantum computing |
+| JournalArticle / ResearchArticle | doi:10.1103/physreva.57.120 |  | Quantum computation with quantum dots |
+| JournalArticle / ResearchArticle | doi:10.22331/q-2018-08-06-79 |  | Quantum Computing in the NISQ era and beyond |
+| JournalArticle / ResearchArticle | doi:10.1103/physrevlett.67.661 |  | Quantum cryptography based on Bell’s theorem |
+| JournalArticle / ResearchArticle | doi:10.1038/s41586-019-1666-5 |  | Quantum supremacy using a programmable superconducting processor |
+| JournalArticle / ResearchArticle | doi:10.1103/physreva.52.r2493 |  | Scheme for reducing decoherence in quantum computer memory |
+| JournalArticle / ResearchArticle | doi:10.1103/physreva.54.4741 |  | Simple quantum error-correcting codes |
+| JournalArticle / ResearchArticle | doi:10.1002/1521-3978(200009)48:9/11<771::aid-prop771>3.0.co;2-e |  | The Physical Implementation of Quantum Computation |
+| Preprint | arxiv:1411.4028 |  | A Quantum Approximate Optimization Algorithm |
+| Project | wikidata:Q388525 |  | Bell's theorem |
+| Project | wikidata:Q23020230 |  | boson sampling |
+| Project | wikidata:Q65079041 |  | Cirq |
+| Project | wikidata:Q1028292 |  | Grover's algorithm |
+| Project | wikidata:Q60626630 |  | IBM Q System One |
+| Project | wikidata:Q30686704 |  | IBM Quantum Platform |
+| Project | wikidata:Q59446678 |  | ProjectQ: an open source software framework for quantum computing |
+| Project | wikidata:Q70490607 |  | Qiskit |
+| Project | wikidata:Q2122210 |  | quantum circuit |
+| Project | wikidata:Q176555 |  | quantum computer |
+| Project | wikidata:Q17995793 |  | quantum computing |
+| Project | wikidata:Q215675 |  | quantum entanglement |
+| Project | wikidata:Q1536431 |  | quantum error correction |
+| Project | wikidata:Q18811578 |  | quantum machine learning |
+| Project | wikidata:Q59426471 |  | Quantum simulation |
+| Project | wikidata:Q39086255 |  | quantum supremacy |
+| Project | wikidata:Q378201 |  | qubit |
+| Project | wikidata:Q940334 |  | Shor's algorithm |
+| Project | wikidata:Q7643176 |  | superconducting quantum computing |
+| Project | wikidata:Q7835639 |  | trapped ion quantum computer |
+| Software / Library | github:quantumlib/Cirq | v1.7.0 | Cirq |
+| Software / Library | github:PennyLaneAI/pennylane | v0.45.1 | pennylane |
+| Software / Library | github:PennyLaneAI/pennylane-lightning | v0.45.0 | pennylane-lightning |
+| Software / Library | github:ProjectQ-Framework/ProjectQ | v0.8.0 | ProjectQ |
+| Software / Library | github:Qiskit/qiskit | 2.6.3 | qiskit |
+| Software / Library | github:microsoft/qsharp-compiler | release/v0.28.302812 | qsharp-compiler |
+| Software / Library | github:microsoft/qsharp-language |  | qsharp-language |
+| Software / Library | github:microsoft/qsharp-runtime | release/v0.28.302812 | qsharp-runtime |
+
 ## Imported batches
 
 | Imported | Batch | File | Collections |
@@ -292,3 +557,9 @@ Written by `pnpm scripts:curated:import` and `pnpm scripts:curated:history` from
 | 2026-12-11 | session-batch-1-011-poincare | scripts/data/curated/batches/session-batch-1/011-poincare.json | 46 |
 | 2026-12-11 | session-batch-1-012-gaia | scripts/data/curated/batches/session-batch-1/012-gaia.json | 47 |
 | 2026-12-11 | session-batch-1-013-flatiron | scripts/data/curated/batches/session-batch-1/013-flatiron.json | 48 |
+| 2026-12-11 | session-batch-2-014-ligo-virgo-kagra | scripts/data/curated/batches/session-batch-2/014-ligo-virgo-kagra.json | 55 |
+| 2026-12-11 | session-batch-2-015-openstreetmap | scripts/data/curated/batches/session-batch-2/015-openstreetmap.json | 56 |
+| 2026-12-11 | session-batch-2-016-global-climate-models | scripts/data/curated/batches/session-batch-2/016-global-climate-models.json | 57 |
+| 2026-12-11 | session-batch-2-017-radio-astronomy-eht | scripts/data/curated/batches/session-batch-2/017-radio-astronomy-eht.json | 58 |
+| 2026-12-11 | session-batch-2-018-protein-structure | scripts/data/curated/batches/session-batch-2/018-protein-structure.json | 59 |
+| 2026-12-11 | session-batch-2-019-quantum-computing | scripts/data/curated/batches/session-batch-2/019-quantum-computing.json | 60 |
