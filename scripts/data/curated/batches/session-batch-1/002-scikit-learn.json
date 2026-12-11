@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-002-scikit-learn",
+  "notes": "scikit-learn ecosystem. The JMLR paper (arXiv:1201.0490, not in Crossref since JMLR is not a member), the GitHub repo, the PyPI package, and the Zenodo software archive (concept DOI 10.5281/zenodo.22705923, latest version 1.9.1). Relations: the paper Describes the software; the Zenodo archive IsVariantFormOf the GitHub repo.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "scikit-learn",
+      "description": "The scikit-learn Python machine learning library: its founding JMLR paper, source repository, PyPI package, and Zenodo software archive. scikit-learn provides general-purpose supervised and unsupervised learning algorithms for medium-scale problems in Python.",
+      "keywords": [
+        "machine learning",
+        "python",
+        "scikit-learn",
+        "classification",
+        "regression",
+        "clustering",
+        "open source"
+      ],
+      "license": "BSD-3-Clause",
+      "startDate": "2007-01-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "The scikit-learn developers"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "jmlr-paper",
+          "identifierType": "arxiv",
+          "identifier": "1201.0490",
+          "title": "Scikit-learn: Machine Learning in Python",
+          "description": "The founding paper of scikit-learn, published in the Journal of Machine Learning Research 12 (2011) 2825-2830. Describes the library's design, the algorithms it integrates, and its API for medium-scale supervised and unsupervised learning in Python.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://export.arxiv.org/api/query?id_list=1201.0490",
+            "https://arxiv.org/abs/1201.0490"
+          ]
+        },
+        {
+          "ref": "github-repo",
+          "identifierType": "github",
+          "identifier": "scikit-learn/scikit-learn",
+          "title": "scikit-learn: machine learning in Python",
+          "description": "The official source repository for scikit-learn, a Python module integrating a wide range of state-of-the-art machine learning algorithms for medium-scale supervised and unsupervised problems. Distributed under the simplified BSD license.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/scikit-learn/scikit-learn"
+          ]
+        },
+        {
+          "ref": "pypi-package",
+          "identifierType": "pypi",
+          "identifier": "scikit-learn",
+          "title": "scikit-learn",
+          "description": "The scikit-learn package on the Python Package Index, the canonical distribution channel for installing the library via pip. Latest release 1.10.0.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://pypi.org/pypi/scikit-learn/json"
+          ]
+        },
+        {
+          "ref": "zenodo-archive",
+          "identifierType": "doi",
+          "identifier": "10.5281/zenodo.22705923",
+          "title": "scikit-learn",
+          "description": "The Zenodo software archive for scikit-learn, which mints a DOI for each released version. The concept DOI resolves to the latest archived version (1.9.1 at time of writing).",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://zenodo.org/api/records/22705923",
+            "https://doi.org/10.5281/zenodo.22705923"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "jmlr-paper",
+          "type": "Describes",
+          "target": "github-repo"
+        },
+        {
+          "source": "zenodo-archive",
+          "type": "IsVariantFormOf",
+          "target": "github-repo"
+        }
+      ]
+    }
+  ]
+}

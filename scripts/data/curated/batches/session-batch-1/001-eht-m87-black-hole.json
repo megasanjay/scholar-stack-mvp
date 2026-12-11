@@ -1,0 +1,246 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-001-eht-m87",
+  "notes": "First batch. EHT M87 black hole imaging results: 9 ApJL/A&A papers from the collaboration (2019 shadow, 2021 polarimetry, 2023 circular polarization, 2024 persistent shadow) plus 3 GitHub data release repos. All papers verified via Crossref; data repos verified via GitHub API. Relations: papers cite each other in-series; data repos IsSupplementTo the papers they accompany.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Event Horizon Telescope M87 black hole imaging",
+      "description": "Papers, data releases, and imaging pipelines from the Event Horizon Telescope Collaboration's observations of the supermassive black hole M87*, culminating in the first image of a black hole shadow (2019) and subsequent polarimetry and persistent shadow results (2021-2024).",
+      "keywords": [
+        "black hole",
+        "M87",
+        "very long baseline interferometry",
+        "Event Horizon Telescope",
+        "black hole shadow",
+        "polarimetry",
+        "supermassive black hole"
+      ],
+      "license": "CC0-1.0",
+      "startDate": "2019-04-10",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Event Horizon Telescope Collaboration"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "paper-I",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0ec7",
+          "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+          "description": "First paper in the EHT M87 series, announcing the detection of the shadow of the supermassive black hole M87* at 1.3 mm wavelength using global VLBI. Establishes the black hole mass and the ring diameter.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0ec7",
+            "https://doi.org/10.3847/2041-8213/ab0ec7"
+          ]
+        },
+        {
+          "ref": "paper-II",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0c96",
+          "title": "First M87 Event Horizon Telescope Results. II. Array and Instrumentation",
+          "description": "Describes the EHT array configuration, instrumentation, and observing strategy for the April 2017 campaign that produced the first black hole shadow image.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0c96"
+          ]
+        },
+        {
+          "ref": "paper-III",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0c57",
+          "title": "First M87 Event Horizon Telescope Results. III. Data Processing and Calibration",
+          "description": "Details the data processing pipelines (EHT-HOPS and CASA rPICARD) used to calibrate and correlate the EHT observations of M87.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0c57"
+          ]
+        },
+        {
+          "ref": "paper-IV",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0e85",
+          "title": "First M87 Event Horizon Telescope Results. IV. Imaging the Central Supermassive Black Hole",
+          "description": "Describes the imaging algorithms and methods used to reconstruct the first image of the M87 black hole shadow, including regularized maximum likelihood and CLEAN-based techniques.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0e85"
+          ]
+        },
+        {
+          "ref": "paper-V",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab0f43",
+          "title": "First M87 Event Horizon Telescope Results. V. Physical Origin of the Asymmetric Ring",
+          "description": "Investigates the physical origin of the asymmetric brightness ring around M87*, connecting the image morphology to accretion flow models and black hole spin.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab0f43"
+          ]
+        },
+        {
+          "ref": "paper-VI",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/ab1141",
+          "title": "First M87 Event Horizon Telescope Results. VI. The Shadow and Mass of the Central Black Hole",
+          "description": "Derives constraints on the black hole mass and tests general relativity in the strong-field regime using the shadow diameter and shape.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/ab1141"
+          ]
+        },
+        {
+          "ref": "paper-VII",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/abe71d",
+          "title": "First M87 Event Horizon Telescope Results. VII. Polarization of the Ring",
+          "description": "Presents the first polarization measurements of the M87 black hole ring, revealing ordered magnetic field structures near the event horizon.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/abe71d"
+          ]
+        },
+        {
+          "ref": "paper-VIII",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/abe4de",
+          "title": "First M87 Event Horizon Telescope Results. VIII. Magnetic Field Structure near The Event Horizon",
+          "description": "Analyzes the magnetic field geometry near the M87 event horizon using polarimetric data, constraining accretion and jet launching models.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/abe4de"
+          ]
+        },
+        {
+          "ref": "paper-IX",
+          "identifierType": "doi",
+          "identifier": "10.3847/2041-8213/acff70",
+          "title": "First M87 Event Horizon Telescope Results. IX. Detection of Near-horizon Circular Polarization",
+          "description": "Reports the detection of near-horizon circular polarization in M87, providing new constraints on the plasma properties and black hole magnetosphere.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/2041-8213/acff70"
+          ]
+        },
+        {
+          "ref": "paper-2024-persistent",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/202347932",
+          "title": "The persistent shadow of the supermassive black hole of M 87",
+          "description": "A&A 2024 paper presenting multi-epoch EHT observations of M87 from 2017 and 2018, analyzing the persistence and variability of the black hole shadow across observing campaigns.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/202347932",
+            "https://doi.org/10.1051/0004-6361/202347932"
+          ]
+        },
+        {
+          "ref": "data-2019-calibrated",
+          "identifierType": "github",
+          "identifier": "eventhorizontelescope/2019-D01-01",
+          "title": "First M87 EHT Results: Calibrated Data",
+          "description": "Calibrated visibility data from the April 2017 EHT observations of M87, accompanying the 2019 ApJL series papers.",
+          "resourceType": "Dataset",
+          "resourceSubType": "ObservationalData",
+          "sources": [
+            "https://github.com/eventhorizontelescope/2019-D01-01"
+          ]
+        },
+        {
+          "ref": "data-2019-imaging",
+          "identifierType": "github",
+          "identifier": "eventhorizontelescope/2019-D01-02",
+          "title": "First M87 EHT Results: Imaging Pipelines",
+          "description": "Imaging pipelines and tools used to produce the first M87 black hole shadow images published in the 2019 ApJL series.",
+          "resourceType": "Software",
+          "resourceSubType": "AnalysisCode",
+          "sources": [
+            "https://github.com/eventhorizontelescope/2019-D01-02"
+          ]
+        },
+        {
+          "ref": "data-2024-calibrated",
+          "identifierType": "github",
+          "identifier": "eventhorizontelescope/2024-D01-01",
+          "title": "2018 M87 EHT Results: Calibrated Data",
+          "description": "Calibrated visibility data from the April 2018 EHT observations of M87, accompanying the 2024 A&A persistent shadow paper.",
+          "resourceType": "Dataset",
+          "resourceSubType": "ObservationalData",
+          "sources": [
+            "https://github.com/eventhorizontelescope/2024-D01-01"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "paper-II",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-III",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-IV",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-V",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-VI",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-VII",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-VIII",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "paper-IX",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "data-2019-calibrated",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "data-2019-imaging",
+          "type": "IsSupplementTo",
+          "target": "paper-I"
+        },
+        {
+          "source": "data-2024-calibrated",
+          "type": "IsSupplementTo",
+          "target": "paper-2024-persistent"
+        }
+      ]
+    }
+  ]
+}

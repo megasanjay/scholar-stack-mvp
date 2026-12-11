@@ -1,0 +1,110 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-007-era5",
+  "notes": "ERA5 atmospheric reanalysis collection. The three QJRMS describing papers (Hersbach et al. 2020/2021/2024), the two Copernicus CDS dataset DOIs (hourly and monthly single-level), and the Wikidata item. DOIs verified via Crossref/DataCite; Wikidata Q115748247 confirmed.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "ERA5 atmospheric reanalysis",
+      "description": "ERA5, the fifth-generation atmospheric reanalysis of the global climate produced by the Copernicus Climate Change Service (C3S) at ECMWF. Its describing papers in the QJRMS and the Copernicus Climate Data Store dataset releases.",
+      "keywords": [
+        "era5",
+        "atmospheric reanalysis",
+        "climate",
+        "copernicus",
+        "ecmwf",
+        "climate data store"
+      ],
+      "startDate": "2007-01-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Copernicus Climate Change Service (ECMWF)"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "hersbach-2020",
+          "identifierType": "doi",
+          "identifier": "10.1002/qj.3803",
+          "title": "The ERA5 global reanalysis",
+          "description": "The primary describing paper for ERA5, the fifth-generation ECMWF atmospheric reanalysis of the global climate, published in the Quarterly Journal of the Royal Meteorological Society.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1002/qj.3803"
+          ]
+        },
+        {
+          "ref": "hersbach-2021",
+          "identifierType": "doi",
+          "identifier": "10.1002/qj.4174",
+          "title": "The ERA5 global reanalysis: Preliminary extension to 1950",
+          "description": "Describes the preliminary extension of the ERA5 reanalysis back to 1950.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1002/qj.4174"
+          ]
+        },
+        {
+          "ref": "hersbach-2024",
+          "identifierType": "doi",
+          "identifier": "10.1002/qj.4803",
+          "title": "The ERA5 global reanalysis from 1940 to 2022",
+          "description": "Describes the ERA5 global reanalysis covering 1940 to 2022.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1002/qj.4803"
+          ]
+        },
+        {
+          "ref": "cds-hourly",
+          "identifierType": "doi",
+          "identifier": "10.24381/cds.adbb2d47",
+          "title": "ERA5 hourly data on single levels from 1940 to present",
+          "description": "The Copernicus Climate Data Store dataset of ERA5 hourly data on single levels from 1940 to present.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://cds.climate.copernicus.eu/datasets/era5-hourly-data-on-single-levels"
+          ]
+        },
+        {
+          "ref": "cds-monthly",
+          "identifierType": "doi",
+          "identifier": "10.24381/cds.f17050d7",
+          "title": "ERA5 monthly averaged data on single levels from 1940 to present",
+          "description": "The Copernicus Climate Data Store dataset of ERA5 monthly averaged data on single levels from 1940 to present.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://cds.climate.copernicus.eu/datasets/era5-monthly-averaged-data-on-single-levels"
+          ]
+        },
+        {
+          "ref": "wikidata",
+          "identifierType": "wikidata",
+          "identifier": "Q115748247",
+          "title": "ERA5",
+          "description": "The Wikidata item for ERA5, an atmospheric reanalysis of the global climate.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q115748247"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "cds-hourly",
+          "type": "IsDescribedBy",
+          "target": "hersbach-2020"
+        },
+        {
+          "source": "cds-monthly",
+          "type": "IsDescribedBy",
+          "target": "hersbach-2020"
+        }
+      ]
+    }
+  ]
+}

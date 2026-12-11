@@ -1,0 +1,108 @@
+{
+  "5038ac1aebd8": {
+    "session-batch-1-001-eht-m87": {
+      "collections": [
+        36
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/001-eht-m87-black-hole.json",
+      "importedAt": "2026-12-11T03:50:33.962Z",
+      "sha256": "60350ae776973051b8238ef2a5dfcbe0322cf5d80e6f2141cf4eb9c039c09acc"
+    },
+    "session-batch-1-002-scikit-learn": {
+      "collections": [
+        37
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/002-scikit-learn.json",
+      "importedAt": "2026-12-11T03:50:35.546Z",
+      "sha256": "ff3de2109e3e88d0f3937e2347fb25e2cfdb8c6e39cc013571ddadd2201a648f"
+    },
+    "session-batch-1-003-chembl": {
+      "collections": [
+        38
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/003-chembl.json",
+      "importedAt": "2026-12-11T03:50:37.344Z",
+      "sha256": "c70be4035ffc247210b3ac167a5d7c950695d966cde1c79c5e52cb796b3a53dc"
+    },
+    "session-batch-1-004-remap-cap": {
+      "collections": [
+        39
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/004-remap-cap.json",
+      "importedAt": "2026-12-11T03:50:38.939Z",
+      "sha256": "32272298de8b07d146b75b87209a3d06d7e2ed9418ab02eb9ea3ededbf7c2ca1"
+    },
+    "session-batch-1-005-uniprot": {
+      "collections": [
+        40
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/005-uniprot.json",
+      "importedAt": "2026-12-11T03:50:40.499Z",
+      "sha256": "23fb8290d8cb6b6f713260d184bb84e174bdac70979927822a2abe419631c4ef"
+    },
+    "session-batch-1-006-lean-prover": {
+      "collections": [
+        41
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/006-lean-prover.json",
+      "importedAt": "2026-12-11T03:50:42.055Z",
+      "sha256": "3358eb5a3315c01bdaba21663c5b3bbeb430f72b9d8f84a02950d10f7227c731"
+    },
+    "session-batch-1-007-era5": {
+      "collections": [
+        42
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/007-era5.json",
+      "importedAt": "2026-12-11T03:50:43.608Z",
+      "sha256": "989a52379a81ea92c54c324849ecac5485820bab78089ed8c7a5e042d4b78343"
+    },
+    "session-batch-1-008-tls13-rfcs": {
+      "collections": [
+        43
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/008-tls13-rfcs.json",
+      "importedAt": "2026-12-11T03:50:45.498Z",
+      "sha256": "e03f6c341eb9ac59ba831f2e1ce80d4949bd0abd15fd4aafc444126a7474a61a"
+    },
+    "session-batch-1-009-voyager": {
+      "collections": [
+        44
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/009-voyager.json",
+      "importedAt": "2026-12-11T03:50:47.045Z",
+      "sha256": "a007f765b7e1979bd5b39edb956f77fe64f84049618766b53e64203a8b4b4bfe"
+    },
+    "session-batch-1-010-leguin": {
+      "collections": [
+        45
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/010-leguin.json",
+      "importedAt": "2026-12-11T03:50:48.663Z",
+      "sha256": "868c3c5b068c08c1e7d0c5160458b57f29ced40ea3a7256e5e8c1d9c0dcc9c83"
+    },
+    "session-batch-1-011-poincare": {
+      "collections": [
+        46
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/011-poincare.json",
+      "importedAt": "2026-12-11T03:50:50.200Z",
+      "sha256": "3a7b5755ad4a5b23311341a2ce3028cae29e6a28a485c1c97e8a1c22a92539db"
+    },
+    "session-batch-1-012-gaia": {
+      "collections": [
+        47
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/012-gaia.json",
+      "importedAt": "2026-12-11T03:50:51.738Z",
+      "sha256": "68014d29f58c3af32d312d5ec138e146d00ca7f857f0686b6b71eb221222d58e"
+    },
+    "session-batch-1-013-flatiron": {
+      "collections": [
+        48
+      ],
+      "file": "scripts/data/curated/batches/session-batch-1/013-flatiron.json",
+      "importedAt": "2026-12-11T03:50:53.089Z",
+      "sha256": "5f5425af8159ebc541c825c7a5c69a629c623f1d877ceff0b382ff8d60d2eddf"
+    }
+  }
+}

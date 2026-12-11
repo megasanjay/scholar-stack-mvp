@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-013-flatiron",
+  "notes": "Flatiron Institute organization collection. The Flatiron Institute's Center for Computational Astrophysics key outputs: the CAMELS and Quijote simulation papers. ROR ID 00sekdz59 verified via the ROR API.",
+  "collections": [
+    {
+      "type": "organization",
+      "title": "Flatiron Institute computational astrophysics",
+      "description": "Outputs of the Flatiron Institute's Center for Computational Astrophysics, including the CAMELS and Quijote suites of cosmological simulations used by the cosmology community.",
+      "keywords": [
+        "flatiron institute",
+        "computational astrophysics",
+        "camels",
+        "quijote",
+        "cosmology",
+        "simulations"
+      ],
+      "subjectIdentifier": "00sekdz59",
+      "startDate": "2017-01-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Flatiron Institute",
+          "identifier": "00sekdz59"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "camels",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-4357/abf7ba",
+          "title": "The CAMELS Project: Cosmology and Astrophysics with Machine-learning Simulations",
+          "description": "The paper introducing the CAMELS project, a suite of cosmological hydrodynamic simulations with machine-learning applications.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/1538-4357/abf7ba"
+          ]
+        },
+        {
+          "ref": "quijote",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-4365/ab9d82",
+          "title": "The Quijote Simulations",
+          "description": "The paper describing the Quijote simulations, a suite of high-resolution N-body cosmological simulations.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/1538-4365/ab9d82"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

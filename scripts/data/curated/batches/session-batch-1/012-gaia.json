@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-012-gaia",
+  "notes": "Gaia space mission data release collection. The Gaia mission paper and the data release papers (DR2, EDR3, DR3), all verified via Crossref. DR1 not included as its Crossref record was not surfaced by the title search.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "The Gaia space mission data releases",
+      "description": "The ESA Gaia space mission and its data releases: the mission paper and the Data Release 2, Early Data Release 3, and Data Release 3 papers, each describing the astrometric catalogue of the Milky Way.",
+      "keywords": [
+        "gaia",
+        "astrometry",
+        "space mission",
+        "milky way",
+        "esa",
+        "data release"
+      ],
+      "startDate": "2013-12-19",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "European Space Agency (ESA)"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "mission",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/201629272",
+          "title": "The Gaia mission",
+          "description": "The paper describing the ESA Gaia space mission, which aims to produce a catalogue of astrometry, photometry and radial velocities for a billion stars in the Milky Way.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/201629272"
+          ]
+        },
+        {
+          "ref": "dr2",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/201833955",
+          "title": "Gaia Data Release 2",
+          "description": "The Gaia Data Release 2 paper, describing the second Gaia data release with astrometry, photometry and radial velocities for over a billion sources.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "versionLabel": "DR2",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/201833955"
+          ]
+        },
+        {
+          "ref": "edr3",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/202141135",
+          "title": "Gaia Early Data Release 3",
+          "description": "The Gaia Early Data Release 3 paper, describing the early third Gaia data release.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "versionLabel": "EDR3",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/202141135"
+          ]
+        },
+        {
+          "ref": "dr3",
+          "identifierType": "doi",
+          "identifier": "10.1051/0004-6361/202243940",
+          "title": "Gaia Data Release 3",
+          "description": "The Gaia Data Release 3 paper, describing the third Gaia data release.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "versionLabel": "DR3",
+          "sources": [
+            "https://api.crossref.org/works/10.1051/0004-6361/202243940"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "dr2",
+          "type": "IsSupplementTo",
+          "target": "mission"
+        },
+        {
+          "source": "edr3",
+          "type": "IsSupplementTo",
+          "target": "mission"
+        },
+        {
+          "source": "dr3",
+          "type": "IsSupplementTo",
+          "target": "mission"
+        }
+      ]
+    }
+  ]
+}

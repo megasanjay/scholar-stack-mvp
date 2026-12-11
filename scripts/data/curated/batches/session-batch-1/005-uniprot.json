@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-005-uniprot",
+  "notes": "UniProt protein knowledgebase collection: the NAR database-issue paper series (2004-2018) and the Wikidata item. All DOIs verified via Crossref; Wikidata Q905695 confirmed to exist.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "UniProt protein knowledgebase",
+      "description": "UniProt, the universal protein knowledgebase of protein sequence and functional information, maintained by the UniProt consortium (EMBL-EBI, SIB, PIR). Its describing papers across the NAR database issues from 2004 to 2018, plus its Wikidata item.",
+      "keywords": [
+        "uniprot",
+        "proteomics",
+        "protein sequence",
+        "bioinformatics",
+        "knowledgebase",
+        "EMBL-EBI"
+      ],
+      "startDate": "2003-01-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "UniProt Consortium"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "nar-2004",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkh131",
+          "title": "UniProt: the Universal Protein knowledgebase",
+          "description": "The 2004 NAR database-issue paper describing the UniProt knowledgebase and its organization into reviewed (Swiss-Prot) and unreviewed (TrEMBL) sections.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkh131"
+          ]
+        },
+        {
+          "ref": "nar-2007",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkm895",
+          "title": "The Universal Protein Resource (UniProt)",
+          "description": "The 2007 NAR database-issue paper describing UniProt's growth and services.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkm895"
+          ]
+        },
+        {
+          "ref": "nar-2009",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkn664",
+          "title": "The Universal Protein Resource (UniProt) 2009",
+          "description": "The 2009 NAR database-issue paper describing UniProt's 2009 state.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkn664"
+          ]
+        },
+        {
+          "ref": "nar-2011",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkr981",
+          "title": "Reorganizing the protein space at the Universal Protein Resource (UniProt)",
+          "description": "Describes UniProt's reorganization of the protein space and the changes to its curation model.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkr981"
+          ]
+        },
+        {
+          "ref": "nar-2014",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gku469",
+          "title": "Activities at the Universal Protein Resource (UniProt)",
+          "description": "The 2014 NAR database-issue paper describing UniProt's activities and data model at that point.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gku469"
+          ]
+        },
+        {
+          "ref": "nar-2016",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkw1099",
+          "title": "UniProt: the universal protein knowledgebase",
+          "description": "The 2016 NAR database-issue paper describing the UniProt knowledgebase.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkw1099"
+          ]
+        },
+        {
+          "ref": "nar-2018",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gky092",
+          "title": "UniProt: the universal protein knowledgebase",
+          "description": "The 2018 NAR database-issue paper describing the UniProt knowledgebase.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gky092"
+          ]
+        },
+        {
+          "ref": "wikidata",
+          "identifierType": "wikidata",
+          "identifier": "Q905695",
+          "title": "UniProt",
+          "description": "The Wikidata item for UniProt, a database of protein sequence and functional information.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q905695"
+          ]
+        },
+        {
+          "ref": "website",
+          "identifierType": "url",
+          "identifier": "https://www.uniprot.org",
+          "title": "UniProt: the universal protein knowledgebase",
+          "description": "The UniProt website, the public access point to the UniProt knowledgebase of protein sequence and functional information.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.uniprot.org"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

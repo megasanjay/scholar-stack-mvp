@@ -1,0 +1,178 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-003-chembl",
+  "notes": "ChEMBL bioactivity database collection. The NAR paper series (2011-2023), the 2025 fifteen-years review, the web services paper, two release DOIs (Crossref-registered, prefix 10.6019), the Python client repo, and the Wikidata item. ChEMBL release DOIs are registered via Crossref (not DataCite), verified there.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "ChEMBL bioactivity database",
+      "description": "The ChEMBL database of bioactive molecules with drug-like properties, maintained by EMBL-EBI: its describing papers across the NAR database issues, release DOIs, web services, and the Python client. ChEMBL curates compound, assay and target data from the medicinal chemistry literature.",
+      "keywords": [
+        "cheminformatics",
+        "drug discovery",
+        "bioactivity database",
+        "chembl",
+        "EMBL-EBI",
+        "medicinal chemistry"
+      ],
+      "license": "CC-BY-4.0",
+      "startDate": "2009-01-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "EMBL-EBI ChEMBL team"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "nar-2011",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkr777",
+          "title": "ChEMBL: a large-scale bioactivity database for drug discovery",
+          "description": "The founding ChEMBL paper describing the database's first release: a large-scale bioactivity database curating compound-activity relationships from the medicinal chemistry literature, published in the NAR database issue.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkr777"
+          ]
+        },
+        {
+          "ref": "nar-2013",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkt1031",
+          "title": "The ChEMBL bioactivity database: an update",
+          "description": "The 2013 ChEMBL update paper describing growth in compound, assay and target coverage and new data sources.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkt1031"
+          ]
+        },
+        {
+          "ref": "nar-2015-ws",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkv352",
+          "title": "ChEMBL web services: streamlining access to drug discovery data and utilities",
+          "description": "Describes the ChEMBL web services API and the utilities for accessing the database programmatically.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkv352"
+          ]
+        },
+        {
+          "ref": "nar-2017",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkw1074",
+          "title": "The ChEMBL database in 2017",
+          "description": "The 2017 ChEMBL update describing the database's scale and new features at that point.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkw1074"
+          ]
+        },
+        {
+          "ref": "nar-2018",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gky1075",
+          "title": "ChEMBL: towards direct deposition of bioassay data",
+          "description": "Describes ChEMBL's move towards direct deposition of bioassay data and the changes to the curation pipeline.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gky1075"
+          ]
+        },
+        {
+          "ref": "nar-2023",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gkad1004",
+          "title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types",
+          "description": "The 2023 ChEMBL update describing the database as a drug discovery platform spanning multiple bioactivity data types.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gkad1004"
+          ]
+        },
+        {
+          "ref": "jcheminf-2025",
+          "identifierType": "doi",
+          "identifier": "10.1186/s13321-025-00963-z",
+          "title": "Fifteen years of ChEMBL and its role in cheminformatics and drug discovery",
+          "description": "A 2025 retrospective on fifteen years of ChEMBL and its role in cheminformatics and drug discovery.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ReviewArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1186/s13321-025-00963-z"
+          ]
+        },
+        {
+          "ref": "release-30",
+          "identifierType": "doi",
+          "identifier": "10.6019/chembl.database.30",
+          "title": "CHEMBL database release 30",
+          "description": "The DOI-recorded release of ChEMBL database version 30 (2021).",
+          "resourceType": "Dataset",
+          "versionLabel": "30",
+          "sources": [
+            "https://api.crossref.org/works/10.6019/chembl.database.30"
+          ]
+        },
+        {
+          "ref": "release-34",
+          "identifierType": "doi",
+          "identifier": "10.6019/chembl.database.34",
+          "title": "CHEMBL database release 34",
+          "description": "The DOI-recorded release of ChEMBL database version 34 (2023).",
+          "resourceType": "Dataset",
+          "versionLabel": "34",
+          "sources": [
+            "https://api.crossref.org/works/10.6019/chembl.database.34"
+          ]
+        },
+        {
+          "ref": "py-client",
+          "identifierType": "github",
+          "identifier": "chembl/chembl_webresource_client",
+          "title": "chembl_webresource_client",
+          "description": "The official Python client for accessing the ChEMBL API, providing a resource-oriented interface to the ChEMBL web services.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/chembl/chembl_webresource_client"
+          ]
+        },
+        {
+          "ref": "wikidata",
+          "identifierType": "wikidata",
+          "identifier": "Q6120337",
+          "title": "ChEMBL",
+          "description": "The Wikidata item for ChEMBL, a chemical database of bioactive molecules with drug-like properties.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q6120337"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "release-30",
+          "type": "IsDescribedBy",
+          "target": "nar-2018"
+        },
+        {
+          "source": "release-34",
+          "type": "IsDescribedBy",
+          "target": "nar-2023"
+        },
+        {
+          "source": "py-client",
+          "type": "IsDocumentedBy",
+          "target": "nar-2015-ws"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-008-tls13-rfcs",
+  "notes": "TLS 1.3 / transport security RFC standards collection. Core RFCs with their documented Obsoletes/Updates relations taken from the RFC texts themselves (rfc-editor.org). All DOIs are Crossref-registered (prefix 10.17487) and verified.",
+  "collections": [
+    {
+      "type": "other",
+      "title": "TLS 1.3 and transport security standards",
+      "description": "The IETF RFCs defining TLS 1.3 and the modern transport-layer security stack: RFC 8446 (TLS 1.3), the elliptic-curve and finite-field key-agreement RFCs, Certificate Transparency, and the RFCs TLS 1.3 obsoletes or updates. Relations follow the RFC headers: Obsoletes as Obsoletes, Updates as References.",
+      "keywords": [
+        "tls",
+        "rfc",
+        "standards",
+        "transport layer security",
+        "certificate transparency",
+        "ietf"
+      ],
+      "startDate": "2018-08-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Internet Engineering Task Force (IETF)"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "rfc8446",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc8446",
+          "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+          "description": "RFC 8446 defines TLS 1.3, the third major revision of the Transport Layer Security protocol, removing legacy mechanisms and reducing the handshake to a single round trip.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc8446",
+            "https://www.rfc-editor.org/rfc/rfc8446.txt"
+          ]
+        },
+        {
+          "ref": "rfc8447",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc8447",
+          "title": "IANA Registry Updates for TLS and DTLS",
+          "description": "RFC 8447 updates the IANA registries for TLS and DTLS parameters following the advent of TLS 1.3.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc8447",
+            "https://www.rfc-editor.org/rfc/rfc8447.txt"
+          ]
+        },
+        {
+          "ref": "rfc8410",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc8410",
+          "title": "Algorithm Identifiers for Ed25519, Ed448, X25519, and X448 for Use in the Transport Layer Security (TLS) Protocol",
+          "description": "RFC 8410 registers the Ed25519/Ed448 and X25519/X448 algorithm identifiers for use with TLS.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc8410",
+            "https://www.rfc-editor.org/rfc/rfc8410.txt"
+          ]
+        },
+        {
+          "ref": "rfc8422",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc8422",
+          "title": "Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS) Versions 1.2 and Below",
+          "description": "RFC 8422 defines ECC cipher suites for TLS 1.2 and below.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc8422",
+            "https://www.rfc-editor.org/rfc/rfc8422.txt"
+          ]
+        },
+        {
+          "ref": "rfc7919",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc7919",
+          "title": "Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)",
+          "description": "RFC 7919 defines negotiated finite-field Diffie-Hellman ephemeral parameters for TLS.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc7919",
+            "https://www.rfc-editor.org/rfc/rfc7919.txt"
+          ]
+        },
+        {
+          "ref": "rfc6962",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc6962",
+          "title": "Certificate Transparency",
+          "description": "RFC 6962 defines Certificate Transparency, a protocol for publicly auditing digital certificates.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc6962",
+            "https://www.rfc-editor.org/rfc/rfc6962.txt"
+          ]
+        },
+        {
+          "ref": "rfc9162",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc9162",
+          "title": "Certificate Transparency Version 2.0",
+          "description": "RFC 9162 defines Certificate Transparency Version 2.0, the successor to RFC 6962.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc9162",
+            "https://www.rfc-editor.org/rfc/rfc9162.txt"
+          ]
+        },
+        {
+          "ref": "rfc5246",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc5246",
+          "title": "The Transport Layer Security (TLS) Protocol Version 1.2",
+          "description": "RFC 5246 defines TLS 1.2, the protocol version obsoleted by TLS 1.3.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc5246",
+            "https://www.rfc-editor.org/rfc/rfc5246.txt"
+          ]
+        },
+        {
+          "ref": "rfc5077",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc5077",
+          "title": "Transport Layer Security (TLS) Session Resumption without Server-Side State",
+          "description": "RFC 5077 defines TLS session resumption without server-side state (session tickets), obsoleted by TLS 1.3.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc5077",
+            "https://www.rfc-editor.org/rfc/rfc5077.txt"
+          ]
+        },
+        {
+          "ref": "rfc6961",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc6961",
+          "title": "The Transport Layer Security (TLS) Multiple Certificate Status Request Extension",
+          "description": "RFC 6961 defines the TLS Multiple Certificate Status Request (OCSP stapling) extension, obsoleted by TLS 1.3.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc6961",
+            "https://www.rfc-editor.org/rfc/rfc6961.txt"
+          ]
+        },
+        {
+          "ref": "rfc5705",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc5705",
+          "title": "Keying Material Exporters for Transport Layer Security (TLS)",
+          "description": "RFC 5705 defines keying material exporters for TLS, updated by TLS 1.3.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc5705",
+            "https://www.rfc-editor.org/rfc/rfc5705.txt"
+          ]
+        },
+        {
+          "ref": "rfc6066",
+          "identifierType": "doi",
+          "identifier": "10.17487/rfc6066",
+          "title": "Transport Layer Security (TLS) Extensions: Extension Definitions",
+          "description": "RFC 6066 defines the TLS extension registry, updated by TLS 1.3.",
+          "resourceType": "Standard",
+          "sources": [
+            "https://api.crossref.org/works/10.17487/rfc6066",
+            "https://www.rfc-editor.org/rfc/rfc6066.txt"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "rfc8446",
+          "type": "Obsoletes",
+          "target": "rfc5246"
+        },
+        {
+          "source": "rfc8446",
+          "type": "Obsoletes",
+          "target": "rfc5077"
+        },
+        {
+          "source": "rfc8446",
+          "type": "Obsoletes",
+          "target": "rfc6961"
+        },
+        {
+          "source": "rfc8446",
+          "type": "References",
+          "target": "rfc5705"
+        },
+        {
+          "source": "rfc8446",
+          "type": "References",
+          "target": "rfc6066"
+        },
+        {
+          "source": "rfc8447",
+          "type": "References",
+          "target": "rfc5246"
+        },
+        {
+          "source": "rfc8447",
+          "type": "References",
+          "target": "rfc5705"
+        }
+      ]
+    }
+  ]
+}

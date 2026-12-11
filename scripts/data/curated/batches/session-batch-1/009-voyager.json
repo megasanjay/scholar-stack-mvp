@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-009-voyager",
+  "notes": "Voyager program collection. The Voyager 1 and Voyager 2 probes, the Voyager program itself, and the Pale Blue Dot photograph, all as Wikidata items. QIDs verified via wbgetentities (descriptions match).",
+  "collections": [
+    {
+      "type": "project",
+      "title": "The Voyager program",
+      "description": "NASA's Voyager program: the Voyager 1 and Voyager 2 space probes that studied the outer Solar System on the Grand Tour, and the Pale Blue Dot photograph of Earth taken by Voyager 1 in 1990.",
+      "keywords": [
+        "voyager",
+        "nasa",
+        "space probe",
+        "outer solar system",
+        "grand tour",
+        "pale blue dot"
+      ],
+      "startDate": "1977-08-20",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "NASA"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "voyager1",
+          "identifierType": "wikidata",
+          "identifier": "Q48469",
+          "title": "Voyager 1",
+          "description": "The Voyager 1 space probe, launched by NASA in 1977 to study the outer Solar System; it is the most distant human-made object from Earth.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q48469"
+          ]
+        },
+        {
+          "ref": "voyager2",
+          "identifierType": "wikidata",
+          "identifier": "Q48475",
+          "title": "Voyager 2",
+          "description": "The Voyager 2 space probe, launched by NASA in 1977; it is the only spacecraft to have visited all four outer planets.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q48475"
+          ]
+        },
+        {
+          "ref": "voyager-program",
+          "identifierType": "wikidata",
+          "identifier": "Q155311",
+          "title": "Voyager program",
+          "description": "The NASA Voyager program, consisting of the Voyager 1 and Voyager 2 probes.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q155311"
+          ]
+        },
+        {
+          "ref": "pale-blue-dot",
+          "identifierType": "wikidata",
+          "identifier": "Q474472",
+          "title": "Pale Blue Dot",
+          "description": "The photograph of planet Earth taken by the Voyager 1 spaceprobe on 14 February 1990 from a record distance of about 6 billion kilometres.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q474472"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "voyager1",
+          "type": "IsPartOf",
+          "target": "voyager-program"
+        },
+        {
+          "source": "voyager2",
+          "type": "IsPartOf",
+          "target": "voyager-program"
+        },
+        {
+          "source": "pale-blue-dot",
+          "type": "IsSourceOf",
+          "target": "voyager1"
+        }
+      ]
+    }
+  ]
+}

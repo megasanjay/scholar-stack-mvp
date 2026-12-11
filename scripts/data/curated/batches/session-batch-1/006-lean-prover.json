@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-006-lean-prover",
+  "notes": "Lean theorem prover / mathlib collection. Foundational system-description paper (CPP 2015, Springer LNCS), the mathlib library paper, the Lean 4 survey, the GitHub repos, and the Wikidata item. All identifiers verified.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Lean theorem prover and mathlib",
+      "description": "The Lean interactive theorem prover and proof assistant, and its mathlib mathematical library: the foundational system-description paper, the mathlib library paper, a Lean 4 survey, the source repositories, and the Wikidata item.",
+      "keywords": [
+        "lean",
+        "theorem prover",
+        "mathlib",
+        "formal proof",
+        "interactive theorem proving",
+        "proof assistant"
+      ],
+      "startDate": "2015-01-01",
+      "creators": [
+        {
+          "nameType": "Personal",
+          "givenName": "Leonardo",
+          "familyName": "de Moura"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "system-desc",
+          "identifierType": "doi",
+          "identifier": "10.1007/978-3-319-21401-6_26",
+          "title": "The Lean Theorem Prover (System Description)",
+          "description": "The foundational system-description paper for the Lean theorem prover, presented at the Certified Programs and Proofs (CPP) 2015 conference and published in Springer's Lecture Notes in Computer Science.",
+          "resourceType": "BookChapter",
+          "sources": [
+            "https://api.crossref.org/works/10.1007/978-3-319-21401-6_26"
+          ]
+        },
+        {
+          "ref": "mathlib-paper",
+          "identifierType": "arxiv",
+          "identifier": "1910.09336",
+          "title": "The Lean mathematical library",
+          "description": "The paper describing mathlib, the large mathematical library for the Lean theorem prover, covering its design, structure and the instance-resolution challenges it posed.",
+          "resourceType": "Preprint",
+          "sources": [
+            "https://export.arxiv.org/api/query?id_list=1910.09336"
+          ]
+        },
+        {
+          "ref": "lean4-survey",
+          "identifierType": "arxiv",
+          "identifier": "2501.18639",
+          "title": "A Comprehensive Survey of the Lean 4 Theorem Prover: Architecture, Applications and Beyond",
+          "description": "A 2025 survey of the Lean 4 theorem prover covering its architecture, applications and the ecosystem around it.",
+          "resourceType": "Preprint",
+          "sources": [
+            "https://export.arxiv.org/api/query?id_list=2501.18639"
+          ]
+        },
+        {
+          "ref": "lean4-repo",
+          "identifierType": "github",
+          "identifier": "leanprover/lean4",
+          "title": "leanprover/lean4",
+          "description": "The Lean 4 programming language and theorem prover source repository.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/leanprover/lean4"
+          ]
+        },
+        {
+          "ref": "mathlib4-repo",
+          "identifierType": "github",
+          "identifier": "leanprover-community/mathlib4",
+          "title": "leanprover-community/mathlib4",
+          "description": "The math library of Lean 4 (mathlib4), the community-maintained mathematical library for the Lean prover.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/leanprover-community/mathlib4"
+          ]
+        },
+        {
+          "ref": "wikidata",
+          "identifierType": "wikidata",
+          "identifier": "Q6509476",
+          "title": "Lean",
+          "description": "The Wikidata item for Lean, software for interactive and automated theorem proving.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q6509476"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "mathlib4-repo",
+          "type": "IsDescribedBy",
+          "target": "mathlib-paper"
+        }
+      ]
+    }
+  ]
+}

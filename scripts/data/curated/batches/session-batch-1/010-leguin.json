@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-010-leguin",
+  "notes": "Ursula K. Le Guin works collection. The author's Wikidata item, her bibliography item, and her four major novels as Wikidata items. QIDs verified via wbgetentities (descriptions match).",
+  "collections": [
+    {
+      "type": "person",
+      "title": "The works of Ursula K. Le Guin",
+      "description": "American fantasy and science fiction author Ursula K. Le Guin (1929–2018), her bibliography, and four of her major novels: The Left Hand of Darkness, A Wizard of Earthsea, The Dispossessed, and The Lathe of Heaven.",
+      "keywords": [
+        "ursula k le guin",
+        "science fiction",
+        "fantasy",
+        "american literature",
+        "earthsea",
+        "hainish"
+      ],
+      "startDate": "1966-01-01",
+      "creators": [
+        {
+          "nameType": "Personal",
+          "givenName": "Ursula K.",
+          "familyName": "Le Guin"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "author",
+          "identifierType": "wikidata",
+          "identifier": "Q181659",
+          "title": "Ursula K. Le Guin",
+          "description": "American fantasy and science fiction author (1929–2018), known for the Hainish universe, Earthsea, and The Left Hand of Darkness.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q181659"
+          ]
+        },
+        {
+          "ref": "bibliography",
+          "identifierType": "wikidata",
+          "identifier": "Q2330780",
+          "title": "Ursula K. Le Guin bibliography",
+          "description": "The bibliography of Ursula K. Le Guin's published works.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q2330780"
+          ]
+        },
+        {
+          "ref": "left-hand",
+          "identifierType": "wikidata",
+          "identifier": "Q2008211",
+          "title": "The Left Hand of Darkness",
+          "description": "A 1969 science fiction novel by Ursula K. Le Guin, set on the frozen planet Gethen.",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q2008211"
+          ]
+        },
+        {
+          "ref": "earthsea",
+          "identifierType": "wikidata",
+          "identifier": "Q1771810",
+          "title": "A Wizard of Earthsea",
+          "description": "A 1968 fantasy novel by Ursula K. Le Guin, the first book of the Earthsea cycle.",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q1771810"
+          ]
+        },
+        {
+          "ref": "dispossessed",
+          "identifierType": "wikidata",
+          "identifier": "Q467720",
+          "title": "The Dispossessed",
+          "description": "A 1974 science fiction novel by Ursula K. Le Guin, an ambiguous Utopia.",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q467720"
+          ]
+        },
+        {
+          "ref": "lathe",
+          "identifierType": "wikidata",
+          "identifier": "Q132062",
+          "title": "The Lathe of Heaven",
+          "description": "A 1971 science fiction novel by Ursula K. Le Guin.",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Q132062"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "left-hand",
+          "type": "IsPartOf",
+          "target": "bibliography"
+        },
+        {
+          "source": "earthsea",
+          "type": "IsPartOf",
+          "target": "bibliography"
+        },
+        {
+          "source": "dispossessed",
+          "type": "IsPartOf",
+          "target": "bibliography"
+        },
+        {
+          "source": "lathe",
+          "type": "IsPartOf",
+          "target": "bibliography"
+        }
+      ]
+    }
+  ]
+}

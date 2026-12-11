@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-004-remap-cap",
+  "notes": "REMAP-CAP adaptive platform trial for community-acquired pneumonia / severe infection. Trial registration NCT02735707 plus the design paper and the major domain results papers (hydrocortisone, anticoagulation, 180-day outcomes, simvastatin). All DOIs verified via Crossref; NCT id verified via ClinicalTrials.gov v2.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "REMAP-CAP adaptive platform trial",
+      "description": "The REMAP-CAP (Randomized Embedded, Multifactorial, Adaptive Platform) trial for community-acquired pneumonia and severe infection, led from UMC Utrecht. Its registration, design paper, and the major domain results papers on hydrocortisone, anticoagulation, long-term outcomes, and simvastatin.",
+      "keywords": [
+        "REMAP-CAP",
+        "adaptive platform trial",
+        "community-acquired pneumonia",
+        "sepsis",
+        "critical care",
+        "clinical trial"
+      ],
+      "startDate": "2016-01-01",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "REMAP-CAP Investigators"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "nct",
+          "identifierType": "clinicaltrials",
+          "identifier": "NCT02735707",
+          "title": "Randomized, Embedded, Multifactorial Adaptive Platform Trial for Community-Acquired Pneumonia",
+          "description": "The ClinicalTrials.gov registration for REMAP-CAP, a randomized, embedded, multifactorial adaptive platform trial for community-acquired pneumonia, led by UMC Utrecht.",
+          "resourceType": "Other",
+          "sources": [
+            "https://clinicaltrials.gov/study/NCT02735707"
+          ]
+        },
+        {
+          "ref": "design-2020",
+          "identifierType": "doi",
+          "identifier": "10.1513/AnnalsATS.202003-192SD",
+          "title": "The REMAP-CAP (Randomized Embedded Multifactorial Adaptive Platform for Community-Acquired Pneumonia) Trial",
+          "description": "An overview of the REMAP-CAP trial design and its adaptive platform methodology, published in Annals of the American Thoracic Society.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1513/AnnalsATS.202003-192SD"
+          ]
+        },
+        {
+          "ref": "hydrocortisone-2020",
+          "identifierType": "doi",
+          "identifier": "10.1001/jama.2020.17022",
+          "title": "Effect of Hydrocortisone on Mortality and Organ Support in Patients With Severe Community-Acquired Pneumonia: The REMAP-CAP Investigators Randomized Clinical Trial",
+          "description": "The REMAP-CAP randomized clinical trial of hydrocortisone in patients with severe community-acquired pneumonia, published in JAMA.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1001/jama.2020.17022"
+          ]
+        },
+        {
+          "ref": "anticoag-2021",
+          "identifierType": "doi",
+          "identifier": "10.1056/NEJMoa2103417",
+          "title": "Therapeutic Anticoagulation with Heparin in Critically Ill Patients with Covid-19",
+          "description": "The REMAP-CAP therapeutic anticoagulation with heparin domain trial in critically ill patients with Covid-19, published in NEJM.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1056/NEJMoa2103417"
+          ]
+        },
+        {
+          "ref": "longterm-2023",
+          "identifierType": "doi",
+          "identifier": "10.1001/jama.2022.23257",
+          "title": "Long-term (180-Day) Outcomes in Critically Ill Patients With Covid-19 in the REMAP-CAP Platform Trial",
+          "description": "The REMAP-CAP 180-day long-term outcome analysis in critically ill patients with Covid-19, published in JAMA.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1001/jama.2022.23257"
+          ]
+        },
+        {
+          "ref": "simvastatin-2023",
+          "identifierType": "doi",
+          "identifier": "10.1056/NEJMoa2309995",
+          "title": "Simvastatin in Critically Ill Patients with Covid-19",
+          "description": "The REMAP-CAP simvastatin domain trial in critically ill patients with Covid-19, published in NEJM.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1056/NEJMoa2309995"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "hydrocortisone-2020",
+          "type": "IsDescribedBy",
+          "target": "nct"
+        },
+        {
+          "source": "anticoag-2021",
+          "type": "IsDescribedBy",
+          "target": "nct"
+        },
+        {
+          "source": "longterm-2023",
+          "type": "IsDescribedBy",
+          "target": "nct"
+        },
+        {
+          "source": "simvastatin-2023",
+          "type": "IsDescribedBy",
+          "target": "nct"
+        }
+      ]
+    }
+  ]
+}

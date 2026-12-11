@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-1-011-poincare",
+  "notes": "Poincare Conjecture resolution collection. Grigori Perelman's two arXiv preprints that resolved the conjecture: math/0211159 (entropy formula) and math/0303109 (Ricci flow with surgery). Both verified via arxiv.org/abs.",
+  "collections": [
+    {
+      "type": "other",
+      "title": "The Poincare Conjecture resolution",
+      "description": "Grigori Perelman's two arXiv preprints that resolved the Poincare Conjecture, one of the Clay Mathematics Institute's Millennium Prize Problems: the entropy formula for the Ricci flow and Ricci flow with surgery on three-manifolds.",
+      "keywords": [
+        "poincare conjecture",
+        "ricci flow",
+        "perelman",
+        "millennium prize",
+        "differential geometry",
+        "geometrization"
+      ],
+      "startDate": "2002-11-11",
+      "creators": [
+        {
+          "nameType": "Personal",
+          "givenName": "Grigori",
+          "familyName": "Perelman"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "entropy",
+          "identifierType": "arxiv",
+          "identifier": "math/0211159",
+          "title": "The entropy formula for the Ricci flow and its geometric applications",
+          "description": "Grigori Perelman's first preprint resolving the Poincare Conjecture, introducing the entropy formula for the Ricci flow and its geometric applications.",
+          "resourceType": "Preprint",
+          "sources": [
+            "https://arxiv.org/abs/math/0211159"
+          ]
+        },
+        {
+          "ref": "surgery",
+          "identifierType": "arxiv",
+          "identifier": "math/0303109",
+          "title": "Ricci flow with surgery on three-manifolds",
+          "description": "Grigori Perelman's second preprint resolving the Poincare Conjecture, describing Ricci flow with surgery on three-manifolds.",
+          "resourceType": "Preprint",
+          "sources": [
+            "https://arxiv.org/abs/math/0303109"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "surgery",
+          "type": "IsSupplementTo",
+          "target": "entropy"
+        }
+      ]
+    }
+  ]
+}
