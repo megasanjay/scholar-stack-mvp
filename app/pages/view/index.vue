@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import type { LocationQueryRaw } from "vue-router";
+import { watchDebounced } from "@vueuse/core";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
+import LICENSE_JSON from "@/assets/json/license.json";
 
 definePageMeta({ layout: "public" });
 
 useSeoMeta({
   title: "Catalog",
-  description: "Browse recently published collections.",
+  description: "Search and browse published collections of research resources.",
 });
 
 const toast = useToast();
@@ -13,8 +16,24 @@ const route = useRoute();
 const { $dayjs } = useNuxtApp();
 
 /* -------------------------------------------------------------------------- */
-/*                                    Data                                    */
+/*                              URL query state                               */
 /* -------------------------------------------------------------------------- */
+
+type ListFilter = "keyword" | "license" | "org" | "type";
+
+const LIST_FILTERS: ListFilter[] = ["type", "org", "license", "keyword"];
+
+const sortOptions = [
+  { label: "Recently published", value: "recent" },
+  { label: "Oldest first", value: "oldest" },
+  { label: "Title (A–Z)", value: "title" },
+  { label: "Most starred", value: "stars" },
+];
+
+const toList = (value: unknown) =>
+  [value]
+    .flat()
+    .filter((item): item is string => typeof item === "string" && !!item);
 
 const parsePage = (value: unknown) => {
   const parsed = Number.parseInt(String(value ?? "1"), 10);
@@ -22,36 +41,198 @@ const parsePage = (value: unknown) => {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : 1;
 };
 
-const page = ref(parsePage(route.query.page));
+// The URL is the source of truth, so every view can be linked and shared
+const state = computed(() => ({
+  keyword: toList(route.query.keyword),
+  license: toList(route.query.license),
+  org: toList(route.query.org),
+  page: parsePage(route.query.page),
+  q: typeof route.query.q === "string" ? route.query.q : "",
+  sort: sortOptions.some((option) => option.value === route.query.sort)
+    ? (route.query.sort as string)
+    : "recent",
+  type: toList(route.query.type),
+}));
 
-// Keep the page in step with back/forward navigation
+const updateQuery = (
+  patch: Partial<Record<string, number | string | string[] | undefined>>,
+  { keepPage = false, replace = false } = {},
+) => {
+  const merged: LocationQueryRaw = { ...route.query, ...patch };
+
+  // Any change to what is shown starts again from the first page
+  if (!keepPage) merged.page = undefined;
+
+  // Drop empty values and defaults so URLs stay short
+  const next = Object.fromEntries(
+    Object.entries(merged).filter(([key, value]) => {
+      const empty =
+        value === undefined ||
+        value === null ||
+        value === "" ||
+        (Array.isArray(value) && !value.length);
+
+      return !(
+        empty ||
+        (key === "sort" && value === "recent") ||
+        (key === "page" && value === 1)
+      );
+    }),
+  );
+
+  return navigateTo({ path: "/view", query: next }, { replace });
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                   Search                                   */
+/* -------------------------------------------------------------------------- */
+
+const searchInput = ref(state.value.q);
+
+// Keep the box in step with back/forward navigation
 watch(
-  () => route.query.page,
+  () => state.value.q,
   (value) => {
-    page.value = parsePage(value);
+    if (value !== searchInput.value.trim()) searchInput.value = value;
   },
 );
 
+const commitSearch = () => {
+  const q = searchInput.value.trim();
+
+  if (q !== state.value.q) updateQuery({ q }, { replace: true });
+};
+
+watchDebounced(searchInput, commitSearch, { debounce: 350 });
+
+/* -------------------------------------------------------------------------- */
+/*                                    Data                                    */
+/* -------------------------------------------------------------------------- */
+
 const { data, error, status } = await useFetch("/api/discover/collections", {
-  key: "discover-collections",
-  query: computed(() => ({ page: page.value - 1 })),
+  key: "catalog",
+  query: computed(() => ({
+    keyword: state.value.keyword,
+    license: state.value.license,
+    org: state.value.org,
+    page: state.value.page,
+    q: state.value.q || undefined,
+    sort: state.value.sort,
+    type: state.value.type,
+  })),
 });
 
-if (error.value) {
-  console.log(error.value);
+watch(
+  error,
+  (value) => {
+    if (!value) return;
 
-  toast.add({
-    title: "Something went wrong",
-    color: "error",
-    description: "We couldn't load the catalog",
-    icon: "i-lucide-circle-alert",
-  });
-}
+    console.log(value);
+
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description: "We couldn't load the catalog",
+      icon: "i-lucide-circle-alert",
+    });
+  },
+  { immediate: true },
+);
 
 const collections = computed(() => data.value?.collections ?? []);
 
+const facets = computed(
+  () =>
+    data.value?.facets ?? { keywords: [], licenses: [], orgs: [], types: [] },
+);
+
+const isLoading = computed(() => status.value === "pending");
+
+const resultRange = computed(() => {
+  if (!data.value?.count) return "";
+
+  const start = (data.value.page - 1) * data.value.pageSize + 1;
+  const end = start + data.value.collections.length - 1;
+
+  return `${start.toLocaleString()}–${end.toLocaleString()} of ${data.value.count.toLocaleString()}`;
+});
+
+/* -------------------------------------------------------------------------- */
+/*                                  Filters                                   */
+/* -------------------------------------------------------------------------- */
+
+const filtersOpen = ref(false);
+
+const toggleFilter = (filter: ListFilter, value: string) => {
+  const current = state.value[filter];
+
+  updateQuery({
+    [filter]: current.includes(value)
+      ? current.filter((item) => item !== value)
+      : [...current, value],
+  });
+};
+
+const activeFilterCount = computed(() =>
+  LIST_FILTERS.reduce((total, filter) => total + state.value[filter].length, 0),
+);
+
+const hasActiveQuery = computed(
+  () => activeFilterCount.value > 0 || !!state.value.q,
+);
+
+const clearAll = () => {
+  searchInput.value = "";
+  updateQuery({ keyword: [], license: [], org: [], q: "", type: [] });
+};
+
+const clearSearch = () => {
+  searchInput.value = "";
+  updateQuery({ q: "" });
+};
+
+const typeOption = (value: string) =>
+  COLLECTION_TYPE_JSON.find((option) => option.value === value) ?? {
+    icon: "bi:collection-fill",
+    label: "Other",
+  };
+
+const licenseLabel = (value: string) =>
+  LICENSE_JSON.find((option) => option.value === value)?.label ?? value;
+
+const orgLabel = (slug: string) =>
+  facets.value.orgs.find((org) => org.value === slug)?.label || `@${slug}`;
+
+// Chips for everything currently narrowing the results
+const activeChips = computed(() => [
+  ...state.value.type.map((value) => ({
+    filter: "type" as const,
+    value,
+    label: typeOption(value).label,
+  })),
+  ...state.value.org.map((value) => ({
+    filter: "org" as const,
+    value,
+    label: orgLabel(value),
+  })),
+  ...state.value.license.map((value) => ({
+    filter: "license" as const,
+    value,
+    label: licenseLabel(value),
+  })),
+  ...state.value.keyword.map((value) => ({
+    filter: "keyword" as const,
+    value,
+    label: value,
+  })),
+]);
+
+/* -------------------------------------------------------------------------- */
+/*                                 Pagination                                 */
+/* -------------------------------------------------------------------------- */
+
 const requestNewPage = (newPage: number) => {
-  navigateTo({ path: "/view", query: { page: newPage } });
+  updateQuery({ page: newPage }, { keepPage: true });
 
   if (import.meta.client) window.scrollTo({ top: 0, behavior: "smooth" });
 };
@@ -60,24 +241,7 @@ const requestNewPage = (newPage: number) => {
 /*                                  Helpers                                   */
 /* -------------------------------------------------------------------------- */
 
-const collectionType = (type: string) =>
-  COLLECTION_TYPE_JSON.find((option) => option.value === type) ?? {
-    icon: "bi:collection-fill",
-    label: "Other",
-  };
-
-interface Creator {
-  creatorName?: string;
-}
-
-const creatorNames = (creators: unknown) =>
-  (Array.isArray(creators) ? (creators as Creator[]) : [])
-    .map((creator) => creator.creatorName)
-    .filter((name): name is string => !!name);
-
-const creatorLine = (creators: unknown) => {
-  const names = creatorNames(creators);
-
+const creatorLine = (names: string[]) => {
   if (names.length <= 3) return names.join("; ");
 
   return `${names.slice(0, 3).join("; ")} +${names.length - 3} more`;
@@ -87,25 +251,133 @@ const creatorLine = (creators: unknown) => {
 <template>
   <UContainer>
     <UPage>
+      <template #left>
+        <UPageAside>
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-(--ui-text-highlighted)">
+              Filters
+            </h2>
+
+            <UButton
+              v-if="hasActiveQuery"
+              size="xs"
+              color="neutral"
+              variant="link"
+              label="Clear all"
+              @click="clearAll"
+            />
+          </div>
+
+          <CatalogFilters
+            :facets="facets"
+            :selected="state"
+            @toggle="toggleFilter"
+          />
+        </UPageAside>
+      </template>
+
       <UPageHeader
         title="Catalog"
-        description="Recently published collections of research resources. Each version is citable and kept as it was published."
-      >
-        <template #links>
-          <UBadge
-            v-if="data?.count"
-            color="neutral"
-            variant="subtle"
-            size="lg"
-            icon="i-lucide-library"
-          >
-            {{ displayAbbreviatedNumber(data.count) }}
-            {{ data.count === 1 ? "collection" : "collections" }}
-          </UBadge>
-        </template>
-      </UPageHeader>
+        description="Search published collections of research resources. Each version is citable and kept as it was published."
+      />
 
       <UPageBody>
+        <!-- Search and sort -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <UInput
+            v-model="searchInput"
+            icon="i-lucide-search"
+            size="lg"
+            placeholder="Search by title, description, keyword, creator or organization"
+            aria-label="Search the catalog"
+            class="flex-1"
+            :loading="isLoading && !!searchInput"
+            @keydown.enter="commitSearch"
+          >
+            <template v-if="searchInput" #trailing>
+              <UButton
+                color="neutral"
+                variant="link"
+                size="sm"
+                icon="i-lucide-x"
+                aria-label="Clear search"
+                @click="searchInput = ''"
+              />
+            </template>
+          </UInput>
+
+          <div class="flex items-center gap-2">
+            <UButton
+              class="lg:hidden"
+              color="neutral"
+              variant="outline"
+              size="lg"
+              icon="i-lucide-sliders-horizontal"
+              @click="filtersOpen = true"
+            >
+              Filters
+              <UBadge v-if="activeFilterCount" size="sm" variant="subtle">
+                {{ activeFilterCount }}
+              </UBadge>
+            </UButton>
+
+            <USelect
+              :model-value="state.sort"
+              :items="sortOptions"
+              size="lg"
+              icon="i-lucide-arrow-down-up"
+              aria-label="Sort by"
+              class="min-w-48 flex-1 sm:flex-none"
+              @update:model-value="(sort) => updateQuery({ sort })"
+            />
+          </div>
+        </div>
+
+        <!-- Result summary and active filters -->
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <span class="text-(--ui-text-muted) tabular-nums">
+            <template v-if="data?.count">
+              Showing {{ resultRange }}
+              {{ data.count === 1 ? "collection" : "collections" }}
+            </template>
+
+            <template v-else-if="!isLoading">No results</template>
+          </span>
+
+          <UBadge
+            v-if="state.q"
+            color="neutral"
+            variant="subtle"
+            class="cursor-pointer"
+            trailing-icon="i-lucide-x"
+            @click="clearSearch"
+          >
+            “{{ state.q }}”
+          </UBadge>
+
+          <UButton
+            v-for="chip in activeChips"
+            :key="`${chip.filter}:${chip.value}`"
+            size="xs"
+            color="primary"
+            variant="subtle"
+            trailing-icon="i-lucide-x"
+            :aria-label="`Remove filter ${chip.label}`"
+            @click="toggleFilter(chip.filter, chip.value)"
+          >
+            {{ chip.label }}
+          </UButton>
+
+          <UButton
+            v-if="activeChips.length + (state.q ? 1 : 0) > 1"
+            size="xs"
+            color="neutral"
+            variant="link"
+            label="Clear all"
+            @click="clearAll"
+          />
+        </div>
+
         <!-- Error -->
         <UAlert
           v-if="error"
@@ -116,21 +388,57 @@ const creatorLine = (creators: unknown) => {
           description="Please try again in a moment."
         />
 
+        <!-- First load -->
+        <div v-else-if="isLoading && !data" class="flex flex-col gap-4">
+          <UCard v-for="n in 4" :key="n">
+            <div class="flex gap-4">
+              <USkeleton class="hidden size-12 rounded-[25%] sm:block" />
+
+              <div class="flex flex-1 flex-col gap-2">
+                <USkeleton class="h-5 w-2/3" />
+
+                <USkeleton class="h-4 w-1/3" />
+
+                <USkeleton class="h-4 w-full" />
+              </div>
+            </div>
+          </UCard>
+        </div>
+
         <!-- Empty -->
-        <UCard v-else-if="!collections.length && status !== 'pending'">
+        <UCard v-else-if="!collections.length && !isLoading">
           <div class="flex flex-col items-center gap-3 py-10 text-center">
             <UIcon
-              name="i-lucide-library"
+              :name="hasActiveQuery ? 'i-lucide-search-x' : 'i-lucide-library'"
               class="size-8 text-(--ui-text-dimmed)"
             />
 
             <div>
-              <h2 class="font-semibold">Nothing published yet</h2>
+              <h2 class="font-semibold">
+                {{
+                  hasActiveQuery
+                    ? "No collections match"
+                    : "Nothing published yet"
+                }}
+              </h2>
 
               <p class="text-sm text-(--ui-text-muted)">
-                Published collections will show up here.
+                {{
+                  hasActiveQuery
+                    ? "Try different words or remove some filters."
+                    : "Published collections will show up here."
+                }}
               </p>
             </div>
+
+            <UButton
+              v-if="hasActiveQuery"
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-filter-x"
+              label="Clear search and filters"
+              @click="clearAll"
+            />
           </div>
         </UCard>
 
@@ -138,7 +446,8 @@ const creatorLine = (creators: unknown) => {
         <div
           v-else
           class="flex flex-col gap-4 transition-opacity"
-          :class="{ 'opacity-60': status === 'pending' }"
+          :class="{ 'opacity-60': isLoading }"
+          :aria-busy="isLoading"
         >
           <UCard
             v-for="item in collections"
@@ -147,8 +456,8 @@ const creatorLine = (creators: unknown) => {
           >
             <div class="flex gap-4">
               <UAvatar
-                :src="item.collection.imageUrl"
-                :alt="item.collectionTitle"
+                :src="item.imageUrl"
+                :alt="item.title"
                 size="xl"
                 class="hidden shrink-0 rounded-[25%] bg-transparent sm:flex"
               />
@@ -157,16 +466,16 @@ const creatorLine = (creators: unknown) => {
                 <div class="flex items-start justify-between gap-3">
                   <div class="min-w-0">
                     <NuxtLink
-                      :to="`/view/v${item.id}`"
+                      :to="`/view/c${item.id}`"
                       class="line-clamp-2 text-lg font-semibold text-(--ui-text-highlighted) group-hover:text-(--ui-primary)"
                     >
                       <!-- Make the whole card clickable -->
                       <span class="absolute inset-0" aria-hidden="true" />
-                      {{ item.collectionTitle || "Untitled collection" }}
+                      {{ item.title || "Untitled collection" }}
                     </NuxtLink>
 
                     <p
-                      v-if="creatorNames(item.creators).length"
+                      v-if="item.creators.length"
                       class="truncate text-sm text-(--ui-text-muted)"
                     >
                       {{ creatorLine(item.creators) }}
@@ -180,35 +489,44 @@ const creatorLine = (creators: unknown) => {
                     icon="i-lucide-tag"
                     class="shrink-0 font-mono"
                   >
-                    {{ item.name }}
+                    {{ item.versionName }}
                   </UBadge>
                 </div>
 
                 <p
-                  v-if="item.collectionDescription"
+                  v-if="item.description"
                   class="line-clamp-2 text-sm text-(--ui-text-toned)"
                 >
-                  {{ item.collectionDescription }}
+                  {{ item.description }}
                 </p>
 
+                <!-- Keywords filter the catalog; they sit above the card link -->
                 <ul
-                  v-if="item.keywords?.length"
-                  class="flex flex-wrap items-center gap-1.5"
+                  v-if="item.keywords.length"
+                  class="relative z-10 flex flex-wrap items-center gap-1.5"
                 >
                   <li
-                    v-for="keyword in item.keywords.slice(0, 4)"
+                    v-for="keyword in item.keywords.slice(0, 5)"
                     :key="keyword"
                   >
-                    <UBadge color="neutral" variant="soft" size="sm">
+                    <UButton
+                      size="xs"
+                      :color="
+                        state.keyword.includes(keyword) ? 'primary' : 'neutral'
+                      "
+                      variant="soft"
+                      :aria-label="`Filter by keyword ${keyword}`"
+                      @click="toggleFilter('keyword', keyword)"
+                    >
                       {{ keyword }}
-                    </UBadge>
+                    </UButton>
                   </li>
 
                   <li
-                    v-if="item.keywords.length > 4"
+                    v-if="item.keywords.length > 5"
                     class="text-xs text-(--ui-text-muted)"
                   >
-                    +{{ item.keywords.length - 4 }} more
+                    +{{ item.keywords.length - 5 }} more
                   </li>
                 </ul>
 
@@ -219,10 +537,19 @@ const creatorLine = (creators: unknown) => {
                     color="neutral"
                     variant="outline"
                     size="sm"
-                    :icon="collectionType(item.collection.type).icon"
+                    :icon="typeOption(item.type).icon"
                   >
-                    {{ collectionType(item.collection.type).label }}
+                    {{ typeOption(item.type).label }}
                   </UBadge>
+
+                  <NuxtLink
+                    v-if="item.org"
+                    :to="`/org/${item.org.slug}`"
+                    class="relative z-10 flex items-center gap-1.5 hover:text-(--ui-primary)"
+                  >
+                    <UIcon name="i-lucide-building-2" class="size-3.5" />
+                    {{ item.org.title || `@${item.org.slug}` }}
+                  </NuxtLink>
 
                   <UTooltip
                     v-if="item.publishedOn"
@@ -236,16 +563,38 @@ const creatorLine = (creators: unknown) => {
                     </span>
                   </UTooltip>
 
-                  <span class="ml-auto flex items-center gap-4">
-                    <span class="flex items-center gap-1.5 tabular-nums">
-                      <UIcon name="i-lucide-eye" class="size-3.5" />
-                      {{ displayAbbreviatedNumber(item.views) }}
-                    </span>
+                  <span v-if="item.license" class="flex items-center gap-1.5">
+                    <UIcon name="i-lucide-scale" class="size-3.5" />
+                    {{ licenseLabel(item.license) }}
+                  </span>
 
-                    <span class="flex items-center gap-1.5 tabular-nums">
-                      <UIcon name="i-lucide-star" class="size-3.5" />
-                      {{ displayAbbreviatedNumber(item.stars) }}
-                    </span>
+                  <span class="ml-auto flex items-center gap-4">
+                    <UTooltip text="Resources">
+                      <span
+                        class="relative z-10 flex items-center gap-1.5 tabular-nums"
+                      >
+                        <UIcon name="i-lucide-layers" class="size-3.5" />
+                        {{ displayAbbreviatedNumber(item.resourceCount) }}
+                      </span>
+                    </UTooltip>
+
+                    <UTooltip text="Views">
+                      <span
+                        class="relative z-10 flex items-center gap-1.5 tabular-nums"
+                      >
+                        <UIcon name="i-lucide-eye" class="size-3.5" />
+                        {{ displayAbbreviatedNumber(item.views) }}
+                      </span>
+                    </UTooltip>
+
+                    <UTooltip text="Stars">
+                      <span
+                        class="relative z-10 flex items-center gap-1.5 tabular-nums"
+                      >
+                        <UIcon name="i-lucide-star" class="size-3.5" />
+                        {{ displayAbbreviatedNumber(item.stars) }}
+                      </span>
+                    </UTooltip>
                   </span>
                 </div>
               </div>
@@ -255,10 +604,10 @@ const creatorLine = (creators: unknown) => {
 
         <div
           v-if="data && data.count > data.pageSize"
-          class="mt-8 flex justify-center"
+          class="mt-4 flex justify-center"
         >
           <UPagination
-            :page="page"
+            :page="state.page"
             :total="data.count"
             :items-per-page="data.pageSize"
             @update:page="requestNewPage"
@@ -266,5 +615,40 @@ const creatorLine = (creators: unknown) => {
         </div>
       </UPageBody>
     </UPage>
+
+    <!-- Filters on small screens -->
+    <USlideover
+      v-model:open="filtersOpen"
+      title="Filters"
+      side="left"
+      :ui="{ body: 'flex flex-col' }"
+    >
+      <template #body>
+        <CatalogFilters
+          :facets="facets"
+          :selected="state"
+          @toggle="toggleFilter"
+        />
+      </template>
+
+      <template #footer>
+        <div class="flex w-full items-center justify-between gap-2">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            label="Clear all"
+            :disabled="!hasActiveQuery"
+            @click="clearAll"
+          />
+
+          <UButton
+            :label="
+              data ? `Show ${data.count.toLocaleString()} results` : 'Done'
+            "
+            @click="filtersOpen = false"
+          />
+        </div>
+      </template>
+    </USlideover>
   </UContainer>
 </template>

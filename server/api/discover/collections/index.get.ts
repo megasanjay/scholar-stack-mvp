@@ -1,57 +1,312 @@
-const pageSize = 10;
+import { type Expression, type SqlBool, sql } from "kysely";
+import { z } from "zod";
 
-export default defineEventHandler(async (event) => {
-  const { page } = getQuery(event);
+/**
+ * Public catalog: one entry per public collection, showing its latest
+ * published version. Supports free-text search, faceted filters and sorting.
+ * Facet counts for a filter ignore that filter's own selection, so the
+ * options stay visible while the user picks more than one.
+ */
 
-  // Fall back to the first page for missing, non-numeric or negative values
-  const requestedPage = Number.parseInt(String(page ?? "0"), 10);
-  const parsedPage =
-    Number.isSafeInteger(requestedPage) && requestedPage > 0
-      ? requestedPage
-      : 0;
+const PAGE_SIZE = 12;
+const FACET_KEYWORD_LIMIT = 20;
 
-  const publishedVersions = await prisma.version.findMany({
-    include: { collection: true },
-    orderBy: { publishedOn: "desc" },
-    skip: parsedPage * pageSize,
-    take: pageSize,
-    where: { collection: { private: false }, published: true },
-  });
+const SORTS = ["recent", "oldest", "title", "stars"] as const;
 
-  // Count stars for every collection on the page in one query
-  const starCounts = await prisma.starred.groupBy({
-    _count: { _all: true },
-    by: ["collectionId"],
-    where: {
-      collectionId: {
-        in: publishedVersions.map((version) => version.collectionId),
-      },
-    },
-  });
+// Accept `?type=a&type=b` as well as a single `?type=a`
+const stringList = z.preprocess(
+  (value) => (value === undefined ? [] : [value].flat()),
+  z.array(z.string().trim().min(1).max(100)).max(20),
+);
 
-  const starsByCollection = new Map(
-    starCounts.map((row) => [row.collectionId, row._count._all]),
+const querySchema = z.object({
+  keyword: stringList,
+  license: stringList,
+  org: stringList,
+  page: z.coerce.number().int().positive().max(10_000).catch(1),
+  q: z.string().trim().max(200).catch(""),
+  sort: z.enum(SORTS).catch("recent"),
+  type: stringList,
+});
+
+type CatalogQuery = z.infer<typeof querySchema>;
+type Filter = "keyword" | "license" | "org" | "q" | "type";
+
+// Escape LIKE wildcards so user text matches literally
+const likePattern = (text: string) =>
+  `%${text.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
+
+const conditions = (query: CatalogQuery, except?: Filter) => {
+  const where: Expression<SqlBool>[] = [];
+
+  if (except !== "q") {
+    // Every word must appear somewhere in the searchable text
+    for (const word of query.q.split(/\s+/).filter(Boolean).slice(0, 10)) {
+      where.push(
+        sql<SqlBool>`${sql.ref("latest.searchText")} ILIKE ${likePattern(word)}`,
+      );
+    }
+  }
+
+  if (except !== "type" && query.type.length) {
+    where.push(
+      sql<SqlBool>`${sql.ref("latest.type")} IN (${sql.join(query.type)})`,
+    );
+  }
+
+  if (except !== "license" && query.license.length) {
+    where.push(
+      sql<SqlBool>`${sql.ref("latest.license")} IN (${sql.join(query.license)})`,
+    );
+  }
+
+  if (except !== "org" && query.org.length) {
+    where.push(
+      sql<SqlBool>`${sql.ref("latest.orgSlug")} IN (${sql.join(query.org)})`,
+    );
+  }
+
+  // Keywords narrow: a collection must carry all of the selected ones
+  if (except !== "keyword" && query.keyword.length) {
+    where.push(
+      sql<SqlBool>`${sql.ref("latest.keywords")} @> ARRAY[${sql.join(query.keyword)}]::text[]`,
+    );
+  }
+
+  return where;
+};
+
+const catalog = () =>
+  kysely().with("latest", (db) =>
+    db
+      .selectFrom("Version")
+      .innerJoin("Collection", "Collection.id", "Version.collectionId")
+      .innerJoin("Workspace", "Workspace.id", "Collection.workspaceId")
+      .where("Version.published", "=", true)
+      .where("Collection.private", "=", false)
+      // Latest published version of each collection
+      .distinctOn("Version.collectionId")
+      .orderBy("Version.collectionId")
+      .orderBy("Version.created", "desc")
+      .select([
+        "Version.id as versionId",
+        "Version.collectionId",
+        "Version.collectionTitle as title",
+        "Version.collectionDescription as description",
+        "Version.name as versionName",
+        "Version.creators",
+        "Version.keywords",
+        "Version.license",
+        "Version.publishedOn",
+        "Collection.type",
+        "Collection.imageUrl",
+      ])
+      .select((eb) => [
+        // Only organizations with a public handle have a page to link to
+        sql<
+          string | null
+        >`CASE WHEN ${eb.ref("Workspace.type")} = 'organization' THEN ${eb.ref("Workspace.slug")} END`.as(
+          "orgSlug",
+        ),
+        sql<
+          string | null
+        >`CASE WHEN ${eb.ref("Workspace.type")} = 'organization' AND ${eb.ref("Workspace.slug")} IS NOT NULL THEN ${eb.ref("Workspace.title")} END`.as(
+          "orgTitle",
+        ),
+        eb
+          .selectFrom("Starred")
+          .whereRef("Starred.collectionId", "=", "Version.collectionId")
+          .select((sub) => sub.fn.countAll<string>().as("count"))
+          .as("stars"),
+        eb
+          .selectFrom("Resource")
+          .whereRef("Resource.versionId", "=", "Version.id")
+          .select((sub) => sub.fn.countAll<string>().as("count"))
+          .as("resourceCount"),
+        // Title, description, keywords, creator names and org in one string
+        sql<string>`concat_ws(' ',
+          ${eb.ref("Version.collectionTitle")},
+          ${eb.ref("Version.collectionDescription")},
+          array_to_string(${eb.ref("Version.keywords")}, ' '),
+          (
+            SELECT string_agg(creator->>'creatorName', ' ')
+            FROM jsonb_array_elements(
+              CASE WHEN jsonb_typeof(${eb.ref("Version.creators")}::jsonb) = 'array'
+                THEN ${eb.ref("Version.creators")}::jsonb ELSE '[]'::jsonb END
+            ) AS creator
+          ),
+          CASE WHEN ${eb.ref("Workspace.type")} = 'organization' THEN ${eb.ref("Workspace.title")} END
+        )`.as("searchText"),
+      ]),
   );
 
-  const response = publishedVersions.map((version) => {
-    return {
-      ...version,
-      stars: starsByCollection.get(version.collectionId) ?? 0,
-      views: fakeViewCount(version.collectionId),
-    };
-  });
+const filtered = (query: CatalogQuery, except?: Filter) => {
+  let builder = catalog().selectFrom("latest");
 
-  // Get the total number of published collections
-  const total = await prisma.version.count({
-    where: { collection: { private: false }, published: true },
-  });
+  for (const condition of conditions(query, except)) {
+    builder = builder.where(condition);
+  }
 
-  const totalPages = Math.ceil(total / pageSize);
+  return builder;
+};
+
+// Postgres returns COUNT as bigint, which arrives as a string
+const facetRows = (
+  rows: {
+    count: bigint | number | string;
+    label?: null | string;
+    value: null | string;
+  }[],
+) =>
+  rows
+    .filter((row): row is typeof row & { value: string } => !!row.value)
+    .map((row) => ({
+      count: Number(row.count),
+      label: row.label ?? undefined,
+      value: row.value,
+    }));
+
+export default defineEventHandler(async (event) => {
+  const parsed = querySchema.safeParse(getQuery(event));
+
+  if (!parsed.success) {
+    throw createError({ statusCode: 400, statusMessage: "Invalid query" });
+  }
+
+  const query = parsed.data;
+
+  let rowsQuery = filtered(query).select([
+    "latest.collectionId",
+    "latest.versionId",
+    "latest.title",
+    "latest.description",
+    "latest.versionName",
+    "latest.creators",
+    "latest.keywords",
+    "latest.license",
+    "latest.publishedOn",
+    "latest.type",
+    "latest.imageUrl",
+    "latest.orgSlug",
+    "latest.orgTitle",
+    "latest.stars",
+    "latest.resourceCount",
+  ]);
+
+  switch (query.sort) {
+    case "oldest":
+      rowsQuery = rowsQuery.orderBy("latest.publishedOn", "asc");
+      break;
+    case "stars":
+      rowsQuery = rowsQuery
+        .orderBy(sql`${sql.ref("latest.stars")}::int`, "desc")
+        .orderBy("latest.publishedOn", "desc");
+      break;
+    case "title":
+      rowsQuery = rowsQuery.orderBy(
+        sql`lower(${sql.ref("latest.title")})`,
+        "asc",
+      );
+      break;
+    default:
+      rowsQuery = rowsQuery.orderBy("latest.publishedOn", "desc");
+  }
+
+  rowsQuery = rowsQuery
+    .orderBy("latest.collectionId", "desc")
+    .limit(PAGE_SIZE)
+    .offset((query.page - 1) * PAGE_SIZE);
+
+  const [rows, total, types, licenses, orgs, keywords] = await Promise.all([
+    rowsQuery.execute(),
+
+    filtered(query)
+      .select((eb) => eb.fn.countAll<string>().as("count"))
+      .executeTakeFirst(),
+
+    filtered(query, "type")
+      .select((eb) => [
+        "latest.type as value",
+        eb.fn.countAll<string>().as("count"),
+      ])
+      .groupBy("latest.type")
+      .orderBy("count", "desc")
+      .execute(),
+
+    filtered(query, "license")
+      .where("latest.license", "!=", "")
+      .select((eb) => [
+        "latest.license as value",
+        eb.fn.countAll<string>().as("count"),
+      ])
+      .groupBy("latest.license")
+      .orderBy("count", "desc")
+      .execute(),
+
+    filtered(query, "org")
+      .where("latest.orgSlug", "is not", null)
+      .select((eb) => [
+        "latest.orgSlug as value",
+        "latest.orgTitle as label",
+        eb.fn.countAll<string>().as("count"),
+      ])
+      .groupBy(["latest.orgSlug", "latest.orgTitle"])
+      .orderBy("count", "desc")
+      .execute(),
+
+    // Keywords refine the current results, so count within them
+    kysely()
+      .selectFrom(
+        filtered(query)
+          .select(
+            sql<string>`unnest(${sql.ref("latest.keywords")})`.as("value"),
+          )
+          .as("k"),
+      )
+      .select((eb) => ["k.value", eb.fn.countAll<string>().as("count")])
+      .groupBy("k.value")
+      .orderBy("count", "desc")
+      .orderBy("k.value")
+      .limit(FACET_KEYWORD_LIMIT)
+      .execute(),
+  ]);
+
+  const count = Number(total?.count ?? 0);
 
   return {
-    collections: response || [],
-    count: total,
-    pageSize,
-    total: totalPages,
+    collections: rows.map((row) => ({
+      id: row.collectionId,
+      type: row.type,
+      creators: creatorNames(row.creators),
+      description: row.description,
+      imageUrl: row.imageUrl,
+      keywords: row.keywords,
+      license: row.license,
+      org: row.orgSlug
+        ? { slug: row.orgSlug, title: row.orgTitle ?? "" }
+        : null,
+      publishedOn: row.publishedOn,
+      resourceCount: Number(row.resourceCount ?? 0),
+      stars: Number(row.stars ?? 0),
+      title: row.title,
+      versionId: row.versionId,
+      versionName: row.versionName,
+      views: fakeViewCount(row.collectionId),
+    })),
+    count,
+    facets: {
+      keywords: facetRows(keywords),
+      licenses: facetRows(licenses),
+      orgs: facetRows(orgs),
+      types: facetRows(types),
+    },
+    page: query.page,
+    pageSize: PAGE_SIZE,
+    totalPages: Math.ceil(count / PAGE_SIZE),
   };
 });
+
+const creatorNames = (creators: unknown) =>
+  (Array.isArray(creators) ? (creators as { creatorName?: string }[]) : [])
+    .map((creator) => creator.creatorName)
+    .filter((name): name is string => !!name);
