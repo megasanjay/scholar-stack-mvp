@@ -24,7 +24,18 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@nuxt/image",
     "@nuxt/eslint",
+    "@nuxtjs/mdc",
   ],
+
+  // Renders user-written Markdown (descriptions, changelogs)
+  mdc: {
+    // Render plain HTML tags, styled by Tailwind Typography (`prose`), not
+    // Nuxt UI's Prose components
+    components: { prose: false },
+    // Plain headings, as marked rendered them: no anchor links
+    headings: { anchorLinks: false },
+    highlight: false,
+  },
 
   runtimeConfig: {
     // Sign in with ORCID. Register the app at https://orcid.org/developer-tools
