@@ -12,6 +12,8 @@ The ghost account hosts a **Curated Collections** workspace (ID `ghost-curated`)
 
    If it can't fetch that link, paste the contents of [prompt.md](prompt.md) instead. Either way it reads `history.md` from GitHub, so push after every import (step 6) or it won't see what is already registered.
 
+   Hermes fetches `prompt.md` and `batch.schema.json` again after every batch and follows any changes, so a pushed fix to the prompt applies from the next batch a running session writes (GitHub's raw files can take a few minutes to update). It keeps the versions it is following in the session folder's `instructions/` subfolder, which the import glob doesn't reach.
+
 2. Each session writes into a new folder, `~/sciconnect-batches/session-batch-<x>/` (`x` counts up from 1), holding the numbered batch files (`001-alphafold.json`, `002-...`) and `session-log.md`. When the session is done, send the whole folder to the dev machine with LocalSend (it lands in `~/Downloads` by default).
 
 ## On the dev machine
