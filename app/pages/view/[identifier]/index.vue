@@ -525,8 +525,16 @@ const schemaNodes = computed(() => {
   const image = data.value.collection.imageUrl || undefined;
 
   const creatorNode = (creator: CollectionCreator) =>
-    creator.nameType === "organizational"
-      ? { "@type": "Organization", name: creator.creatorName }
+    creator.nameType?.toLowerCase() === "organizational"
+      ? {
+          "@type": "Organization",
+          name: creator.creatorName,
+          sameAs:
+            creator.identifier &&
+            creator.identifierType?.toLowerCase() === "ror"
+              ? `https://ror.org/${creator.identifier}`
+              : undefined,
+        }
       : {
           "@type": "Person",
           name: creator.creatorName,
@@ -568,13 +576,17 @@ const schemaNodes = computed(() => {
             url: website.value?.url,
             sameAs,
             knowsAbout: keywords.value.length ? keywords.value : undefined,
-            member: members.value.map((member) => ({
-              "@type": "Person",
-              name: member.name,
-              sameAs: member.orcid
-                ? `https://orcid.org/${member.orcid}`
-                : undefined,
-            })),
+            // Creators keep their own type; people listed as resources
+            member: [
+              ...creators.value.map(creatorNode),
+              ...members.value
+                .filter((member) => member.resourceId)
+                .map((member) => ({
+                  "@type": "Person",
+                  name: member.name,
+                  sameAs: `https://orcid.org/${member.orcid}`,
+                })),
+            ],
           });
 
     return [
@@ -605,12 +617,16 @@ const schemaNodes = computed(() => {
       datePublished: data.value.publishedOn ?? undefined,
       keywords: keywords.value.length ? keywords.value : undefined,
       license: license.value?.url,
-      creator: creators.value.map(creatorNode),
-      funder: fundingReferences.value.map((funding) => ({
-        "@type": "Organization",
-        name: funding.funderName,
-        sameAs: funderUrl(funding),
-      })),
+      creator: creators.value.length
+        ? creators.value.map(creatorNode)
+        : undefined,
+      funder: fundingReferences.value.length
+        ? fundingReferences.value.map((funding) => ({
+            "@type": "Organization",
+            name: funding.funderName,
+            sameAs: funderUrl(funding),
+          }))
+        : undefined,
       collectionSize: resources.value.length,
       hasPart: resources.value.map((resource) => ({
         "@type": "CreativeWork",
