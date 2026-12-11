@@ -48,6 +48,11 @@ const items = computed<DropdownMenuItem[][]>(() => [
       label: "Profile",
       to: "/profile",
     },
+    {
+      icon: "i-lucide-star",
+      label: "Starred",
+      to: "/starred",
+    },
   ],
   [
     {
