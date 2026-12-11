@@ -20,11 +20,13 @@ But **don't pick topics that are too broad**. A topic you could only cover with 
 
 Whatever the topic, **the things in a collection must have real identifiers**: types in `prefix.json` (DOI, ISBN, Wikidata, GitHub, arXiv, PubMed, ChEBI, NCBI Taxonomy and hundreds more). Use `url` only for the odd item that has no persistent identifier, never as the backbone of a collection.
 
-## One batch, or keep going
+## Keep going
 
-By default, write **one batch** and stop.
+By default, **keep going**: after each batch, start the next one without waiting, until you are asked to stop. If the message that sent you here gives a number of batches (or asks for just one), stop after that many.
 
-If the message that sent you here asks you to **keep going** (or gives a number of batches), then after each batch, start the next one without waiting. A run can be 100 batches, so keep your own record short:
+If the message names a **focus** ("Focus on: open neuroscience datasets", "Focus on: grow collection 12"), it holds for every batch in the session, not just the first. Choose each topic within the focus, and drop the rule below about varying fields. A focus on a collection (`grow collection 12`) means every batch adds to that collection, by its `collectionId`, until nothing more belongs in it; then stop. When a broader focus runs dry, stop and say so rather than drifting outside it. With no focus, choose topics yourself.
+
+A run can be 100 batches or more, so keep your own record short:
 
 - **Keep a session log** at `~/sciconnect-batches/session-batch-<x>/session-log.md`, in this session's folder. After writing each batch, append to it: the file name, then one line per collection with its title and every resource identifier in it, as `type:identifier` (and `@versionLabel` when it has one). For example:
 
@@ -36,8 +38,8 @@ If the message that sent you here asks you to **keep going** (or gives a number 
 - **Before each new batch, check `history.md` and the session log**, never your earlier batch files. `history.md` only changes when your batches are imported, which happens after your session, so the log is your record of this session. Over a long run the log gets long: don't read it whole each time. List its headings and collection titles to choose a new topic (e.g. `grep -E '^(##|- )' ~/sciconnect-batches/session-batch-<x>/session-log.md | cut -d: -f1`), and search it for each identifier before you add it (e.g. `grep -i '10.1038/s41586-019-1711-4' ~/sciconnect-batches/session-batch-<x>/session-log.md`). Don't repeat a topic, a collection or a resource from either.
 - To add to a collection you created earlier in this session (in the log, not yet in `history.md`), write a new collection entry with the same `title` instead of a `collectionId`. Earlier sessions' folders may not be imported yet either: before choosing a topic, also list their logs' headings (`grep -h '^- ' ~/sciconnect-batches/session-batch-*/session-log.md | cut -d: -f1`) so you don't repeat their topics.
 - Write each batch to its own file, and after each one reply briefly as described under "The batch file".
-- Move to a new topic once the current one is covered (see "How big a topic"). Vary the fields as you go: don't spend more than a few batches in a row on one field.
-- Stop when you reach the number asked for, when asked to stop, or when you can't find anything more worth adding. Then reply with a list of every file you wrote.
+- Move to a new topic once the current one is covered (see "How big a topic"). Unless you were given a focus, vary the fields as you go: don't spend more than a few batches in a row on one field.
+- Stop only when you reach the number asked for, when asked to stop, or when you truly can't find anything more worth adding in any field. Then reply with a list of every file you wrote.
 
 ## Where to read things
 
@@ -86,6 +88,14 @@ The live site is at **https://scholar-stack-mvp.vercel.app**. Published collecti
 4. **Verify every identifier.** Fetch it and confirm it resolves to the thing you are describing. Take the title and description from that record. Put the page or API URL you checked in the resource's `sources`. If you can't confirm an identifier, leave the resource out.
 
    **Never open figshare.** Its bot protection blocks automated visits, so don't fetch `figshare.com` or any `*.figshare.com` page, and don't follow a DOI link that redirects there (`10.6084/m9.figshare.*` DOIs, and many publishers' supplementary files). To check a figshare DOI, use its DataCite record only (`https://api.datacite.org/dois/<doi>`) and cite that as the source. If DataCite doesn't confirm it, leave it out.
+
+   **Mind rate limits.** Make requests one at a time, never in parallel bursts against the same site, and fetch each record once (reuse what you already have). Prefer one batch request over many single ones where an API allows it (Wikidata `wbgetentities` takes up to 50 IDs, PubMed `esummary` takes a comma-separated `id` list, arXiv `id_list` takes several). Some limits to stay under:
+   - GitHub API without a token: 60 requests an hour in all. Spend them on what only GitHub can tell you.
+   - NCBI E-utilities (PubMed, PMC): 3 requests a second.
+   - arXiv API: one request every 3 seconds.
+   - Crossref, OpenAlex, DataCite, Wikidata, ROR: a few requests a second at most.
+
+   On a `429`, a `503` or a `Retry-After` header, stop using that site: wait as long as it asks before trying once more, and if it refuses again, check those items through another source or leave them out. Never work around a block by changing headers or switching to a mirror.
 
 5. **Relate the outputs.** Only relations you can back up: stated in the metadata (DataCite `relatedIdentifiers`, Crossref references, a README or CITATION.cff that names the paper), or plain from the records (the dataset's landing page says which paper describes it).
 6. **Write the batch file** and check it against the rules below before you finish.
@@ -202,6 +212,7 @@ To add to an existing collection, give its `collectionId` from `history.md` and 
   | `bioproject`, `geo`, `pdb`, `uniprot`, `dbgap`, `ega.study` |                            | Check the pattern in `prefix.json`                                                                                               |
   | `url`                                                       | `https://example.org/page` | Last resort, for outputs with no persistent identifier                                                                           |
 
+- **Prefer the most specific identifier an item has**, and let a collection mix identifier types. A book gets its ISBN, a paper its DOI, code its GitHub repo or Software Heritage ID, a dataset its DOI or accession. Use `wikidata` only for items with nothing more specific (a person without an ORCID iD, a place, an event, a concept). When a Wikidata item lists another identifier for the thing (an ISBN, a DOI), use that one. A collection where every resource is a Wikidata item is a sign you stopped looking.
 - One resource per identifier per version label. Different releases of the same thing get their own resource, each with its own `versionLabel`.
 
 ### Resources
@@ -217,14 +228,14 @@ To add to an existing collection, give its `collectionId` from `history.md` and 
 - Read a relation as `<source> <type> <target>`: a paper `References` a dataset, a dataset `IsDescribedBy` a paper, software `IsDocumentedBy` a paper, a dataset `IsDerivedFrom` another dataset, a notebook `Requires` a package, a dataset `IsPartOf` a larger dataset.
 - `relations` join two resources of the same collection, by `ref` or identifier. **At most one relation between any two resources**, in either direction. Write `A Cites B` or `B IsCitedBy A`, never both.
 - `externalRelations` point from a resource to an identifier outside the collection (a paper that cites it, a dataset it was derived from but which doesn't belong in the collection). Give the target's `targetType`, bare `target` and `resourceType`. Use them sparingly: only for the most relevant links.
-- `IsNewVersionOf`, `IsPreviousVersionOf` and `IsVersionOf` need a `versionLabel` on both resources (or on the source, for an external relation).
+- `IsNewVersionOf`, `IsPreviousVersionOf` and `IsVersionOf` need a `versionLabel` on both resources (or on the source, for an external relation). Use them only between releases of the same output, such as two versions of one package or dataset. A separate work that replaces another is not a version of it: use `Obsoletes`. A work that only amends another, such as an RFC that "Updates" an earlier one, an erratum or a corrigendum, is not a version either: use `References`. Never give a resource a `versionLabel` just to make a version relation pass.
 
 ### Collections
 
 - `type`: `project`, `person`, `organization` or `other` (see `collection-type.json`).
 - `title`: up to 200 characters. For a person, their name; for an organization, its name.
 - `description`: at most **350 characters**, plain text, saying what ties the outputs together.
-- `subjectIdentifier`: the bare ORCID iD for a `person` collection, the bare ROR ID for an `organization` collection. Leave it out for the other types.
+- `subjectIdentifier`: the bare ORCID iD for a `person` collection, the bare ROR ID for an `organization` collection. Nothing else is accepted: if the person has no ORCID iD or the organization no ROR ID, leave it out (never a Wikidata QID or other identifier; put those in `resources` instead). Leave it out for the other types.
 - `creators`: who made the collection's outputs, in order. People are `"nameType": "Personal"` with `givenName`, `familyName`, `affiliation` and, only if you confirmed it, their ORCID iD as `identifier`. Organizations are `"nameType": "Organizational"` with the full name as `givenName`, and their ROR ID as `identifier` if you confirmed it. Leave `identifier` out rather than guess.
 - `keywords`: up to 25 short terms. `license`: an SPDX id for the collection's metadata, usually `CC0-1.0` or `CC-BY-4.0`. `websiteUrl`: the project's home page, if it has one. `startDate`/`endDate`: `YYYY-MM-DD`, only when you can find them. `fundingReferences`: only funders and award numbers named in the outputs' metadata.
 - Leave `changelog` out unless you have something to say beyond the list of changes, which is written for you.
@@ -237,5 +248,6 @@ To add to an existing collection, give its `collectionId` from `history.md` and 
 - [ ] Every `resourceSubType` belongs to its `resourceType`.
 - [ ] Every `source`, `target`, `newVersionOf` and `remove` entry names a `ref` in this collection or an identifier `history.md` lists for it.
 - [ ] No pair of resources has more than one relation between them.
+- [ ] Every version relation (`IsNewVersionOf`, `IsPreviousVersionOf`, `IsVersionOf`, `newVersionOf`) joins releases of the same output, and both sides have a real `versionLabel`.
 - [ ] Collection descriptions are at most 350 characters, resource descriptions at most 1000.
 - [ ] Existing collections are referred to by `collectionId`, new ones have none, and `batch` is a name not already listed under "Imported batches" in `history.md`.

@@ -6,9 +6,9 @@ The ghost account hosts a **Curated Collections** workspace (ID `ghost-curated`)
 
 1. Start a new Hermes session with web access and give it this message:
 
-   > Read https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/dev/curated-collections/prompt.md and follow it. Focus on: _&lt;optional topic, e.g. "open neuroscience datasets" or "grow collection 12"&gt;_
+   > Read https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/dev/curated-collections/prompt.md and follow it. Keep going until I tell you to stop.
 
-   That makes one batch, and Hermes stops. To have one session make several, end the message with "Keep going for 100 batches" (or just "Keep going" until you tell it to stop). Each batch covers one topic completely. Hermes writes each batch to its own file, and keeps `session-log.md` (the identifiers it has added this session) so it doesn't repeat itself before the batches are imported. The log goes over with the folder; the import ignores it.
+   Hermes keeps making batches until you tell it to stop (that is also the default if the message leaves it out). To cap a session, say so instead, e.g. "Make 20 batches" or "Make one batch". Each batch covers one topic completely. Hermes writes each batch to its own file, and keeps `session-log.md` (the identifiers it has added this session) so it doesn't repeat itself before the batches are imported. The log goes over with the folder; the import ignores it.
 
    If it can't fetch that link, paste the contents of [prompt.md](prompt.md) instead. Either way it reads `history.md` from GitHub, so push after every import (step 6) or it won't see what is already registered.
 
