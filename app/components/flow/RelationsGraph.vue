@@ -40,7 +40,7 @@ defineShortcuts({
   },
 });
 
-const { layout, previousDirection } = useFlowLayout(getInternalNode);
+const { layout } = useFlowLayout(getInternalNode);
 
 const props = defineProps<{
   relations: CatalogRelations;
@@ -168,6 +168,35 @@ for (const relation of props.relations.external) {
   });
 }
 
+// Edges are coloured by the resource they point to, so lines heading to
+// different resources stay apart where they cross or run side by side. These
+// differ from the type colours on the nodes so the two are not confused.
+const EDGE_PALETTE = [
+  "#0ea5e9",
+  "#e11d48",
+  "#059669",
+  "#d97706",
+  "#8b5cf6",
+  "#0d9488",
+  "#c026d3",
+  "#65a30d",
+  "#f97316",
+  "#6366f1",
+];
+
+const edgeColors = new Map<string, string>();
+
+const edgeColor = (target: string) => {
+  if (!edgeColors.has(target)) {
+    edgeColors.set(
+      target,
+      EDGE_PALETTE[edgeColors.size % EDGE_PALETTE.length]!,
+    );
+  }
+
+  return edgeColors.get(target)!;
+};
+
 const edges = ref<Edge[]>(
   remappedRelations
     // skip relations whose ends are not drawn, which would throw in the layout
@@ -176,29 +205,47 @@ const edges = ref<Edge[]>(
         nodes.value.some((node) => node.id === relation.source) &&
         nodes.value.some((node) => node.id === relation.target),
     )
-    .map((relation) => ({
-      id: relation.id,
-      label: getRelationName(relation.label),
-      labelBgBorderRadius: 4,
-      labelBgPadding: [5, 2] as [number, number],
-      labelBgStyle: { fill: "var(--ui-bg)", stroke: "var(--ui-border)" },
-      labelStyle: {
-        fill: "var(--ui-text-muted)",
-        fontSize: "9px",
-        fontWeight: 500,
-      },
-      markerEnd: {
-        color: "var(--ui-border-accented)",
-        height: 16,
-        type: MarkerType.ArrowClosed,
-        width: 16,
-      },
-      source: relation.source,
-      style: { stroke: "var(--ui-border-accented)", strokeWidth: 1.25 },
-      target: relation.target,
-      type: "smoothstep",
-    })),
+    .map((relation) => {
+      const color = edgeColor(relation.target);
+
+      return {
+        id: relation.id,
+        label: getRelationName(relation.label),
+        labelBgBorderRadius: 4,
+        labelBgPadding: [5, 2] as [number, number],
+        labelBgStyle: { fill: "var(--ui-bg)", stroke: color },
+        labelStyle: {
+          fill: color,
+          fontSize: "9px",
+          fontWeight: 600,
+        },
+        markerEnd: {
+          color,
+          height: 16,
+          type: MarkerType.ArrowClosed,
+          width: 16,
+        },
+        source: relation.source,
+        style: { stroke: color, strokeWidth: 1.5 },
+        target: relation.target,
+        type: "smoothstep",
+      };
+    }),
 );
+
+// Hovering a resource fades every edge that does not touch it
+const hoveredNodeId = ref<string | null>(null);
+
+watch(hoveredNodeId, (id) => {
+  edges.value = edges.value.map((edge) => ({
+    ...edge,
+    class:
+      id && edge.source !== id && edge.target !== id
+        ? "relation-edge-faded"
+        : undefined,
+    zIndex: id && (edge.source === id || edge.target === id) ? 1 : 0,
+  }));
+});
 
 /* -------------------------------------------------------------------------- */
 /*                                   Layout                                   */
@@ -206,55 +253,91 @@ const edges = ref<Edge[]>(
 
 const GRID_GAP = 24;
 
+// Width to height ratio of the graph's viewport, roughly (it is 70vh tall and
+// as wide as the page); used to judge which layout direction fits it better
+const VIEWPORT_ASPECT = 1.8;
+
 // Only resources with relations go through the graph layout: dagre would put
 // every unlinked resource in its top rank, stretching them into one long row
 const linkedIds = new Set(
   edges.value.flatMap((edge) => [edge.source, edge.target]),
 );
 
-const linkedNodes: Node[] =
-  edges.value.length > 0
-    ? layout(
-        nodes.value.filter((node) => linkedIds.has(node.id)),
-        edges.value,
-        previousDirection.value,
-      )
-    : [];
+const allNodes = nodes.value;
 
-const unlinkedNodes = nodes.value.filter((node) => !linkedIds.has(node.id));
+const unlinkedNodes = allNodes.filter((node) => !linkedIds.has(node.id));
 
-// Unlinked resources sit in a grid under the graph, about as wide as the graph
-const bounds = linkedNodes.reduce(
-  (box, node) => ({
-    maxX: Math.max(box.maxX, node.position.x + NODE_WIDTH),
-    maxY: Math.max(box.maxY, node.position.y + NODE_HEIGHT),
-    minX: Math.min(box.minX, node.position.x),
-  }),
-  { maxX: 0, maxY: 0, minX: linkedNodes.length > 0 ? Infinity : 0 },
-);
+/** Lays the linked resources out in a direction, the unlinked ones in a grid under them */
+const buildLayout = (direction: FlowLayoutDirection) => {
+  const linkedNodes: Node[] =
+    edges.value.length > 0
+      ? layout(
+          allNodes.filter((node) => linkedIds.has(node.id)),
+          edges.value,
+          direction,
+        )
+      : [];
 
-const columns = Math.min(
-  Math.max(
-    Math.floor(
-      (bounds.maxX - bounds.minX + GRID_GAP) / (NODE_WIDTH + GRID_GAP),
+  const bounds = linkedNodes.reduce(
+    (box, node) => ({
+      maxX: Math.max(box.maxX, node.position.x + NODE_WIDTH),
+      maxY: Math.max(box.maxY, node.position.y + NODE_HEIGHT),
+      minX: Math.min(box.minX, node.position.x),
+    }),
+    { maxX: 0, maxY: 0, minX: linkedNodes.length > 0 ? Infinity : 0 },
+  );
+
+  // Unlinked resources sit in a grid under the graph, about as wide as the graph
+  const columns = Math.min(
+    Math.max(
+      Math.floor(
+        (bounds.maxX - bounds.minX + GRID_GAP) / (NODE_WIDTH + GRID_GAP),
+      ),
+      3,
     ),
-    3,
-  ),
-  5,
-  Math.max(unlinkedNodes.length, 1),
-);
+    5,
+    Math.max(unlinkedNodes.length, 1),
+  );
 
-const gridTop = linkedNodes.length > 0 ? bounds.maxY + 100 : 0;
+  const gridTop = linkedNodes.length > 0 ? bounds.maxY + 100 : 0;
 
-const unlinkedGrid: Node[] = unlinkedNodes.map((node, index) => ({
-  ...node,
-  position: {
-    x: bounds.minX + (index % columns) * (NODE_WIDTH + GRID_GAP),
-    y: gridTop + Math.floor(index / columns) * (NODE_HEIGHT + GRID_GAP),
-  },
-}));
+  const unlinkedGrid: Node[] = unlinkedNodes.map((node, index) => ({
+    ...node,
+    position: {
+      x: bounds.minX + (index % columns) * (NODE_WIDTH + GRID_GAP),
+      y: gridTop + Math.floor(index / columns) * (NODE_HEIGHT + GRID_GAP),
+    },
+  }));
 
-nodes.value = [...linkedNodes, ...unlinkedGrid];
+  const positioned = [...linkedNodes, ...unlinkedGrid];
+
+  const width =
+    Math.max(...positioned.map((node) => node.position.x + NODE_WIDTH)) -
+    Math.min(...positioned.map((node) => node.position.x));
+  const height =
+    Math.max(...positioned.map((node) => node.position.y + NODE_HEIGHT)) -
+    Math.min(...positioned.map((node) => node.position.y));
+
+  // How far the viewport has to zoom out to fit it, as the height it fills
+  const fitSize = Math.max(width / VIEWPORT_ASPECT, height);
+
+  return { fitSize, nodes: positioned };
+};
+
+if (allNodes.length > 0) {
+  // Many resources linked to one hub share a rank, which top to bottom is a
+  // single row of wide nodes; left to right stacks them, so use whichever
+  // direction needs less zooming out to fit the viewport
+  const topToBottom = buildLayout("TB");
+  const leftToRight = buildLayout("LR");
+
+  // Prefer top to bottom unless left to right is clearly more compact
+  if (leftToRight.fitSize < topToBottom.fitSize * 0.8) {
+    nodes.value = leftToRight.nodes;
+  } else {
+    nodes.value = topToBottom.nodes;
+  }
+}
 
 // One legend entry per resource type in the graph
 const legend = computed(() => {
@@ -306,6 +389,8 @@ const miniMapNodeColor = (node: Node) =>
           :min-zoom="0.2"
           :max-zoom="2"
           aria-roledescription="interactive node graph"
+          @node-mouse-enter="hoveredNodeId = $event.node.id"
+          @node-mouse-leave="hoveredNodeId = null"
         >
           <Background
             color="var(--ui-border-accented)"
@@ -385,3 +470,10 @@ const miniMapNodeColor = (node: Node) =>
     </div>
   </ClientOnly>
 </template>
+
+<style scoped>
+:deep(.relation-edge-faded) {
+  opacity: 0.35;
+  transition: opacity 150ms;
+}
+</style>
