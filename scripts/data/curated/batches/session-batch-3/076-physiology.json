@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-076-physiology",
+  "notes": "076: physiology — the field record (Q521), the American Journal of Physiology (Q2160146), the Journal of Physiology (Q7743612), Acta Physiologica (Q2662816), and the APS Physiology journal (Q1091804).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Physiology",
+      "description": "Physiology: the science regarding the function of organisms or living systems — the field record, the American Journal of Physiology, the Journal of Physiology, Acta Physiologica, and the APS Physiology journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "physiology",
+        "American Journal of Physiology",
+        "Journal of Physiology",
+        "Acta Physiologica",
+        "Physiology journal",
+        "organ function"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "physiology",
+          "identifierType": "wikidata",
+          "identifier": "Q521",
+          "title": "physiology",
+          "description": "Physiology: the science regarding the function of organisms or living systems (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q521.json"
+          ]
+        },
+        {
+          "ref": "ajp",
+          "identifierType": "wikidata",
+          "identifier": "Q2160146",
+          "title": "American Journal of Physiology",
+          "description": "American Journal of Physiology: a peer-reviewed scientific journal published by the American Physiological Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2160146.json"
+          ]
+        },
+        {
+          "ref": "journal-of-physiology",
+          "identifierType": "wikidata",
+          "identifier": "Q7743612",
+          "title": "Journal of Physiology",
+          "description": "Journal of Physiology (J Physiol): a peer-reviewed scientific journal published by the Physiological Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7743612.json"
+          ]
+        },
+        {
+          "ref": "acta-physiologica",
+          "identifierType": "wikidata",
+          "identifier": "Q2662816",
+          "title": "Acta Physiologica",
+          "description": "Acta Physiologica: a peer-reviewed scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2662816.json"
+          ]
+        },
+        {
+          "ref": "physiology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q1091804",
+          "title": "Physiology",
+          "description": "Physiology: an academic journal published by the American Physiological Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1091804.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

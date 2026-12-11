@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-062-robotics",
+  "notes": "062: robotics — the field record (Q170978), The International Journal of Robotics Research (Q7742311), IEEE Transactions on Robotics (Q15752868), IEEE Robotics and Automation Letters (Q27727362), and Robotics and Autonomous Systems (Q2061402).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Robotics",
+      "description": "Robotics: the design, construction, operation, and application of robots — the field record, the International Journal of Robotics Research, IEEE Transactions on Robotics, IEEE Robotics and Automation Letters, and Robotics and Autonomous Systems.",
+      "websiteUrl": "",
+      "keywords": [
+        "robotics",
+        "International Journal of Robotics Research",
+        "IEEE Transactions on Robotics",
+        "IEEE Robotics and Automation Letters",
+        "Robotics and Autonomous Systems",
+        "robots"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "robotics",
+          "identifierType": "wikidata",
+          "identifier": "Q170978",
+          "title": "robotics",
+          "description": "Robotics: the design, construction, operation, and application of robots (Wikidata P31: engineering discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q170978.json"
+          ]
+        },
+        {
+          "ref": "ijrr",
+          "identifierType": "wikidata",
+          "identifier": "Q7742311",
+          "title": "The International Journal of Robotics Research",
+          "description": "The International Journal of Robotics Research: a journal published by Sage.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7742311.json"
+          ]
+        },
+        {
+          "ref": "tro",
+          "identifierType": "wikidata",
+          "identifier": "Q15752868",
+          "title": "IEEE Transactions on Robotics",
+          "description": "IEEE Transactions on Robotics: a journal published by IEEE.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15752868.json"
+          ]
+        },
+        {
+          "ref": "ra-l",
+          "identifierType": "wikidata",
+          "identifier": "Q27727362",
+          "title": "IEEE Robotics and Automation Letters",
+          "description": "IEEE Robotics and Automation Letters: a journal published by IEEE.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q27727362.json"
+          ]
+        },
+        {
+          "ref": "ras",
+          "identifierType": "wikidata",
+          "identifier": "Q2061402",
+          "title": "Robotics and Autonomous Systems",
+          "description": "Robotics and Autonomous Systems: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2061402.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

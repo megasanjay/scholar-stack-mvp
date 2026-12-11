@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-049-seismology",
+  "notes": "049: seismology — the field record (Q83371), the IRIS Consortium (Q16074398), the European-Mediterranean Seismological Centre (Q1376309), a GSN article (Q130634103), and lunar seismology (Q6703832).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Seismology",
+      "description": "Seismology: the scientific study of earthquakes — the field record, the IRIS Consortium, the European-Mediterranean Seismological Centre, a network article, and lunar seismology.",
+      "websiteUrl": "",
+      "keywords": [
+        "seismology",
+        "earthquakes",
+        "IRIS",
+        "EMSC",
+        "seismographic data",
+        "lunar seismology"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "seismology",
+          "identifierType": "wikidata",
+          "identifier": "Q83371",
+          "title": "seismology",
+          "description": "Seismology: the scientific study of earthquakes (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q83371.json"
+          ]
+        },
+        {
+          "ref": "iris-consortium",
+          "identifierType": "wikidata",
+          "identifier": "Q16074398",
+          "title": "IRIS Consortium",
+          "description": "The IRIS Consortium: a university research consortium dedicated to exploring the Earth's interior through the collection and distribution of seismographic data (Wikidata P856: iris.edu).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q16074398.json"
+          ]
+        },
+        {
+          "ref": "emsc",
+          "identifierType": "wikidata",
+          "identifier": "Q1376309",
+          "title": "European-Mediterranean Seismological Centre",
+          "description": "The European-Mediterranean Seismological Centre (EMSC): an organization (Wikidata P856: emsc-csem.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1376309.json"
+          ]
+        },
+        {
+          "ref": "gsn-article",
+          "identifierType": "wikidata",
+          "identifier": "Q130634103",
+          "title": "Global seismographic network records the Great Sumatra-Andaman earthquake",
+          "description": "A scientific article published in 2005 on the Global Seismographic Network recording the Great Sumatra-Andaman earthquake.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q130634103.json"
+          ]
+        },
+        {
+          "ref": "lunar-seismology",
+          "identifierType": "wikidata",
+          "identifier": "Q6703832",
+          "title": "lunar seismology",
+          "description": "Lunar seismology: the branch of seismology concerned with seismic activity on the Moon.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6703832.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-065-forestry",
+  "notes": "065: forestry — the field record (Q38112), silviculture (Q720362), the Forestry journal (Q15749713), forestry science (Q19924411), and the UK Forestry Commission (Q1437242).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Forestry",
+      "description": "Forestry: the creating, managing, using, conserving, and repairing of forests — the field record, silviculture, the Forestry journal, forestry science, and the UK Forestry Commission.",
+      "websiteUrl": "",
+      "keywords": [
+        "forestry",
+        "silviculture",
+        "Forestry journal",
+        "forestry science",
+        "Forestry Commission",
+        "forests"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "forestry",
+          "identifierType": "wikidata",
+          "identifier": "Q38112",
+          "title": "forestry",
+          "description": "Forestry: the creating, managing, using, conserving, and repairing of forests and associated resources for human and environmental benefits (Wikidata P31: engineering discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q38112.json"
+          ]
+        },
+        {
+          "ref": "silviculture",
+          "identifierType": "wikidata",
+          "identifier": "Q720362",
+          "title": "silviculture",
+          "description": "Silviculture: the sector of forestry that deals with the development, reproduction, and care of forest trees.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q720362.json"
+          ]
+        },
+        {
+          "ref": "forestry-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15749713",
+          "title": "Forestry",
+          "description": "Forestry: a journal published by Oxford University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15749713.json"
+          ]
+        },
+        {
+          "ref": "forestry-science",
+          "identifierType": "wikidata",
+          "identifier": "Q19924411",
+          "title": "forestry science",
+          "description": "Forestry science: the academic discipline of forestry.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q19924411.json"
+          ]
+        },
+        {
+          "ref": "forestry-commission",
+          "identifierType": "wikidata",
+          "identifier": "Q1437242",
+          "title": "Forestry Commission",
+          "description": "The Forestry Commission: a UK non-ministerial government department responsible for forests (Wikidata P856: gov.uk).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1437242.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

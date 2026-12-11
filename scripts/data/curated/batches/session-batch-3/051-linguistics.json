@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-051-linguistics",
+  "notes": "051: linguistics — the field record (Q8162), the Linguistics journal (Q6554075), the LINGUIST List (Q547967), and the World Atlas of Language Structures (Q1133223).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Linguistics",
+      "description": "Linguistics: the scientific study of language — the field record, the Linguistics journal, the LINGUIST List, and the World Atlas of Language Structures.",
+      "websiteUrl": "",
+      "keywords": [
+        "linguistics",
+        "Linguistics journal",
+        "LINGUIST List",
+        "WALS",
+        "language structures",
+        "scientific study"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "linguistics",
+          "identifierType": "wikidata",
+          "identifier": "Q8162",
+          "title": "linguistics",
+          "description": "Linguistics: the scientific study of language (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q8162.json"
+          ]
+        },
+        {
+          "ref": "linguistics-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q6554075",
+          "title": "Linguistics",
+          "description": "Linguistics: a peer-reviewed academic journal published by De Gruyter.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6554075.json"
+          ]
+        },
+        {
+          "ref": "linguist-list",
+          "identifierType": "wikidata",
+          "identifier": "Q547967",
+          "title": "LINGUIST List",
+          "description": "The LINGUIST List: an online resource for linguistics (Wikidata P856: linguistlist.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q547967.json"
+          ]
+        },
+        {
+          "ref": "wals",
+          "identifierType": "wikidata",
+          "identifier": "Q1133223",
+          "title": "World Atlas of Language Structures",
+          "description": "The World Atlas of Language Structures (WALS): a database of language structures (Wikidata P856: wals.info).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1133223.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

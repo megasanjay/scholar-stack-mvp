@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-063-optics",
+  "notes": "063: optics — the field record (Q14620), the Optics Letters journal (Q7098918), the Optics Express journal (Q3354459), the Optics Communications journal (Q7098916), and photonics (Q467054).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Optics",
+      "description": "Optics: the branch of physics concerning light — the field record, the Optics Letters, Optics Express, and Optics Communications journals, and photonics.",
+      "websiteUrl": "",
+      "keywords": [
+        "optics",
+        "Optics Letters",
+        "Optics Express",
+        "Optics Communications",
+        "photonics",
+        "light"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "optics",
+          "identifierType": "wikidata",
+          "identifier": "Q14620",
+          "title": "optics",
+          "description": "Optics: the branch of physics concerning light (Wikidata P31: branch of physics).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q14620.json"
+          ]
+        },
+        {
+          "ref": "optics-letters",
+          "identifierType": "wikidata",
+          "identifier": "Q7098918",
+          "title": "Optics Letters",
+          "description": "Optics Letters: a journal published by the Optica Publishing Group.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7098918.json"
+          ]
+        },
+        {
+          "ref": "optics-express",
+          "identifierType": "wikidata",
+          "identifier": "Q3354459",
+          "title": "Optics Express",
+          "description": "Optics Express: a journal published by the Optica Publishing Group.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3354459.json"
+          ]
+        },
+        {
+          "ref": "optics-communications",
+          "identifierType": "wikidata",
+          "identifier": "Q7098916",
+          "title": "Optics Communications",
+          "description": "Optics Communications: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7098916.json"
+          ]
+        },
+        {
+          "ref": "photonics",
+          "identifierType": "wikidata",
+          "identifier": "Q467054",
+          "title": "photonics",
+          "description": "Photonics: the branch of physics related to the technical applications of light.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q467054.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

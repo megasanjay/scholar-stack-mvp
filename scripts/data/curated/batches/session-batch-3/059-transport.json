@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-059-transport",
+  "notes": "059: transport — the transport field record (Q7590), transportation engineering (Q775325), traffic engineering (Q1640676), railway (Q22667), and road construction (Q2349677).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Transport",
+      "description": "Transport: the human-directed movement of things or people between locations — the transport field record, transportation engineering, traffic engineering, railways, and road construction.",
+      "websiteUrl": "",
+      "keywords": [
+        "transport",
+        "transportation engineering",
+        "traffic engineering",
+        "railway",
+        "road construction",
+        "movement"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "transport",
+          "identifierType": "wikidata",
+          "identifier": "Q7590",
+          "title": "transport",
+          "description": "Transport: the human-directed movement of things or people between locations.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7590.json"
+          ]
+        },
+        {
+          "ref": "transportation-engineering",
+          "identifierType": "wikidata",
+          "identifier": "Q775325",
+          "title": "transportation engineering",
+          "description": "Transportation engineering: the academic discipline and occupational field for the planning, functional design, operation, and management of facilities for modes of transportation (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q775325.json"
+          ]
+        },
+        {
+          "ref": "traffic-engineering",
+          "identifierType": "wikidata",
+          "identifier": "Q1640676",
+          "title": "traffic engineering",
+          "description": "Traffic engineering: a branch of civil engineering (Wikidata P31: engineering discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1640676.json"
+          ]
+        },
+        {
+          "ref": "railway",
+          "identifierType": "wikidata",
+          "identifier": "Q22667",
+          "title": "railway",
+          "description": "Railway: an interconnected network of infrastructure used for train rail transport.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q22667.json"
+          ]
+        },
+        {
+          "ref": "road-construction",
+          "identifierType": "wikidata",
+          "identifier": "Q2349677",
+          "title": "road construction",
+          "description": "Road construction: an area of transport engineering for the design and construction of roads.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2349677.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

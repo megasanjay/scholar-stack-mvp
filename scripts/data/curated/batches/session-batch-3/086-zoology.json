@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-086-zoology",
+  "notes": "086: zoology — the field record (Q431), the Journal of Zoology (Q1135720), the Zoology journal (Q8074125), Zoology in the Middle East (Q15766449), and Zoology and Ecology (Q21386206).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Zoology",
+      "description": "Zoology: the scientific study of animals — the field record, the Journal of Zoology, the Zoology journal, Zoology in the Middle East, and Zoology and Ecology.",
+      "websiteUrl": "",
+      "keywords": [
+        "zoology",
+        "Journal of Zoology",
+        "Zoology journal",
+        "Zoology in the Middle East",
+        "Zoology and Ecology",
+        "animals"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "zoology",
+          "identifierType": "wikidata",
+          "identifier": "Q431",
+          "title": "zoology",
+          "description": "Zoology: the scientific study of animals (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q431.json"
+          ]
+        },
+        {
+          "ref": "j-zoology",
+          "identifierType": "wikidata",
+          "identifier": "Q1135720",
+          "title": "Journal of Zoology",
+          "description": "Journal of Zoology: a scientific journal published by Wiley on behalf of the Zoological Society of London.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1135720.json"
+          ]
+        },
+        {
+          "ref": "zoology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q8074125",
+          "title": "Zoology",
+          "description": "Zoology: a peer-reviewed scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q8074125.json"
+          ]
+        },
+        {
+          "ref": "zoology-middle-east",
+          "identifierType": "wikidata",
+          "identifier": "Q15766449",
+          "title": "Zoology in the Middle East",
+          "description": "Zoology in the Middle East: a peer-reviewed scientific journal.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15766449.json"
+          ]
+        },
+        {
+          "ref": "zoology-ecology",
+          "identifierType": "wikidata",
+          "identifier": "Q21386206",
+          "title": "Zoology and Ecology",
+          "description": "Zoology and Ecology: a scientific journal.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q21386206.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

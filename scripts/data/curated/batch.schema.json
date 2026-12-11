@@ -41,14 +41,23 @@
             "maxLength": 350
           },
           "subjectIdentifier": {
-            "description": "Who the collection is about: the ORCID iD for a person collection, the ROR ID for an organization collection",
+            "description": "Who the collection is about: the bare ORCID iD for a person collection, the bare ROR ID for an organization collection",
             "type": "string",
-            "maxLength": 200
+            "pattern": "^(\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]|0[a-z0-9]{6}\\d{2})$"
           },
           "websiteUrl": {
-            "type": "string",
-            "maxLength": 2000,
-            "format": "uri"
+            "description": "The home page. Leave out (or empty) when there is none",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "format": "uri"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ]
           },
           "keywords": {
             "maxItems": 25,
@@ -151,7 +160,16 @@
                 "identifier": {
                   "default": "",
                   "description": "Bare ORCID iD for a person (0000-0002-1825-0097), bare ROR ID for an organization (03yrm5c26). Leave empty rather than guess",
-                  "type": "string"
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]|0[a-z0-9]{6}\\d{2})$"
+                    },
+                    {
+                      "type": "string",
+                      "const": ""
+                    }
+                  ]
                 }
               },
               "required": ["nameType", "givenName"],

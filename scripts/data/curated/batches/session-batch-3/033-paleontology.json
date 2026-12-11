@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-033-paleontology",
+  "notes": "033: paleontology — the field record (Q7205), the Paleobiology Database (Q17073815) and Fossilworks (Q796451), a 2023 user guide (Q125469867), and the fossil concept (Q40614).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Paleontology",
+      "description": "Paleontology: the scientific study of past life through fossils — the field record, the Paleobiology Database and Fossilworks resources, a 2023 user guide, and the fossil concept itself.",
+      "websiteUrl": "https://paleobiodb.org/",
+      "keywords": [
+        "paleontology",
+        "fossils",
+        "Paleobiology Database",
+        "Fossilworks",
+        "geological history",
+        "evolution"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "paleontology",
+          "identifierType": "wikidata",
+          "identifier": "Q7205",
+          "title": "paleontology",
+          "description": "Paleontology: the scientific study of the past of life on Earth through fossils (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7205.json"
+          ]
+        },
+        {
+          "ref": "fossilworks",
+          "identifierType": "wikidata",
+          "identifier": "Q796451",
+          "title": "Fossilworks",
+          "description": "Fossilworks: an online resource for fossil animals, plants, and microorganisms (Paleobiology Database).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q796451.json"
+          ]
+        },
+        {
+          "ref": "pbdb",
+          "identifierType": "wikidata",
+          "identifier": "Q17073815",
+          "title": "Paleobiology Database",
+          "description": "The Paleobiology Database: an online resource about fossil animals, plants, and microorganisms.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q17073815.json"
+          ]
+        },
+        {
+          "ref": "pbdb-user-guide-v1",
+          "identifierType": "wikidata",
+          "identifier": "Q125469867",
+          "title": "Paleobiology Database User Guide Version 1.0",
+          "description": "Scientific article published in 2023: the Paleobiology Database User Guide Version 1.0.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q125469867.json"
+          ]
+        },
+        {
+          "ref": "fossil",
+          "identifierType": "wikidata",
+          "identifier": "Q40614",
+          "title": "fossil",
+          "description": "Fossil: preserved remains or traces of organisms from a past geological age.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q40614.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

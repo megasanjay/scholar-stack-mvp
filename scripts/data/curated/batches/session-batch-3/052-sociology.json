@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-052-sociology",
+  "notes": "052: sociology — the field record (Q21201), the Sociology journal (Q1759367), the British Sociological Association (Q920176), the American Sociological Association (Q466928), and the British Journal of Sociology (Q919628).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Sociology",
+      "description": "Sociology: the social science that studies human society and its development — the field record, the Sociology journal, the British and American Sociological Associations, and the British Journal of Sociology.",
+      "websiteUrl": "",
+      "keywords": [
+        "sociology",
+        "British Sociological Association",
+        "American Sociological Association",
+        "British Journal of Sociology",
+        "human society",
+        "social science"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "sociology",
+          "identifierType": "wikidata",
+          "identifier": "Q21201",
+          "title": "sociology",
+          "description": "Sociology: the social science that studies human society and its development (Wikidata P31: social science).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q21201.json"
+          ]
+        },
+        {
+          "ref": "sociology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q1759367",
+          "title": "Sociology",
+          "description": "Sociology: an academic journal published by Sage.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1759367.json"
+          ]
+        },
+        {
+          "ref": "bsa",
+          "identifierType": "wikidata",
+          "identifier": "Q920176",
+          "title": "British Sociological Association",
+          "description": "The British Sociological Association (BSA): a scholarly and professional society for sociologists in the United Kingdom (Wikidata P856: britsoc.co.uk).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q920176.json"
+          ]
+        },
+        {
+          "ref": "asa",
+          "identifierType": "wikidata",
+          "identifier": "Q466928",
+          "title": "American Sociological Association",
+          "description": "The American Sociological Association (ASA): a non-profit organization (Wikidata P856: asanet.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q466928.json"
+          ]
+        },
+        {
+          "ref": "bjs",
+          "identifierType": "wikidata",
+          "identifier": "Q919628",
+          "title": "British Journal of Sociology",
+          "description": "The British Journal of Sociology: a journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q919628.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

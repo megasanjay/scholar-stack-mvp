@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-072-framingham-heart-study",
+  "notes": "072: Framingham Heart Study — the cohort record (Q1440693) and its genome-wide association studies (PMIDs 17903302, 17903304, 17903307), each IsDerivedFrom the cohort.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Framingham Heart Study",
+      "description": "The Framingham Heart Study: the long-running cardiovascular cohort study of Framingham, Massachusetts — the cohort record and its genome-wide association studies of blood pressure, cardiovascular disease outcomes, and pulmonary function.",
+      "websiteUrl": "",
+      "keywords": [
+        "Framingham Heart Study",
+        "cohort study",
+        "cardiovascular",
+        "genome-wide association",
+        "blood pressure",
+        "public health"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "framingham-study",
+          "identifierType": "wikidata",
+          "identifier": "Q1440693",
+          "title": "Framingham Heart Study",
+          "description": "Framingham Heart Study: the long-running cardiovascular cohort study of Framingham, Massachusetts, begun in 1948, that established many classic risk factors for cardiovascular disease.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1440693.json"
+          ]
+        },
+        {
+          "ref": "framingham-bp",
+          "identifierType": "pubmed",
+          "identifier": "17903302",
+          "title": "Framingham Heart Study 100K Project: genome-wide associations for blood pressure and arterial stiffness",
+          "description": "Genome-wide association study of blood pressure and arterial stiffness in the Framingham Heart Study (BMC Medical Genetics, 2007).",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=17903302&retmode=json"
+          ]
+        },
+        {
+          "ref": "framingham-cvd",
+          "identifierType": "pubmed",
+          "identifier": "17903304",
+          "title": "Framingham Heart Study 100K project: genome-wide associations for cardiovascular disease outcomes",
+          "description": "Genome-wide association study of cardiovascular disease outcomes in the Framingham Heart Study (BMC Medical Genetics, 2007).",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=17903304&retmode=json"
+          ]
+        },
+        {
+          "ref": "framingham-pulmonary",
+          "identifierType": "pubmed",
+          "identifier": "17903307",
+          "title": "Framingham Heart Study genome-wide association: results for pulmonary function measures",
+          "description": "Genome-wide association study of pulmonary function measures in the Framingham Heart Study (BMC Medical Genetics, 2007).",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=17903307&retmode=json"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "framingham-bp",
+          "type": "IsDerivedFrom",
+          "target": "framingham-study"
+        },
+        {
+          "source": "framingham-cvd",
+          "type": "IsDerivedFrom",
+          "target": "framingham-study"
+        },
+        {
+          "source": "framingham-pulmonary",
+          "type": "IsDerivedFrom",
+          "target": "framingham-study"
+        }
+      ]
+    }
+  ]
+}

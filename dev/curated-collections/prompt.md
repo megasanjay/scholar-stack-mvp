@@ -29,7 +29,7 @@ If the message names a **focus** ("Focus on: open neuroscience datasets", "Focus
 A run can be 100 batches or more, so keep your own record short:
 
 - **Check for new instructions after every batch.** These instructions are updated while you work. At the start of the session, save this prompt from <https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/dev/curated-collections/prompt.md> to `~/sciconnect-batches/session-batch-<x>/instructions/prompt.md`, and the batch schema from the link under "Where to read things" to `batch.schema.json` beside it (in `instructions/`, never next to your batch files: the import reads every `.json` file there). After writing each batch (and its session log entry), fetch both again and compare them with your copies (e.g. `curl -s <link> | diff ~/sciconnect-batches/session-batch-<x>/instructions/prompt.md -`). If either changed, read the changes, save the new version over your copy, and follow it from the next batch on: where the new text and what you did before disagree, the new text wins. Don't rewrite batches you already finished. If a fetch fails, carry on with your copy and try again after the next batch.
-- **Keep a session log** at `~/sciconnect-batches/session-batch-<x>/session-log.md`, in this session's folder. After writing each batch, append to it: the file name, then one line per collection with its title and every resource identifier in it, as `type:identifier` (and `@versionLabel` when it has one). For example:
+- **Keep a session log** at `~/sciconnect-batches/session-batch-<x>/session-log.md`, in this session's folder. After writing each batch, append to it: the file name, then one line per collection with its title and every resource identifier in it, as `type:identifier` (and `@versionLabel` when it has one). The `type:` prefix is only for the log: in the batch file every identifier is bare. For example:
 
   ```
   ## 002-prime-editing.json
@@ -114,6 +114,7 @@ One JSON document that validates against `batch.schema.json`. Use the `notes` fi
 - The `batch` field inside the file is `session-batch-<x>-<NNN>-<topic>`, e.g. `session-batch-3-001-alphafold`, so no two batches ever share a name.
 - UTF-8, pretty-printed with 2 spaces, nothing before or after the JSON (no code fences, no comments).
 - When you have tools to run commands, check it parses: `python3 -m json.tool ~/sciconnect-batches/session-batch-<x>/<NNN>-<topic>.json > /dev/null`.
+- Then check that no identifier carries a prefix or resolver link. This must print nothing; fix every line it prints: `grep -nE '"(identifier|subjectIdentifier|target)": "((ror|orcid|doi):|https?://(dx\.)?(doi|orcid|ror)\.org)' ~/sciconnect-batches/session-batch-<x>/<NNN>-<topic>.json`.
 
 When you're done, reply with the file's full path, the collections in it (new or `collectionId`) and how many resources each has, and anything from `notes` the reviewer should see first.
 
@@ -136,7 +137,12 @@ When you're done, reply with the file's full path, the collections in it (new or
       "license": "CC-BY-4.0",
       "startDate": "2018-12-01",
       "creators": [
-        { "nameType": "Organizational", "givenName": "Google DeepMind" }
+        { "nameType": "Organizational", "givenName": "Google DeepMind" },
+        {
+          "nameType": "Organizational",
+          "givenName": "European Bioinformatics Institute",
+          "identifier": "02catss52"
+        }
       ],
       "resources": [
         {
@@ -238,13 +244,13 @@ To add to an existing collection, give its `collectionId` from `history.md` and 
 - `description`: at most **350 characters**, plain text, saying what ties the outputs together.
 - `subjectIdentifier`: the bare ORCID iD for a `person` collection, the bare ROR ID for an `organization` collection. Nothing else is accepted: if the person has no ORCID iD or the organization no ROR ID, leave it out (never a Wikidata QID or other identifier; put those in `resources` instead). Leave it out for the other types.
 - `creators`: who made the collection's outputs, in order. People are `"nameType": "Personal"` with `givenName`, `familyName`, `affiliation` and, only if you confirmed it, their ORCID iD as `identifier`. Organizations are `"nameType": "Organizational"` with the full name as `givenName`, and their ROR ID as `identifier` if you confirmed it. Leave `identifier` out rather than guess. Like `subjectIdentifier`, a creator's `identifier` is always bare: `"0000-0002-1825-0097"` and `"03yrm5c26"`, never `"orcid:..."`, `"ror:..."`, `https://orcid.org/...` or `https://ror.org/...`.
-- `keywords`: up to 25 short terms. `license`: an SPDX id for the collection's metadata, usually `CC0-1.0` or `CC-BY-4.0`. `websiteUrl`: the project's home page, if it has one. `startDate`/`endDate`: `YYYY-MM-DD`, only when you can find them. `fundingReferences`: only funders and award numbers named in the outputs' metadata.
+- `keywords`: up to 25 short terms. `license`: an SPDX id for the collection's metadata, usually `CC0-1.0` or `CC-BY-4.0`. `websiteUrl`: the project's home page, if it has one; otherwise leave the field out. `startDate`/`endDate`: `YYYY-MM-DD`, only when you can find them. `fundingReferences`: only funders and award numbers named in the outputs' metadata.
 - Leave `changelog` out unless you have something to say beyond the list of changes, which is written for you.
 
 ## Before you finish, check
 
 - [ ] The file is valid JSON and validates against `batch.schema.json`.
-- [ ] Every identifier is bare (including creator and subject ORCID iDs and ROR IDs: no `orcid:` or `ror:` prefix, no resolver link), matches its type's pattern, and you saw it resolve. Every resource has at least one URL in `sources`.
+- [ ] Every identifier is bare (including creator and subject ORCID iDs and ROR IDs: `"03yrm5c26"`, not `"ror:03yrm5c26"`; no resolver link), matches its type's pattern, and you saw it resolve. The `grep` check under "The batch file" prints nothing; `batch.schema.json` also rejects a prefixed creator or subject identifier. Every resource has at least one URL in `sources`.
 - [ ] No resource repeats one that `history.md` already lists for that collection.
 - [ ] Every `resourceSubType` belongs to its `resourceType`.
 - [ ] Every `source`, `target`, `newVersionOf` and `remove` entry names a `ref` in this collection or an identifier `history.md` lists for it.

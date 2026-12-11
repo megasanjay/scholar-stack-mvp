@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-060-aerospace-engineering",
+  "notes": "060: aerospace engineering — the field record (Q3798668), the American Institute of Aeronautics and Astronautics (Q465165), the Journal of Aircraft (Q15767118), aeronautics (Q8421), and the SAE aerospace engineering journal (Q27714957).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Aerospace engineering",
+      "description": "Aerospace engineering: a branch of engineering — the field record, the American Institute of Aeronautics and Astronautics, the Journal of Aircraft, aeronautics, and the SAE aerospace engineering journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "aerospace engineering",
+        "American Institute of Aeronautics and Astronautics",
+        "AIAA",
+        "Journal of Aircraft",
+        "aeronautics",
+        "Society of Automotive Engineers"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "aerospace-engineering",
+          "identifierType": "wikidata",
+          "identifier": "Q3798668",
+          "title": "aerospace engineering",
+          "description": "Aerospace engineering: a branch of engineering (Wikidata P31: engineering discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3798668.json"
+          ]
+        },
+        {
+          "ref": "aiaa",
+          "identifierType": "wikidata",
+          "identifier": "Q465165",
+          "title": "American Institute of Aeronautics and Astronautics",
+          "description": "The American Institute of Aeronautics and Astronautics (AIAA): a professional society for the field of aerospace engineering (Wikidata P856: aiaa.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q465165.json"
+          ]
+        },
+        {
+          "ref": "journal-aircraft",
+          "identifierType": "wikidata",
+          "identifier": "Q15767118",
+          "title": "Journal of Aircraft",
+          "description": "Journal of Aircraft: a journal published by the AIAA.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15767118.json"
+          ]
+        },
+        {
+          "ref": "aeronautics",
+          "identifierType": "wikidata",
+          "identifier": "Q8421",
+          "title": "aeronautics",
+          "description": "Aeronautics: the science and art of the study, design, manufacturing, and operation of airflight-capable machines.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q8421.json"
+          ]
+        },
+        {
+          "ref": "sae-aero",
+          "identifierType": "wikidata",
+          "identifier": "Q27714957",
+          "title": "Aerospace engineering (Society of Automotive Engineers)",
+          "description": "Aerospace engineering: a journal published by the Society of Automotive Engineers.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q27714957.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

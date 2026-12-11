@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-054-criminology",
+  "notes": "054: criminology — the field record (Q161733), the Criminology journal (Q5185650), Criminology and Public Policy (Q15755611), the British Journal of Criminology (Q15767423), and the Journal of Quantitative Criminology (Q15767040).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Criminology",
+      "description": "Criminology: the study of the causes and manifestations of crime — the field record, the Criminology journal, Criminology and Public Policy, the British Journal of Criminology, and the Journal of Quantitative Criminology.",
+      "websiteUrl": "",
+      "keywords": [
+        "criminology",
+        "Criminology journal",
+        "Criminology and Public Policy",
+        "British Journal of Criminology",
+        "Journal of Quantitative Criminology",
+        "crime"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "criminology",
+          "identifierType": "wikidata",
+          "identifier": "Q161733",
+          "title": "criminology",
+          "description": "Criminology: the study of the causes and manifestations of crime (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q161733.json"
+          ]
+        },
+        {
+          "ref": "criminology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q5185650",
+          "title": "Criminology",
+          "description": "Criminology: a journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5185650.json"
+          ]
+        },
+        {
+          "ref": "crpp",
+          "identifierType": "wikidata",
+          "identifier": "Q15755611",
+          "title": "Criminology and Public Policy",
+          "description": "Criminology and Public Policy: a journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15755611.json"
+          ]
+        },
+        {
+          "ref": "bjc",
+          "identifierType": "wikidata",
+          "identifier": "Q15767423",
+          "title": "British Journal of Criminology",
+          "description": "The British Journal of Criminology: a journal published by Oxford University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15767423.json"
+          ]
+        },
+        {
+          "ref": "jqc",
+          "identifierType": "wikidata",
+          "identifier": "Q15767040",
+          "title": "Journal of Quantitative Criminology",
+          "description": "The Journal of Quantitative Criminology: a journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15767040.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

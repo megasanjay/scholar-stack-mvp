@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-027-glottolog",
+  "notes": "027: Glottolog — database record (Q17165062), official data repo, pyglottolog client, and the 2012 Springer chapter on Glottolog/Langdoc linked data. No ROR ID found for the Glottolog project, so creators is empty.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Glottolog",
+      "description": "Glottolog: the bibliographic database of the world's languages, its official data repository, the pyglottolog Python client, and a 2012 chapter describing Glottolog/Langdoc as linked data.",
+      "websiteUrl": "https://glottolog.org/",
+      "keywords": [
+        "linguistics",
+        "language databases",
+        "language families",
+        "glottocoding",
+        "typology",
+        "Glottolog"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "glottolog",
+          "identifierType": "wikidata",
+          "identifier": "Q17165062",
+          "title": "Glottolog",
+          "description": "Glottolog: a bibliographic database of the world's lesser-known languages (Wikidata P856: glottolog.org).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q17165062.json"
+          ]
+        },
+        {
+          "ref": "glottolog-repo",
+          "identifierType": "github",
+          "identifier": "glottolog/glottolog",
+          "title": "glottolog",
+          "description": "The official Glottolog repository: the source data behind the Glottolog database of language families and languages.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://api.github.com/repos/glottolog/glottolog"
+          ]
+        },
+        {
+          "ref": "pyglottolog",
+          "identifierType": "github",
+          "identifier": "glottolog/pyglottolog",
+          "title": "pyglottolog",
+          "description": "pyglottolog: a Python package for accessing the Glottolog database (Apache-2.0).",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/glottolog/pyglottolog"
+          ]
+        },
+        {
+          "ref": "glottolog-langdoc-2012",
+          "identifierType": "doi",
+          "identifier": "10.1007/978-3-642-28249-2_18",
+          "title": "Linked Data for Linguistic Diversity Research: Glottolog/Langdoc and ASJP Online",
+          "description": "Book chapter (2012) in 'Linked Data in Linguistics' describing Glottolog/Langdoc and ASJP Online as linked data for linguistic diversity research.",
+          "resourceType": "BookChapter",
+          "sources": [
+            "https://api.crossref.org/works/10.1007/978-3-642-28249-2_18"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

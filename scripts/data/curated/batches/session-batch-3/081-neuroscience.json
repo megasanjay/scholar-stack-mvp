@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-081-neuroscience",
+  "notes": "081: neuroscience — the field record (Q207011), neurobiology (Q2728012), Nature Neuroscience (Q1535359), The Journal of Neuroscience (Q1709864), and Neuroscience Letters (Q7002625).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Neuroscience",
+      "description": "Neuroscience: the scientific study of the nervous system — the field record, neurobiology, Nature Neuroscience, The Journal of Neuroscience, and Neuroscience Letters.",
+      "websiteUrl": "",
+      "keywords": [
+        "neuroscience",
+        "neurobiology",
+        "Nature Neuroscience",
+        "Journal of Neuroscience",
+        "Neuroscience Letters",
+        "nervous system"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "neuroscience",
+          "identifierType": "wikidata",
+          "identifier": "Q207011",
+          "title": "neuroscience",
+          "description": "Neuroscience: the scientific study of the nervous system (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q207011.json"
+          ]
+        },
+        {
+          "ref": "nature-neuroscience",
+          "identifierType": "wikidata",
+          "identifier": "Q1535359",
+          "title": "Nature Neuroscience",
+          "description": "Nature Neuroscience: a scientific journal published by Nature Portfolio.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1535359.json"
+          ]
+        },
+        {
+          "ref": "j-neuroscience",
+          "identifierType": "wikidata",
+          "identifier": "Q1709864",
+          "title": "The Journal of Neuroscience",
+          "description": "The Journal of Neuroscience (J Neurosci): a scientific journal published by the Society for Neuroscience.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1709864.json"
+          ]
+        },
+        {
+          "ref": "neuroscience-letters",
+          "identifierType": "wikidata",
+          "identifier": "Q7002625",
+          "title": "Neuroscience Letters",
+          "description": "Neuroscience Letters: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7002625.json"
+          ]
+        },
+        {
+          "ref": "neurobiology",
+          "identifierType": "wikidata",
+          "identifier": "Q2728012",
+          "title": "neurobiology",
+          "description": "Neurobiology: the scientific study of the biology of the nervous system (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2728012.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

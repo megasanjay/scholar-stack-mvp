@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-038-geology",
+  "notes": "038: geology — the field record (Q1069), the USGS (Q193755) and its Bulletin (Q63870572), stratigraphy (Q134783), and the geologic time scale (Q43521).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Geology",
+      "description": "Geology: the study of Earth's composition, structure, and processes — the field record, the USGS and its Bulletin, stratigraphy, and the geologic time scale.",
+      "websiteUrl": "",
+      "keywords": [
+        "geology",
+        "USGS",
+        "stratigraphy",
+        "geologic time scale",
+        "Earth science",
+        "rock layers"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "geology",
+          "identifierType": "wikidata",
+          "identifier": "Q1069",
+          "title": "geology",
+          "description": "Geology: the study of the composition, structure, physical properties, and the processes of the Earth (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1069.json"
+          ]
+        },
+        {
+          "ref": "usgs",
+          "identifierType": "wikidata",
+          "identifier": "Q193755",
+          "title": "United States Geological Survey",
+          "description": "The United States Geological Survey (USGS): a scientific agency of the United States federal government.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q193755.json"
+          ]
+        },
+        {
+          "ref": "usgs-bulletin",
+          "identifierType": "wikidata",
+          "identifier": "Q63870572",
+          "title": "U.S. Geological Survey Bulletin",
+          "description": "The U.S. Geological Survey Bulletin: a journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q63870572.json"
+          ]
+        },
+        {
+          "ref": "stratigraphy",
+          "identifierType": "wikidata",
+          "identifier": "Q134783",
+          "title": "stratigraphy",
+          "description": "Stratigraphy: the study of rock layers and the layering process.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q134783.json"
+          ]
+        },
+        {
+          "ref": "geologic-time-scale",
+          "identifierType": "wikidata",
+          "identifier": "Q43521",
+          "title": "geologic time scale",
+          "description": "The geologic time scale: a system of chronological dating that classifies geological stages and time in Earth's history.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q43521.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

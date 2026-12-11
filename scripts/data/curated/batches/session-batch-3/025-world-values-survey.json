@@ -1,0 +1,138 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-025-world-values-survey",
+  "notes": "025: the World Values Survey — Wikidata records for the survey, its association and three waves (2005, 2010, aggregate), plus four ICPSR data-holdings DOIs for early waves (1981-2002). Wave DOIs came from a Crossref bibliographic search and resolve to the titled ICPSR records.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "World Values Survey",
+      "description": "The World Values Survey: the cross-national survey programme's Wikidata records for its waves and aggregate data, the ICPSR data-holdings records for early waves, and the survey organisation and its association.",
+      "websiteUrl": "https://www.worldvaluessurvey.org/wvs.jsp",
+      "keywords": [
+        "social sciences",
+        "survey data",
+        "values",
+        "cross-national survey",
+        "social survey",
+        "World Values Survey"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "World Values Survey Association",
+          "identifier": "011yst592"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "wvs",
+          "identifierType": "wikidata",
+          "identifier": "Q1316242",
+          "title": "World Values Survey",
+          "description": "The World Values Survey: an organization and network of researchers running the cross-national World Values Survey (Wikidata P856: worldvaluessurvey.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1316242.json"
+          ]
+        },
+        {
+          "ref": "wvs-assoc",
+          "identifierType": "wikidata",
+          "identifier": "Q141802122",
+          "title": "World Values Survey Association",
+          "description": "The World Values Survey Association: a nonprofit organization in Stockholm, Sweden.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q141802122.json"
+          ]
+        },
+        {
+          "ref": "wvs-2005",
+          "identifierType": "wikidata",
+          "identifier": "Q73158075",
+          "title": "World Values Survey, 2005",
+          "description": "The 2005 wave of the World Values Survey (Wikidata dataset item, publication date 2005).",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q73158075.json"
+          ]
+        },
+        {
+          "ref": "wvs-2010",
+          "identifierType": "wikidata",
+          "identifier": "Q73158077",
+          "title": "World Values Survey, 2010",
+          "description": "The 2010 wave of the World Values Survey (Wikidata dataset item).",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q73158077.json"
+          ]
+        },
+        {
+          "ref": "wvs-agg",
+          "identifierType": "wikidata",
+          "identifier": "Q73158078",
+          "title": "World Values Survey, Aggregate Data",
+          "description": "Aggregate data file of the World Values Survey (Wikidata dataset item).",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q73158078.json"
+          ]
+        },
+        {
+          "ref": "icpsr-09309",
+          "identifierType": "doi",
+          "identifier": "10.3886/icpsr09309",
+          "title": "World Values Survey, 1981-1983",
+          "description": "ICPSR data holdings record for the first World Values Survey wave (1981-1983).",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://api.crossref.org/works/10.3886/icpsr09309"
+          ]
+        },
+        {
+          "ref": "icpsr-06160",
+          "identifierType": "doi",
+          "identifier": "10.3886/icpsr06160",
+          "title": "World Values Survey, 1981-1984 and 1990-1993",
+          "description": "ICPSR data holdings record combining the first two World Values Survey waves (1981-1984 and 1990-1993).",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://api.crossref.org/works/10.3886/icpsr06160"
+          ]
+        },
+        {
+          "ref": "icpsr-02790",
+          "identifierType": "doi",
+          "identifier": "10.3886/icpsr02790",
+          "title": "World Values Surveys and European Values Surveys, 1981-1984, 1990-1993, and 1995-1997",
+          "description": "ICPSR data holdings record combining the World Values and European Values Surveys for 1981-1984, 1990-1993 and 1995-1997.",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://api.crossref.org/works/10.3886/icpsr02790"
+          ]
+        },
+        {
+          "ref": "icpsr-03975",
+          "identifierType": "doi",
+          "identifier": "10.3886/icpsr03975",
+          "title": "European and World Values Surveys Integrated Data File, 1999-2002, Release I",
+          "description": "ICPSR data holdings record for the integrated European and World Values Surveys data file, 1999-2002, Release I.",
+          "resourceType": "Dataset",
+          "resourceSubType": "SurveyData",
+          "sources": [
+            "https://api.crossref.org/works/10.3886/icpsr03975"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

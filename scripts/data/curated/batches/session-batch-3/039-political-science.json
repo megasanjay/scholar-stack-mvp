@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-039-political-science",
+  "notes": "039: political science — the field record (Q36442), the V-Dem Institute (Q96413535) and its democracy indices v15/v16 (Q137379578, Q139720096), and Correlates of War (Q5172839).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Political science",
+      "description": "Political science: the scientific study of politics — the field record, the V-Dem Institute and its democracy indices (v15, v16), and the Correlates of War study.",
+      "websiteUrl": "",
+      "keywords": [
+        "political science",
+        "V-Dem",
+        "democracy indices",
+        "Correlates of War",
+        "politics",
+        "research"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "political-science",
+          "identifierType": "wikidata",
+          "identifier": "Q36442",
+          "title": "political science",
+          "description": "Political science: the scientific study of politics (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q36442.json"
+          ]
+        },
+        {
+          "ref": "v-dem-institute",
+          "identifierType": "wikidata",
+          "identifier": "Q96413535",
+          "title": "Varieties of Democracy (V-Dem) Institute",
+          "description": "The Varieties of Democracy (V-Dem) Institute: a Swedish research institute.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q96413535.json"
+          ]
+        },
+        {
+          "ref": "v-dem-cy-core-v16",
+          "identifierType": "wikidata",
+          "identifier": "Q139720096",
+          "title": "V-Dem CY Core v16",
+          "description": "The V-Dem CY Core v16: the core of V-Dem democracy high-level indices, version 16.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q139720096.json"
+          ]
+        },
+        {
+          "ref": "v-dem-cy-core-v15",
+          "identifierType": "wikidata",
+          "identifier": "Q137379578",
+          "title": "V-Dem CY Core v15",
+          "description": "The V-Dem CY Core v15: the core of V-Dem democracy high-level indices, version 15.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q137379578.json"
+          ]
+        },
+        {
+          "ref": "correlates-of-war",
+          "identifierType": "wikidata",
+          "identifier": "Q5172839",
+          "title": "Correlates of War",
+          "description": "Correlates of War: an academic study of the causes of war.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5172839.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

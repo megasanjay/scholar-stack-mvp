@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-029-cgiar",
+  "notes": "029: CGIAR — organization record (Q1128401), ROR 04c4bm785, library (Q111308721), open access policy (Q42023065) and a 2021 article on genebank viability data (Q115043075).",
+  "collections": [
+    {
+      "type": "organization",
+      "title": "CGIAR",
+      "description": "CGIAR: the global research partnership for food, land and water — its organization record, ROR entry, library, open access policy, and a 2021 article on genebank viability data.",
+      "subjectIdentifier": "04c4bm785",
+      "websiteUrl": "https://www.cgiar.org/",
+      "keywords": [
+        "agriculture",
+        "food security",
+        "genebank",
+        "seed collections",
+        "open access",
+        "CGIAR"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "CGIAR",
+          "identifier": "04c4bm785"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "cgiar",
+          "identifierType": "wikidata",
+          "identifier": "Q1128401",
+          "title": "CGIAR",
+          "description": "CGIAR: a global research partnership organization for food, land and water (Wikidata P856: cgiar.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1128401.json"
+          ]
+        },
+        {
+          "ref": "cgiar-ror",
+          "identifierType": "ror",
+          "identifier": "04c4bm785",
+          "title": "CGIAR",
+          "description": "CGIAR's Research Organization Registry record.",
+          "resourceType": "Other",
+          "sources": [
+            "https://api.ror.org/v2/organizations/04c4bm785"
+          ]
+        },
+        {
+          "ref": "cgiar-library",
+          "identifierType": "wikidata",
+          "identifier": "Q111308721",
+          "title": "CGIAR Library",
+          "description": "The CGIAR Library: a repository for CGIAR research outputs (library.cgiar.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q111308721.json"
+          ]
+        },
+        {
+          "ref": "cgiar-oa-policy",
+          "identifierType": "wikidata",
+          "identifier": "Q42023065",
+          "title": "CGIAR open access policy",
+          "description": "The CGIAR open access policy for research outputs.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q42023065.json"
+          ]
+        },
+        {
+          "ref": "cgiar-genebank-2021",
+          "identifierType": "wikidata",
+          "identifier": "Q115043075",
+          "title": "CGIAR genebank viability data reveal inconsistencies in seed collection management",
+          "description": "Scientific article published in 2021 analysing CGIAR genebank viability data and seed collection management.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q115043075.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

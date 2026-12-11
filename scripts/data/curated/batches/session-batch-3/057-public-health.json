@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-057-public-health",
+  "notes": "057: public health — the field record (Q189603), the World Health Organization (Q7817), the Bulletin of the World Health Organization (Q2928049), the Public Health journal (Q15761423), and Public Health Reports (Q15761421).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Public health",
+      "description": "Public health: the science and art of preventing disease, prolonging life, and promoting health — the field record, the World Health Organization, the Bulletin of the WHO, and two public health journals.",
+      "websiteUrl": "",
+      "keywords": [
+        "public health",
+        "World Health Organization",
+        "Bulletin of the WHO",
+        "Public Health journal",
+        "Public Health Reports",
+        "disease prevention"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "public-health",
+          "identifierType": "wikidata",
+          "identifier": "Q189603",
+          "title": "public health",
+          "description": "Public health: the science and art of preventing disease, prolonging life, and promoting health through organized efforts and informed choices of society, organizations, public and private, communities and individuals (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q189603.json"
+          ]
+        },
+        {
+          "ref": "who",
+          "identifierType": "wikidata",
+          "identifier": "Q7817",
+          "title": "World Health Organization",
+          "description": "The World Health Organization (WHO): a United Nations agency concerned with international public health (Wikidata P856: who.int).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7817.json"
+          ]
+        },
+        {
+          "ref": "bulletin-who",
+          "identifierType": "wikidata",
+          "identifier": "Q2928049",
+          "title": "Bulletin of the World Health Organization",
+          "description": "The Bulletin of the World Health Organization: a scientific journal published by the WHO.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2928049.json"
+          ]
+        },
+        {
+          "ref": "public-health-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15761423",
+          "title": "Public Health",
+          "description": "Public Health: a scholarly journal published by the Royal Society for Public Health.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15761423.json"
+          ]
+        },
+        {
+          "ref": "public-health-reports",
+          "identifierType": "wikidata",
+          "identifier": "Q15761421",
+          "title": "Public Health Reports",
+          "description": "Public Health Reports: a public health journal.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15761421.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

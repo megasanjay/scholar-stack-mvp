@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-074-immunology",
+  "notes": "074: immunology — the field record (Q101929), the Immunology journal (Q15754984), Nature Immunology (Q1071725), the Journal of Immunology (Q3521441), and Immunology Letters (Q15766068).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Immunology",
+      "description": "Immunology: the branch of medicine studying the immune system — the field record, the Immunology journal, Nature Immunology, the Journal of Immunology, and Immunology Letters.",
+      "websiteUrl": "",
+      "keywords": [
+        "immunology",
+        "Immunology journal",
+        "Nature Immunology",
+        "Journal of Immunology",
+        "Immunology Letters",
+        "immune system"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "immunology",
+          "identifierType": "wikidata",
+          "identifier": "Q101929",
+          "title": "immunology",
+          "description": "Immunology: the branch of medicine studying the immune system (Wikidata P31: branch of medicine).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q101929.json"
+          ]
+        },
+        {
+          "ref": "immunology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15754984",
+          "title": "Immunology",
+          "description": "Immunology: a scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15754984.json"
+          ]
+        },
+        {
+          "ref": "nature-immunology",
+          "identifierType": "wikidata",
+          "identifier": "Q1071725",
+          "title": "Nature Immunology",
+          "description": "Nature Immunology: a scientific journal published by Nature Portfolio.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1071725.json"
+          ]
+        },
+        {
+          "ref": "journal-of-immunology",
+          "identifierType": "wikidata",
+          "identifier": "Q3521441",
+          "title": "Journal of Immunology",
+          "description": "Journal of Immunology: a journal published by the American Association of Immunologists.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3521441.json"
+          ]
+        },
+        {
+          "ref": "immunology-letters",
+          "identifierType": "wikidata",
+          "identifier": "Q15766068",
+          "title": "Immunology Letters",
+          "description": "Immunology Letters: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15766068.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-087-environmental-science",
+  "notes": "087: environmental science — the field record (Q188847), Environmental Science & Technology (Q689027), Environmental Pollution (Q15766990), the Journal of Environmental Management (Q15757726), and Environmental Science and Pollution Research (Q15750698).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Environmental science",
+      "description": "Environmental science: the interdisciplinary field that studies human interaction with the environment — the field record, Environmental Science & Technology, Environmental Pollution, the Journal of Environmental Management, and Environmental Science and Pollution Research.",
+      "websiteUrl": "",
+      "keywords": [
+        "environmental science",
+        "Environmental Science & Technology",
+        "Environmental Pollution",
+        "Journal of Environmental Management",
+        "Environmental Science and Pollution Research",
+        "human environment"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "environmental-science",
+          "identifierType": "wikidata",
+          "identifier": "Q188847",
+          "title": "environmental science",
+          "description": "Environmental science: the interdisciplinary field that studies human interaction with the environment (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q188847.json"
+          ]
+        },
+        {
+          "ref": "env-science-technology",
+          "identifierType": "wikidata",
+          "identifier": "Q689027",
+          "title": "Environmental Science & Technology",
+          "description": "Environmental Science & Technology: a scientific journal published by the American Chemical Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q689027.json"
+          ]
+        },
+        {
+          "ref": "environmental-pollution",
+          "identifierType": "wikidata",
+          "identifier": "Q15766990",
+          "title": "Environmental Pollution",
+          "description": "Environmental Pollution: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15766990.json"
+          ]
+        },
+        {
+          "ref": "j-environmental-management",
+          "identifierType": "wikidata",
+          "identifier": "Q15757726",
+          "title": "Journal of Environmental Management",
+          "description": "Journal of Environmental Management: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15757726.json"
+          ]
+        },
+        {
+          "ref": "env-science-pollution-research",
+          "identifierType": "wikidata",
+          "identifier": "Q15750698",
+          "title": "Environmental Science and Pollution Research",
+          "description": "Environmental Science and Pollution Research: a scientific journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15750698.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-026-oeis",
+  "notes": "026: the OEIS — database record (Q728415), foundation (Q24085009), wiki (Q110096092) and the official oeisdata GitHub repository. No ROR ID found for the OEIS Foundation, so the creator carries no identifier.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "OEIS",
+      "description": "The On-Line Encyclopedia of Integer Sequences: the database record, the foundation that manages it, its wiki, and the official data repository.",
+      "websiteUrl": "https://oeis.org/",
+      "keywords": [
+        "integer sequences",
+        "mathematics",
+        "database",
+        "encyclopedia",
+        "combinatorics",
+        "OEIS"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "OEIS Foundation",
+          "identifier": ""
+        }
+      ],
+      "resources": [
+        {
+          "ref": "oeis",
+          "identifierType": "wikidata",
+          "identifier": "Q728415",
+          "title": "On-Line Encyclopedia of Integer Sequences",
+          "description": "The On-Line Encyclopedia of Integer Sequences (OEIS): an online database of integer sequences (Wikidata P856: oeis.org).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q728415.json"
+          ]
+        },
+        {
+          "ref": "oeis-foundation",
+          "identifierType": "wikidata",
+          "identifier": "Q24085009",
+          "title": "OEIS Foundation",
+          "description": "The OEIS Foundation: the nonprofit that manages the OEIS (Wikidata P856: oeisf.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q24085009.json"
+          ]
+        },
+        {
+          "ref": "oeis-wiki",
+          "identifierType": "wikidata",
+          "identifier": "Q110096092",
+          "title": "On-Line Encyclopedia of Integer Sequences wiki",
+          "description": "The MediaWiki-powered reference accompanying the main OEIS database (Wikidata P856: oeis.org/wiki).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q110096092.json"
+          ]
+        },
+        {
+          "ref": "oeisdata",
+          "identifierType": "github",
+          "identifier": "oeis/oeisdata",
+          "title": "oeisdata",
+          "description": "The official OEIS data repository (oeis/oeisdata), the source data behind the On-Line Encyclopedia of Integer Sequences.",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://api.github.com/repos/oeis/oeisdata"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

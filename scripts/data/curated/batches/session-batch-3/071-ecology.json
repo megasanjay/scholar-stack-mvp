@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-071-ecology",
+  "notes": "071: ecology — the field record (Q7150), the Ecology journal (Q1013420), Ecological Monographs (Q3047085), Ecological Applications (Q3047086), and the Journal of Ecology (Q766513).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Ecology",
+      "description": "Ecology: the scientific study of the relationships between living organisms and their environment — the field record, the Ecology journal, Ecological Monographs, Ecological Applications, and the Journal of Ecology.",
+      "websiteUrl": "",
+      "keywords": [
+        "ecology",
+        "Ecology journal",
+        "Ecological Monographs",
+        "Ecological Applications",
+        "Journal of Ecology",
+        "living organisms"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "ecology",
+          "identifierType": "wikidata",
+          "identifier": "Q7150",
+          "title": "ecology",
+          "description": "Ecology: the scientific study of the relationships between living organisms and their environment (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7150.json"
+          ]
+        },
+        {
+          "ref": "ecology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q1013420",
+          "title": "Ecology",
+          "description": "Ecology: a scientific journal published by the Ecological Society of America / Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1013420.json"
+          ]
+        },
+        {
+          "ref": "ecological-monographs",
+          "identifierType": "wikidata",
+          "identifier": "Q3047085",
+          "title": "Ecological Monographs",
+          "description": "Ecological Monographs: an academic journal published by the Ecological Society of America.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3047085.json"
+          ]
+        },
+        {
+          "ref": "ecological-applications",
+          "identifierType": "wikidata",
+          "identifier": "Q3047086",
+          "title": "Ecological Applications",
+          "description": "Ecological Applications: a scientific journal published by the Ecological Society of America.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3047086.json"
+          ]
+        },
+        {
+          "ref": "journal-of-ecology",
+          "identifierType": "wikidata",
+          "identifier": "Q766513",
+          "title": "Journal of Ecology",
+          "description": "Journal of Ecology: a scientific journal published by the British Ecological Society / Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q766513.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

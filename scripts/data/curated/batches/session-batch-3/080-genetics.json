@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-080-genetics",
+  "notes": "080: genetics — the field record (Q7162), population genetics (Q31151), Nature Genetics (Q976454), the Genetics journal (Q3100575), and Genetics in Medicine (Q15765508).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Genetics",
+      "description": "Genetics: the science of genes, heredity, and variation — the field record, population genetics, Nature Genetics, the Genetics journal, and Genetics in Medicine.",
+      "websiteUrl": "",
+      "keywords": [
+        "genetics",
+        "population genetics",
+        "Nature Genetics",
+        "Genetics journal",
+        "Genetics in Medicine",
+        "genes heredity"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "genetics",
+          "identifierType": "wikidata",
+          "identifier": "Q7162",
+          "title": "genetics",
+          "description": "Genetics: the science of genes, heredity, and variation in living organisms (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7162.json"
+          ]
+        },
+        {
+          "ref": "nature-genetics",
+          "identifierType": "wikidata",
+          "identifier": "Q976454",
+          "title": "Nature Genetics",
+          "description": "Nature Genetics: a scientific journal published by Nature Portfolio.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q976454.json"
+          ]
+        },
+        {
+          "ref": "genetics-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q3100575",
+          "title": "Genetics",
+          "description": "Genetics: a scientific journal published by the Genetics Society of America.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3100575.json"
+          ]
+        },
+        {
+          "ref": "population-genetics",
+          "identifierType": "wikidata",
+          "identifier": "Q31151",
+          "title": "population genetics",
+          "description": "Population genetics: a subfield of genetics that deals with genetic differences of populations (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q31151.json"
+          ]
+        },
+        {
+          "ref": "genetics-in-medicine",
+          "identifierType": "wikidata",
+          "identifier": "Q15765508",
+          "title": "Genetics in Medicine",
+          "description": "Genetics in Medicine: a scientific journal published by Elsevier on behalf of the American College of Medical Genetics and Genomics.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15765508.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

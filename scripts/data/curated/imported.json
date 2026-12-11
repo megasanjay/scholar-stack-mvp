@@ -151,6 +151,558 @@
       "file": "scripts/data/curated/batches/session-batch-2/019-quantum-computing.json",
       "importedAt": "2026-12-11T06:09:20.581Z",
       "sha256": "d6ba99629eb9b061e404b8f734abf015db3afa6830d35d56fd39d6497d89da4e"
+    },
+    "session-batch-3-020-kepler-tess-exoplanets": {
+      "collections": [
+        214
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/020-kepler-tess-exoplanets.json",
+      "importedAt": "2026-12-11T18:07:52.296Z",
+      "sha256": "727cb8e4e3e302eef6d96c1eecf893e6a2f2ce53c9bc41970b0e6f036b27160e"
+    },
+    "session-batch-3-021-landsat": {
+      "collections": [
+        217
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/021-landsat.json",
+      "importedAt": "2026-12-11T18:07:54.551Z",
+      "sha256": "10ed1e8d0ee91ebb74e25f3b49d0a08bcd0354cd4b9410b25ad38b32f9bec48d"
+    },
+    "session-batch-3-022-materials-project": {
+      "collections": [
+        219
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/022-materials-project.json",
+      "importedAt": "2026-12-11T18:07:56.048Z",
+      "sha256": "fc5fb28eee2ab401b4306f8f15b6ed188c7f1404e6382f8d6f5d28548f7d9499"
+    },
+    "session-batch-3-023-allen-brain-atlas": {
+      "collections": [
+        222
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/023-allen-brain-atlas.json",
+      "importedAt": "2026-12-11T18:07:57.598Z",
+      "sha256": "148f0c24ede5a40756cc63745e2327296747010c795cea062aa8cafc52cd024a"
+    },
+    "session-batch-3-024-gbif": {
+      "collections": [
+        224
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/024-gbif.json",
+      "importedAt": "2026-12-11T18:07:58.995Z",
+      "sha256": "3dde25bd458eceaf6f5ccdf70a1e5fc0e787e44384cd0d0901582987a779b465"
+    },
+    "session-batch-3-025-world-values-survey": {
+      "collections": [
+        226
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/025-world-values-survey.json",
+      "importedAt": "2026-12-11T18:08:00.550Z",
+      "sha256": "bf14e4d6b4a1f3c69656b8cfb57d31c822e182e67cedd94f331bed1b630be2d9"
+    },
+    "session-batch-3-026-oeis": {
+      "collections": [
+        228
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/026-oeis.json",
+      "importedAt": "2026-12-11T18:08:01.914Z",
+      "sha256": "928b7a1bd92e481c2f27897edcfa5c7f6817e91462201bd2fb48b15a0a48cf46"
+    },
+    "session-batch-3-027-glottolog": {
+      "collections": [
+        229
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/027-glottolog.json",
+      "importedAt": "2026-12-11T18:08:03.263Z",
+      "sha256": "46d7c75f41342f88dfdaa6a6b3430e393d7faf13b4486926eeac56126f5208d0"
+    },
+    "session-batch-3-028-internet-archive": {
+      "collections": [
+        230
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/028-internet-archive.json",
+      "importedAt": "2026-12-11T18:08:04.709Z",
+      "sha256": "3225abdeeb44241372fbd9a3f49b9f8fd13fdc1d1dc44ffcb8e4c423dcffa0f6"
+    },
+    "session-batch-3-029-cgiar": {
+      "collections": [
+        231
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/029-cgiar.json",
+      "importedAt": "2026-12-11T18:08:06.148Z",
+      "sha256": "06a555f2457fd6620996d27ea5ff4ac5121e695a2be9cf0a057d4110c9cd11d7"
+    },
+    "session-batch-3-030-iupac": {
+      "collections": [
+        232
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/030-iupac.json",
+      "importedAt": "2026-12-11T18:08:07.548Z",
+      "sha256": "a0471387fb8a6ba67f94249776fd735424b1c65a438d7aac858d17c3459d2731"
+    },
+    "session-batch-3-031-argo": {
+      "collections": [
+        233
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/031-argo.json",
+      "importedAt": "2026-12-11T18:08:08.966Z",
+      "sha256": "0bd643585512b1e9347fb93055f43dc458bcfc0cb29af8def57d8cf45d735e20"
+    },
+    "session-batch-3-032-cern": {
+      "collections": [
+        234
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/032-cern.json",
+      "importedAt": "2026-12-11T18:08:10.362Z",
+      "sha256": "7b6cb45551ae633806bd8f71a35c1af2782a76a540a03ef48c2b3f08852f30ed"
+    },
+    "session-batch-3-033-paleontology": {
+      "collections": [
+        235
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/033-paleontology.json",
+      "importedAt": "2026-12-11T18:08:11.767Z",
+      "sha256": "f0dde28f148c75f248693c8ae7f66cf465d70a8838aca7bf41189191f46f67e8"
+    },
+    "session-batch-3-034-anthropology": {
+      "collections": [
+        236
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/034-anthropology.json",
+      "importedAt": "2026-12-11T18:08:13.162Z",
+      "sha256": "8f23483537e0d80891eefdccda559bcd275a4fe326e3ba8b0e5db585a8c02ad1"
+    },
+    "session-batch-3-035-economics": {
+      "collections": [
+        237
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/035-economics.json",
+      "importedAt": "2026-12-11T18:08:14.561Z",
+      "sha256": "b7f0779833134e2569b6f87350b6b1e2fb87b0925dafc375432090074b4cf1ee"
+    },
+    "session-batch-3-036-psychology": {
+      "collections": [
+        238
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/036-psychology.json",
+      "importedAt": "2026-12-11T18:08:15.962Z",
+      "sha256": "463da5bbee4d60655a95b07e6b65c0398bc29b5f0f8f41d1a7b04dc95f19bfbc"
+    },
+    "session-batch-3-037-musicbrainz": {
+      "collections": [
+        239
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/037-musicbrainz.json",
+      "importedAt": "2026-12-11T18:08:17.363Z",
+      "sha256": "b56409eb2703ff76d115c34de1a5df01140f6d991a51727681365d07b091ba5c"
+    },
+    "session-batch-3-038-geology": {
+      "collections": [
+        240
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/038-geology.json",
+      "importedAt": "2026-12-11T18:08:18.790Z",
+      "sha256": "d3f61643abb641c397043f6addc532fdadee20a9b80fa8f255c35fe873bde7c4"
+    },
+    "session-batch-3-039-political-science": {
+      "collections": [
+        241
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/039-political-science.json",
+      "importedAt": "2026-12-11T18:08:20.210Z",
+      "sha256": "9bfc538e18de2b66f34c478fae9434194f767dfc0951990aaba7d30ac2ef2d5b"
+    },
+    "session-batch-3-040-philosophy": {
+      "collections": [
+        242
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/040-philosophy.json",
+      "importedAt": "2026-12-11T18:08:21.627Z",
+      "sha256": "2d1e5ab06e2c15294e9b1c338250f08670ec1f35288b9d23afa4741f4aedfee0"
+    },
+    "session-batch-3-041-education": {
+      "collections": [
+        243
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/041-education.json",
+      "importedAt": "2026-12-11T18:08:23.096Z",
+      "sha256": "aed7ce0a39ba99ed3f2da4206ab07cdb9288086457495096bb7ec35cb50e8d24"
+    },
+    "session-batch-3-042-statistics": {
+      "collections": [
+        244
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/042-statistics.json",
+      "importedAt": "2026-12-11T18:08:24.509Z",
+      "sha256": "9764e733d6d9c1b664d1944b6c598ac6080327afd976d0d8c5761228f29a71a2"
+    },
+    "session-batch-3-043-hydrology": {
+      "collections": [
+        245
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/043-hydrology.json",
+      "importedAt": "2026-12-11T18:08:25.954Z",
+      "sha256": "bc1571d6779e372d30d8943de89acc2aad6f93b2c44e94eefdeabde07d6a9fb9"
+    },
+    "session-batch-3-044-soil-science": {
+      "collections": [
+        246
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/044-soil-science.json",
+      "importedAt": "2026-12-11T18:08:27.408Z",
+      "sha256": "5de8868dcb613c4d95e2ea3696041f11345faf1d47bbc7664a88082b446ea2e3"
+    },
+    "session-batch-3-045-art-history": {
+      "collections": [
+        247
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/045-art-history.json",
+      "importedAt": "2026-12-11T18:08:28.814Z",
+      "sha256": "a1d589a8246c441928beab37bf396a6c438c322a5475e93576ccf7836344459b"
+    },
+    "session-batch-3-046-history-of-science": {
+      "collections": [
+        248
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/046-history-of-science.json",
+      "importedAt": "2026-12-11T18:08:30.252Z",
+      "sha256": "ba007744497e5f6ba96a9bc4bb94722e134247e222d149ffe0dee35ef871bf3a"
+    },
+    "session-batch-3-047-atmospheric-sciences": {
+      "collections": [
+        249
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/047-atmospheric-sciences.json",
+      "importedAt": "2026-12-11T18:08:31.684Z",
+      "sha256": "40bc3a11c8771e942a64b277c7c4c9f8571de86b84f1c1a99b670bf93c359f2f"
+    },
+    "session-batch-3-048-computer-science": {
+      "collections": [
+        250
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/048-computer-science.json",
+      "importedAt": "2026-12-11T18:08:33.138Z",
+      "sha256": "5a329dca74abb0a5e2051b754c9d7ce9ebec1595b5890a2f8bd3ab6ff214093d"
+    },
+    "session-batch-3-049-seismology": {
+      "collections": [
+        251
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/049-seismology.json",
+      "importedAt": "2026-12-11T18:08:34.613Z",
+      "sha256": "4c2a39e1f3cf575f840ef58a903f8bd6cf66313988aae83cb4f637e54597efd9"
+    },
+    "session-batch-3-050-archaeology": {
+      "collections": [
+        252
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/050-archaeology.json",
+      "importedAt": "2026-12-11T18:08:36.008Z",
+      "sha256": "be51cbdd5e3ad0c36fe6b7b44979ebb9946c5f547a991c2715ad0c36a3c1c315"
+    },
+    "session-batch-3-051-linguistics": {
+      "collections": [
+        253
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/051-linguistics.json",
+      "importedAt": "2026-12-11T18:08:37.421Z",
+      "sha256": "c401561325f669242e7dd3efcafeeda45c01eb424048c2d3c673fa82f8ad72f7"
+    },
+    "session-batch-3-052-sociology": {
+      "collections": [
+        254
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/052-sociology.json",
+      "importedAt": "2026-12-11T18:08:38.839Z",
+      "sha256": "2a60479d5886cd78b960a1e035cb20cb45b8a5bd9e2e18362bdeb9e7d3ede363"
+    },
+    "session-batch-3-053-library-science": {
+      "collections": [
+        255
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/053-library-science.json",
+      "importedAt": "2026-12-11T18:08:40.311Z",
+      "sha256": "2f818bebb644e287838e67d7808e49b0d3a6de09b4c0cc58dc00aff8d19bc46e"
+    },
+    "session-batch-3-054-criminology": {
+      "collections": [
+        256
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/054-criminology.json",
+      "importedAt": "2026-12-11T18:08:41.772Z",
+      "sha256": "d833479ab5e25cd152edc4a185e1c0733823a04ed59100f1255335345d376645"
+    },
+    "session-batch-3-055-demography": {
+      "collections": [
+        257
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/055-demography.json",
+      "importedAt": "2026-12-11T18:08:43.219Z",
+      "sha256": "acb24e082a8d1d378ef6f1bc971e839f5fed7404597eb052b40a425e741be83b"
+    },
+    "session-batch-3-056-geography": {
+      "collections": [
+        258
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/056-geography.json",
+      "importedAt": "2026-12-11T18:08:44.620Z",
+      "sha256": "de047ab95f8eb2442c433d7270aef92fb0d804cbbc344a2bb7ff163bf5bf4da8"
+    },
+    "session-batch-3-057-public-health": {
+      "collections": [
+        259
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/057-public-health.json",
+      "importedAt": "2026-12-11T18:08:46.073Z",
+      "sha256": "07f92e1409854b904822ee333fe2e38da851371515c0ee171105b3d688470c2b"
+    },
+    "session-batch-3-058-urban-studies": {
+      "collections": [
+        260
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/058-urban-studies.json",
+      "importedAt": "2026-12-11T18:08:47.500Z",
+      "sha256": "f8e4d2c030cd4c337700e45859b14661e917f1a2ef542366e988ff44a6e9b00f"
+    },
+    "session-batch-3-059-transport": {
+      "collections": [
+        261
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/059-transport.json",
+      "importedAt": "2026-12-11T18:08:49.075Z",
+      "sha256": "73caf95d6df7bb5babca73bf95df301029cc0c930e3e87ba14b2e396c432012b"
+    },
+    "session-batch-3-060-aerospace-engineering": {
+      "collections": [
+        262
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/060-aerospace-engineering.json",
+      "importedAt": "2026-12-11T18:08:50.526Z",
+      "sha256": "8b76a946bb5c41a1d22e0d6431f3f06347f242f465d2245dca29bf3eab1ba282"
+    },
+    "session-batch-3-061-nanotechnology": {
+      "collections": [
+        263
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/061-nanotechnology.json",
+      "importedAt": "2026-12-11T18:08:51.971Z",
+      "sha256": "337d36bd62ce615db8b686320b392d5b274ef1dfcb2d7c4e858a464c77dc65f4"
+    },
+    "session-batch-3-062-robotics": {
+      "collections": [
+        264
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/062-robotics.json",
+      "importedAt": "2026-12-11T18:08:53.400Z",
+      "sha256": "e892e7c3d02c5338558f88ef38b0702789a779b2f8efc2288a30f58854304706"
+    },
+    "session-batch-3-063-optics": {
+      "collections": [
+        265
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/063-optics.json",
+      "importedAt": "2026-12-11T18:08:54.937Z",
+      "sha256": "f9a5eea96dfea6d6f27364aacdb17f870b19edd3a3a0a3c837036793b2724b30"
+    },
+    "session-batch-3-064-acoustics": {
+      "collections": [
+        266
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/064-acoustics.json",
+      "importedAt": "2026-12-11T18:08:56.411Z",
+      "sha256": "94b06dd4e11dbc7acd02351af6b026e71e7a81720c0e750463ad79e41cc2a0ba"
+    },
+    "session-batch-3-065-forestry": {
+      "collections": [
+        267
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/065-forestry.json",
+      "importedAt": "2026-12-11T18:08:57.884Z",
+      "sha256": "6828d753f2a9e388045b88a14a6630fdf74266e8b3ae72856d8b6f98b94eb5f0"
+    },
+    "session-batch-3-066-veterinary-medicine": {
+      "collections": [
+        268
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/066-veterinary-medicine.json",
+      "importedAt": "2026-12-11T18:08:59.360Z",
+      "sha256": "b8964885d92e8562e130a7883d2577c99a8f0aadcbb463568276630f6bdf762e"
+    },
+    "session-batch-3-067-chemical-engineering": {
+      "collections": [
+        269
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/067-chemical-engineering.json",
+      "importedAt": "2026-12-11T18:09:00.817Z",
+      "sha256": "d0a289b8559d66700eff6a753ee381e1b77adcb2aa66976f58914d67c7748a46"
+    },
+    "session-batch-3-068-marine-biology": {
+      "collections": [
+        270
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/068-marine-biology.json",
+      "importedAt": "2026-12-11T18:09:02.370Z",
+      "sha256": "a62c0599e4402eb3fc16e580f0ff1a796938308778b5144ec3883328234e74db"
+    },
+    "session-batch-3-069-astronomy": {
+      "collections": [
+        271
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/069-astronomy.json",
+      "importedAt": "2026-12-11T18:09:03.956Z",
+      "sha256": "95f7189f5731c151039f4e4e977f0bbe70ab91b94e579baff4f88a328e8c6d4c"
+    },
+    "session-batch-3-070-mathematics": {
+      "collections": [
+        272
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/070-mathematics.json",
+      "importedAt": "2026-12-11T18:09:05.406Z",
+      "sha256": "8bc3ac78f0502ed7808322311eb758a4cc73d4f6fa919529f64a1e6f2e0fc11a"
+    },
+    "session-batch-3-071-ecology": {
+      "collections": [
+        273
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/071-ecology.json",
+      "importedAt": "2026-12-11T18:09:06.859Z",
+      "sha256": "13206fd8e6bfcd4f4e535e808c0f25671b14619cce8e73a7ecec5febe8eeb566"
+    },
+    "session-batch-3-072-framingham-heart-study": {
+      "collections": [
+        274
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/072-framingham-heart-study.json",
+      "importedAt": "2026-12-11T18:09:08.414Z",
+      "sha256": "e03c15ed0d6be6f00797d70254445f3060a69395cb5636116e78bb494edd3f92"
+    },
+    "session-batch-3-073-epidemiology": {
+      "collections": [
+        275
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/073-epidemiology.json",
+      "importedAt": "2026-12-11T18:09:09.898Z",
+      "sha256": "a69edfd7b773e6d73af8bdd57f4cecc649e6b1d6d00cdfddd990caf65b036876"
+    },
+    "session-batch-3-074-immunology": {
+      "collections": [
+        276
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/074-immunology.json",
+      "importedAt": "2026-12-11T18:09:11.410Z",
+      "sha256": "2c71921ad0c3c68914efd49ff2e88f97a862f2f54bfe83e78c37ac51f0afe72d"
+    },
+    "session-batch-3-075-pharmacology": {
+      "collections": [
+        277
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/075-pharmacology.json",
+      "importedAt": "2026-12-11T18:09:12.837Z",
+      "sha256": "9f530efca9d7669edf2ce0fd13716d4d71d076c597a0e059923ed47b6b581c03"
+    },
+    "session-batch-3-076-physiology": {
+      "collections": [
+        278
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/076-physiology.json",
+      "importedAt": "2026-12-11T18:09:14.263Z",
+      "sha256": "0e3d815e985c3409c5c8c6236a701a0d223e684f919aaa915c0a05adda1cb382"
+    },
+    "session-batch-3-077-microbiology": {
+      "collections": [
+        279
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/077-microbiology.json",
+      "importedAt": "2026-12-11T18:09:15.678Z",
+      "sha256": "2fdba7288c8fa08291d68633ab5aaf814f2ea844a616c94c633d0d99b4222ae6"
+    },
+    "session-batch-3-078-anatomy": {
+      "collections": [
+        280
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/078-anatomy.json",
+      "importedAt": "2026-12-11T18:09:17.137Z",
+      "sha256": "7d0d7545ec5c7e8493637f57804ae56d0e45b394b364c3e70d84f307a862214c"
+    },
+    "session-batch-3-079-biochemistry": {
+      "collections": [
+        281
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/079-biochemistry.json",
+      "importedAt": "2026-12-11T18:09:18.562Z",
+      "sha256": "ccc05c88447a95a59b1c8ebca5fa818992166c014e855348000d23971411f128"
+    },
+    "session-batch-3-080-genetics": {
+      "collections": [
+        282
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/080-genetics.json",
+      "importedAt": "2026-12-11T18:09:19.995Z",
+      "sha256": "589216b331eb4a6f1f46158bd2e8eb0dfe7cf08d8ce520bf70ba5f4cdc27cc6d"
+    },
+    "session-batch-3-081-neuroscience": {
+      "collections": [
+        283
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/081-neuroscience.json",
+      "importedAt": "2026-12-11T18:09:21.442Z",
+      "sha256": "ccf040fcece9fb202a6ac0cf1c305b26311979edccfc82314528591e3b141a7c"
+    },
+    "session-batch-3-082-evolutionary-biology": {
+      "collections": [
+        284
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/082-evolutionary-biology.json",
+      "importedAt": "2026-12-11T18:09:22.839Z",
+      "sha256": "60d4681300839390490c0df8d8d40c2c93b7da6526f5f215c4fab7bd53626cf5"
+    },
+    "session-batch-3-083-developmental-biology": {
+      "collections": [
+        285
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/083-developmental-biology.json",
+      "importedAt": "2026-12-11T18:09:24.320Z",
+      "sha256": "1dff8ebddc3fd5798a2a0451293e653e84e6aea734ab26f1166bc80a3535941c"
+    },
+    "session-batch-3-084-cell-biology": {
+      "collections": [
+        286
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/084-cell-biology.json",
+      "importedAt": "2026-12-11T18:09:25.792Z",
+      "sha256": "ed52e0b15b37ae97bd1a6265504dd296649369f07ef86f0f0f71b5b0a17554fe"
+    },
+    "session-batch-3-085-botany": {
+      "collections": [
+        287
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/085-botany.json",
+      "importedAt": "2026-12-11T18:09:27.208Z",
+      "sha256": "bd4ac10639ecd581aff6433999928a586c757df6c3eae9399d4883dd28dffdf0"
+    },
+    "session-batch-3-086-zoology": {
+      "collections": [
+        288
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/086-zoology.json",
+      "importedAt": "2026-12-11T18:09:28.616Z",
+      "sha256": "dea8d0da4ff9a7cba72681564159e4410ded996d483a1de48574049c1199132c"
+    },
+    "session-batch-3-087-environmental-science": {
+      "collections": [
+        289
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/087-environmental-science.json",
+      "importedAt": "2026-12-11T18:09:30.051Z",
+      "sha256": "45b75592582dd3955d4af19651bd0d40496e0d7b3c6a98531aa3cf14c2db2adb"
+    },
+    "session-batch-3-088-toxicology": {
+      "collections": [
+        290
+      ],
+      "file": "scripts/data/curated/batches/session-batch-3/088-toxicology.json",
+      "importedAt": "2026-12-11T18:09:31.485Z",
+      "sha256": "98f53e189408df3de0d9e3a6636e881be1da6aa28a163fdfc038f303699ac596"
     }
   }
 }

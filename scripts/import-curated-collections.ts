@@ -98,6 +98,12 @@ const ref = z
     "A resource of this collection: the ref of a resource in this batch, or the identifier of one already in the collection (see history.md). Write identifier@versionLabel when the identifier is listed with more than one version label",
   );
 
+/** A bare ORCID iD (0000-0002-1825-0097) or ROR ID (03yrm5c26), so batch.schema.json rejects "ror:..." and resolver links */
+const BARE_PERSON_OR_ORG_ID =
+  /^(\d{4}-\d{4}-\d{4}-\d{3}[\dX]|0[a-z0-9]{6}\d{2})$/;
+const BARE_PERSON_OR_ORG_ID_MESSAGE =
+  "Write the bare ORCID iD (0000-0002-1825-0097) or ROR ID (03yrm5c26), without an 'orcid:' or 'ror:' prefix or a resolver link";
+
 const resourceSchema = z
   .object({
     ref: z
@@ -205,6 +211,8 @@ const creatorSchema = z
     identifier: z
       .string()
       .trim()
+      .regex(BARE_PERSON_OR_ORG_ID, BARE_PERSON_OR_ORG_ID_MESSAGE)
+      .or(z.literal(""))
       .default("")
       .describe(
         "Bare ORCID iD for a person (0000-0002-1825-0097), bare ROR ID for an organization (03yrm5c26). Leave empty rather than guess",
@@ -245,12 +253,17 @@ const collectionSchema = z
     subjectIdentifier: z
       .string()
       .trim()
-      .max(200)
+      .regex(BARE_PERSON_OR_ORG_ID, BARE_PERSON_OR_ORG_ID_MESSAGE)
       .optional()
       .describe(
-        "Who the collection is about: the ORCID iD for a person collection, the ROR ID for an organization collection",
+        "Who the collection is about: the bare ORCID iD for a person collection, the bare ROR ID for an organization collection",
       ),
-    websiteUrl: z.url().max(2000).optional(),
+    websiteUrl: z
+      .url()
+      .max(2000)
+      .or(z.literal("").transform(() => undefined))
+      .optional()
+      .describe("The home page. Leave out (or empty) when there is none"),
     keywords: z.array(z.string().trim().min(1).max(100)).max(25).optional(),
     license: z
       .string()

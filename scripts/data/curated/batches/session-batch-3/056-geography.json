@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-056-geography",
+  "notes": "056: geography — the field record (Q1071), the International Geographical Union (Q1580153), the Royal Geographical Society (Q691152), the Royal Geographical Society of Australasia (Q7374212), and Lowther Lodge (Q6694193).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Geography",
+      "description": "Geography: the science that studies the terrestrial surface and the societies that inhabit it — the field record, the International Geographical Union, the Royal Geographical Societies, and the RGS headquarters.",
+      "websiteUrl": "",
+      "keywords": [
+        "geography",
+        "International Geographical Union",
+        "Royal Geographical Society",
+        "RGS Australasia",
+        "Lowther Lodge",
+        "terrestrial surface"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "geography",
+          "identifierType": "wikidata",
+          "identifier": "Q1071",
+          "title": "geography",
+          "description": "Geography: the science that studies the terrestrial surface, the societies that inhabit it, and the territories, landscapes, places or regions that form it when interacting with each other (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1071.json"
+          ]
+        },
+        {
+          "ref": "igu",
+          "identifierType": "wikidata",
+          "identifier": "Q1580153",
+          "title": "International Geographical Union",
+          "description": "The International Geographical Union (IGU): an international scientific organization on geography (Wikidata P856: igu-online.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1580153.json"
+          ]
+        },
+        {
+          "ref": "rgs",
+          "identifierType": "wikidata",
+          "identifier": "Q691152",
+          "title": "Royal Geographical Society",
+          "description": "The Royal Geographical Society (RGS): a British learned society (Wikidata P856: rgs.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q691152.json"
+          ]
+        },
+        {
+          "ref": "rgs-australasia",
+          "identifierType": "wikidata",
+          "identifier": "Q7374212",
+          "title": "Royal Geographical Society of Australasia",
+          "description": "The Royal Geographical Society of Australasia: a geographic society in Australia.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7374212.json"
+          ]
+        },
+        {
+          "ref": "lowther-lodge",
+          "identifierType": "wikidata",
+          "identifier": "Q6694193",
+          "title": "Lowther Lodge",
+          "description": "Lowther Lodge: the headquarters of the Royal Geographical Society in London.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6694193.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

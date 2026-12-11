@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-066-veterinary-medicine",
+  "notes": "066: veterinary medicine — the field record (Q170201), The Veterinary Journal (Q15752615), Veterinary Record (Q7923713), Veterinary Research (Q15761008), and Veterinary Parasitology (Q7923711).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Veterinary medicine",
+      "description": "Veterinary medicine: the medical speciality dealing with the diseases of animals — the field record, The Veterinary Journal, Veterinary Record, Veterinary Research, and Veterinary Parasitology journals.",
+      "websiteUrl": "",
+      "keywords": [
+        "veterinary medicine",
+        "The Veterinary Journal",
+        "Veterinary Record",
+        "Veterinary Research",
+        "Veterinary Parasitology",
+        "animal diseases"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "veterinary-medicine",
+          "identifierType": "wikidata",
+          "identifier": "Q170201",
+          "title": "veterinary medicine",
+          "description": "Veterinary medicine: the medical speciality dealing with the diseases of animals, animal welfare, etc. (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q170201.json"
+          ]
+        },
+        {
+          "ref": "veterinary-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15752615",
+          "title": "The Veterinary Journal",
+          "description": "The Veterinary Journal: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15752615.json"
+          ]
+        },
+        {
+          "ref": "veterinary-record",
+          "identifierType": "wikidata",
+          "identifier": "Q7923713",
+          "title": "Veterinary Record",
+          "description": "Veterinary Record: a scientific journal published by the BVA.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7923713.json"
+          ]
+        },
+        {
+          "ref": "veterinary-research",
+          "identifierType": "wikidata",
+          "identifier": "Q15761008",
+          "title": "Veterinary Research",
+          "description": "Veterinary Research: a journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15761008.json"
+          ]
+        },
+        {
+          "ref": "veterinary-parasitology",
+          "identifierType": "wikidata",
+          "identifier": "Q7923711",
+          "title": "Veterinary Parasitology",
+          "description": "Veterinary Parasitology: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7923711.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

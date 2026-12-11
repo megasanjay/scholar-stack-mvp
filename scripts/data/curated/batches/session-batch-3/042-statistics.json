@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-042-statistics",
+  "notes": "042: statistics — the field record (Q12483), the R programming language (Q206904), Statistics in Medicine journal (Q7604438), Statbel (Q12480), and Statistics Estonia (Q3738605).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Statistics",
+      "description": "Statistics: the study of data collection, analysis, interpretation, and presentation — the field record, the R language, a statistics journal, and the national statistical institutes of Belgium and Estonia.",
+      "websiteUrl": "",
+      "keywords": [
+        "statistics",
+        "R programming language",
+        "Statbel",
+        "Statistics Estonia",
+        "data analysis",
+        "census"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "statistics",
+          "identifierType": "wikidata",
+          "identifier": "Q12483",
+          "title": "statistics",
+          "description": "Statistics: the study of the collection, analysis, interpretation, and presentation of data (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q12483.json"
+          ]
+        },
+        {
+          "ref": "r-language",
+          "identifierType": "wikidata",
+          "identifier": "Q206904",
+          "title": "R",
+          "description": "R: a programming language for statistical analysis (Wikidata P856: r-project.org).",
+          "resourceType": "Software",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q206904.json"
+          ]
+        },
+        {
+          "ref": "statistics-in-medicine",
+          "identifierType": "wikidata",
+          "identifier": "Q7604438",
+          "title": "Statistics in Medicine",
+          "description": "Statistics in Medicine: an academic journal published by Wiley.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7604438.json"
+          ]
+        },
+        {
+          "ref": "statbel",
+          "identifierType": "wikidata",
+          "identifier": "Q12480",
+          "title": "Statbel",
+          "description": "Statbel: Belgium's principal government institution in charge of statistics and census data (Wikidata P856: statbel.fgov.be).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q12480.json"
+          ]
+        },
+        {
+          "ref": "statistics-estonia",
+          "identifierType": "wikidata",
+          "identifier": "Q3738605",
+          "title": "Statistics Estonia",
+          "description": "Statistics Estonia: Estonia's principal government institution in charge of statistics and census data (Wikidata P856: stat.ee).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3738605.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

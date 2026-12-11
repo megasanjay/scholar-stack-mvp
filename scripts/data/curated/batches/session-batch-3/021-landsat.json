@@ -1,0 +1,329 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-021-landsat",
+  "notes": "021: the Landsat program — satellite records (Wikidata), program and instrument papers (Crossref), and two open-source tools. Landsat 6 is included although it failed to reach orbit: it is part of the program record. eodag is a general Earth-observation access tool included because Landsat is one of its main providers; geemap and sits were left out as general-purpose rather than Landsat-specific. Application literature that merely uses Landsat data is out of scope.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Landsat program",
+      "description": "The US Landsat Earth-observation program from 1972: the satellite series from Landsat 1 to 9, program and instrument papers spanning five decades, and open-source tools built on the archive.",
+      "websiteUrl": "https://science.nasa.gov/mission/landsat/",
+      "keywords": [
+        "earth observation",
+        "remote sensing",
+        "satellite mission",
+        "land cover",
+        "open data",
+        "Landsat"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "NASA Goddard Space Flight Center",
+          "identifier": "0171mag52"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "United States Geological Survey",
+          "identifier": "035a68863"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "landsat-program",
+          "identifierType": "wikidata",
+          "identifier": "Q849791",
+          "title": "Landsat program",
+          "description": "The Landsat program: the American network of Earth-observing satellites, running from Landsat 1 (launched 1972) onward. Anchor item for the collection.",
+          "resourceType": "Project",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q849791.json"
+          ]
+        },
+        {
+          "ref": "landsat-1",
+          "identifierType": "wikidata",
+          "identifier": "Q1816481",
+          "title": "Landsat 1",
+          "description": "First satellite of the United States' Landsat program, active from 1972; launched as ERTS-1.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1816481.json"
+          ]
+        },
+        {
+          "ref": "landsat-2",
+          "identifierType": "wikidata",
+          "identifier": "Q6485033",
+          "title": "Landsat 2",
+          "description": "American Earth-observing satellite launched in 1975, second of the Landsat program.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6485033.json"
+          ]
+        },
+        {
+          "ref": "landsat-3",
+          "identifierType": "wikidata",
+          "identifier": "Q6485034",
+          "title": "Landsat 3",
+          "description": "Third satellite of the Landsat program.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6485034.json"
+          ]
+        },
+        {
+          "ref": "landsat-4",
+          "identifierType": "wikidata",
+          "identifier": "Q257457",
+          "title": "Landsat 4",
+          "description": "American Earth-observing satellite launched in 1982; first to carry the Thematic Mapper instrument.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q257457.json"
+          ]
+        },
+        {
+          "ref": "landsat-5",
+          "identifierType": "wikidata",
+          "identifier": "Q3502357",
+          "title": "Landsat 5",
+          "description": "Earth observation satellite of the Landsat program; the longest-operating Earth-observation satellite.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3502357.json"
+          ]
+        },
+        {
+          "ref": "landsat-6",
+          "identifierType": "wikidata",
+          "identifier": "Q3503015",
+          "title": "Landsat 6",
+          "description": "Earth imaging satellite which failed to achieve orbit in 1993; part of the Landsat program record.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3503015.json"
+          ]
+        },
+        {
+          "ref": "landsat-7",
+          "identifierType": "wikidata",
+          "identifier": "Q605802",
+          "title": "Landsat 7",
+          "description": "American Earth-observing satellite; carried the Enhanced Thematic Mapper Plus (ETM+) instrument.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q605802.json"
+          ]
+        },
+        {
+          "ref": "landsat-8",
+          "identifierType": "wikidata",
+          "identifier": "Q6485036",
+          "title": "Landsat 8",
+          "description": "American Earth-observing satellite launched 2013; carries the Operational Land Imager (OLI) and Thermal Infrared Sensor (TIRS).",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6485036.json"
+          ]
+        },
+        {
+          "ref": "landsat-9",
+          "identifierType": "wikidata",
+          "identifier": "Q19838561",
+          "title": "Landsat 9",
+          "description": "American Earth-observing satellite launched 2021; carries OLI-2 and TIRS-2, continuing the Landsat 8 design.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q19838561.json"
+          ]
+        },
+        {
+          "ref": "thematic-mapper",
+          "identifierType": "wikidata",
+          "identifier": "Q1565182",
+          "title": "Thematic Mapper",
+          "description": "Earth-observing sensor carried on Landsat 4 and 5; the imaging instrument that defined Landsat's middle era.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1565182.json"
+          ]
+        },
+        {
+          "ref": "mss-records",
+          "identifierType": "wikidata",
+          "identifier": "Q28028225",
+          "title": "Landsat Program records: Multispectral Scanner (MSS) sensors",
+          "description": "UNESCO Memory of the World inscription of the Landsat Program's Multispectral Scanner records, submitted by the United States of America.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q28028225.json"
+          ]
+        },
+        {
+          "ref": "irons-2012",
+          "identifierType": "doi",
+          "identifier": "10.1016/j.rse.2011.08.026",
+          "title": "The next Landsat satellite: The Landsat Data Continuity Mission",
+          "description": "Remote Sensing of Environment paper (2012) describing the Landsat Data Continuity Mission, later Landsat 8: mission objectives, instruments and data policy.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1016/j.rse.2011.08.026"
+          ],
+          "resourceSubType": "ResearchArticle"
+        },
+        {
+          "ref": "oli-design-2014",
+          "identifierType": "doi",
+          "identifier": "10.3390/rs61110286",
+          "title": "Landsat-8 Operational Land Imager Design, Characterization and Performance",
+          "description": "Remote Sensing (2014) paper on the design, characterization and on-orbit performance of the Landsat 8 Operational Land Imager.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3390/rs61110286"
+          ],
+          "resourceSubType": "ResearchArticle"
+        },
+        {
+          "ref": "tirs-cal-2014",
+          "identifierType": "doi",
+          "identifier": "10.3390/rs61111607",
+          "title": "Landsat-8 Thermal Infrared Sensor (TIRS) Vicarious Radiometric Calibration",
+          "description": "Remote Sensing (2014) paper on vicarious radiometric calibration of the Landsat 8 Thermal Infrared Sensor.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3390/rs61111607"
+          ],
+          "resourceSubType": "ResearchArticle"
+        },
+        {
+          "ref": "tirs-performance-2014",
+          "identifierType": "doi",
+          "identifier": "10.3390/rs61211753",
+          "title": "On-Orbit Radiometric Performance of the Landsat 8 Thermal Infrared Sensor",
+          "description": "Remote Sensing (2014) assessment of the on-orbit radiometric performance of the Landsat 8 TIRS.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3390/rs61211753"
+          ],
+          "resourceSubType": "ResearchArticle"
+        },
+        {
+          "ref": "present-future-2000",
+          "identifierType": "doi",
+          "identifier": "10.1117/12.410333",
+          "title": "Present and future of the Landsat program",
+          "description": "SPIE Proceedings paper (2000) reviewing the state of the Landsat program and its future at the turn of the millennium.",
+          "resourceType": "ConferencePaper",
+          "sources": [
+            "https://api.crossref.org/works/10.1117/12.410333"
+          ]
+        },
+        {
+          "ref": "landsat7-beyond-1996",
+          "identifierType": "doi",
+          "identifier": "10.1109/igarss.1996.516922",
+          "title": "Landsat 7 and beyond",
+          "description": "IGARSS 1996 proceedings paper on the Landsat 7 mission and the program's plans beyond it.",
+          "resourceType": "ConferencePaper",
+          "sources": [
+            "https://api.crossref.org/works/10.1109/igarss.1996.516922"
+          ]
+        },
+        {
+          "ref": "ldcm-architecture-2012",
+          "identifierType": "doi",
+          "identifier": "10.1109/aero.2012.6187391",
+          "title": "Landsat Data Continuity Mission (LDCM) space to ground mission data architecture",
+          "description": "IEEE Aerospace Conference (2012) paper describing the space-to-ground data architecture of the Landsat Data Continuity Mission.",
+          "resourceType": "ConferencePaper",
+          "sources": [
+            "https://api.crossref.org/works/10.1109/aero.2012.6187391"
+          ]
+        },
+        {
+          "ref": "landsat-util",
+          "identifierType": "github",
+          "identifier": "developmentseed/landsat-util",
+          "versionLabel": "v0.13.1",
+          "title": "landsat-util",
+          "description": "A utility to search, download and process Landsat 8 satellite imagery. CC0-licensed, maintained by Development Seed; latest release v0.13.1 (2017).",
+          "resourceType": "Software",
+          "resourceSubType": "CommandLineTool",
+          "sources": [
+            "https://api.github.com/repos/developmentseed/landsat-util",
+            "https://api.github.com/repos/developmentseed/landsat-util/releases",
+            "https://pypi.org/pypi/landsat-util/json"
+          ]
+        },
+        {
+          "ref": "eodag",
+          "identifierType": "github",
+          "identifier": "CS-SI/eodag",
+          "title": "eodag",
+          "description": "Earth Observation Data Access Gateway: an open-source tool for searching and downloading Earth-observation imagery from multiple providers, Apache-2.0 licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/CS-SI/eodag",
+            "https://pypi.org/pypi/eodag/json"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "landsat-1",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-2",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-3",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-4",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-5",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-6",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-7",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-8",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "landsat-9",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        },
+        {
+          "source": "mss-records",
+          "type": "IsPartOf",
+          "target": "landsat-program"
+        }
+      ]
+    }
+  ]
+}

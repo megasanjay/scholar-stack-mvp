@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-058-urban-studies",
+  "notes": "058: urban studies — the field record (Q23578769), the Urban Studies journal (Q7900055), the Urban studies research journal (Q28807415), the Urban Affairs Review journal (Q7899842), and the urbanologist occupation (Q101244323).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Urban studies",
+      "description": "Urban studies: a field within the social sciences — the field record, the Urban Studies and Urban Affairs Review journals, Urban studies research, and the urbanologist occupation.",
+      "websiteUrl": "",
+      "keywords": [
+        "urban studies",
+        "Urban Studies journal",
+        "Urban Affairs Review",
+        "Urban studies research",
+        "urbanologist",
+        "social sciences"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "urban-studies",
+          "identifierType": "wikidata",
+          "identifier": "Q23578769",
+          "title": "urban studies",
+          "description": "Urban studies: a field within the social sciences (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q23578769.json"
+          ]
+        },
+        {
+          "ref": "urban-studies-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q7900055",
+          "title": "Urban Studies",
+          "description": "Urban Studies: a peer-reviewed academic journal published by Sage.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7900055.json"
+          ]
+        },
+        {
+          "ref": "urban-studies-research",
+          "identifierType": "wikidata",
+          "identifier": "Q28807415",
+          "title": "Urban studies research",
+          "description": "Urban studies research: a journal published by Hindawi.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q28807415.json"
+          ]
+        },
+        {
+          "ref": "urban-affairs-review",
+          "identifierType": "wikidata",
+          "identifier": "Q7899842",
+          "title": "Urban Affairs Review",
+          "description": "Urban Affairs Review: a journal published by Sage.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7899842.json"
+          ]
+        },
+        {
+          "ref": "urbanologist",
+          "identifierType": "wikidata",
+          "identifier": "Q101244323",
+          "title": "urbanologist",
+          "description": "The urbanologist: a scholar of urban studies.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q101244323.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

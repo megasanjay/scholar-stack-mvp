@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-069-astronomy",
+  "notes": "069: astronomy — the field record (Q333), Astronomy and Astrophysics (Q752075), the Astrophysical Journal (Q598789), ApJ Letters (Q3470990), and ApJ Supplement Series (Q2984591).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Astronomy",
+      "description": "Astronomy: the natural science studying celestial objects and phenomena in the cosmos — the field record, Astronomy and Astrophysics, the Astrophysical Journal, ApJ Letters, and ApJ Supplement Series journals.",
+      "websiteUrl": "",
+      "keywords": [
+        "astronomy",
+        "Astronomy and Astrophysics",
+        "Astrophysical Journal",
+        "ApJ Letters",
+        "ApJ Supplement Series",
+        "celestial objects"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "astronomy",
+          "identifierType": "wikidata",
+          "identifier": "Q333",
+          "title": "astronomy",
+          "description": "Astronomy: the natural science studying celestial objects and phenomena in the cosmos (Wikidata P31: natural science).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q333.json"
+          ]
+        },
+        {
+          "ref": "aanda",
+          "identifierType": "wikidata",
+          "identifier": "Q752075",
+          "title": "Astronomy and Astrophysics",
+          "description": "Astronomy and Astrophysics (A&A): a scientific journal covering theoretical, observational, and instrumental astronomy and astrophysics.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q752075.json"
+          ]
+        },
+        {
+          "ref": "apj",
+          "identifierType": "wikidata",
+          "identifier": "Q598789",
+          "title": "The Astrophysical Journal",
+          "description": "The Astrophysical Journal (ApJ): a scientific journal published by IOP Publishing.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q598789.json"
+          ]
+        },
+        {
+          "ref": "apjl",
+          "identifierType": "wikidata",
+          "identifier": "Q3470990",
+          "title": "The Astrophysical Journal Letters",
+          "description": "The Astrophysical Journal Letters (ApJL): a journal published by IOP Publishing.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3470990.json"
+          ]
+        },
+        {
+          "ref": "apjs",
+          "identifierType": "wikidata",
+          "identifier": "Q2984591",
+          "title": "The Astrophysical Journal Supplement Series",
+          "description": "The Astrophysical Journal Supplement Series (ApJS): a journal published by IOP Publishing.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2984591.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

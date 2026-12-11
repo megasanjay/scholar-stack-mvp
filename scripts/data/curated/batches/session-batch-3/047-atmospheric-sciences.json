@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-047-atmospheric-sciences",
+  "notes": "047: atmospheric sciences — the umbrella term (Q757520), the American Meteorological Society (Q465726) and its Bulletin (Q2928091), the Copernicus Programme (Q1531636), and the World Meteorological Organization (Q170424).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Atmospheric sciences",
+      "description": "Atmospheric sciences: the study of the atmosphere — the umbrella term, the American Meteorological Society and its Bulletin, the Copernicus Programme, and the World Meteorological Organization.",
+      "websiteUrl": "",
+      "keywords": [
+        "atmospheric sciences",
+        "American Meteorological Society",
+        "Copernicus",
+        "WMO",
+        "atmosphere",
+        "meteorology"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "atmospheric-sciences",
+          "identifierType": "wikidata",
+          "identifier": "Q757520",
+          "title": "atmospheric sciences",
+          "description": "Atmospheric sciences: an umbrella term for the study of the atmosphere (Wikidata P31: umbrella term).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q757520.json"
+          ]
+        },
+        {
+          "ref": "ams",
+          "identifierType": "wikidata",
+          "identifier": "Q465726",
+          "title": "American Meteorological Society",
+          "description": "The American Meteorological Society: an American non-profit and society.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q465726.json"
+          ]
+        },
+        {
+          "ref": "bams",
+          "identifierType": "wikidata",
+          "identifier": "Q2928091",
+          "title": "Bulletin of the American Meteorological Society",
+          "description": "The Bulletin of the American Meteorological Society: a journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2928091.json"
+          ]
+        },
+        {
+          "ref": "copernicus",
+          "identifierType": "wikidata",
+          "identifier": "Q1531636",
+          "title": "Copernicus Programme",
+          "description": "The Copernicus Programme: a programme of the European Commission.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1531636.json"
+          ]
+        },
+        {
+          "ref": "wmo",
+          "identifierType": "wikidata",
+          "identifier": "Q170424",
+          "title": "World Meteorological Organization",
+          "description": "The World Meteorological Organization: a specialized agency of the United Nations for meteorology.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q170424.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

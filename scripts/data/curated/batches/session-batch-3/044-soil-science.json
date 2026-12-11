@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-044-soil-science",
+  "notes": "044: soil science — the field record (Q9161265), the SoilGrids system (Q57508680), and its SoilGrids1km (Q30390919), SoilGrids250m (Q30378490), and SoilGrids 2.0 (Q134966393) papers.",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Soil science",
+      "description": "Soil science: the study of soil as a natural resource — the field record, the SoilGrids automated mapping system, and its SoilGrids1km, 250m, and 2.0 papers.",
+      "websiteUrl": "",
+      "keywords": [
+        "soil science",
+        "SoilGrids",
+        "soil mapping",
+        "machine learning",
+        "soil information",
+        "natural resource"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "soil-science",
+          "identifierType": "wikidata",
+          "identifier": "Q9161265",
+          "title": "soil science",
+          "description": "Soil science: the study of soil as a natural resource on the surface of the Earth (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q9161265.json"
+          ]
+        },
+        {
+          "ref": "soilgrids",
+          "identifierType": "wikidata",
+          "identifier": "Q57508680",
+          "title": "SoilGrids",
+          "description": "SoilGrids: a system for automated soil mapping based on global soil data.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q57508680.json"
+          ]
+        },
+        {
+          "ref": "soilgrids1km",
+          "identifierType": "wikidata",
+          "identifier": "Q30390919",
+          "title": "SoilGrids1km--global soil information based on automated mapping.",
+          "description": "SoilGrids1km: a scientific article on global soil information based on automated mapping.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q30390919.json"
+          ]
+        },
+        {
+          "ref": "soilgrids250m",
+          "identifierType": "wikidata",
+          "identifier": "Q30378490",
+          "title": "SoilGrids250m: Global gridded soil information based on machine learning",
+          "description": "SoilGrids250m: a scientific article on global gridded soil information based on machine learning.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q30378490.json"
+          ]
+        },
+        {
+          "ref": "soilgrids-2.0",
+          "identifierType": "wikidata",
+          "identifier": "Q134966393",
+          "title": "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty",
+          "description": "SoilGrids 2.0: a scientific article published on 14 June 2021 on producing soil information for the globe with quantified spatial uncertainty.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q134966393.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

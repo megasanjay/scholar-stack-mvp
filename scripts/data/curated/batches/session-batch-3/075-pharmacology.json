@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-075-pharmacology",
+  "notes": "075: pharmacology — the field record (Q128406), the British Journal of Pharmacology (Q919631), Clinical Pharmacology & Therapeutics (Q1101529), Pharmacological Research (Q15724622), and the Karger Pharmacology journal (Q15759653).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Pharmacology",
+      "description": "Pharmacology: the branch of biology concerning drugs — the field record, the British Journal of Pharmacology, Clinical Pharmacology & Therapeutics, Pharmacological Research, and the Karger Pharmacology journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "pharmacology",
+        "British Journal of Pharmacology",
+        "Clinical Pharmacology & Therapeutics",
+        "Pharmacological Research",
+        "Pharmacology journal",
+        "drugs"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "pharmacology",
+          "identifierType": "wikidata",
+          "identifier": "Q128406",
+          "title": "pharmacology",
+          "description": "Pharmacology: the branch of biology concerning drugs, their sources, actions, and uses (Wikidata P31: branch of biology).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q128406.json"
+          ]
+        },
+        {
+          "ref": "bjp",
+          "identifierType": "wikidata",
+          "identifier": "Q919631",
+          "title": "British Journal of Pharmacology",
+          "description": "British Journal of Pharmacology (BJP): a scientific journal published by Wiley on behalf of the British Pharmacological Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q919631.json"
+          ]
+        },
+        {
+          "ref": "cpt",
+          "identifierType": "wikidata",
+          "identifier": "Q1101529",
+          "title": "Clinical Pharmacology & Therapeutics",
+          "description": "Clinical Pharmacology & Therapeutics (CPT): a scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1101529.json"
+          ]
+        },
+        {
+          "ref": "pharmacological-research",
+          "identifierType": "wikidata",
+          "identifier": "Q15724622",
+          "title": "Pharmacological Research",
+          "description": "Pharmacological Research: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15724622.json"
+          ]
+        },
+        {
+          "ref": "pharmacology-karger",
+          "identifierType": "wikidata",
+          "identifier": "Q15759653",
+          "title": "Pharmacology",
+          "description": "Pharmacology: a scientific journal published by Karger.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15759653.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

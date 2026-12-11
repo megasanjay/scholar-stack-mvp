@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-036-psychology",
+  "notes": "036: psychology — the field record (Q9418), the American Psychological Association (Q466587), APA PsycNet (Q108003522), APA style (Q8009), and the APA Dictionary of Psychology (Q97933687).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Psychology",
+      "description": "Psychology: the study of mental functions and behaviours — the field record, the American Psychological Association, APA PsycNet, APA style citation, and the APA Dictionary of Psychology.",
+      "websiteUrl": "",
+      "keywords": [
+        "psychology",
+        "American Psychological Association",
+        "PsycNet",
+        "APA style",
+        "mental functions",
+        "behaviour"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "psychology",
+          "identifierType": "wikidata",
+          "identifier": "Q9418",
+          "title": "psychology",
+          "description": "Psychology: the study of mental functions and behaviours (Wikidata P31: study of mind).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q9418.json"
+          ]
+        },
+        {
+          "ref": "apa",
+          "identifierType": "wikidata",
+          "identifier": "Q466587",
+          "title": "American Psychological Association",
+          "description": "The American Psychological Association (APA): a scientific and professional organization headquartered in the United States.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q466587.json"
+          ]
+        },
+        {
+          "ref": "psycnet",
+          "identifierType": "wikidata",
+          "identifier": "Q108003522",
+          "title": "APA PsycNet",
+          "description": "APA PsycNet: an online bibliographical index of psychological literature.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q108003522.json"
+          ]
+        },
+        {
+          "ref": "apa-style",
+          "identifierType": "wikidata",
+          "identifier": "Q8009",
+          "title": "APA style",
+          "description": "APA style: an academic format of citation made by the American Psychological Association.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q8009.json"
+          ]
+        },
+        {
+          "ref": "apa-dictionary",
+          "identifierType": "wikidata",
+          "identifier": "Q97933687",
+          "title": "APA Dictionary of Psychology (1st edition)",
+          "description": "The APA Dictionary of Psychology (1st edition): a dictionary of psychology terminology.",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q97933687.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-068-marine-biology",
+  "notes": "068: marine biology — the field record (Q7173), the Marine Biology journal (Q3293196), Marine Ecology Progress Series (Q6764134), Marine Biology Research (Q15755817), and oceanography (Q43518).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Marine biology",
+      "description": "Marine biology: the scientific study of organisms in the ocean or other marine or brackish bodies of water — the field record, the Marine Biology journal, Marine Ecology Progress Series, Marine Biology Research, and oceanography.",
+      "websiteUrl": "",
+      "keywords": [
+        "marine biology",
+        "Marine Biology journal",
+        "Marine Ecology Progress Series",
+        "Marine Biology Research",
+        "oceanography",
+        "marine organisms"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "marine-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q7173",
+          "title": "marine biology",
+          "description": "Marine biology: the scientific study of organisms in the ocean or other marine or brackish bodies of water (Wikidata P31: branch of biology).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7173.json"
+          ]
+        },
+        {
+          "ref": "marine-biology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q3293196",
+          "title": "Marine Biology",
+          "description": "Marine Biology: a scientific journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3293196.json"
+          ]
+        },
+        {
+          "ref": "meps",
+          "identifierType": "wikidata",
+          "identifier": "Q6764134",
+          "title": "Marine Ecology Progress Series",
+          "description": "Marine Ecology Progress Series (MEPS): a journal published by Inter-Research.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6764134.json"
+          ]
+        },
+        {
+          "ref": "marine-biology-research",
+          "identifierType": "wikidata",
+          "identifier": "Q15755817",
+          "title": "Marine Biology Research",
+          "description": "Marine Biology Research: a scientific journal published by Taylor & Francis.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15755817.json"
+          ]
+        },
+        {
+          "ref": "oceanography",
+          "identifierType": "wikidata",
+          "identifier": "Q43518",
+          "title": "oceanography",
+          "description": "Oceanography: the branch of Earth science that studies the ocean (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q43518.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

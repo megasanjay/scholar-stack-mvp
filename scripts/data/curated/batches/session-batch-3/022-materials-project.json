@@ -1,0 +1,109 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-022-materials-project",
+  "notes": "022: the Materials Project — founding paper (Crossref), database item (Wikidata Q105085929, P31=Q8513 database), and four GitHub repositories from the materialsproject org (pymatgen, fireworks, atomate2, matbench). materialsproject.org returns 403 to automated clients, so the site URL is sourced from the Wikidata P856 statement.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Materials Project",
+      "description": "The Materials Project: an open-access database of computed material properties, its founding paper, and the Python tools the group maintains around it (pymatgen, fireworks, atomate2, matbench).",
+      "websiteUrl": "https://materialsproject.org",
+      "keywords": [
+        "materials science",
+        "computational materials",
+        "density functional theory",
+        "database",
+        "pymatgen",
+        "materials genome"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Lawrence Berkeley National Laboratory",
+          "identifier": "02jbv0t02"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "jain-2013",
+          "identifierType": "doi",
+          "identifier": "10.1063/1.4812323",
+          "title": "Commentary: The Materials Project: A materials genome approach to accelerating materials innovation",
+          "description": "Founding paper of the Materials Project (APL Materials, 2013), by Jain, Ong, Hautier, Chen, Richards, Dacek, Cholia, Gunter, Skinner, Ceder and Persson: a materials genome approach to accelerating materials innovation through a public database of computed material properties.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1063/1.4812323"
+          ]
+        },
+        {
+          "ref": "mp-database",
+          "identifierType": "wikidata",
+          "identifier": "Q105085929",
+          "title": "Materials Project",
+          "description": "The Materials Project: an open-access database of computed (DFT) material properties, described on Wikidata as a database (P31: Q8513) with homepage https://materialsproject.org.",
+          "resourceType": "Dataset",
+          "resourceSubType": "SimulationData",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q105085929.json"
+          ]
+        },
+        {
+          "ref": "pymatgen",
+          "identifierType": "github",
+          "identifier": "materialsproject/pymatgen",
+          "title": "pymatgen",
+          "description": "Python Materials Genomics (pymatgen): a robust materials analysis code for the Materials Project ecosystem.",
+          "resourceType": "Software",
+          "resourceSubType": "AnalysisCode",
+          "sources": [
+            "https://api.github.com/repos/materialsproject/pymatgen"
+          ]
+        },
+        {
+          "ref": "fireworks",
+          "identifierType": "github",
+          "identifier": "materialsproject/fireworks",
+          "title": "fireworks",
+          "description": "Fireworks: workflow management system for materials science workflows, from the Materials Project group.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/materialsproject/fireworks"
+          ]
+        },
+        {
+          "ref": "atomate2",
+          "identifierType": "github",
+          "identifier": "materialsproject/atomate2",
+          "title": "atomate2",
+          "description": "atomate2: a library of computational materials science workflows built on Fireworks, from the Materials Project group.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/materialsproject/atomate2"
+          ]
+        },
+        {
+          "ref": "matbench",
+          "identifierType": "github",
+          "identifier": "materialsproject/matbench",
+          "title": "matbench",
+          "description": "Matbench: benchmarks for materials science property prediction, MIT-licensed, from the Materials Project group.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/materialsproject/matbench"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "jain-2013",
+          "type": "Describes",
+          "target": "mp-database"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-035-economics",
+  "notes": "035: economics — the field record (Q8134), the NBER (Q475424) and its working papers (Q57081850), the American Economic Association (Q464096), and EconLit (Q5333315).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Economics",
+      "description": "Economics: the social science studying production, distribution, and consumption — the field record, the NBER and its working papers, the American Economic Association, and EconLit.",
+      "websiteUrl": "",
+      "keywords": [
+        "economics",
+        "NBER",
+        "American Economic Association",
+        "EconLit",
+        "working papers",
+        "social science"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "economics",
+          "identifierType": "wikidata",
+          "identifier": "Q8134",
+          "title": "economics",
+          "description": "Economics: a social science that studies the production, distribution, and consumption of goods and services (Wikidata P31: social science).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q8134.json"
+          ]
+        },
+        {
+          "ref": "nber",
+          "identifierType": "wikidata",
+          "identifier": "Q475424",
+          "title": "National Bureau of Economic Research",
+          "description": "The National Bureau of Economic Research (NBER): an economic research organization in the United States.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q475424.json"
+          ]
+        },
+        {
+          "ref": "nber-working-papers",
+          "identifierType": "wikidata",
+          "identifier": "Q57081850",
+          "title": "National Bureau of Economic Research Working Papers",
+          "description": "Working papers from the National Bureau of Economic Research.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q57081850.json"
+          ]
+        },
+        {
+          "ref": "aea",
+          "identifierType": "wikidata",
+          "identifier": "Q464096",
+          "title": "American Economic Association",
+          "description": "The American Economic Association (AEA): a learned society in the field of economics.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q464096.json"
+          ]
+        },
+        {
+          "ref": "econlit",
+          "identifierType": "wikidata",
+          "identifier": "Q5333315",
+          "title": "EconLit",
+          "description": "EconLit: an economics literature database.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5333315.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

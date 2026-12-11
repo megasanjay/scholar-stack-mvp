@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-085-botany",
+  "notes": "085: botany — the field record (Q441), the Annals of Botany (Q1821243), the Journal of Experimental Botany (Q6295179), the Canadian Journal of Botany (Q5746292), and the Botanical Journal of the Linnean Society (Q2975482).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Botany",
+      "description": "Botany: the science of plant life — the field record, the Annals of Botany, the Journal of Experimental Botany, the Canadian Journal of Botany, and the Botanical Journal of the Linnean Society.",
+      "websiteUrl": "",
+      "keywords": [
+        "botany",
+        "Annals of Botany",
+        "Journal of Experimental Botany",
+        "Canadian Journal of Botany",
+        "Botanical Journal of the Linnean Society",
+        "plant life"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "botany",
+          "identifierType": "wikidata",
+          "identifier": "Q441",
+          "title": "botany",
+          "description": "Botany: the science of plant life (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q441.json"
+          ]
+        },
+        {
+          "ref": "annals-of-botany",
+          "identifierType": "wikidata",
+          "identifier": "Q1821243",
+          "title": "Annals of Botany",
+          "description": "Annals of Botany: a scientific journal published by Oxford University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1821243.json"
+          ]
+        },
+        {
+          "ref": "j-experimental-botany",
+          "identifierType": "wikidata",
+          "identifier": "Q6295179",
+          "title": "Journal of Experimental Botany",
+          "description": "Journal of Experimental Botany: a scientific journal published by Oxford University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6295179.json"
+          ]
+        },
+        {
+          "ref": "canadian-j-botany",
+          "identifierType": "wikidata",
+          "identifier": "Q5746292",
+          "title": "Canadian Journal of Botany",
+          "description": "Canadian Journal of Botany: a scientific journal published by the National Research Council of Canada.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5746292.json"
+          ]
+        },
+        {
+          "ref": "botanical-j-linnean",
+          "identifierType": "wikidata",
+          "identifier": "Q2975482",
+          "title": "Botanical Journal of the Linnean Society",
+          "description": "Botanical Journal of the Linnean Society: a scientific journal published by Wiley on behalf of the Linnean Society of London.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2975482.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

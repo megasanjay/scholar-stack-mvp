@@ -1,0 +1,99 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-028-internet-archive",
+  "notes": "028: the Internet Archive — organization record (Q461), Wayback Machine (Q648266), Internet Archive Scholar (Q115667709), and three GitHub repositories (internetarchive/heritrix3, wabarc/wayback, jjjake/internetarchive). No ROR ID found for the Internet Archive, so the creator carries no identifier.",
+  "collections": [
+    {
+      "type": "organization",
+      "title": "Internet Archive",
+      "description": "The Internet Archive: the non-profit digital archive, its Wayback Machine and Internet Archive Scholar services, and the open-source software behind them (Heritrix3 crawler, Wayback code, Python client).",
+      "websiteUrl": "https://archive.org/",
+      "keywords": [
+        "digital archive",
+        "web archiving",
+        "digital preservation",
+        "Wayback Machine",
+        "open data",
+        "Internet Archive"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Internet Archive",
+          "identifier": ""
+        }
+      ],
+      "resources": [
+        {
+          "ref": "ia",
+          "identifierType": "wikidata",
+          "identifier": "Q461",
+          "title": "Internet Archive",
+          "description": "The Internet Archive: a U.S. non-profit organization and digital archive (Wikidata P856: archive.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q461.json"
+          ]
+        },
+        {
+          "ref": "wayback",
+          "identifierType": "wikidata",
+          "identifier": "Q648266",
+          "title": "Wayback Machine",
+          "description": "The Wayback Machine: the digital archive founded by the Internet Archive (Wikidata P856: web.archive.org).",
+          "resourceType": "Service",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q648266.json"
+          ]
+        },
+        {
+          "ref": "ia-scholar",
+          "identifierType": "wikidata",
+          "identifier": "Q115667709",
+          "title": "Internet Archive Scholar",
+          "description": "Internet Archive Scholar: an academic search service by the Internet Archive (Wikidata P856: scholar.archive.org).",
+          "resourceType": "Service",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q115667709.json"
+          ]
+        },
+        {
+          "ref": "heritrix3",
+          "identifierType": "github",
+          "identifier": "internetarchive/heritrix3",
+          "title": "heritrix3",
+          "description": "Heritrix3: the Internet Archive's open-source web crawler.",
+          "resourceType": "Software",
+          "sources": [
+            "https://api.github.com/repos/internetarchive/heritrix3"
+          ]
+        },
+        {
+          "ref": "wayback-code",
+          "identifierType": "github",
+          "identifier": "wabarc/wayback",
+          "title": "wayback",
+          "description": "The Wayback Machine codebase (wabarc/wayback), GPL-3.0 licensed.",
+          "resourceType": "Software",
+          "sources": [
+            "https://api.github.com/repos/wabarc/wayback"
+          ]
+        },
+        {
+          "ref": "ia-py",
+          "identifierType": "github",
+          "identifier": "jjjake/internetarchive",
+          "title": "internetarchive",
+          "description": "A Python client for the Internet Archive (jjjake/internetarchive), AGPL-3.0 licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/jjjake/internetarchive"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-082-evolutionary-biology",
+  "notes": "082: evolutionary biology — the field record (Q840400), the Journal of Evolutionary Biology (Q781831), Evolutionary Biology journal (Q15767381), population genetics (Q31151), and genetics (Q7162).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Evolutionary biology",
+      "description": "Evolutionary biology: the study of the processes that produced the diversity of life — the field record, the Journal of Evolutionary Biology, Evolutionary Biology, population genetics, and genetics.",
+      "websiteUrl": "",
+      "keywords": [
+        "evolutionary biology",
+        "Journal of Evolutionary Biology",
+        "Evolutionary Biology journal",
+        "population genetics",
+        "genetics",
+        "diversity of life"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "evolutionary-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q840400",
+          "title": "evolutionary biology",
+          "description": "Evolutionary biology: the study of the processes that produced the diversity of life (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q840400.json"
+          ]
+        },
+        {
+          "ref": "j-evolutionary-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q781831",
+          "title": "Journal of Evolutionary Biology",
+          "description": "Journal of Evolutionary Biology: a scientific journal published by Wiley on behalf of the European Society for Evolutionary Biology.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q781831.json"
+          ]
+        },
+        {
+          "ref": "evolutionary-biology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15767381",
+          "title": "Evolutionary Biology",
+          "description": "Evolutionary Biology: a scientific journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15767381.json"
+          ]
+        },
+        {
+          "ref": "population-genetics",
+          "identifierType": "wikidata",
+          "identifier": "Q31151",
+          "title": "population genetics",
+          "description": "Population genetics: a subfield of genetics that deals with genetic differences of populations (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q31151.json"
+          ]
+        },
+        {
+          "ref": "genetics",
+          "identifierType": "wikidata",
+          "identifier": "Q7162",
+          "title": "genetics",
+          "description": "Genetics: the science of genes, heredity, and variation in living organisms (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7162.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

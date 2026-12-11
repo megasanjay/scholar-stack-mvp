@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-053-library-science",
+  "notes": "053: library science — the field record (Q199655), the LIS professional program (Q13420675), the Library and Information Science journal (Q15816786), the Library and Information Science Research journal (Q15752857), and the library scientist profession (Q55389138).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Library science",
+      "description": "Library science: the collection and organization of information in libraries — the field record, the LIS professional program, two LIS research journals, and the library scientist profession.",
+      "websiteUrl": "",
+      "keywords": [
+        "library science",
+        "library and information science",
+        "LIS",
+        "librarian",
+        "information organization",
+        "academic discipline"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "library-science",
+          "identifierType": "wikidata",
+          "identifier": "Q199655",
+          "title": "library science",
+          "description": "Library science: the collection and organization of information in libraries (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q199655.json"
+          ]
+        },
+        {
+          "ref": "lis",
+          "identifierType": "wikidata",
+          "identifier": "Q13420675",
+          "title": "library and information science",
+          "description": "Library and information science: a professional training program merging the two fields of library science and information science.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q13420675.json"
+          ]
+        },
+        {
+          "ref": "lis-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15816786",
+          "title": "Library and Information Science",
+          "description": "Library and Information Science: a journal published by Keio University.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15816786.json"
+          ]
+        },
+        {
+          "ref": "l isr",
+          "identifierType": "wikidata",
+          "identifier": "Q15752857",
+          "title": "Library and Information Science Research",
+          "description": "Library and Information Science Research: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15752857.json"
+          ]
+        },
+        {
+          "ref": "library-scientist",
+          "identifierType": "wikidata",
+          "identifier": "Q55389138",
+          "title": "library scientist",
+          "description": "The library scientist: the profession devoted to library science.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q55389138.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

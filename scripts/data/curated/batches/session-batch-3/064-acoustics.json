@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-064-acoustics",
+  "notes": "064: acoustics — the field record (Q82811), the Journal of the Acoustical Society of America (Q26182), the Acoustical Society of America (Q4064243), the Journal of Sound and Vibration (Q6295948), and the MDPI Acoustics journal (Q64432704).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Acoustics",
+      "description": "Acoustics: the science of mechanical waves in all matter — the field record, the Journal of the Acoustical Society of America, the Acoustical Society of America, the Journal of Sound and Vibration, and the MDPI Acoustics journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "acoustics",
+        "Journal of the Acoustical Society of America",
+        "Acoustical Society of America",
+        "Journal of Sound and Vibration",
+        "mechanical waves",
+        "sound"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "acoustics",
+          "identifierType": "wikidata",
+          "identifier": "Q82811",
+          "title": "acoustics",
+          "description": "Acoustics: the science of mechanical waves in all matter — how sound, vibration, and ultrasound are produced, controlled, and perceived (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q82811.json"
+          ]
+        },
+        {
+          "ref": "jasa",
+          "identifierType": "wikidata",
+          "identifier": "Q26182",
+          "title": "Journal of the Acoustical Society of America",
+          "description": "Journal of the Acoustical Society of America (JASA): a scientific journal published by the Acoustical Society of America.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q26182.json"
+          ]
+        },
+        {
+          "ref": "asa",
+          "identifierType": "wikidata",
+          "identifier": "Q4064243",
+          "title": "Acoustical Society of America",
+          "description": "The Acoustical Society of America (ASA): an international scientific society (Wikidata P856: acousticalsociety.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q4064243.json"
+          ]
+        },
+        {
+          "ref": "jsv",
+          "identifierType": "wikidata",
+          "identifier": "Q6295948",
+          "title": "Journal of Sound and Vibration",
+          "description": "Journal of Sound and Vibration: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6295948.json"
+          ]
+        },
+        {
+          "ref": "acoustics-mdpi",
+          "identifierType": "wikidata",
+          "identifier": "Q64432704",
+          "title": "Acoustics",
+          "description": "Acoustics: an academic journal published by MDPI.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q64432704.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

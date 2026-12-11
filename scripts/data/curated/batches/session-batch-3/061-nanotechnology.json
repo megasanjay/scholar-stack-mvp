@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-061-nanotechnology",
+  "notes": "061: nanotechnology — the field record (Q11468), the Nano Letters journal (Q787913), the Nanotechnology journal (Q972896), the Nanoscale journal (Q3335756), and nanomedicine (Q261659).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Nanotechnology",
+      "description": "Nanotechnology: the control of matter on atomic and (supra)molecular scale — the field record, the Nano Letters, Nanotechnology, and Nanoscale journals, and nanomedicine.",
+      "websiteUrl": "",
+      "keywords": [
+        "nanotechnology",
+        "Nano Letters",
+        "Nanotechnology journal",
+        "Nanoscale",
+        "nanomedicine",
+        "applied science"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "nanotechnology",
+          "identifierType": "wikidata",
+          "identifier": "Q11468",
+          "title": "nanotechnology",
+          "description": "Nanotechnology: a field of applied science whose theme is the control of matter on atomic and (supra)molecular scale (Wikidata P31: engineering discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q11468.json"
+          ]
+        },
+        {
+          "ref": "nano-letters",
+          "identifierType": "wikidata",
+          "identifier": "Q787913",
+          "title": "Nano Letters",
+          "description": "Nano Letters: a peer-reviewed scientific journal published by the American Chemical Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q787913.json"
+          ]
+        },
+        {
+          "ref": "nanotechnology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q972896",
+          "title": "Nanotechnology",
+          "description": "Nanotechnology: a journal published by IOP Publishing.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q972896.json"
+          ]
+        },
+        {
+          "ref": "nanoscale",
+          "identifierType": "wikidata",
+          "identifier": "Q3335756",
+          "title": "Nanoscale",
+          "description": "Nanoscale: a peer-reviewed scientific journal published by the Royal Society of Chemistry.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3335756.json"
+          ]
+        },
+        {
+          "ref": "nanomedicine",
+          "identifierType": "wikidata",
+          "identifier": "Q261659",
+          "title": "nanomedicine",
+          "description": "Nanomedicine: the medical application of nanotechnology.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q261659.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

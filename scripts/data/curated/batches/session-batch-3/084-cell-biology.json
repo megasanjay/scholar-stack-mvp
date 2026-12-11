@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-084-cell-biology",
+  "notes": "084: cell biology — the field record (Q7141), the Journal of Cell Biology (Q1524550), Molecular Biology of the Cell (Q2338259), Cell Biology International (Q1254690), and the Cell Journal (Q60786192).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Cell biology",
+      "description": "Cell biology: the scientific discipline that studies cells — the field record, the Journal of Cell Biology, Molecular Biology of the Cell, Cell Biology International, and the Cell Journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "cell biology",
+        "Journal of Cell Biology",
+        "Molecular Biology of the Cell",
+        "Cell Biology International",
+        "Cell Journal",
+        "cells"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "cell-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q7141",
+          "title": "cell biology",
+          "description": "Cell biology: the scientific discipline that studies cells (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7141.json"
+          ]
+        },
+        {
+          "ref": "j-cell-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q1524550",
+          "title": "Journal of Cell Biology",
+          "description": "Journal of Cell Biology (J Cell Biol): a peer-reviewed scientific journal published by Rockefeller University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1524550.json"
+          ]
+        },
+        {
+          "ref": "molecular-biology-cell",
+          "identifierType": "wikidata",
+          "identifier": "Q2338259",
+          "title": "Molecular Biology of the Cell",
+          "description": "Molecular Biology of the Cell (MBoC): a scientific journal published by the American Society for Cell Biology.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2338259.json"
+          ]
+        },
+        {
+          "ref": "cell-biology-international",
+          "identifierType": "wikidata",
+          "identifier": "Q1254690",
+          "title": "Cell Biology International",
+          "description": "Cell Biology International: a scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1254690.json"
+          ]
+        },
+        {
+          "ref": "cell-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q60786192",
+          "title": "Cell Journal",
+          "description": "Cell Journal: an academic journal published in Iran.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q60786192.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

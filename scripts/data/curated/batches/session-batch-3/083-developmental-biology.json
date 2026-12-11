@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-083-developmental-biology",
+  "notes": "083: developmental biology — the field record (Q213713), the Developmental Biology journal (Q3025402), Mechanisms of Development (Q6804657), and related records (Q45314271, Q29876434).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Developmental biology",
+      "description": "Developmental biology: the discipline that explores the processes by which individual organisms grow and develop — the field record, the Developmental Biology journal, Mechanisms of Development, and related records.",
+      "websiteUrl": "",
+      "keywords": [
+        "developmental biology",
+        "Developmental Biology journal",
+        "Mechanisms of Development",
+        "ontogeny",
+        "biological pathway",
+        "growth development"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "developmental-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q213713",
+          "title": "developmental biology",
+          "description": "Developmental biology: the discipline that explores the processes by which individual organisms grow and develop (ontogeny) (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q213713.json"
+          ]
+        },
+        {
+          "ref": "developmental-biology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q3025402",
+          "title": "Developmental Biology",
+          "description": "Developmental Biology: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3025402.json"
+          ]
+        },
+        {
+          "ref": "mechanisms-of-development",
+          "identifierType": "wikidata",
+          "identifier": "Q6804657",
+          "title": "Mechanisms of Development",
+          "description": "Mechanisms of Development: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q6804657.json"
+          ]
+        },
+        {
+          "ref": "developmental-biology-pathway",
+          "identifierType": "wikidata",
+          "identifier": "Q45314271",
+          "title": "Developmental Biology",
+          "description": "Developmental Biology: a biological pathway in Homo sapiens with Reactome ID R-HSA-1266738.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q45314271.json"
+          ]
+        },
+        {
+          "ref": "developmental-biology-book",
+          "identifierType": "wikidata",
+          "identifier": "Q29876434",
+          "title": "Developmental Biology",
+          "description": "Developmental Biology: a digital supplement to a book published in 2003.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q29876434.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

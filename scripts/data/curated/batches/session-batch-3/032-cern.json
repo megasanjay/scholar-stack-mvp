@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-032-cern",
+  "notes": "032: CERN (Q42944, ROR 01ggx4157), Fermilab (Q337641, ROR 020hgte69), and the Cavendish Laboratory (Q181892). A small collection of major particle-physics laboratory records.",
+  "collections": [
+    {
+      "type": "organization",
+      "title": "CERN and particle-physics laboratories",
+      "description": "CERN and peer particle-physics laboratories: CERN (the world's largest particle physics laboratory), Fermilab, and the Cavendish Laboratory at Cambridge, with their ROR records.",
+      "websiteUrl": "https://home.cern",
+      "keywords": [
+        "particle physics",
+        "CERN",
+        "Fermilab",
+        "Cavendish Laboratory",
+        "laboratories",
+        "physics"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "CERN",
+          "identifier": "01ggx4157"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "cern",
+          "identifierType": "wikidata",
+          "identifier": "Q42944",
+          "title": "CERN",
+          "description": "CERN: the international organization which operates the world's largest particle physics laboratory (Wikidata P856: home.cern).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q42944.json"
+          ]
+        },
+        {
+          "ref": "cern-ror",
+          "identifierType": "ror",
+          "identifier": "01ggx4157",
+          "title": "CERN",
+          "description": "CERN's Research Organization Registry record.",
+          "resourceType": "Other",
+          "sources": [
+            "https://api.ror.org/v2/organizations/01ggx4157"
+          ]
+        },
+        {
+          "ref": "fermi",
+          "identifierType": "wikidata",
+          "identifier": "Q337641",
+          "title": "Fermilab",
+          "description": "Fermilab: a high-energy particle physics laboratory in Illinois, U.S. (Wikidata P856: fnal.gov).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q337641.json"
+          ]
+        },
+        {
+          "ref": "fermi-ror",
+          "identifierType": "ror",
+          "identifier": "020hgte69",
+          "title": "Fermilab",
+          "description": "Fermilab's Research Organization Registry record.",
+          "resourceType": "Other",
+          "sources": [
+            "https://api.ror.org/v2/organizations/020hgte69"
+          ]
+        },
+        {
+          "ref": "cavendish",
+          "identifierType": "wikidata",
+          "identifier": "Q181892",
+          "title": "Cavendish Laboratory",
+          "description": "The Cavendish Laboratory: a physics laboratory at the University of Cambridge (Wikidata P856: phy.cam.ac.uk).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q181892.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

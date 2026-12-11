@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-040-philosophy",
+  "notes": "040: philosophy — the field record (Q5891), the Stanford Encyclopedia of Philosophy (Q824553), the Internet Encyclopedia of Philosophy (Q259513), PhilPapers (Q7181635), and the journal Philosophy of Science (Q1739521).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Philosophy",
+      "description": "Philosophy: the study of being, thought, knowledge, values, reason, mind, and language — the field record, the Stanford Encyclopedia of Philosophy, the Internet Encyclopedia of Philosophy, PhilPapers, and a journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "philosophy",
+        "Stanford Encyclopedia of Philosophy",
+        "Internet Encyclopedia of Philosophy",
+        "PhilPapers",
+        "being",
+        "knowledge"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "philosophy",
+          "identifierType": "wikidata",
+          "identifier": "Q5891",
+          "title": "philosophy",
+          "description": "Philosophy: the study of questions concerning being, thought, knowledge, values, reason, mind, and language (Wikidata P31: study of questions).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5891.json"
+          ]
+        },
+        {
+          "ref": "sep",
+          "identifierType": "wikidata",
+          "identifier": "Q824553",
+          "title": "Stanford Encyclopedia of Philosophy",
+          "description": "The Stanford Encyclopedia of Philosophy (SEP): an online philosophy encyclopedia and collection of peer-reviewed articles.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q824553.json"
+          ]
+        },
+        {
+          "ref": "iep",
+          "identifierType": "wikidata",
+          "identifier": "Q259513",
+          "title": "Internet Encyclopedia of Philosophy",
+          "description": "The Internet Encyclopedia of Philosophy (IEP): an online encyclopaedia (1995-).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q259513.json"
+          ]
+        },
+        {
+          "ref": "philpapers",
+          "identifierType": "wikidata",
+          "identifier": "Q7181635",
+          "title": "PhilPapers",
+          "description": "PhilPapers: an online directory of philosophy works.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7181635.json"
+          ]
+        },
+        {
+          "ref": "philosophy-of-science",
+          "identifierType": "wikidata",
+          "identifier": "Q1739521",
+          "title": "Philosophy of Science",
+          "description": "Philosophy of Science: an academic journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1739521.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-079-biochemistry",
+  "notes": "079: biochemistry — the field record (Q7094), the Journal of Biological Chemistry (Q867727), the Biochemical Journal (Q864221), Biochemistry (Q764876), and Biochemistry International (Q26839835).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Biochemistry",
+      "description": "Biochemistry: the study of chemical processes in living organisms — the field record, the Journal of Biological Chemistry, the Biochemical Journal, Biochemistry, and Biochemistry International.",
+      "websiteUrl": "",
+      "keywords": [
+        "biochemistry",
+        "Journal of Biological Chemistry",
+        "Biochemical Journal",
+        "Biochemistry journal",
+        "Biochemistry International",
+        "chemical processes"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "biochemistry",
+          "identifierType": "wikidata",
+          "identifier": "Q7094",
+          "title": "biochemistry",
+          "description": "Biochemistry: the study of chemical processes in living organisms (Wikidata P31: branch of biology).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7094.json"
+          ]
+        },
+        {
+          "ref": "jbc",
+          "identifierType": "wikidata",
+          "identifier": "Q867727",
+          "title": "Journal of Biological Chemistry",
+          "description": "Journal of Biological Chemistry (JBC): an academic journal published by the American Society for Biochemistry and Molecular Biology.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q867727.json"
+          ]
+        },
+        {
+          "ref": "biochemical-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q864221",
+          "title": "Biochemical Journal",
+          "description": "Biochemical Journal: a scientific journal published by Portland Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q864221.json"
+          ]
+        },
+        {
+          "ref": "biochemistry-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q764876",
+          "title": "Biochemistry",
+          "description": "Biochemistry: a scientific journal published by the American Chemical Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q764876.json"
+          ]
+        },
+        {
+          "ref": "biochemistry-international",
+          "identifierType": "wikidata",
+          "identifier": "Q26839835",
+          "title": "Biochemistry International",
+          "description": "Biochemistry International: a scientific journal.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q26839835.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

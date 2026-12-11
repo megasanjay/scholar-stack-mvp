@@ -1,0 +1,92 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-055-demography",
+  "notes": "055: demography — the field record (Q37732), the Demography journal (Q15716714), the Population Studies journal (Q15765522), the census (Q39825), the United States Census Bureau (Q637413), and the Population Reference Bureau (Q7229786).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Demography",
+      "description": "Demography: the science that deals with populations and their structures — the field record, the Demography and Population Studies journals, the census, the U.S. Census Bureau, and the Population Reference Bureau.",
+      "websiteUrl": "",
+      "keywords": [
+        "demography",
+        "Demography journal",
+        "Population Studies",
+        "census",
+        "United States Census Bureau",
+        "Population Reference Bureau"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "demography",
+          "identifierType": "wikidata",
+          "identifier": "Q37732",
+          "title": "demography",
+          "description": "Demography: the science that deals with populations and their structures statistically and theoretically (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q37732.json"
+          ]
+        },
+        {
+          "ref": "demography-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15716714",
+          "title": "Demography",
+          "description": "Demography: a journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15716714.json"
+          ]
+        },
+        {
+          "ref": "population-studies",
+          "identifierType": "wikidata",
+          "identifier": "Q15765522",
+          "title": "Population Studies",
+          "description": "Population Studies: an academic journal published by Taylor & Francis.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15765522.json"
+          ]
+        },
+        {
+          "ref": "census",
+          "identifierType": "wikidata",
+          "identifier": "Q39825",
+          "title": "census",
+          "description": "Census: a survey designed to collect data about all members of a population.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q39825.json"
+          ]
+        },
+        {
+          "ref": "us-census-bureau",
+          "identifierType": "wikidata",
+          "identifier": "Q637413",
+          "title": "United States Census Bureau",
+          "description": "The United States Census Bureau: the U.S. agency responsible for the census and related statistics (Wikidata P856: census.gov).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q637413.json"
+          ]
+        },
+        {
+          "ref": "population-reference-bureau",
+          "identifierType": "wikidata",
+          "identifier": "Q7229786",
+          "title": "Population Reference Bureau",
+          "description": "The Population Reference Bureau (PRB): a non-profit organization in the USA (Wikidata P856: prb.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7229786.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

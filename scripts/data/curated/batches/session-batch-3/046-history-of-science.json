@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-046-history-of-science",
+  "notes": "046: history of science — the field record (Q201486), the History of Science journal (Q15755969), the History of Science Society (Q1621074), the Osiris journal (Q1385493), and the Deutsches Museum (Q131617).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "History of science",
+      "description": "History of science: the study of the historical development of science and scientific knowledge — the field record, a journal, the History of Science Society, the Osiris journal, and the Deutsches Museum.",
+      "websiteUrl": "",
+      "keywords": [
+        "history of science",
+        "History of Science Society",
+        "Osiris",
+        "Deutsches Museum",
+        "scientific knowledge",
+        "academic journal"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "history-of-science",
+          "identifierType": "wikidata",
+          "identifier": "Q201486",
+          "title": "history of science",
+          "description": "The history of science: the study of the historical development of science and scientific knowledge (Wikidata P31: study of the historical development).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q201486.json"
+          ]
+        },
+        {
+          "ref": "history-of-science-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15755969",
+          "title": "History of Science",
+          "description": "History of Science: an academic journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15755969.json"
+          ]
+        },
+        {
+          "ref": "history-of-science-society",
+          "identifierType": "wikidata",
+          "identifier": "Q1621074",
+          "title": "History of Science Society",
+          "description": "The History of Science Society: a learned society.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1621074.json"
+          ]
+        },
+        {
+          "ref": "osiris",
+          "identifierType": "wikidata",
+          "identifier": "Q1385493",
+          "title": "Osiris",
+          "description": "Osiris: an academic journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1385493.json"
+          ]
+        },
+        {
+          "ref": "deutsches-museum",
+          "identifierType": "wikidata",
+          "identifier": "Q131617",
+          "title": "Deutsches Museum",
+          "description": "The Deutsches Museum: a museum of science and technology in Munich, Germany.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q131617.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-073-epidemiology",
+  "notes": "073: epidemiology — the field record (Q133805), the American Journal of Epidemiology (Q4744243), Epidemiology (Q5382707), the Journal of Epidemiology and Community Health (Q3428712), and Epidemiology and Infection (Q5382708).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Epidemiology",
+      "description": "Epidemiology: the study of the patterns, causes, and effects of health and disease conditions in defined populations — the field record, the American Journal of Epidemiology, Epidemiology, the Journal of Epidemiology and Community Health, and Epidemiology and Infection.",
+      "websiteUrl": "",
+      "keywords": [
+        "epidemiology",
+        "American Journal of Epidemiology",
+        "Epidemiology journal",
+        "Journal of Epidemiology and Community Health",
+        "Epidemiology and Infection",
+        "disease patterns"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "epidemiology",
+          "identifierType": "wikidata",
+          "identifier": "Q133805",
+          "title": "epidemiology",
+          "description": "Epidemiology: the study of the patterns, causes, and effects of health and disease conditions in defined populations (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q133805.json"
+          ]
+        },
+        {
+          "ref": "aje",
+          "identifierType": "wikidata",
+          "identifier": "Q4744243",
+          "title": "American Journal of Epidemiology",
+          "description": "American Journal of Epidemiology: a journal published by Oxford University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q4744243.json"
+          ]
+        },
+        {
+          "ref": "epidemiology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q5382707",
+          "title": "Epidemiology",
+          "description": "Epidemiology: a journal published by Lippincott Williams & Wilkins.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5382707.json"
+          ]
+        },
+        {
+          "ref": "jech",
+          "identifierType": "wikidata",
+          "identifier": "Q3428712",
+          "title": "Journal of Epidemiology and Community Health",
+          "description": "Journal of Epidemiology and Community Health (JECH): a journal published by BMJ.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q3428712.json"
+          ]
+        },
+        {
+          "ref": "epidemiology-infection",
+          "identifierType": "wikidata",
+          "identifier": "Q5382708",
+          "title": "Epidemiology and Infection",
+          "description": "Epidemiology and Infection: a journal published by Cambridge University Press.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5382708.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

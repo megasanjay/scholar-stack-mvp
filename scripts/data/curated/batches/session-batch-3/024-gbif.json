@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-024-gbif",
+  "notes": "024: GBIF as an organization collection (subjectIdentifier = ROR 05fjyn938, established 1999). Resources: the Wikidata record (Q1531570) and four GitHub repositories from the gbif org. No single canonical GBIF founding paper surfaced in Crossref, so none is included.",
+  "collections": [
+    {
+      "type": "organization",
+      "title": "Global Biodiversity Information Facility",
+      "description": "GBIF, the global biodiversity data infrastructure: its Wikidata record and ROR-registered organization, plus the open-source software its secretariat maintains for publishing and accessing species occurrence data.",
+      "subjectIdentifier": "05fjyn938",
+      "websiteUrl": "https://www.gbif.org",
+      "keywords": [
+        "biodiversity",
+        "species occurrences",
+        "biodiversity informatics",
+        "open data",
+        "species data",
+        "GBIF"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Global Biodiversity Information Facility",
+          "identifier": "05fjyn938"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "gbif",
+          "identifierType": "wikidata",
+          "identifier": "Q1531570",
+          "title": "Global Biodiversity Information Facility",
+          "description": "GBIF: an aggregator of scientific data on biodiversity and its data portal (Wikidata: biological database / data portal; homepage gbif.org).",
+          "resourceType": "Service",
+          "resourceSubType": "DataPortal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1531570.json"
+          ]
+        },
+        {
+          "ref": "pygbif",
+          "identifierType": "github",
+          "identifier": "gbif/pygbif",
+          "title": "pygbif",
+          "description": "pygbif: a Python package for searching and retrieving data from GBIF (MIT-licensed).",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/gbif/pygbif"
+          ]
+        },
+        {
+          "ref": "ipt",
+          "identifierType": "github",
+          "identifier": "gbif/ipt",
+          "title": "ipt",
+          "description": "ipt: the GBIF Integrated Publishing Toolkit, an open-source web application for publishing biodiversity datasets (Apache-2.0).",
+          "resourceType": "Software",
+          "resourceSubType": "WebApplication",
+          "sources": [
+            "https://api.github.com/repos/gbif/ipt"
+          ]
+        },
+        {
+          "ref": "pipelines",
+          "identifierType": "github",
+          "identifier": "gbif/pipelines",
+          "title": "pipelines",
+          "description": "pipelines: GBIF's data processing pipelines, Apache-2.0 licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/gbif/pipelines"
+          ]
+        },
+        {
+          "ref": "maps",
+          "identifierType": "github",
+          "identifier": "gbif/maps",
+          "title": "maps",
+          "description": "maps: GBIF's species distribution mapping application, Apache-2.0 licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "WebApplication",
+          "sources": [
+            "https://api.github.com/repos/gbif/maps"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

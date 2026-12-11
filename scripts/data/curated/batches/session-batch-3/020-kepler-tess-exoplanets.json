@@ -1,0 +1,273 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-020-kepler-tess-exoplanets",
+  "notes": "020: founding papers, target catalogs and analysis software for the Kepler and TESS exoplanet space missions. All identifiers verified via Crossref, GitHub API, Wikidata EntityData, PyPI and ROR before writing.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Kepler and TESS exoplanet missions",
+      "description": "Founding papers, target catalogs and analysis software for NASA's Kepler and TESS exoplanet space missions. Includes the mission papers, the Kepler DR25 and TESS Input Catalog papers, the emcee, exoplanet, lightkurve and wotan toolkits, the NASA Exoplanet Archive and the missions' Wikidata records.",
+      "keywords": [
+        "exoplanets",
+        "Kepler mission",
+        "TESS",
+        "transit photometry",
+        "space telescopes",
+        "NASA",
+        "MCMC",
+        "astronomical time series",
+        "planetary catalogs",
+        "TESS Input Catalog",
+        "circumstellar habitable zone",
+        "open-source software"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "NASA",
+          "identifier": "027ka1x80"
+        },
+        {
+          "nameType": "Organizational",
+          "givenName": "Massachusetts Institute of Technology",
+          "identifier": "042nb2s44"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "borucki-2010",
+          "identifierType": "doi",
+          "identifier": "10.1126/science.1185402",
+          "title": "Kepler Planet-Detection Mission: Introduction and First Results",
+          "description": "Borucki et al., Science 327:977-980 (2010). The founding paper of the Kepler mission: NASA's first mission capable of detecting Earth-size planets around other stars via the transit method. Describes the spacecraft, target selection in a fixed field toward Cygnus, and the first planet candidates.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1126/science.1185402"
+          ]
+        },
+        {
+          "ref": "koch-2010",
+          "identifierType": "doi",
+          "identifier": "10.1088/2041-8205/713/2/L79",
+          "title": "KEPLER MISSION DESIGN, REALIZED PHOTOMETRIC PERFORMANCE, AND EARLY SCIENCE",
+          "description": "Koch et al., ApJ 713:L79-L86 (2010). Describes the design of the Kepler photometer and its realized photometric performance, and reports early science from commissioning observations of the Kepler field.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "Letter",
+          "sources": [
+            "https://api.crossref.org/works/10.1088/2041-8205/713/2/L79"
+          ]
+        },
+        {
+          "ref": "thompson-2018",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-4365/aab4f9",
+          "title": "Planetary Candidates Observed by Kepler. VIII. A Fully Automated Catalog with Measured Completeness and Reliability Based on Data Release 25",
+          "description": "Thompson et al., ApJS 235:38 (2018). The final catalog paper for Kepler planets and candidates: a fully automated catalog built from Kepler Data Release 25, with measured completeness and reliability for every candidate.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/1538-4365/aab4f9"
+          ]
+        },
+        {
+          "ref": "ricker-2015",
+          "identifierType": "doi",
+          "identifier": "10.1117/1.JATIS.1.1.014003",
+          "title": "Transiting Exoplanet Survey Satellite",
+          "description": "Ricker et al., Journal of Astronomical Telescopes, Instruments, and Systems 1(1):014003. The TESS mission paper: describes the spaceborne all-sky transit survey mission, its four-camera telescope and survey strategy, and the expected yield of exoplanets transiting bright nearby stars.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1117/1.JATIS.1.1.014003"
+          ]
+        },
+        {
+          "ref": "ricker-2014",
+          "identifierType": "doi",
+          "identifier": "10.1117/12.2063489",
+          "title": "Transiting Exoplanet Survey Satellite (TESS)",
+          "description": "Ricker et al., Proc. SPIE 9143 (2014). The SPIE proceedings description of the TESS mission: a spaceborne all-sky survey for transiting exoplanets around the brightest and nearest stars, bridging Kepler's legacy to targets suitable for follow-up characterization.",
+          "resourceType": "ConferencePaper",
+          "resourceSubType": "FullPaper",
+          "sources": [
+            "https://api.crossref.org/works/10.1117/12.2063489"
+          ]
+        },
+        {
+          "ref": "stassun-2018",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-3881/aad050",
+          "title": "The TESS Input Catalog and Candidate Target List",
+          "description": "Stassun et al., AJ 156:102 (2018). Defines the TESS Input Catalog and candidate target list: the stellar catalog and target selection that drive TESS observations, with distances, radii and effective temperatures for candidate targets.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/1538-3881/aad050"
+          ]
+        },
+        {
+          "ref": "stassun-2019",
+          "identifierType": "doi",
+          "identifier": "10.3847/1538-3881/ab3467",
+          "title": "The Revised TESS Input Catalog and Candidate Target List",
+          "description": "Stassun et al., AJ 158:138 (2019). The revised TESS Input Catalog: an update to the mission's target catalog using Gaia DR2 astrometry, with improved stellar parameters, distances and radii for TESS target selection.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.3847/1538-3881/ab3467"
+          ]
+        },
+        {
+          "ref": "foreman-mackey-2013",
+          "identifierType": "doi",
+          "identifier": "10.1086/670067",
+          "title": "emcee: The MCMC Hammer",
+          "description": "Foreman-Mackey et al., PASP 125:306-312 (2013). Describes emcee, the pure-Python implementation of the affine-invariant ensemble sampler for Markov chain Monte Carlo sampling, now a standard tool for exoplanet transit and radial-velocity modeling.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1086/670067"
+          ]
+        },
+        {
+          "ref": "emcee",
+          "identifierType": "github",
+          "identifier": "dfm/emcee",
+          "title": "emcee",
+          "description": "The Python ensemble sampling toolkit for affine-invariant MCMC, by Daniel Foreman-Mackey and collaborators. MIT-licensed; described in Foreman-Mackey et al. 2013, PASP 125:306.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/dfm/emcee"
+          ]
+        },
+        {
+          "ref": "exoplanet",
+          "identifierType": "github",
+          "identifier": "exoplanet-dev/exoplanet",
+          "title": "exoplanet",
+          "description": "Fast and scalable MCMC for exoplanet data and other astronomical time series: transit and radial-velocity modeling. MIT-licensed; citable software release doi:10.5281/zenodo.1998447.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/exoplanet-dev/exoplanet",
+            "https://api.datacite.org/dois/10.5281/zenodo.1998447"
+          ]
+        },
+        {
+          "ref": "tess-point",
+          "identifierType": "github",
+          "identifier": "tessgi/tess-point",
+          "title": "tess-point",
+          "description": "Determine pixel coordinates for TESS targets: point-spread function tools for the TESS mission, from the TESS Guest Investigator program. MIT-licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/tessgi/tess-point"
+          ]
+        },
+        {
+          "ref": "wotan",
+          "identifierType": "github",
+          "identifier": "hippke/wotan",
+          "title": "wotan",
+          "description": "Automagically remove trends from time-series data: robust detrending and filtering of stellar light curves, widely used in exoplanet transit searches. MIT-licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/hippke/wotan"
+          ]
+        },
+        {
+          "ref": "lightkurve",
+          "identifierType": "github",
+          "identifier": "lightkurve/lightkurve",
+          "title": "lightkurve",
+          "description": "A friendly package for Kepler & TESS time series analysis in Python: download, analyze and plot Kepler, K2 and TESS light curves, with tools for transit search and detrending. MIT-licensed.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/lightkurve/lightkurve"
+          ]
+        },
+        {
+          "ref": "ziggy",
+          "identifierType": "github",
+          "identifier": "nasa/ziggy",
+          "title": "Ziggy",
+          "description": "Ziggy: a portable, scalable infrastructure for science data processing pipelines; per its CITATION.cff it is the child of the TESS pipeline and the grandchild of the Kepler Pipeline. Developed under the NASA GitHub organization.",
+          "resourceType": "Software",
+          "resourceSubType": "Framework",
+          "sources": [
+            "https://api.github.com/repos/nasa/ziggy"
+          ]
+        },
+        {
+          "ref": "wd-kepler",
+          "identifierType": "wikidata",
+          "identifier": "Q47272",
+          "title": "Kepler Space Telescope",
+          "description": "The Kepler space telescope: NASA mission launched in 2009 to survey a fixed field toward Cygnus for Earth-size planets and other exoplanets via transits; its results established that planets are common in the Milky Way.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q47272.json"
+          ]
+        },
+        {
+          "ref": "wd-tess",
+          "identifierType": "wikidata",
+          "identifier": "Q1323537",
+          "title": "Transiting Exoplanet Survey Satellite",
+          "description": "The Transiting Exoplanet Survey Satellite (TESS): NASA mission launched in 2018, surveying nearly the full sky for transiting exoplanets around the brightest and nearest stars, designed to find worlds amenable to follow-up characterization.",
+          "resourceType": "Instrument",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1323537.json"
+          ]
+        },
+        {
+          "ref": "wd-exoplanet",
+          "identifierType": "wikidata",
+          "identifier": "Q44559",
+          "title": "exoplanet",
+          "description": "An exoplanet: a planet orbiting a star other than the Sun. Thousands are now known, most discovered by the transit method used by missions such as Kepler and TESS.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q44559.json"
+          ]
+        },
+        {
+          "ref": "wd-habitable-zone",
+          "identifierType": "wikidata",
+          "identifier": "Q215913",
+          "title": "circumstellar habitable zone",
+          "description": "The circumstellar habitable zone: the range of orbital distances around a star within which liquid water could exist on a planet's surface. A central concept in the search for habitable exoplanets.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q215913.json"
+          ]
+        },
+        {
+          "ref": "wd-exoplanet-archive",
+          "identifierType": "wikidata",
+          "identifier": "Q5420639",
+          "title": "Exoplanet Archive",
+          "description": "The NASA Exoplanet Archive: a public data portal of calibrated exoplanet and stellar catalog values, funded by NASA and hosted at IPAC/Caltech; the central archive for exoplanet observations from missions including Kepler and TESS.",
+          "resourceType": "Service",
+          "resourceSubType": "DataPortal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q5420639.json"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "emcee",
+          "type": "IsDocumentedBy",
+          "target": "foreman-mackey-2013"
+        }
+      ]
+    }
+  ]
+}

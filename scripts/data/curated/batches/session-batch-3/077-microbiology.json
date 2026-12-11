@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-077-microbiology",
+  "notes": "077: microbiology — the field record (Q7193), the Journal of Bacteriology (Q478419), the Microbiology journal (Q11339587), Microbiology Resource Announcements (Q66317040), and Microbiology and Immunology (Q15767399).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Microbiology",
+      "description": "Microbiology: the study of microscopic organisms — the field record, the Journal of Bacteriology, the Microbiology journal, Microbiology Resource Announcements, and Microbiology and Immunology.",
+      "websiteUrl": "",
+      "keywords": [
+        "microbiology",
+        "Journal of Bacteriology",
+        "Microbiology journal",
+        "Microbiology Resource Announcements",
+        "Microbiology and Immunology",
+        "microscopic organisms"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "microbiology",
+          "identifierType": "wikidata",
+          "identifier": "Q7193",
+          "title": "microbiology",
+          "description": "Microbiology: the study of microscopic organisms — bacteria, viruses, fungi, protozoa, and other microbes (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7193.json"
+          ]
+        },
+        {
+          "ref": "journal-of-bacteriology",
+          "identifierType": "wikidata",
+          "identifier": "Q478419",
+          "title": "Journal of Bacteriology",
+          "description": "Journal of Bacteriology: a scientific journal published by the American Society for Microbiology.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q478419.json"
+          ]
+        },
+        {
+          "ref": "microbiology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q11339587",
+          "title": "Microbiology",
+          "description": "Microbiology: a scientific journal published by Microbiology Society.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q11339587.json"
+          ]
+        },
+        {
+          "ref": "microbiology-resource-announcements",
+          "identifierType": "wikidata",
+          "identifier": "Q66317040",
+          "title": "Microbiology Resource Announcements",
+          "description": "Microbiology Resource Announcements: a scientific journal published by the American Society for Microbiology.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q66317040.json"
+          ]
+        },
+        {
+          "ref": "microbiology-immunology",
+          "identifierType": "wikidata",
+          "identifier": "Q15767399",
+          "title": "Microbiology and Immunology",
+          "description": "Microbiology and Immunology: a scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15767399.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

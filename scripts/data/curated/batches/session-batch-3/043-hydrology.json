@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-043-hydrology",
+  "notes": "043: hydrology — the field record (Q42250), the Hydrology and Earth System Sciences journal (Q15755050), the USGS Water Resources Mission Area (Q97943751) and its streamgaging stations (Q130304143), and the GloFAS article (Q21128890).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Hydrology",
+      "description": "Hydrology: the science of water above, on and below the Earth's surface — the field record, the HESS journal, the USGS water mission area and its streamgaging stations, and the GloFAS forecast article.",
+      "websiteUrl": "",
+      "keywords": [
+        "hydrology",
+        "water",
+        "USGS",
+        "GloFAS",
+        "streamflow",
+        "flood early warning"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "hydrology",
+          "identifierType": "wikidata",
+          "identifier": "Q42250",
+          "title": "hydrology",
+          "description": "Hydrology: the science that deals with water above, on and below the Earth's surface (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q42250.json"
+          ]
+        },
+        {
+          "ref": "hess",
+          "identifierType": "wikidata",
+          "identifier": "Q15755050",
+          "title": "Hydrology and Earth System Sciences",
+          "description": "Hydrology and Earth System Sciences: a peer-reviewed open-access scientific journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15755050.json"
+          ]
+        },
+        {
+          "ref": "usgs-water",
+          "identifierType": "wikidata",
+          "identifier": "Q97943751",
+          "title": "USGS Water Resources Mission Area",
+          "description": "The USGS Water Resources Mission Area: a mission area of the U.S. Geological Survey that studies water resources.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q97943751.json"
+          ]
+        },
+        {
+          "ref": "usgs-streamgage",
+          "identifierType": "wikidata",
+          "identifier": "Q130304143",
+          "title": "USGS streamgaging station",
+          "description": "A USGS streamgaging station: a surface water level monitoring site operated by the United States Geological Survey.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q130304143.json"
+          ]
+        },
+        {
+          "ref": "glofas",
+          "identifierType": "wikidata",
+          "identifier": "Q21128890",
+          "title": "GloFAS - global ensemble streamflow forecasting and flood early warning",
+          "description": "GloFAS: a scientific article published in 2012 on global ensemble streamflow forecasting and flood early warning.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q21128890.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

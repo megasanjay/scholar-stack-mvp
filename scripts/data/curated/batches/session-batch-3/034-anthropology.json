@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-034-anthropology",
+  "notes": "034: anthropology — the field record (Q23404), the journal Anthropology and Archeology of Eurasia (Q15763372), a 2009 book (Q140039317), a book chapter (Q140215515), and theological anthropology (Q1275703).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Anthropology",
+      "description": "Anthropology: the scientific study of humans, human behavior, and societies — the field record, an academic journal, a 2009 book, a book chapter, and theological anthropology.",
+      "websiteUrl": "",
+      "keywords": [
+        "anthropology",
+        "human behavior",
+        "societies",
+        "culture",
+        "ethnography",
+        "theological anthropology"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "anthropology",
+          "identifierType": "wikidata",
+          "identifier": "Q23404",
+          "title": "anthropology",
+          "description": "Anthropology: the scientific study of humans, human behavior, and societies (Wikidata P31: scientific study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q23404.json"
+          ]
+        },
+        {
+          "ref": "aa-eurasia",
+          "identifierType": "wikidata",
+          "identifier": "Q15763372",
+          "title": "Anthropology and Archeology of Eurasia",
+          "description": "Anthropology and Archeology of Eurasia: an academic journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15763372.json"
+          ]
+        },
+        {
+          "ref": "anthro-book-2009",
+          "identifierType": "wikidata",
+          "identifier": "Q140039317",
+          "title": "Anthropology",
+          "description": "Anthropology: a book published by University of Toronto Press (2009).",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q140039317.json"
+          ]
+        },
+        {
+          "ref": "anthro-chapter",
+          "identifierType": "wikidata",
+          "identifier": "Q140215515",
+          "title": "ANTHROPOLOGY",
+          "description": "ANTHROPOLOGY: a book chapter in The Politics of Method in the Human Sciences.",
+          "resourceType": "BookChapter",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q140215515.json"
+          ]
+        },
+        {
+          "ref": "theological-anthro",
+          "identifierType": "wikidata",
+          "identifier": "Q1275703",
+          "title": "theological anthropology",
+          "description": "Theological anthropology: a part of theology about doctrines about human beings.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1275703.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

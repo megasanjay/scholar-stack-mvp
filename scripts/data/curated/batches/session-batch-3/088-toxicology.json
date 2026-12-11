@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-088-toxicology",
+  "notes": "088: toxicology — the field record (Q7218), the Toxicology journal (Q1666328), Toxicology and Applied Pharmacology (Q2446974), Food and Chemical Toxicology (Q776926), and Toxicology Letters (Q1796854).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Toxicology",
+      "description": "Toxicology: the branch of biology, chemistry, and medicine concerned with the adverse effects of chemical substances — the field record, the Toxicology journal, Toxicology and Applied Pharmacology, Food and Chemical Toxicology, and Toxicology Letters.",
+      "websiteUrl": "",
+      "keywords": [
+        "toxicology",
+        "Toxicology journal",
+        "Toxicology and Applied Pharmacology",
+        "Food and Chemical Toxicology",
+        "Toxicology Letters",
+        "adverse effects"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "toxicology",
+          "identifierType": "wikidata",
+          "identifier": "Q7218",
+          "title": "toxicology",
+          "description": "Toxicology: the branch of biology, chemistry, and medicine concerned with the adverse effects of chemical substances on living organisms (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7218.json"
+          ]
+        },
+        {
+          "ref": "toxicology-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q1666328",
+          "title": "Toxicology",
+          "description": "Toxicology: a peer-reviewed scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1666328.json"
+          ]
+        },
+        {
+          "ref": "tox-applied-pharmacology",
+          "identifierType": "wikidata",
+          "identifier": "Q2446974",
+          "title": "Toxicology and Applied Pharmacology",
+          "description": "Toxicology and Applied Pharmacology: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2446974.json"
+          ]
+        },
+        {
+          "ref": "food-chemical-toxicology",
+          "identifierType": "wikidata",
+          "identifier": "Q776926",
+          "title": "Food and Chemical Toxicology",
+          "description": "Food and Chemical Toxicology: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q776926.json"
+          ]
+        },
+        {
+          "ref": "toxicology-letters",
+          "identifierType": "wikidata",
+          "identifier": "Q1796854",
+          "title": "Toxicology Letters",
+          "description": "Toxicology Letters: a scientific journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1796854.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

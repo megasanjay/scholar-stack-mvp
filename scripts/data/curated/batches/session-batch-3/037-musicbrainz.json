@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-037-musicbrainz",
+  "notes": "037: MusicBrainz — database record (Q14005), Picard tagger (Q117725), MusicBrainz for Android (Q102046971), artist ID (Q19832969), and the release data element (Q115329945).",
+  "collections": [
+    {
+      "type": "project",
+      "title": "MusicBrainz",
+      "description": "MusicBrainz: the online music metadata database — its core record, the Picard tagger, the Android app, the artist ID scheme, and the release data element.",
+      "websiteUrl": "https://musicbrainz.org/",
+      "keywords": [
+        "music metadata",
+        "open data",
+        "MusicBrainz",
+        "Picard",
+        "music database",
+        "metadata"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "musicbrainz",
+          "identifierType": "wikidata",
+          "identifier": "Q14005",
+          "title": "MusicBrainz",
+          "description": "MusicBrainz: an online music metadata database (Wikidata P856: musicbrainz.org).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q14005.json"
+          ]
+        },
+        {
+          "ref": "picard",
+          "identifierType": "wikidata",
+          "identifier": "Q117725",
+          "title": "MusicBrainz Picard",
+          "description": "MusicBrainz Picard: a software application for identifying, tagging, and organising digital audio recordings (Wikidata P856: picard.musicbrainz.org).",
+          "resourceType": "Software",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q117725.json"
+          ]
+        },
+        {
+          "ref": "mb-artist-id",
+          "identifierType": "wikidata",
+          "identifier": "Q19832969",
+          "title": "MusicBrainz artist ID",
+          "description": "The MusicBrainz artist ID: an artist identifier used in MusicBrainz.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q19832969.json"
+          ]
+        },
+        {
+          "ref": "mb-android",
+          "identifierType": "wikidata",
+          "identifier": "Q102046971",
+          "title": "MusicBrainz for Android",
+          "description": "MusicBrainz for Android: a mobile app for viewing MusicBrainz data on the Android platform.",
+          "resourceType": "Software",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q102046971.json"
+          ]
+        },
+        {
+          "ref": "mb-release",
+          "identifierType": "wikidata",
+          "identifier": "Q115329945",
+          "title": "MusicBrainz release",
+          "description": "The MusicBrainz release: a data element that represents a music release in MusicBrainz.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q115329945.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

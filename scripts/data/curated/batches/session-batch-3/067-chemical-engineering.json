@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-067-chemical-engineering",
+  "notes": "067: chemical engineering — the field record (Q83588), the Chemical Engineering Journal (Q15755357), Chemical Engineering Science (Q15716780), AIChE Journal (Q15753322), and Chemical Engineering (Q15765401).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Chemical engineering",
+      "description": "Chemical engineering: the branch of science that applies physical sciences and life sciences to produce, transform, transport, and properly use chemicals, materials and energy — the field record, the Chemical Engineering Journal, Chemical Engineering Science, AIChE Journal, and Chemical Engineering journals.",
+      "websiteUrl": "",
+      "keywords": [
+        "chemical engineering",
+        "Chemical Engineering Journal",
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Chemical Engineering",
+        "chemicals"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "chemical-engineering",
+          "identifierType": "wikidata",
+          "identifier": "Q83588",
+          "title": "chemical engineering",
+          "description": "Chemical engineering: the branch of science that applies physical sciences and life sciences together with applied mathematics and economics to produce, transform, transport, and properly use chemicals, materials and energy (Wikidata P31: branch of chemical engineering).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q83588.json"
+          ]
+        },
+        {
+          "ref": "ce-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15755357",
+          "title": "Chemical Engineering Journal",
+          "description": "Chemical Engineering Journal: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15755357.json"
+          ]
+        },
+        {
+          "ref": "chemical-engineering-science",
+          "identifierType": "wikidata",
+          "identifier": "Q15716780",
+          "title": "Chemical Engineering Science",
+          "description": "Chemical Engineering Science: a journal published by Elsevier.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15716780.json"
+          ]
+        },
+        {
+          "ref": "aiche-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q15753322",
+          "title": "AIChE Journal",
+          "description": "AIChE Journal: a journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15753322.json"
+          ]
+        },
+        {
+          "ref": "chemical-engineering-progress",
+          "identifierType": "wikidata",
+          "identifier": "Q15765401",
+          "title": "Chemical Engineering",
+          "description": "Chemical Engineering: a journal.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15765401.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

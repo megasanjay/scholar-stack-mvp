@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-048-computer-science",
+  "notes": "048: computer science — the field record (Q21198), the ACM (Q127992), the IEEE (Q131566), Communications of the ACM (Q1120519), and informatics (Q4027615).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Computer science",
+      "description": "Computer science: the study of computation — the field record, the ACM and the IEEE professional associations, Communications of the ACM, and informatics as a study of computational systems.",
+      "websiteUrl": "",
+      "keywords": [
+        "computer science",
+        "ACM",
+        "IEEE",
+        "Communications of the ACM",
+        "informatics",
+        "computation"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "computer-science",
+          "identifierType": "wikidata",
+          "identifier": "Q21198",
+          "title": "computer science",
+          "description": "Computer science: the study of computation (Wikidata P31: study of computation).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q21198.json"
+          ]
+        },
+        {
+          "ref": "acm",
+          "identifierType": "wikidata",
+          "identifier": "Q127992",
+          "title": "Association for Computing Machinery",
+          "description": "The Association for Computing Machinery (ACM): an international learned society for computing.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q127992.json"
+          ]
+        },
+        {
+          "ref": "ieee",
+          "identifierType": "wikidata",
+          "identifier": "Q131566",
+          "title": "Institute of Electrical and Electronics Engineers",
+          "description": "The Institute of Electrical and Electronics Engineers (IEEE): an American professional association for electronic engineering.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q131566.json"
+          ]
+        },
+        {
+          "ref": "cacm",
+          "identifierType": "wikidata",
+          "identifier": "Q1120519",
+          "title": "Communications of the ACM",
+          "description": "Communications of the ACM: a journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1120519.json"
+          ]
+        },
+        {
+          "ref": "informatica",
+          "identifierType": "wikidata",
+          "identifier": "Q4027615",
+          "title": "informatics",
+          "description": "Informatics: the study of computational systems, especially those for data processing.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q4027615.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-070-mathematics",
+  "notes": "070: mathematics — the field record (Q395), Annals of Mathematics (Q564426), the Mathematics Genealogy Project (Q829984), the MDPI Mathematics journal (Q50816266), and the Annals of Mathematics Studies series (Q15763006).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Mathematics",
+      "description": "Mathematics: the field of study concerned with numbers, quantity, structure, space, and change — the field record, Annals of Mathematics, the Mathematics Genealogy Project, the MDPI Mathematics journal, and the Annals of Mathematics Studies monograph series.",
+      "websiteUrl": "",
+      "keywords": [
+        "mathematics",
+        "Annals of Mathematics",
+        "Mathematics Genealogy Project",
+        "Mathematics journal",
+        "Annals of Mathematics Studies",
+        "numbers"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "mathematics",
+          "identifierType": "wikidata",
+          "identifier": "Q395",
+          "title": "mathematics",
+          "description": "Mathematics: the field of study concerned with numbers, quantity, structure, space, and change (Wikidata P31: field of study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q395.json"
+          ]
+        },
+        {
+          "ref": "annals-of-mathematics",
+          "identifierType": "wikidata",
+          "identifier": "Q564426",
+          "title": "Annals of Mathematics",
+          "description": "Annals of Mathematics: a mathematics journal published by Princeton University and the Institute for Advanced Study.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q564426.json"
+          ]
+        },
+        {
+          "ref": "math-genealogy",
+          "identifierType": "wikidata",
+          "identifier": "Q829984",
+          "title": "Mathematics Genealogy Project",
+          "description": "Mathematics Genealogy Project: a web-based database for the academic genealogy of mathematicians.",
+          "resourceType": "InteractiveResource",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q829984.json"
+          ]
+        },
+        {
+          "ref": "mathematics-mdpi",
+          "identifierType": "wikidata",
+          "identifier": "Q50816266",
+          "title": "Mathematics",
+          "description": "Mathematics: an academic journal published by MDPI AG, covering the subject of mathematics.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q50816266.json"
+          ]
+        },
+        {
+          "ref": "annals-math-studies",
+          "identifierType": "wikidata",
+          "identifier": "Q15763006",
+          "title": "Annals of Mathematics Studies",
+          "description": "Annals of Mathematics Studies: a monograph series.",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q15763006.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-023-allen-brain-atlas",
+  "notes": "023: the Allen Brain Atlas — three journal papers (Crossref-verified DOIs), the atlas database record (Wikidata Q4731548, P31: biological database) and the AllenSDK library. The Lein Nature paper's Crossref issued year is 2006 (online) though it is often cited as 2007; description avoids the year.",
+  "collections": [
+    {
+      "type": "project",
+      "title": "Allen Brain Atlas",
+      "description": "The Allen Institute's Allen Brain Atlas: the Nature papers on the mouse brain gene-expression atlas and mesoscale connectome, the atlas portal paper, the database record and the AllenSDK data-access library.",
+      "websiteUrl": "http://www.brain-map.org/",
+      "keywords": [
+        "neuroscience",
+        "brain atlas",
+        "gene expression",
+        "connectome",
+        "mouse brain",
+        "neuroinformatics"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "Allen Institute",
+          "identifier": "03cpe7c52"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "lein-nature",
+          "identifierType": "doi",
+          "identifier": "10.1038/nature05453",
+          "title": "Genome-wide atlas of gene expression in the adult mouse brain",
+          "description": "Nature paper (Lein et al.) presenting the genome-wide atlas of gene expression in the adult mouse brain, the flagship publication of the Allen Mouse Brain Atlas.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/nature05453"
+          ]
+        },
+        {
+          "ref": "oh-nature",
+          "identifierType": "doi",
+          "identifier": "10.1038/nature13186",
+          "title": "A mesoscale connectome of the mouse brain",
+          "description": "Nature paper (Oh et al., 2014) presenting a mesoscale connectome of the mouse brain, from the Allen Institute.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1038/nature13186"
+          ]
+        },
+        {
+          "ref": "nar-2012",
+          "identifierType": "doi",
+          "identifier": "10.1093/nar/gks1042",
+          "title": "Allen Brain Atlas: an integrated spatio-temporal portal for exploring the central nervous system",
+          "description": "Nucleic Acids Research paper (2012) describing the Allen Brain Atlas integrated spatio-temporal portal for exploring the central nervous system.",
+          "resourceType": "JournalArticle",
+          "resourceSubType": "ResearchArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1093/nar/gks1042"
+          ]
+        },
+        {
+          "ref": "brain-atlas",
+          "identifierType": "wikidata",
+          "identifier": "Q4731548",
+          "title": "Allen Brain Atlas",
+          "description": "The Allen Brain Atlas: a brain cell database and website (Wikidata: biological database, homepage brain-map.org).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q4731548.json"
+          ]
+        },
+        {
+          "ref": "allensdk",
+          "identifierType": "github",
+          "identifier": "AllenInstitute/AllenSDK",
+          "title": "AllenSDK",
+          "description": "AllenSDK: code for reading and processing Allen Institute for Brain Science data.",
+          "resourceType": "Software",
+          "resourceSubType": "Library",
+          "sources": [
+            "https://api.github.com/repos/AllenInstitute/AllenSDK"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "lein-nature",
+          "type": "Describes",
+          "target": "brain-atlas"
+        },
+        {
+          "source": "oh-nature",
+          "type": "Describes",
+          "target": "brain-atlas"
+        },
+        {
+          "source": "nar-2012",
+          "type": "Describes",
+          "target": "brain-atlas"
+        }
+      ]
+    }
+  ]
+}

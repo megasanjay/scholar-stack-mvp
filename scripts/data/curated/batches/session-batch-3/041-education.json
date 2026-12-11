@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-041-education",
+  "notes": "041: education — the field record (Q8434), UNESCO (Q7809), the OECD (Q41550) and its PISA study (Q323481), and pedagogy (Q7922).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Education",
+      "description": "Education: the transmission of knowledge and skills — the field record, UNESCO, the OECD and its PISA study, and pedagogy as a scholarly field.",
+      "websiteUrl": "",
+      "keywords": [
+        "education",
+        "UNESCO",
+        "OECD",
+        "PISA",
+        "pedagogy",
+        "knowledge transmission"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "education",
+          "identifierType": "wikidata",
+          "identifier": "Q8434",
+          "title": "education",
+          "description": "Education: the transmission of knowledge and skills (Wikidata P31: transmission of knowledge).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q8434.json"
+          ]
+        },
+        {
+          "ref": "unesco",
+          "identifierType": "wikidata",
+          "identifier": "Q7809",
+          "title": "UNESCO",
+          "description": "UNESCO: a specialised agency of the United Nations for education, science, and culture.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7809.json"
+          ]
+        },
+        {
+          "ref": "oecd",
+          "identifierType": "wikidata",
+          "identifier": "Q41550",
+          "title": "Organization for Economic Cooperation and Development",
+          "description": "The Organisation for Economic Co-operation and Development (OECD): a 1961-founded intergovernmental body for data, policy analysis, and coordination.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q41550.json"
+          ]
+        },
+        {
+          "ref": "pisa",
+          "identifierType": "wikidata",
+          "identifier": "Q323481",
+          "title": "Programme for International Student Assessment",
+          "description": "The Programme for International Student Assessment (PISA): a scholastic performance study by the OECD.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q323481.json"
+          ]
+        },
+        {
+          "ref": "pedagogy",
+          "identifierType": "wikidata",
+          "identifier": "Q7922",
+          "title": "pedagogy",
+          "description": "Pedagogy: the theory and practice of teaching and learning, shaped by cultural and historical contexts.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7922.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

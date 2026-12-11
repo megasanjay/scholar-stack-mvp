@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-078-anatomy",
+  "notes": "078: anatomy — the field record (Q514), the Journal of Anatomy (Q2108124), The Anatomical Record (Q2725967), Anatomy and Embryology (Q1983570), and Anatomy & Cell Biology (Q26853804).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Anatomy",
+      "description": "Anatomy: the study of the internal structure of organisms — the field record, the Journal of Anatomy, The Anatomical Record, Anatomy and Embryology, and Anatomy & Cell Biology.",
+      "websiteUrl": "",
+      "keywords": [
+        "anatomy",
+        "Journal of Anatomy",
+        "The Anatomical Record",
+        "Anatomy and Embryology",
+        "Anatomy & Cell Biology",
+        "internal structure"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "anatomy",
+          "identifierType": "wikidata",
+          "identifier": "Q514",
+          "title": "anatomy",
+          "description": "Anatomy: the study of the internal structure of organisms and their parts (Wikidata P31: academic discipline).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q514.json"
+          ]
+        },
+        {
+          "ref": "journal-of-anatomy",
+          "identifierType": "wikidata",
+          "identifier": "Q2108124",
+          "title": "Journal of Anatomy",
+          "description": "Journal of Anatomy: a peer-reviewed scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2108124.json"
+          ]
+        },
+        {
+          "ref": "anatomical-record",
+          "identifierType": "wikidata",
+          "identifier": "Q2725967",
+          "title": "The Anatomical Record",
+          "description": "The Anatomical Record: a peer-reviewed scientific journal published by Wiley.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q2725967.json"
+          ]
+        },
+        {
+          "ref": "anatomy-embryology",
+          "identifierType": "wikidata",
+          "identifier": "Q1983570",
+          "title": "Anatomy and Embryology",
+          "description": "Anatomy and Embryology: a scientific journal published by Springer.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q1983570.json"
+          ]
+        },
+        {
+          "ref": "anatomy-cell-biology",
+          "identifierType": "wikidata",
+          "identifier": "Q26853804",
+          "title": "Anatomy & Cell Biology",
+          "description": "Anatomy & Cell Biology: a scientific journal.",
+          "resourceType": "Journal",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q26853804.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

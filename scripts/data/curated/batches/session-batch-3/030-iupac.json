@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-030-iupac",
+  "notes": "030: IUPAC — organization record (Q33438), ROR 03ne2zw20, the Compendium of Chemical Terminology (Gold Book, Q902163) and its 4th edition (Q21558528), and the official IUPAC Dissociation-Constants GitHub dataset.",
+  "collections": [
+    {
+      "type": "organization",
+      "title": "IUPAC",
+      "description": "IUPAC: the international organization representing chemists, its ROR record, the Compendium of Chemical Terminology (Gold Book) and its 4th edition, and the official Dissociation-Constants dataset.",
+      "subjectIdentifier": "03ne2zw20",
+      "websiteUrl": "https://iupac.org/",
+      "keywords": [
+        "chemistry",
+        "nomenclature",
+        "standards",
+        "chemical terminology",
+        "Gold Book",
+        "IUPAC"
+      ],
+      "license": "CC0-1.0",
+      "creators": [
+        {
+          "nameType": "Organizational",
+          "givenName": "International Union of Pure and Applied Chemistry",
+          "identifier": "03ne2zw20"
+        }
+      ],
+      "resources": [
+        {
+          "ref": "iupac",
+          "identifierType": "wikidata",
+          "identifier": "Q33438",
+          "title": "International Union of Pure and Applied Chemistry",
+          "description": "IUPAC: the international organization that represents chemists in individual countries (Wikidata P856: iupac.org).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q33438.json"
+          ]
+        },
+        {
+          "ref": "iupac-ror",
+          "identifierType": "ror",
+          "identifier": "03ne2zw20",
+          "title": "IUPAC",
+          "description": "IUPAC's Research Organization Registry record.",
+          "resourceType": "Other",
+          "sources": [
+            "https://api.ror.org/v2/organizations/03ne2zw20"
+          ]
+        },
+        {
+          "ref": "goldbook",
+          "identifierType": "wikidata",
+          "identifier": "Q902163",
+          "title": "Compendium of Chemical Terminology",
+          "description": "The Compendium of Chemical Terminology (the 'Gold Book'): a written work by IUPAC, compiled by Victor Gold (Wikidata P856: goldbook.iupac.org).",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q902163.json"
+          ]
+        },
+        {
+          "ref": "goldbook-4th-ed",
+          "identifierType": "wikidata",
+          "identifier": "Q21558528",
+          "title": "Compendium of Chemical Terminology. 4th ed.",
+          "description": "The 4th edition of the Compendium of Chemical Terminology (the Gold Book).",
+          "resourceType": "Book",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q21558528.json"
+          ]
+        },
+        {
+          "ref": "iupac-dissociation",
+          "identifierType": "github",
+          "identifier": "IUPAC/Dissociation-Constants",
+          "title": "Dissociation-Constants",
+          "description": "The official IUPAC GitHub repository for dissociation constants (IUPAC/Dissociation-Constants).",
+          "resourceType": "Dataset",
+          "sources": [
+            "https://api.github.com/repos/IUPAC/Dissociation-Constants"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-031-argo",
+  "notes": "031: the Argo ocean observation system — Wikidata Q647931, ROR 02jkb9r34, plus three articles (2011 JGR on ocean heat content, 2020 EGU 'Argo Beyond 2020', 2023 The Innovation Geoscience on China Argo).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Argo ocean observation system",
+      "description": "Argo: the global oceanographic observation system — its Wikidata and ROR records, plus articles on ocean heat content, the Argo Beyond 2020 vision, and the China Argo network.",
+      "websiteUrl": "http://www.argo.ucsd.edu/",
+      "keywords": [
+        "oceanography",
+        "Argo",
+        "ocean observation",
+        "floats",
+        "climate",
+        "ocean heat"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "argo",
+          "identifierType": "wikidata",
+          "identifier": "Q647931",
+          "title": "Argo",
+          "description": "Argo: an oceanographic observation system (Wikidata P856: argo.ucsd.edu).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q647931.json"
+          ]
+        },
+        {
+          "ref": "argo-ror",
+          "identifierType": "ror",
+          "identifier": "02jkb9r34",
+          "title": "Argo",
+          "description": "Argo's Research Organization Registry record.",
+          "resourceType": "Other",
+          "sources": [
+            "https://api.ror.org/v2/organizations/02jkb9r34"
+          ]
+        },
+        {
+          "ref": "argo-heat-2011",
+          "identifierType": "doi",
+          "identifier": "10.1029/2011jc007165",
+          "title": "Argo array observation of ocean heat content changes induced by tropical cyclones in the Bay of Bengal",
+          "description": "Journal of Geophysical Research article (2011) on Argo array observations of ocean heat content changes induced by tropical cyclones.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.1029/2011jc007165"
+          ]
+        },
+        {
+          "ref": "argo-beyond-2020",
+          "identifierType": "doi",
+          "identifier": "10.5194/egusphere-egu2020-5978",
+          "title": "Argo Beyond 2020: Towards a global, full-depth multidisciplinary array",
+          "description": "EGU 2020 abstract on Argo Beyond 2020: towards a global, full-depth multidisciplinary array.",
+          "resourceType": "ConferencePaper",
+          "sources": [
+            "https://api.crossref.org/works/10.5194/egusphere-egu2020-5978"
+          ]
+        },
+        {
+          "ref": "argo-china-2023",
+          "identifierType": "doi",
+          "identifier": "10.59717/j.xinn-geo.2023.100012",
+          "title": "Perspectives for China Argo ocean observation network",
+          "description": "The Innovation Geoscience article (2023) on perspectives for the China Argo ocean observation network.",
+          "resourceType": "JournalArticle",
+          "sources": [
+            "https://api.crossref.org/works/10.59717/j.xinn-geo.2023.100012"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

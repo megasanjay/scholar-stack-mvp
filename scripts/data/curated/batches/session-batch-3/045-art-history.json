@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json",
+  "batch": "session-batch-3-045-art-history",
+  "notes": "045: art history — the field record (Q50637), the history of art (Q50641), Google Arts & Culture (Q369089), WikiArt (Q7999862), and the journal Art History (Q4796870).",
+  "collections": [
+    {
+      "type": "other",
+      "title": "Art history",
+      "description": "Art history: the academic study of objects of art in their historical development — the field record, the history of art, Google Arts & Culture, WikiArt, and an art journal.",
+      "websiteUrl": "",
+      "keywords": [
+        "art history",
+        "history of art",
+        "Google Arts & Culture",
+        "WikiArt",
+        "visual art",
+        "academic study"
+      ],
+      "license": "CC0-1.0",
+      "creators": [],
+      "resources": [
+        {
+          "ref": "art-history",
+          "identifierType": "wikidata",
+          "identifier": "Q50637",
+          "title": "art history",
+          "description": "Art history: the academic study of objects of art in their historical development (Wikidata P31: academic study).",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q50637.json"
+          ]
+        },
+        {
+          "ref": "history-of-art",
+          "identifierType": "wikidata",
+          "identifier": "Q50641",
+          "title": "history of art",
+          "description": "The history of art: the history of human creation of works for aesthetic, communicative, and cultural purposes.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q50641.json"
+          ]
+        },
+        {
+          "ref": "google-arts-culture",
+          "identifierType": "wikidata",
+          "identifier": "Q369089",
+          "title": "Google Arts & Culture",
+          "description": "Google Arts & Culture: an app and website exploring partner museums.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q369089.json"
+          ]
+        },
+        {
+          "ref": "wikiart",
+          "identifierType": "wikidata",
+          "identifier": "Q7999862",
+          "title": "WikiArt",
+          "description": "WikiArt: an online, user-editable visual art encyclopedia.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q7999862.json"
+          ]
+        },
+        {
+          "ref": "art-history-journal",
+          "identifierType": "wikidata",
+          "identifier": "Q4796870",
+          "title": "Art History",
+          "description": "Art History: an art journal.",
+          "resourceType": "Other",
+          "sources": [
+            "https://www.wikidata.org/wiki/Special:EntityData/Q4796870.json"
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}
