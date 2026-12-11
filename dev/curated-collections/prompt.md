@@ -36,7 +36,7 @@ A run can be 100 batches or more, so keep your own record short:
   - Prime editing (Liu lab): doi:10.1038/s41586-019-1711-4, addgene:132775, github:<owner>/<repo>@v1.2.0, ...
   ```
 
-- **Before each new batch, check `history.md` and the session log**, never your earlier batch files. `history.md` only changes when your batches are imported, which happens after your session, so the log is your record of this session. Over a long run the log gets long: don't read it whole each time. List its headings and collection titles to choose a new topic (e.g. `grep -E '^(##|- )' ~/sciconnect-batches/session-batch-<x>/session-log.md | cut -d: -f1`), and search it for each identifier before you add it (e.g. `grep -i '10.1038/s41586-019-1711-4' ~/sciconnect-batches/session-batch-<x>/session-log.md`). Don't repeat a topic, a collection or a resource from either.
+- **Before each new batch, check `history.md` and the session log**, never your earlier batch files. Search both with `grep`, never read either whole (see step 1 of "What to do" for `history.md`). `history.md` only changes when your batches are imported, which happens after your session, so the log is your record of this session. Over a long run the log gets long: don't read it whole each time. List its headings and collection titles to choose a new topic (e.g. `grep -E '^(##|- )' ~/sciconnect-batches/session-batch-<x>/session-log.md | cut -d: -f1`), and search it for each identifier before you add it (e.g. `grep -i '10.1038/s41586-019-1711-4' ~/sciconnect-batches/session-batch-<x>/session-log.md`). Don't repeat a topic, a collection or a resource from either.
 - To add to a collection you created earlier in this session (in the log, not yet in `history.md`), write a new collection entry with the same `title` instead of a `collectionId`. Earlier sessions' folders may not be imported yet either: before choosing a topic, also list their logs' headings (`grep -h '^- ' ~/sciconnect-batches/session-batch-*/session-log.md | cut -d: -f1`) so you don't repeat their topics.
 - Write each batch to its own file, and after each one reply briefly as described under "The batch file".
 - Move to a new topic once the current one is covered (see "How big a topic"). Unless you were given a focus, vary the fields as you go: don't spend more than a few batches in a row on one field.
@@ -48,7 +48,7 @@ Read these first. They are raw files from the project's repository, so fetch the
 
 | What                                            | Link                                                                                                       |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **What is already registered (read first)**     | https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/history.md        |
+| **What is already registered (search it)**      | https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/history.md        |
 | **Batch file JSON Schema (your output)**        | https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/scripts/data/curated/batch.schema.json |
 | Database schema (Prisma)                        | https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/prisma/schema.prisma                   |
 | Identifier types and their regex patterns       | https://raw.githubusercontent.com/megasanjay/scholar-stack-mvp/main/app/assets/json/prefix.json            |
@@ -66,11 +66,17 @@ The live site is at **https://scholar-stack-mvp.vercel.app**. Published collecti
 
 ## What to do
 
-1. **Read `history.md`.** It lists every curated collection (with its `collectionId`), every resource already registered in each, and every batch imported so far. Do not repeat a batch's work. Don't propose a resource that is already listed unless it really belongs in a second collection too.
+1. **Search `history.md`, don't read it whole.** It lists every curated collection (with its `collectionId`), every resource already registered in each, and every batch imported so far. It is large (tens of thousands of tokens) and grows with every import, so reading it whole would fill your context. At the start of the session, save it to `~/sciconnect-batches/session-batch-<x>/instructions/history.md` (it only changes when batches are imported, after your session), then search your copy:
+   - collection titles and ids, to choose a topic: `grep -E '^## |^- collectionId' instructions/history.md`
+   - whether an identifier is already registered: `grep -i '10.1038/s41586-019-1711-4' instructions/history.md`
+   - one collection's full entry (description and resource table), to grow it: find its line and the next heading's with `grep -n '^## ' instructions/history.md`, then print only those lines, e.g. `sed -n '120,141p' instructions/history.md`
+   - batch names already imported: `grep -i '<name>' instructions/history.md`
+
+   Do not repeat a batch's work. Don't propose a resource that is already listed unless it really belongs in a second collection too.
 2. **Choose what to add.** Either:
    - **grow an existing collection**: new releases of its software or datasets, new papers that use or describe them, outputs it is missing. Give its `collectionId` and list only what is new or what changes. Or
    - **start new collections** on any topic: a project (a consortium, a cohort study, a tool and its ecosystem, a mission), a person (one person's work, with their ORCID iD as `subjectIdentifier` when they have one), an organization (a lab, institute, company or community, with its ROR ID as `subjectIdentifier` when it has one), or `other` for anything else: a theme, a question, an event, an era, a debate.
-     Prefer topics where the relations between items can be found in the items' own records, and vary from batch to batch: look at what `history.md` already covers and go somewhere new.
+     Prefer topics where the relations between items can be found in the items' own records, and vary from batch to batch: list the collection titles in `history.md` (above) and go somewhere new.
 3. **Collect the outputs.** Start from one strong anchor (a flagship paper, a data portal, a GitHub organization, a Wikidata item) and follow the links the outputs themselves give you. Good sources:
    - DataCite: `https://api.datacite.org/dois/<doi>` and search `https://api.datacite.org/dois?query=...`. Its `relatedIdentifiers` give you relations with their DataCite type directly.
    - Crossref: `https://api.crossref.org/works/<doi>` (journal articles, with references)
