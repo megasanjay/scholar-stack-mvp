@@ -507,6 +507,127 @@ const outputSummary = computed(() => {
 });
 
 /* -------------------------------------------------------------------------- */
+/*                            Structured data (JSON-LD)                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Describes the page for search engines, following the layout: a person or
+ * organization page is a profile of them, and any other collection is a
+ * citable bundle of resources. The DOIs shown on the page aren't minted yet,
+ * so they're left out.
+ */
+const schemaNodes = computed(() => {
+  if (!data.value) return [];
+
+  const pageUrl = `${SITE_URL}${route.path}`;
+  const name = data.value.collectionTitle || "Untitled collection";
+  const description = data.value.collectionDescription || undefined;
+  const image = data.value.collection.imageUrl || undefined;
+
+  const creatorNode = (creator: CollectionCreator) =>
+    creator.nameType === "organizational"
+      ? { "@type": "Organization", name: creator.creatorName }
+      : {
+          "@type": "Person",
+          name: creator.creatorName,
+          givenName: creator.givenName || undefined,
+          familyName: creator.familyName || undefined,
+          sameAs: orcidUrl(creator),
+          affiliation: creator.affiliation
+            ? { "@type": "Organization", name: creator.affiliation }
+            : undefined,
+        };
+
+  if (layout.value === "person" || layout.value === "organization") {
+    const id = `${pageUrl}#${layout.value}`;
+    const sameAs = [subject.value?.url, website.value?.url].filter(
+      (url): url is string => !!url,
+    );
+
+    const entity =
+      layout.value === "person"
+        ? definePerson({
+            "@id": id,
+            name: person.value?.creatorName || name,
+            givenName: person.value?.givenName || undefined,
+            familyName: person.value?.familyName || undefined,
+            description,
+            image,
+            url: website.value?.url,
+            sameAs,
+            affiliation: person.value?.affiliation
+              ? { "@type": "Organization", name: person.value.affiliation }
+              : undefined,
+            knowsAbout: keywords.value.length ? keywords.value : undefined,
+          })
+        : defineOrganization({
+            "@id": id,
+            name,
+            description,
+            logo: image,
+            url: website.value?.url,
+            sameAs,
+            knowsAbout: keywords.value.length ? keywords.value : undefined,
+            member: members.value.map((member) => ({
+              "@type": "Person",
+              name: member.name,
+              sameAs: member.orcid
+                ? `https://orcid.org/${member.orcid}`
+                : undefined,
+            })),
+          });
+
+    return [
+      defineWebPage({
+        "@type": "ProfilePage",
+        mainEntity: { "@id": id },
+        dateModified: data.value.publishedOn ?? undefined,
+      }),
+      entity,
+    ];
+  }
+
+  const id = `${pageUrl}#collection`;
+
+  return [
+    defineWebPage({
+      "@type": "CollectionPage",
+      mainEntity: { "@id": id },
+    }),
+    {
+      "@type": "Collection",
+      "@id": id,
+      name,
+      description,
+      image,
+      url: versionUrl.value,
+      version: data.value.name || undefined,
+      datePublished: data.value.publishedOn ?? undefined,
+      keywords: keywords.value.length ? keywords.value : undefined,
+      license: license.value?.url,
+      creator: creators.value.map(creatorNode),
+      funder: fundingReferences.value.map((funding) => ({
+        "@type": "Organization",
+        name: funding.funderName,
+        sameAs: funderUrl(funding),
+      })),
+      collectionSize: resources.value.length,
+      hasPart: resources.value.map((resource) => ({
+        "@type": "CreativeWork",
+        name: resource.title || "Untitled resource",
+        description: resource.description || undefined,
+        url: resolveIdentifier(resource.identifierType, resource.identifier),
+        additionalType: resourceType(resource.resourceType).label,
+      })),
+      sameAs: website.value?.url,
+      publisher: { "@id": `${SITE_URL}/#identity` },
+    },
+  ];
+});
+
+useSchemaOrg(schemaNodes);
+
+/* -------------------------------------------------------------------------- */
 /*                                    Tabs                                    */
 /* -------------------------------------------------------------------------- */
 

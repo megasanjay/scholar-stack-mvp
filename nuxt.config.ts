@@ -25,6 +25,7 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@nuxt/eslint",
     "@nuxtjs/mdc",
+    "nuxt-schema-org",
   ],
 
   // Renders user-written Markdown (descriptions, changelogs)
@@ -54,6 +55,24 @@ export default defineNuxtConfig({
     // Set NUXT_TRUST_PROXY=true only when running behind a reverse proxy that
     // sets X-Forwarded-For, so rate limiting sees the real client IP
     trustProxy: false,
+  },
+
+  // JSON-LD structured data (WebSite, WebPage, Organization) on every page
+  schemaOrg: {
+    identity: {
+      type: "Organization",
+      name: "SciConnect",
+      logo: "/logo/logo.svg",
+      sameAs: ["https://github.com/fairdataihub/sciconnect"],
+      url: "https://sciconnect.io",
+    },
+  },
+
+  // Used by nuxt-schema-org to build absolute URLs. Override per environment
+  // with NUXT_SITE_URL.
+  site: {
+    name: "SciConnect",
+    url: "https://sciconnect.io",
   },
   vite: {
     optimizeDeps: {
