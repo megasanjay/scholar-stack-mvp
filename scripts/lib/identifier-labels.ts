@@ -1,0 +1,125 @@
+/**
+ * Display names for identifier types that read better than the registry's own,
+ * keyed by identifiers.org prefix. Run `pnpm scripts:sync:identifiers` after
+ * editing to apply them to app/assets/json/prefix.json.
+ *
+ * The type picker only searches labels, so prefer "Full name (ACRONYM)": people
+ * can then find a type by either.
+ */
+export const LABEL_OVERRIDES: Record<string, string> = {
+  // Literature, people and organizations
+  gnd: "Gemeinsame Normdatei (GND)",
+  grid: "Global Research Identifier Database (GRID)",
+  igsn: "International Generic Sample Number (IGSN)",
+  isni: "International Standard Name Identifier (ISNI)",
+  lei: "Legal Entity Identifier (LEI)",
+  minid: "Minimal Viable Identifier (MINID)",
+  nbn: "National Bibliography Number (NBN)",
+  oci: "Open Citation Identifier (OCI)",
+  pmc: "PubMed Central (PMCID)",
+  pubmed: "PubMed (PMID)",
+  raid: "Research Activity Identifier (RAiD)",
+  rrid: "Research Resource Identifier (RRID)",
+  uspto: "USPTO Patents",
+  viaf: "Virtual International Authority File (VIAF)",
+  "wikipedia.en": "Wikipedia (English)",
+
+  // Code
+  github: "GitHub",
+  swh: "Software Heritage (SWHID)",
+
+  // Data repositories and platforms
+  "dg.373f": "AnVIL (dg.373f)",
+  "dg.4503": "BioData Catalyst (dg.4503)",
+  "dg.4dfc": "NCI Data Commons Framework Services (dg.4dfc)",
+  "dg.anv0": "AnVIL (dg.anv0)",
+  "dg.h34l": "HEAL Platform",
+  "dg.nacd": "AccessClinicalData@NIAID",
+  "dg.nci35": "NCI Data Commons Framework Services (dg.nci35)",
+  cbioportal: "cBioPortal for Cancer Genomics",
+  dandi: "DANDI Archive",
+  dbgap: "Database of Genotypes and Phenotypes (dbGaP)",
+  ega: "European Genome-phenome Archive (EGA)",
+  "ega.dataset": "European Genome-phenome Archive (EGA) Dataset",
+  "ega.study": "European Genome-phenome Archive (EGA) Study",
+  fcb: "FAIR Cookbook",
+  gateway: "Health Data Research Gateway (HDR UK)",
+  gdc: "Genomic Data Commons (GDC)",
+  geo: "Gene Expression Omnibus (GEO)",
+  idr: "Image Data Resource (IDR)",
+
+  // Sequences, genes and proteins
+  assembly: "NCBI Assembly",
+  ccds: "Consensus CDS (CCDS)",
+  cog: "Clusters of Orthologous Genes (COG)",
+  emdb: "Electron Microscopy Data Bank (EMDB)",
+  "ena.embl": "European Nucleotide Archive (ENA)",
+  hgnc: "HUGO Gene Nomenclature Committee (HGNC)",
+  hpa: "Human Protein Atlas (HPA)",
+  insdc: "Nucleotide Sequence Database (INSDC)",
+  "insdc.gca": "GenBank Genome Assembly (GCA)",
+  "insdc.sra": "Sequence Read Archive (SRA)",
+  kegg: "Kyoto Encyclopedia of Genes and Genomes (KEGG)",
+  mgi: "Mouse Genome Database (MGI)",
+  mzspec: "Universal Spectrum Identifier (USI)",
+  nucleotide: "NCBI Nucleotide",
+  pdb: "Protein Data Bank (PDB)",
+  "pdb.ligand": "Protein Data Bank (PDB) Ligand",
+  "refseq.gcf": "RefSeq Genome Assembly (GCF)",
+  rgd: "Rat Genome Database (RGD)",
+  sgd: "Saccharomyces Genome Database (SGD)",
+  taxonomy: "NCBI Taxonomy",
+  uniprot: "UniProt Knowledgebase (UniProtKB)",
+
+  // Chemicals and drugs
+  atc: "Anatomical Therapeutic Chemical (ATC)",
+  atcvet: "Anatomical Therapeutic Chemical Veterinary (ATCvet)",
+  cas: "CAS Registry Number",
+  csd: "Cambridge Structural Database (CSD)",
+  "ec-code": "Enzyme Commission Number (EC)",
+  hmdb: "Human Metabolome Database (HMDB)",
+  ndc: "National Drug Code (NDC)",
+  "pubchem.bioassay": "PubChem BioAssay (AID)",
+  "pubchem.compound": "PubChem Compound (CID)",
+  "pubchem.substance": "PubChem Substance (SID)",
+  unii: "Unique Ingredient Identifier (UNII)",
+
+  // Clinical and medical vocabularies
+  clinicaltrials: "ClinicalTrials.gov (NCT)",
+  euclinicaltrials: "EU Clinical Trials Register (EudraCT)",
+  gtr: "Genetic Testing Registry (GTR) Tests",
+  icd: "International Classification of Diseases (ICD)",
+  mesh: "Medical Subject Headings (MeSH)",
+  mim: "Online Mendelian Inheritance in Man (OMIM)",
+  ncim: "NCI Metathesaurus (NCIm)",
+  ncit: "NCI Thesaurus (NCIt)",
+  pgs: "Polygenic Score (PGS) Catalog",
+  umls: "Unified Medical Language System (UMLS)",
+
+  // Ontologies
+  bao: "BioAssay Ontology (BAO)",
+  bto: "BRENDA Tissue Ontology (BTO)",
+  cl: "Cell Ontology (CL)",
+  clo: "Cell Line Ontology (CLO)",
+  doid: "Human Disease Ontology (DOID)",
+  eco: "Evidence & Conclusion Ontology (ECO)",
+  efo: "Experimental Factor Ontology (EFO)",
+  envo: "Environment Ontology (ENVO)",
+  fma: "Foundational Model of Anatomy (FMA)",
+  go: "Gene Ontology (GO)",
+  hp: "Human Phenotype Ontology (HPO)",
+  mp: "Mammalian Phenotype Ontology (MP)",
+  obcs: "Ontology of Biological and Clinical Statistics (OBCS)",
+  obi: "Ontology for Biomedical Investigations (OBI)",
+  po: "Plant Ontology (PO)",
+  pr: "Protein Ontology (PRO)",
+  sbo: "Systems Biology Ontology (SBO)",
+  sio: "Semanticscience Integrated Ontology (SIO)",
+  so: "Sequence Ontology (SO)",
+  uo: "Units of Measurement Ontology (UO)",
+
+  // Species
+  col: "Catalogue of Life (COL)",
+  tol: "Tree of Life Web Project",
+  worms: "World Register of Marine Species (WoRMS)",
+};

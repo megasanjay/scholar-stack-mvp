@@ -11,6 +11,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { z } from "zod";
+import { LABEL_OVERRIDES } from "./lib/identifier-labels";
 
 const RESOLVER_DATASET_URL =
   "https://registry.api.identifiers.org/resolutionApi/getResolverDataset";
@@ -29,12 +30,6 @@ const ISSUES_FILE = path.join(
   "reports",
   "identifiers-org-issues.md",
 );
-
-// Display names that read better than the registry's own
-const LABEL_OVERRIDES: Record<string, string> = {
-  "dg.nacd": "AccessClinicalData@NIAID",
-  github: "GitHub",
-};
 
 // Identifier types that identifiers.org does not have
 const EXTRA_PREFIXES: Prefix[] = [
