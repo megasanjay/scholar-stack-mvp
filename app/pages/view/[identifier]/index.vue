@@ -153,6 +153,11 @@ const resolveIdentifier = (type: string, value: string) =>
     ? safeHttpUrl(value)
     : `https://identifiers.org/${type}/${value}`;
 
+/** The page a resource lives at, skipping the identifiers.org redirect */
+const targetUrl = (type: string, value: string) =>
+  (type === "url" ? undefined : getProviderUrl(type, value)) ??
+  resolveIdentifier(type, value);
+
 const SITE_URL = "https://sciconnect.io";
 
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
@@ -771,9 +776,17 @@ const resourceSearch = ref("");
 const resourcePage = ref(1);
 const resourceList = useTemplateRef<HTMLElement>("resourceList");
 
+/** Resource types whose lists are closed */
+const collapsedTypes = ref<string[]>([]);
+
 // Some layouts list people elsewhere, which changes what there is to page through
 watch([resourceSearch, layout], () => {
   resourcePage.value = 1;
+});
+
+// A new filter opens every type, so it can't leave matches hidden
+watch(resourceSearch, () => {
+  collapsedTypes.value = [];
 });
 
 /** The pager is under the list, so start the new page from its top */
@@ -829,30 +842,87 @@ const groupedResources = computed(() => {
     .sort((a, b) => a.label.localeCompare(b.label));
 });
 
-const matchingResourceCount = computed(() =>
-  groupedResources.value.reduce((sum, group) => sum + group.items.length, 0),
+// Where each group starts in the paged list. Collapsed groups take no room, so
+// closing one brings the next types onto the page.
+const positionedResourceGroups = computed(() => {
+  let offset = 0;
+
+  return groupedResources.value.map((group) => {
+    const collapsed = collapsedTypes.value.includes(group.type);
+    const start = offset;
+
+    if (!collapsed) offset += group.items.length;
+
+    return { ...group, collapsed, start, total: group.items.length };
+  });
+});
+
+const visibleResourceCount = computed(() =>
+  positionedResourceGroups.value.reduce(
+    (sum, group) => sum + (group.collapsed ? 0 : group.total),
+    0,
+  ),
 );
+
+/** The page a group starts on; collapsed groups at the end stay on the last */
+const resourceGroupPage = (start: number) =>
+  Math.min(
+    Math.floor(start / RESOURCES_PER_PAGE) + 1,
+    Math.max(Math.ceil(visibleResourceCount.value / RESOURCES_PER_PAGE), 1),
+  );
 
 // One page of resources, running through the groups in order. A group can
 // continue onto the next page, so it keeps its full count for the heading.
 const pagedResourceGroups = computed(() => {
-  const start = (resourcePage.value - 1) * RESOURCES_PER_PAGE;
-  const end = start + RESOURCES_PER_PAGE;
-  let offset = 0;
+  const pageStart = (resourcePage.value - 1) * RESOURCES_PER_PAGE;
+  const pageEnd = pageStart + RESOURCES_PER_PAGE;
 
-  return groupedResources.value
-    .map((group) => {
-      const items = group.items.slice(
-        Math.max(start - offset, 0),
-        Math.max(end - offset, 0),
-      );
-
-      offset += group.items.length;
-
-      return { ...group, items, total: group.items.length };
-    })
-    .filter((group) => group.items.length > 0);
+  return positionedResourceGroups.value
+    .map((group) => ({
+      ...group,
+      items: group.collapsed
+        ? []
+        : group.items.slice(
+            Math.max(pageStart - group.start, 0),
+            Math.max(pageEnd - group.start, 0),
+          ),
+    }))
+    .filter((group) =>
+      group.collapsed
+        ? resourceGroupPage(group.start) === resourcePage.value
+        : group.items.length > 0,
+    );
 });
+
+const toggleResourceGroup = async (type: string) => {
+  collapsedTypes.value = collapsedTypes.value.includes(type)
+    ? collapsedTypes.value.filter((collapsedType) => collapsedType !== type)
+    : [...collapsedTypes.value, type];
+
+  const group = positionedResourceGroups.value.find(
+    (option) => option.type === type,
+  );
+  const page = resourceGroupPage(group?.start ?? 0);
+
+  // Closing a group that began on an earlier page moves its heading there
+  if (page !== resourcePage.value) {
+    resourcePage.value = page;
+
+    await nextTick();
+    document.getElementById(`resource-group-${type}`)?.scrollIntoView();
+  }
+};
+
+const allTypesCollapsed = computed(() =>
+  positionedResourceGroups.value.every((group) => group.collapsed),
+);
+
+const toggleAllResourceGroups = () => {
+  collapsedTypes.value = allTypesCollapsed.value
+    ? []
+    : groupedResources.value.map((group) => group.type);
+  resourcePage.value = 1;
+};
 
 /* -------------------------------------------------------------------------- */
 /*                                  Relations                                 */
@@ -1949,7 +2019,7 @@ const citation = computed(() => {
                 <template #resources>
                   <div
                     ref="resourceList"
-                    class="flex scroll-mt-24 flex-col gap-8"
+                    class="flex scroll-mt-24 flex-col gap-4"
                   >
                     <UInput
                       v-if="outputResources.length > 5"
@@ -1989,247 +2059,275 @@ const citation = computed(() => {
                       </div>
                     </UCard>
 
+                    <div
+                      v-if="groupedResources.length > 1"
+                      class="-my-2 flex justify-end"
+                    >
+                      <UButton
+                        color="neutral"
+                        variant="ghost"
+                        size="sm"
+                        :icon="
+                          allTypesCollapsed
+                            ? 'i-lucide-chevrons-up-down'
+                            : 'i-lucide-chevrons-down-up'
+                        "
+                        @click="toggleAllResourceGroups"
+                      >
+                        {{ allTypesCollapsed ? "Expand all" : "Collapse all" }}
+                      </UButton>
+                    </div>
+
                     <section
                       v-for="group in pagedResourceGroups"
+                      :id="`resource-group-${group.type}`"
                       :key="group.type"
-                      class="flex flex-col gap-3"
+                      class="scroll-mt-24 overflow-hidden rounded-lg border border-(--ui-border) bg-(--ui-bg)"
                     >
                       <h2
-                        class="flex items-center gap-2 text-sm font-semibold tracking-wide text-(--ui-text-muted) uppercase"
+                        class="text-sm font-semibold tracking-wide text-(--ui-text-muted)"
                       >
-                        <UIcon :name="group.icon" class="size-4" />
-                        {{ group.label }}
-                        <span class="font-normal tabular-nums">
-                          ({{ group.total }})
-                        </span>
+                        <button
+                          type="button"
+                          class="group/type flex w-full cursor-pointer items-center gap-2 rounded-lg bg-(--ui-bg-muted) px-4 py-3 text-left uppercase transition-colors hover:bg-(--ui-bg-accented) hover:text-(--ui-text-highlighted) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ui-primary) sm:px-6"
+                          :aria-expanded="!group.collapsed"
+                          @click="toggleResourceGroup(group.type)"
+                        >
+                          <UIcon :name="group.icon" class="size-4" />
+                          {{ group.label }}
+                          <span class="font-normal tabular-nums">
+                            ({{ group.total }})
+                          </span>
+
+                          <UIcon
+                            name="i-lucide-chevron-down"
+                            class="ms-auto size-4 text-(--ui-text-dimmed) transition group-hover/type:text-(--ui-text-highlighted)"
+                            :class="{ '-rotate-90': group.collapsed }"
+                          />
+                        </button>
                       </h2>
 
-                      <UCard :ui="{ body: 'p-0 sm:p-0' }">
-                        <ul class="divide-y divide-(--ui-border)">
-                          <li
-                            v-for="resource in group.items"
-                            :key="resource.id"
-                            class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:flex-wrap sm:items-start sm:px-6"
+                      <ul
+                        v-if="!group.collapsed"
+                        class="divide-y divide-(--ui-border) border-t border-(--ui-border)"
+                      >
+                        <li
+                          v-for="resource in group.items"
+                          :key="resource.id"
+                          class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:flex-wrap sm:items-start sm:px-6"
+                        >
+                          <UTooltip
+                            :text="
+                              resourceSubType(resource)
+                                ? `${group.label} · ${resourceSubType(resource)!.label}`
+                                : group.label
+                            "
                           >
-                            <UTooltip
-                              :text="
-                                resourceSubType(resource)
-                                  ? `${group.label} · ${resourceSubType(resource)!.label}`
-                                  : group.label
-                              "
+                            <div
+                              class="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated) sm:flex"
                             >
-                              <div
-                                class="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated) sm:flex"
+                              <UIcon
+                                :name="
+                                  resourceSubType(resource)?.icon ?? group.icon
+                                "
+                                class="size-5 text-(--ui-text-toned)"
+                              />
+                            </div>
+                          </UTooltip>
+
+                          <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                              <h3
+                                class="font-semibold text-(--ui-text-highlighted)"
                               >
-                                <UIcon
-                                  :name="
-                                    resourceSubType(resource)?.icon ??
-                                    group.icon
-                                  "
-                                  class="size-5 text-(--ui-text-toned)"
-                                />
-                              </div>
-                            </UTooltip>
+                                {{ resource.title || "Untitled resource" }}
+                              </h3>
 
-                            <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-                              <div class="flex flex-wrap items-center gap-2">
-                                <h3
-                                  class="font-semibold text-(--ui-text-highlighted)"
-                                >
-                                  {{ resource.title || "Untitled resource" }}
-                                </h3>
-
-                                <UBadge
-                                  v-if="resourceSubType(resource)"
-                                  color="primary"
-                                  variant="subtle"
-                                  size="sm"
-                                >
-                                  {{ resourceSubType(resource)!.label }}
-                                </UBadge>
-
-                                <UBadge
-                                  v-if="resource.versionLabel"
-                                  color="neutral"
-                                  variant="subtle"
-                                  size="sm"
-                                  class="font-mono"
-                                >
-                                  {{ resource.versionLabel }}
-                                </UBadge>
-                              </div>
-
-                              <p
-                                v-if="resource.description"
-                                class="line-clamp-3 text-sm text-(--ui-text-toned)"
+                              <UBadge
+                                v-if="resourceSubType(resource)"
+                                color="primary"
+                                variant="subtle"
+                                size="sm"
                               >
-                                {{ resource.description }}
-                              </p>
+                                {{ resourceSubType(resource)!.label }}
+                              </UBadge>
 
-                              <div
-                                class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
+                              <UBadge
+                                v-if="resource.versionLabel"
+                                color="neutral"
+                                variant="subtle"
+                                size="sm"
+                                class="font-mono"
                               >
-                                <span
-                                  class="flex min-w-0 items-center gap-1.5 text-(--ui-text-muted)"
-                                >
-                                  <UBadge
-                                    color="neutral"
-                                    variant="outline"
-                                    size="sm"
-                                    class="font-mono uppercase"
-                                  >
-                                    {{ resource.identifierType || "none" }}
-                                  </UBadge>
-
-                                  <ULink
-                                    v-if="
-                                      resolveIdentifier(
-                                        resource.identifierType,
-                                        resource.identifier,
-                                      )
-                                    "
-                                    :to="
-                                      resolveIdentifier(
-                                        resource.identifierType,
-                                        resource.identifier,
-                                      )
-                                    "
-                                    target="_blank"
-                                    class="truncate font-mono text-xs"
-                                    @click="recordClick(resource.id)"
-                                  >
-                                    {{ resource.identifier }}
-                                  </ULink>
-
-                                  <span
-                                    v-else
-                                    class="truncate font-mono text-xs"
-                                  >
-                                    {{ resource.identifier }}
-                                  </span>
-                                </span>
-                              </div>
+                                {{ resource.versionLabel }}
+                              </UBadge>
                             </div>
 
-                            <!-- Links at the top, Details at the end of the identifier's line -->
-                            <div
-                              class="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:items-end sm:self-stretch"
+                            <p
+                              v-if="resource.description"
+                              class="line-clamp-3 text-sm text-(--ui-text-toned)"
                             >
-                              <div class="flex shrink-0 items-center gap-1">
-                                <UTooltip text="Copy link">
-                                  <UButton
-                                    color="neutral"
-                                    variant="ghost"
-                                    size="sm"
-                                    icon="i-lucide-copy"
-                                    aria-label="Copy link"
-                                    :disabled="
-                                      !resolveIdentifier(
-                                        resource.identifierType,
-                                        resource.identifier,
-                                      )
-                                    "
-                                    @click="
-                                      copyToClipboard(
-                                        resolveIdentifier(
-                                          resource.identifierType,
-                                          resource.identifier,
-                                        ) ?? '',
-                                      )
-                                    "
-                                  />
-                                </UTooltip>
+                              {{ resource.description }}
+                            </p>
 
-                                <UButton
+                            <div
+                              class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
+                            >
+                              <span
+                                class="flex min-w-0 items-center gap-1.5 text-(--ui-text-muted)"
+                              >
+                                <UBadge
                                   color="neutral"
                                   variant="outline"
                                   size="sm"
-                                  trailing-icon="i-lucide-arrow-up-right"
+                                  class="font-mono uppercase"
+                                >
+                                  {{ resource.identifierType || "none" }}
+                                </UBadge>
+
+                                <ULink
+                                  v-if="
+                                    resolveIdentifier(
+                                      resource.identifierType,
+                                      resource.identifier,
+                                    )
+                                  "
                                   :to="
                                     resolveIdentifier(
                                       resource.identifierType,
                                       resource.identifier,
                                     )
                                   "
+                                  target="_blank"
+                                  class="truncate font-mono text-xs"
+                                  @click="recordClick(resource.id)"
+                                >
+                                  {{ resource.identifier }}
+                                </ULink>
+
+                                <span v-else class="truncate font-mono text-xs">
+                                  {{ resource.identifier }}
+                                </span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <!-- Links at the top, Details at the end of the identifier's line -->
+                          <div
+                            class="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:items-end sm:self-stretch"
+                          >
+                            <div class="flex shrink-0 items-center gap-1">
+                              <UTooltip text="Copy link">
+                                <UButton
+                                  color="neutral"
+                                  variant="ghost"
+                                  size="sm"
+                                  icon="i-lucide-copy"
+                                  aria-label="Copy link"
                                   :disabled="
                                     !resolveIdentifier(
                                       resource.identifierType,
                                       resource.identifier,
                                     )
                                   "
-                                  target="_blank"
-                                  @click="recordClick(resource.id)"
-                                >
-                                  Open
-                                </UButton>
-                              </div>
+                                  @click="
+                                    copyToClipboard(
+                                      targetUrl(
+                                        resource.identifierType,
+                                        resource.identifier,
+                                      ) ?? '',
+                                    )
+                                  "
+                                />
+                              </UTooltip>
 
                               <UButton
-                                v-if="resourceHasDetails(resource)"
-                                class="sm:-me-2.5 sm:-mb-1"
                                 color="neutral"
-                                variant="ghost"
+                                variant="outline"
                                 size="sm"
-                                trailing-icon="i-lucide-chevron-down"
-                                :ui="{
-                                  trailingIcon: [
-                                    'transition-transform',
-                                    openDetails.includes(resource.id) &&
-                                      'rotate-180',
-                                  ],
-                                }"
-                                :aria-expanded="
-                                  openDetails.includes(resource.id)
+                                trailing-icon="i-lucide-arrow-up-right"
+                                :to="
+                                  resolveIdentifier(
+                                    resource.identifierType,
+                                    resource.identifier,
+                                  )
                                 "
-                                :aria-controls="`details-${resource.id}`"
-                                @click="toggleDetails(resource.id)"
+                                :disabled="
+                                  !resolveIdentifier(
+                                    resource.identifierType,
+                                    resource.identifier,
+                                  )
+                                "
+                                target="_blank"
+                                @click="recordClick(resource.id)"
                               >
-                                Details
+                                Open
                               </UButton>
                             </div>
 
-                            <dl
-                              v-show="openDetails.includes(resource.id)"
-                              :id="`details-${resource.id}`"
-                              class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 border-t border-(--ui-border) pt-3 text-xs sm:ml-13 sm:w-[calc(100%-3.25rem)]"
+                            <UButton
+                              v-if="resourceHasDetails(resource)"
+                              class="sm:-me-2.5 sm:-mb-1"
+                              color="neutral"
+                              variant="ghost"
+                              size="sm"
+                              trailing-icon="i-lucide-chevron-down"
+                              :ui="{
+                                trailingIcon: [
+                                  'transition-transform',
+                                  openDetails.includes(resource.id) &&
+                                    'rotate-180',
+                                ],
+                              }"
+                              :aria-expanded="openDetails.includes(resource.id)"
+                              :aria-controls="`details-${resource.id}`"
+                              @click="toggleDetails(resource.id)"
                             >
-                              <template
-                                v-for="detail in publicationDetails(
-                                  resource.metadata,
-                                )"
-                                :key="detail.label"
-                              >
-                                <dt class="text-(--ui-text-muted)">
-                                  {{ detail.label }}
-                                </dt>
+                              Details
+                            </UButton>
+                          </div>
 
-                                <dd class="text-(--ui-text-highlighted)">
-                                  {{ detail.value }}
-                                </dd>
-                              </template>
+                          <dl
+                            v-show="openDetails.includes(resource.id)"
+                            :id="`details-${resource.id}`"
+                            class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 border-t border-(--ui-border) pt-3 text-xs sm:ml-13 sm:w-[calc(100%-3.25rem)]"
+                          >
+                            <template
+                              v-for="detail in publicationDetails(
+                                resource.metadata,
+                              )"
+                              :key="detail.label"
+                            >
+                              <dt class="text-(--ui-text-muted)">
+                                {{ detail.label }}
+                              </dt>
 
-                              <template v-if="resourceMetrics(resource).length">
-                                <dt class="text-(--ui-text-muted)">Metrics</dt>
+                              <dd class="text-(--ui-text-highlighted)">
+                                {{ detail.value }}
+                              </dd>
+                            </template>
 
-                                <dd>
-                                  <DiscoverResourceMetrics
-                                    :metrics="resourceMetrics(resource)"
-                                  />
-                                </dd>
-                              </template>
-                            </dl>
-                          </li>
-                        </ul>
-                      </UCard>
+                            <template v-if="resourceMetrics(resource).length">
+                              <dt class="text-(--ui-text-muted)">Metrics</dt>
+
+                              <dd>
+                                <DiscoverResourceMetrics
+                                  :metrics="resourceMetrics(resource)"
+                                />
+                              </dd>
+                            </template>
+                          </dl>
+                        </li>
+                      </ul>
                     </section>
 
                     <div
-                      v-if="matchingResourceCount > RESOURCES_PER_PAGE"
+                      v-if="visibleResourceCount > RESOURCES_PER_PAGE"
                       class="flex justify-center"
                     >
                       <UPagination
                         :page="resourcePage"
-                        :total="matchingResourceCount"
+                        :total="visibleResourceCount"
                         :items-per-page="RESOURCES_PER_PAGE"
                         @update:page="goToResourcePage"
                       />

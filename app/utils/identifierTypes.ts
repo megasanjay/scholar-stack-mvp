@@ -54,7 +54,7 @@ export const identifierTypeOptions = PREFIX_JSON.toSorted(
 /**
  * The provider page identifiers.org is expected to redirect this identifier
  * to: the official resource if there is one, else the first one that is not
- * deprecated. Display only; links still go through identifiers.org.
+ * deprecated. For showing and copying; links still go through identifiers.org.
  * @returns the provider URL, or undefined if the type has no usable resource
  */
 export const getProviderUrl = (
