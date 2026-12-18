@@ -10,10 +10,6 @@ declare module "#auth-utils" {
     emailVerified: boolean;
   }
 
-  interface UserSession {
-    userSessionField: string;
-  }
-
   interface SecureSessionData {
     secureSessionField: string;
   }

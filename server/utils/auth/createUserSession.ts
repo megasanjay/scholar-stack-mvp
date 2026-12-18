@@ -25,6 +25,5 @@ export default async function createUserSession(
       familyName: user.familyName,
       givenName: user.givenName,
     },
-    userSessionField: "",
   });
 }

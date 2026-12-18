@@ -31,7 +31,9 @@ export async function verifyUserPassword(
     const valid = await argon2.verify(storedHash, password);
 
     return {
-      needsRehash: valid && argon2.needsRehash(storedHash, ARGON2_OPTIONS),
+      // Compares the cost parameters and version with argon2's defaults, which
+      // ARGON2_OPTIONS leaves as they are; it does not look at the type
+      needsRehash: valid && argon2.needsRehash(storedHash),
       valid,
     };
   } catch {

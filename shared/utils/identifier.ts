@@ -103,8 +103,10 @@ const formatError = (identifierType: string, identifier: string): string => {
 
   const detected = detectIdentifier(trimmed);
 
-  if (detected?.identifierType === identifierType) {
-    return `Enter only the ${label}, not the link: ${detected.identifier}`;
+  const cleaned = cleanIdentifier(identifierType, trimmed);
+
+  if (cleaned !== trimmed && matchesType(identifierType, cleaned)) {
+    return `Enter only the ${label}: ${cleaned}`;
   }
 
   if (detected && detected.identifierType !== "url") {
@@ -181,7 +183,6 @@ export const validateIdentifier = (
 
 // Resolver URLs people commonly paste instead of the bare identifier
 const RESOLVER_URLS: { identifierType: string; pattern: RegExp }[] = [
-  { identifierType: "doi", pattern: /^https?:\/\/(?:dx\.)?doi\.org\/(.+)$/i },
   { identifierType: "orcid", pattern: /^https?:\/\/orcid\.org\/(.+)$/i },
   { identifierType: "ror", pattern: /^https?:\/\/ror\.org\/(.+)$/i },
   {
@@ -191,11 +192,118 @@ const RESOLVER_URLS: { identifierType: string; pattern: RegExp }[] = [
 ];
 
 // Bare identifiers distinctive enough to recognise without a type
-const DETECTABLE_TYPES = ["doi", "orcid", "swh"];
+const DETECTABLE_TYPES = ["orcid", "swh"];
+
+const DOI_PREFIX = /^doi(?:\s*:\s*|\s+)/i;
+const DOI_RESOLVER = /^(?:https?:\/\/)?(?:www\.|dx\.)?doi\.org\//i;
+
+const safeDecode = (value: string): string => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
+
+/**
+ * Reduce the usual ways to write a DOI to the bare DOI: doi.org links (with or
+ * without https://), a "doi:" prefix, and an encoded slash (10.1038%2Fnbt1156).
+ * Safe to run while someone is typing.
+ * @returns the bare DOI, or null if the value is not a DOI
+ */
+const parseDoi = (value: string): string | null => {
+  let doi = value.trim().replace(DOI_PREFIX, "");
+
+  if (DOI_RESOLVER.test(doi)) {
+    // A "?" or "#" inside a DOI is encoded in a link, so a bare one ends it
+    doi = safeDecode(
+      doi.replace(DOI_RESOLVER, "").replace(/[?#].*$/, ""),
+    ).replace(DOI_PREFIX, "");
+  } else if (/^10\.\d+%2f/i.test(doi)) {
+    doi = safeDecode(doi);
+  }
+
+  return /^10\.\d+\/\S+$/.test(doi) ? doi : null;
+};
+
+/** Drop punctuation picked up from the text around a DOI, e.g. "(10.1/a)." */
+const trimDoiEnd = (value: string): string => {
+  let doi = value;
+
+  for (;;) {
+    const unbalanced =
+      doi.endsWith(")") && doi.split(")").length > doi.split("(").length;
+
+    if (!unbalanced && !/[.,;:'"\]}>]$/.test(doi)) {
+      return doi;
+    }
+
+    doi = doi.slice(0, -1);
+  }
+};
+
+/** Find the DOI inside a publisher URL or a pasted citation. */
+const extractDoi = (value: string): string | null => {
+  const isUrl = isSafeHttpUrl(value);
+  const text = isUrl ? safeDecode(value) : value;
+  const doi = text.match(
+    isUrl
+      ? /(?:^|[^\d.])(10\.\d{4,9}\/[^\s?#&]+)/
+      : /(?:^|[^\d.])(10\.\d{4,9}\/\S+)/,
+  )?.[1];
+
+  if (!doi) {
+    return null;
+  }
+
+  if (!isUrl) {
+    return doi;
+  }
+
+  return (
+    doi
+      // Page views that publishers add after the DOI
+      .replace(/\/(?:full|fulltext|abstract|summary|meta|e?pdf|html?)\/?$/i, "")
+      .replace(/(?:\.full)?(?:\.pdf|\.html?)$|\.(?:full|abstract)$/i, "")
+      // bioRxiv and medRxiv add the version, Oxford Academic an article number
+      .replace(/^(10\.(?:1101|64898)\/[\d.]+)v\d+$/, "$1")
+      .replace(/^(10\.1093\/[^/]+\/[^/]+)\/\d+$/, "$1")
+  );
+};
+
+/**
+ * Tidy a finished (pasted or submitted) identifier of a known type. For a DOI
+ * this also looks inside publisher URLs and citations. Not for use on every
+ * keystroke: it removes trailing punctuation that may still be typed past.
+ * @returns the bare identifier, or the trimmed value if there is nothing to fix
+ */
+export const cleanIdentifier = (
+  identifierType: string,
+  value: string,
+): string => {
+  const trimmed = value.trim();
+
+  if (trimmed.length > MAX_IDENTIFIER_LENGTH) {
+    return trimmed;
+  }
+
+  if (identifierType === "doi") {
+    const unwrapped = trimmed.replace(/^[<("'[{]+/, "");
+    const doi = parseDoi(unwrapped) ?? extractDoi(unwrapped);
+
+    return doi ? trimDoiEnd(doi) : trimmed;
+  }
+
+  const detected = detectIdentifier(trimmed);
+
+  return detected?.identifierType === identifierType
+    ? detected.identifier
+    : trimmed;
+};
 
 /**
  * Guess the type of a pasted identifier. Resolver URLs (https://doi.org/…)
- * are reduced to the bare identifier; any other http(s) URL is a `url`.
+ * and "doi:" prefixes are reduced to the bare identifier; any other http(s) URL is a `url`.
  * @returns the identifier type and normalised identifier, or null if unsure
  */
 export const detectIdentifier = (
@@ -205,6 +313,12 @@ export const detectIdentifier = (
 
   if (!trimmed || trimmed.length > MAX_IDENTIFIER_LENGTH) {
     return null;
+  }
+
+  const doi = parseDoi(trimmed);
+
+  if (doi) {
+    return { identifier: doi, identifierType: "doi" };
   }
 
   for (const { identifierType, pattern } of RESOLVER_URLS) {

@@ -52,7 +52,7 @@ const validateForm = (): FormError[] => {
   if (state.identifierType && state.identifier) {
     const identifierError = validateIdentifier(
       state.identifierType,
-      state.identifier,
+      savedIdentifier.value,
     );
 
     if (identifierError) {
@@ -187,34 +187,41 @@ const selectedIdentifierType = computed(() =>
 
 useSuggestedResourceType(state);
 
-// Re-check the identifier against the newly chosen type
-const onIdentifierTypeChosen = () => {
-  if (state.identifier) {
+const {
+  fixedIdentifier,
+  onIdentifierChange,
+  onIdentifierInput,
+  onIdentifierTypeChosen,
+  savedIdentifier,
+} = useIdentifierInput(
+  state,
+  () => {
     createForm.value?.validate({
       name: ["identifier", "identifierType"],
       silent: true,
     });
-  }
-};
+  },
+  () => isCarriedOver.value,
+);
 
 const identifierPreviewUrl = computed(() => {
   if (!state.identifierType || !state.identifier) {
     return undefined;
   }
 
-  if (validateIdentifier(state.identifierType, state.identifier)) {
+  if (validateIdentifier(state.identifierType, savedIdentifier.value)) {
     return undefined;
   }
 
   return state.identifierType === "url"
-    ? safeHttpUrl(state.identifier)
-    : `https://identifiers.org/${state.identifierType}/${state.identifier}`;
+    ? safeHttpUrl(savedIdentifier.value)
+    : `https://identifiers.org/${state.identifierType}/${savedIdentifier.value}`;
 });
 
 // Show where the link lands; the href still goes through identifiers.org
 const identifierDisplayUrl = computed(() =>
   identifierPreviewUrl.value
-    ? (getProviderUrl(state.identifierType, state.identifier) ??
+    ? (getProviderUrl(state.identifierType, savedIdentifier.value) ??
       identifierPreviewUrl.value)
     : undefined,
 );
@@ -229,7 +236,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const b = {
     title: event.data.title || "",
     description: event.data.description || "",
-    identifier: event.data.identifier || "",
+    identifier: savedIdentifier.value,
     identifierType: event.data.identifierType || "",
     resourceSubType: event.data.resourceSubType || "",
     resourceType: event.data.resourceType || "",
@@ -460,7 +467,16 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                       :disabled="isCarriedOver || disableEditing"
                       class="w-full font-mono"
                       size="lg"
+                      @input="onIdentifierInput"
+                      @change="onIdentifierChange"
                     />
+
+                    <template v-if="fixedIdentifier" #help>
+                      Will be saved as
+                      <span class="font-mono break-all text-(--ui-text)">{{
+                        fixedIdentifier
+                      }}</span>
+                    </template>
                   </UFormField>
                 </div>
 

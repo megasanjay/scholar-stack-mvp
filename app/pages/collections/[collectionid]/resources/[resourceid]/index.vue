@@ -342,6 +342,7 @@ const state = reactive(newVersionDefaults());
 // Start from a clean form each time the modal opens
 const openNewVersionModal = () => {
   Object.assign(state, newVersionDefaults());
+  resetTypeChosen();
   newResourceVersionModalIsOpen.value = true;
 };
 
@@ -350,17 +351,17 @@ const newIdentifierPreviewUrl = computed(() => {
     return undefined;
   }
 
-  if (validateIdentifier(state.identifierType, state.identifier)) {
+  if (validateIdentifier(state.identifierType, savedIdentifier.value)) {
     return undefined;
   }
 
-  return buildIdentifierUrl(state.identifierType, state.identifier);
+  return buildIdentifierUrl(state.identifierType, savedIdentifier.value);
 });
 
 // Show where the link lands; the href still goes through identifiers.org
 const newIdentifierDisplayUrl = computed(() =>
   newIdentifierPreviewUrl.value
-    ? (getProviderUrl(state.identifierType, state.identifier) ??
+    ? (getProviderUrl(state.identifierType, savedIdentifier.value) ??
       newIdentifierPreviewUrl.value)
     : undefined,
 );
@@ -368,7 +369,7 @@ const newIdentifierDisplayUrl = computed(() =>
 const validateForm = (): FormError[] => {
   const errors = [];
 
-  const identifier = state.identifier.trim();
+  const identifier = savedIdentifier.value;
   const versionLabel = state.versionLabel.trim();
 
   if (!identifier) {
@@ -416,21 +417,25 @@ const validateForm = (): FormError[] => {
   return errors;
 };
 
-// Re-check the identifier against the newly chosen type
-const onIdentifierTypeChosen = () => {
-  if (state.identifier) {
-    createNewVersionForm.value?.validate({
-      name: ["identifier", "identifierType"],
-      silent: true,
-    });
-  }
-};
+const {
+  fixedIdentifier,
+  onIdentifierChange,
+  onIdentifierInput,
+  onIdentifierTypeChosen,
+  resetTypeChosen,
+  savedIdentifier,
+} = useIdentifierInput(state, () => {
+  createNewVersionForm.value?.validate({
+    name: ["identifier", "identifierType"],
+    silent: true,
+  });
+});
 
 async function onSubmit(event: FormSubmitEvent<typeof state>) {
   const body = {
     cloneRelations:
       clonableRelationCount.value > 0 && event.data.cloneRelations,
-    identifier: event.data.identifier.trim(),
+    identifier: savedIdentifier.value,
     identifierType: event.data.identifierType,
     replaceCurrent: event.data.mode === "replace",
     versionLabel: event.data.versionLabel.trim(),
@@ -1128,7 +1133,16 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                   findIdentifierType(state.identifierType)?.placeholder || ''
                 "
                 class="w-full font-mono"
+                @input="onIdentifierInput"
+                @change="onIdentifierChange"
               />
+
+              <template v-if="fixedIdentifier" #help>
+                Will be saved as
+                <span class="font-mono break-all text-(--ui-text)">{{
+                  fixedIdentifier
+                }}</span>
+              </template>
             </UFormField>
           </div>
 
