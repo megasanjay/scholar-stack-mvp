@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { safeHttpUrl } from "../shared/utils/identifier";
+import { openAlexMetrics, zenodoMetrics } from "./extraMetrics";
 import { getJson } from "./getJson";
 import type { IdentifierScraper, ScrapedMetric, ScrapeResult } from "./types";
 
@@ -32,6 +33,7 @@ type DataCiteAttributes = {
       }[]
     | null;
   dates?: { date?: string | null; dateType?: string | null }[] | null;
+  downloadCount?: number | null;
   language?: string | null;
   publicationYear?: number | string | null;
   publisher?: string | null;
@@ -48,6 +50,7 @@ type DataCiteAttributes = {
     resourceTypeGeneral?: string | null;
   } | null;
   version?: string | null;
+  viewCount?: number | null;
 };
 
 type CrossrefWork = {
@@ -77,8 +80,12 @@ const toOrcid = (value: unknown): string =>
 const toPartialDate = (value: unknown): string =>
   /^(\d{4}(?:-\d{2}(?:-\d{2})?)?)(?:T.*)?$/.exec(text(value))?.[1] ?? "";
 
-const citations = (source: string, value: unknown): ScrapedMetric[] =>
-  typeof value === "number" ? [{ metric: "citations", source, value }] : [];
+const count = (
+  metric: ScrapedMetric["metric"],
+  source: string,
+  value: unknown,
+): ScrapedMetric[] =>
+  typeof value === "number" ? [{ metric, source, value }] : [];
 
 const unique = (values: string[]) => [...new Set(values.filter(Boolean))];
 
@@ -137,7 +144,12 @@ const fromDataCite = (
     },
     licenseName: text(rights?.rights) || text(rights?.rightsIdentifier),
     licenseUrl: safeHttpUrl(rights?.rightsUri) ?? "",
-    metrics: citations("datacite", attributes.citationCount),
+    metrics: [
+      ...count("citations", "datacite", attributes.citationCount),
+      // Zero unless the repository reports its usage to DataCite
+      ...count("downloads", "datacite", attributes.downloadCount),
+      ...count("views", "datacite", attributes.viewCount),
+    ],
     // The issue date is optional in DataCite; the year is not
     publishedDate:
       toPartialDate(
@@ -176,7 +188,7 @@ const fromCrossref = (work: CrossrefWork): ScrapeResult<DoiDetails> => {
     },
     licenseName: creativeCommonsName(licenseUrl),
     licenseUrl,
-    metrics: citations("crossref", work["is-referenced-by-count"]),
+    metrics: count("citations", "crossref", work["is-referenced-by-count"]),
     publishedDate: (work.issued?.["date-parts"]?.[0] ?? [])
       .filter((part) => part !== null)
       .map((part) => String(part).padStart(2, "0"))
@@ -190,23 +202,37 @@ const fromCrossref = (work: CrossrefWork): ScrapeResult<DoiDetails> => {
  * Looks a DOI up where it was registered. DataCite covers most datasets and
  * software, Crossref most papers.
  */
+const lookUp = async (
+  doi: string,
+): Promise<ScrapeResult<DoiDetails> | null> => {
+  const id = encodeURIComponent(doi);
+
+  const dataCite = await getJson<{
+    data: { attributes: DataCiteAttributes };
+  }>(`https://api.datacite.org/dois/${id}`);
+
+  if (dataCite) {
+    return fromDataCite(dataCite.data.attributes);
+  }
+
+  const crossref = await getJson<{ message: CrossrefWork }>(
+    `https://api.crossref.org/works/${id}`,
+  );
+
+  return crossref ? fromCrossref(crossref.message) : null;
+};
+
 export const doiScraper: IdentifierScraper<DoiDetails> = {
   detailsSchema,
   scrape: async (doi) => {
-    const id = encodeURIComponent(doi);
+    const result = await lookUp(doi);
 
-    const dataCite = await getJson<{
-      data: { attributes: DataCiteAttributes };
-    }>(`https://api.datacite.org/dois/${id}`);
-
-    if (dataCite) {
-      return fromDataCite(dataCite.data.attributes);
+    if (!result) {
+      return null;
     }
 
-    const crossref = await getJson<{ message: CrossrefWork }>(
-      `https://api.crossref.org/works/${id}`,
-    );
+    const extra = await Promise.all([openAlexMetrics(doi), zenodoMetrics(doi)]);
 
-    return crossref ? fromCrossref(crossref.message) : null;
+    return { ...result, metrics: [...result.metrics, ...extra.flat()] };
   },
 };

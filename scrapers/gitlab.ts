@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { safeHttpUrl } from "../shared/utils/identifier";
+import { dependentsMetrics } from "./extraMetrics";
 import { getJson } from "./getJson";
 import type { IdentifierScraper } from "./types";
 
@@ -46,6 +47,7 @@ export const gitlabScraper: IdentifierScraper<z.infer<typeof detailsSchema>> = {
                 value: project.forks_count,
               },
             ]),
+        ...(await dependentsMetrics(`https://gitlab.com/${identifier}`)),
       ],
       publishedDate: project.created_at.slice(0, 10),
       publisher: project.namespace.name,

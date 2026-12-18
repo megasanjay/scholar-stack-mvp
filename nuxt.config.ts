@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // Hot reloading a page inside an out-in transition crashes Vue
+  $development: { app: { pageTransition: false } },
+
   app: {
     head: {
       title: "SciConnect",

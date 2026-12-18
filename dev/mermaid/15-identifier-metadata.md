@@ -1,6 +1,6 @@
 # Identifier metadata and metrics
 
-Two tables hold what outside sources say about the identifiers that resources use. `IdentifierMetadata` has the descriptive part (publisher, license, dates) and `IdentifierMetric` the numbers (citations, stars, forks). The [scrapers](../../scrapers/README.md) write them, and the app only reads them.
+Two tables hold what outside sources say about the identifiers that resources use. `IdentifierMetadata` has the descriptive part (publisher, license, dates) and `IdentifierMetric` the numbers (citations, downloads, stars, dependents). The [scrapers](../../scrapers/README.md) write them, and the app only reads them.
 
 ```mermaid
 erDiagram
@@ -15,7 +15,7 @@ erDiagram
   IdentifierMetadata {
     string identifierType PK
     string identifier PK "normalized"
-    string source "datacite | crossref | github | gitlab"
+    string source "who described it, e.g. datacite or github"
     string publisher
     string publishedDate "2020, 2020-09 or 2020-09-16"
     string licenseName
@@ -30,7 +30,7 @@ erDiagram
     string identifierType PK
     string identifier PK
     string metric PK "a name from IDENTIFIER_METRICS"
-    string source PK "who counted"
+    string source PK "who counted, e.g. openalex or zenodo"
     float value "current, no history"
   }
 ```
@@ -39,7 +39,7 @@ erDiagram
 
 - **One row per identifier, not per resource.** Publishing clones every resource into a new draft. Keyed by identifier, the metadata is neither copied nor fetched again, and collections that share a DOI share its row.
 - **No foreign key to `Resource`.** Many resources can have the same identifier, and a resource exists before its identifier is looked up. Rows stay when the last resource using them is deleted.
-- **Normalized identifiers.** `normalizeIdentifier` gives each identifier one spelling: DOIs, GitHub and GitLab paths are lowercased. Always use it before looking up a row, or the match is missed.
+- **Normalized identifiers.** `normalizeIdentifier` gives each identifier one spelling: DOIs, GitHub and GitLab paths and PyPI names are lowercased. Always use it before looking up a row, or the match is missed.
 - **Columns for what most types share, `details` for the rest.** A new identifier type needs a scraper, not a schema change.
 - **Metrics are rows, keyed by source.** A new metric needs an entry in `IDENTIFIER_METRICS`, not a column, and two sources can count the same thing without overwriting each other.
 - **Not part of a version.** A published version is frozen, but these numbers keep changing, so an old version shows today's counts.

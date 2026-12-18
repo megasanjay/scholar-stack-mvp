@@ -10,12 +10,17 @@ export const IDENTIFIER_METRICS = {
   // Any type
   citations: { one: "citation", other: "citations" }, // works that cite it
   downloads: { one: "download", other: "downloads" },
-  publications: { one: "publication", other: "publications" }, // about a gene, protein, ...
+  grants: { one: "grant acknowledgement", other: "grant acknowledgements" }, // named in the work
+  publications: { one: "publication", other: "publications" }, // that mention a gene, protein, trial, ...
   views: { one: "view", other: "views" },
+
+  wikipediaArticles: { one: "Wikipedia article", other: "Wikipedia articles" }, // one per language
+  works: { one: "published work", other: "published works" }, // by a person, organization or journal
 
   // Repositories and packages
   dependents: { one: "dependent", other: "dependents" }, // projects that use it
   forks: { one: "fork", other: "forks" },
+  monthlyDownloads: { one: "monthly download", other: "monthly downloads" }, // for sources without a total
   stars: { one: "star", other: "stars" },
 
   // Genes and proteins

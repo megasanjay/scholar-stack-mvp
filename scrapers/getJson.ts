@@ -15,8 +15,15 @@ const SPACING_MS: Record<string, number> = {
   "api.crossref.org": 250, // 5 a second
   "api.datacite.org": 650, // 500 per 5 minutes
   "api.github.com": 250, // by the hour, which its headers keep track of
+  "api.openalex.org": 250, // single works are free; 100 a second
   "gitlab.com": 250, // 400 to 500 a minute
+  "packages.ecosyste.ms": 750, // 5,000 an hour
+  "www.ebi.ac.uk": 250, // Europe PMC, 10 a second
+  "www.wikidata.org": 500, // no fixed limit, asks for one at a time
 };
+
+// ecosyste.ms and Zenodo turn away clients that don't say what they are
+const USER_AGENT = "identifier-metrics-scraper/1.0";
 
 /** The source wants no more requests before `retryAt` */
 export class RateLimitError extends Error {
@@ -105,7 +112,11 @@ export const getJson = async <T>(
     await waitForTurn(host);
 
     const response = await fetch(url, {
-      headers: { Accept: "application/json", ...headers },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": USER_AGENT,
+        ...headers,
+      },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
 

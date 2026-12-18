@@ -365,6 +365,12 @@ export const normalizeIdentifier = (
     case "github":
     case "gitlab":
       return identifier.trim().toLowerCase();
+    // scikit_learn and Scikit.Learn are the same package as scikit-learn
+    case "pypi":
+      return identifier
+        .trim()
+        .toLowerCase()
+        .replace(/[-_.]+/g, "-");
     default:
       return identifier.trim();
   }

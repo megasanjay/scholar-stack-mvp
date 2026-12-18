@@ -2,11 +2,19 @@
 
 Looks up the identifiers that resources use and stores what their sources say: publisher, license, dates, and numbers such as citations or stars.
 
-| Identifier type | Source                   |
-| --------------- | ------------------------ |
-| `doi`           | DataCite, then Crossref  |
-| `github`        | GitHub                   |
-| `gitlab`        | GitLab (gitlab.com only) |
+| Identifier type                                                                                               | Source                   | Numbers                                                                                            |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------- |
+| `doi`                                                                                                         | DataCite, then Crossref  | Citations; views and downloads (DataCite, Zenodo); citations and grant acknowledgements (OpenAlex) |
+| `arxiv`                                                                                                       | As its DOI               | As `doi`                                                                                           |
+| `pubmed`, `pmc`                                                                                               | OpenAlex                 | Citations, grant acknowledgements                                                                  |
+| `github`                                                                                                      | GitHub                   | Stars, forks; dependents (ecosyste.ms)                                                             |
+| `gitlab`                                                                                                      | GitLab (gitlab.com only) | Stars, forks; dependents (ecosyste.ms)                                                             |
+| `pypi`                                                                                                        | ecosyste.ms              | Dependents, downloads last month                                                                   |
+| `orcid`, `ror`, `issn`                                                                                        | OpenAlex                 | Published works                                                                                    |
+| `wikidata`, `wikipedia.en`                                                                                    | Wikidata                 | Wikipedia articles, one per language                                                               |
+| Database records, such as `uniprot`, `pdb`, `geo` and `clinicaltrials` (list in [europePmc.ts](europePmc.ts)) | Europe PMC               | Publications that mention it                                                                       |
+
+For DOIs and repositories, OpenAlex, Zenodo and ecosyste.ms only add numbers ([extraMetrics.ts](extraMetrics.ts)). When one of them can't be reached, the lookup still succeeds, earlier numbers stay, and it is tried again at the next lookup.
 
 This is a background job, separate from the app, and can run on another machine. It fills two tables, `IdentifierMetadata` and `IdentifierMetric`, and the app only reads them.
 

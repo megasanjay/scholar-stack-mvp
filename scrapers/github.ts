@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dependentsMetrics } from "./extraMetrics";
 import { getJson } from "./getJson";
 import type { IdentifierScraper } from "./types";
 
@@ -58,6 +59,7 @@ export const githubScraper: IdentifierScraper<z.infer<typeof detailsSchema>> = {
           value: repository.stargazers_count,
         },
         { metric: "forks", source: "github", value: repository.forks_count },
+        ...(await dependentsMetrics(`https://github.com/${identifier}`)),
       ],
       publishedDate: repository.created_at.slice(0, 10),
       publisher: repository.owner.login,
