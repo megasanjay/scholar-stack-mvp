@@ -19,8 +19,9 @@
  *
  * The invented resources use identifiers reserved for testing (DOI prefix
  * 10.5555, ARK 99999, example.org) where a type has them, so they don't point
- * at real work. The output is the same on every run. The script stops if the
- * collection already exists.
+ * at real work. The output is the same on every run. The title and description
+ * give the number of sample records. The script stops if the collection already
+ * exists, whatever its sample count.
  */
 import "dotenv/config";
 import { createHash } from "node:crypto";
@@ -51,8 +52,12 @@ import {
 } from "../shared/utils/resourceType";
 
 const TITLE = "The Everything Collection";
-const DESCRIPTION =
-  "A made-up research programme for demonstration: six linked studies of a coastal city, with every resource type, every relation type and a wide range of identifiers. The studies, people and results are fictional, and the registry records are identifiers.org examples.";
+
+const collectionTitle = (samples: number) =>
+  `${TITLE} (${samples} ${samples === 1 ? "sample" : "samples"})`;
+
+const collectionDescription = (samples: number) =>
+  `A made-up research programme for demonstration: six linked studies of a coastal city, with every resource type, every relation type and a wide range of identifiers. The studies, people and results are fictional, and the ${samples} sample ${samples === 1 ? "record is an identifiers.org example" : "records are identifiers.org examples"}.`;
 
 class UsageError extends Error {}
 
@@ -185,6 +190,9 @@ const COPIES = 2;
 /** Share of the woven relations that stay within a study */
 const WITHIN_STUDY = 0.7;
 
+/** Random resources to choose each target from. More spreads relations more evenly */
+const CANDIDATES = 4;
+
 /** Small seeded random number generator (mulberry32), so every run is the same */
 const createRandom = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
@@ -237,8 +245,30 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
     return resource;
   };
 
-  const relate = (source: SeedResource, type: string, target: SeedResource) =>
+  const related = new Set<string>();
+  /** How many relations each resource has, by its id */
+  const degrees = new Map<string, number>();
+  const degree = (resource: SeedResource) => degrees.get(resource.id) ?? 0;
+
+  const relate = (source: SeedResource, type: string, target: SeedResource) => {
     relations.push({ source, target, type });
+    related.add(pairKey(source, target));
+    degrees.set(source.id, degree(source) + 1);
+    degrees.set(target.id, degree(target) + 1);
+  };
+
+  /** The candidate with the fewest relations that source can still relate to */
+  const leastRelated = (source: SeedResource, candidates: SeedResource[]) =>
+    candidates
+      .filter((c) => c !== source && !related.has(pairKey(source, c)))
+      .sort((a, b) => degree(a) - degree(b))[0];
+
+  const random = createRandom(42);
+  const pick = <T>(items: T[]) => items[Math.floor(random() * items.length)]!;
+
+  /** A few random candidates, to choose the least related from */
+  const draw = (items: SeedResource[]) =>
+    Array.from({ length: CANDIDATES }, () => pick(items));
 
   const relateOut = (
     source: SeedResource,
@@ -478,7 +508,10 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
 
   type Backbone = (typeof backbones)[number];
 
-  /** How a sub type's resource relates to its study, by resource type */
+  /**
+   * How a sub type's resource relates to its study, by resource type. The target
+   * stands for any resource of its type in the study, so no single one is a hub
+   */
   const LINKS: Record<string, [type: string, target: keyof Backbone][]> = {
     Audiovisual: [
       ["Describes", "project"],
@@ -571,12 +604,12 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
   ];
 
   const byKind = new Map<string, SeedResource>();
+  const made: { resource: SeedResource; studyIndex: number }[] = [];
 
   for (let copy = 0; copy < COPIES; copy++) {
     kinds.forEach(({ label, path, type }, i) => {
       const studyIndex = (i + copy) % STUDIES.length;
       const study = STUDIES[studyIndex]!;
-      const backbone = backbones[studyIndex]!;
       const setting = SETTINGS[(i + copy) % SETTINGS.length]!;
 
       const resource = add(
@@ -588,13 +621,23 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
 
       byKind.set(path, resource);
       members[studyIndex]!.push(resource);
-
-      for (const [relationType, target] of LINKS[type] ?? [
-        ["IsPartOf", "project"] as const,
-      ]) {
-        relate(resource, relationType, backbone[target]);
-      }
+      made.push({ resource, studyIndex });
     });
+  }
+
+  // Once they all exist, so they can relate to each other
+  for (const { resource, studyIndex } of made) {
+    for (const [relationType, key] of LINKS[resource.resourceType] ?? [
+      ["IsPartOf", "project"] as const,
+    ]) {
+      const { resourceType } = backbones[studyIndex]![key];
+      const target = leastRelated(
+        resource,
+        members[studyIndex]!.filter((r) => r.resourceType === resourceType),
+      );
+
+      if (target) relate(resource, relationType, target);
+    }
   }
 
   const kind = (path: string) => {
@@ -667,11 +710,12 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
     );
 
     const studyIndex = samples % backbones.length;
-    const { article, clean, raw2 } = backbones[studyIndex]!;
+    const study = members[studyIndex]!;
+    const source = leastRelated(sample, draw(study));
 
-    members[studyIndex]!.push(sample);
+    if (source) relate(source, "References", sample);
 
-    relate([article, clean, raw2][samples % 3]!, "References", sample);
+    study.push(sample);
 
     const home = prefix.resources.find((r) => !r.deprecated)?.resourceHomeUrl;
 
@@ -684,13 +728,10 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
   }
 
   /*
-   * Weave: give every resource more relations, to its own study or another.
+   * Weave: give every resource more relations, to its own study or another,
+   * favouring targets that have few so far.
    * Version relations are left out, since they need version labels
    */
-  const random = createRandom(42);
-  const pick = <T>(items: T[]) => items[Math.floor(random() * items.length)]!;
-
-  const related = new Set(relations.map((r) => pairKey(r.source, r.target)));
   const weaveTypes = RELATION_TYPE_JSON.map((t) => t.value).filter(
     (type) => type !== "HasVersion" && !VERSION_RELATION_TYPES.has(type),
   );
@@ -698,18 +739,15 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
   for (const study of members) {
     for (const source of study) {
       for (let i = 0; i < linksPerResource; i++) {
-        const target = pick(random() < WITHIN_STUDY ? study : resources);
-        const key = pairKey(source, target);
+        const pool = random() < WITHIN_STUDY ? study : resources;
+        const target = leastRelated(source, draw(pool));
 
-        if (source === target || related.has(key)) continue;
-
-        related.add(key);
-        relate(source, pick(weaveTypes), target);
+        if (target) relate(source, pick(weaveTypes), target);
       }
     }
   }
 
-  return { externalRelations, relations, resources };
+  return { externalRelations, relations, resources, samples };
 };
 
 type Content = ReturnType<typeof buildContent>;
@@ -802,7 +840,8 @@ const seed = async (tx: Tx, content: Content, draftOnly: boolean) => {
     select: { id: true },
     where: {
       Version: {
-        some: { collectionTitle: { equals: TITLE, mode: "insensitive" } },
+        // Matches any sample count
+        some: { collectionTitle: { mode: "insensitive", startsWith: TITLE } },
       },
       workspaceId: GHOST_WORKSPACE_ID,
     },
@@ -827,9 +866,9 @@ const seed = async (tx: Tx, content: Content, draftOnly: boolean) => {
     data: {
       ...VERSION_METADATA,
       name: "Draft",
-      collectionDescription: DESCRIPTION,
+      collectionDescription: collectionDescription(content.samples),
       collectionId: collection.id,
-      collectionTitle: TITLE,
+      collectionTitle: collectionTitle(content.samples),
     },
   });
 
@@ -947,7 +986,7 @@ const main = async () => {
     );
 
     console.log(
-      `\nCreated #${result.id} ${TITLE} (${result.version}) in /workspaces/${GHOST_WORKSPACE_ID}`,
+      `\nCreated #${result.id} ${collectionTitle(content.samples)} (${result.version}) in /workspaces/${GHOST_WORKSPACE_ID}`,
     );
   } catch (error) {
     if (!(error instanceof DryRunRollback)) throw error;

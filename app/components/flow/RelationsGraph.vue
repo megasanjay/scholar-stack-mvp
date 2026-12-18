@@ -386,7 +386,7 @@ const miniMapNodeColor = (node: Node) =>
           fit-view
           :fit-view-options="FIT_VIEW_OPTIONS"
           :nodes-connectable="false"
-          :min-zoom="0.2"
+          :min-zoom="0.1"
           :max-zoom="2"
           aria-roledescription="interactive node graph"
           @node-mouse-enter="hoveredNodeId = $event.node.id"

@@ -114,9 +114,12 @@ const collectionType = (type: string) =>
 const relationLabel = (type: string) =>
   RELATION_TYPE_JSON.find((option) => option.value === type)?.label ?? type;
 
+const resourceTitles = computed(
+  () => new Map(resources.value.map(({ id, title }) => [id, title])),
+);
+
 const resourceTitle = (id: string) =>
-  resources.value.find((resource) => resource.id === id)?.title ||
-  "Untitled resource";
+  resourceTitles.value.get(id) || "Untitled resource";
 
 /**
  * Everything the identifier's source says, leaving out what it doesn't have.
@@ -762,7 +765,24 @@ const activeTab = computed({
 /*                                  Resources                                 */
 /* -------------------------------------------------------------------------- */
 
+const RESOURCES_PER_PAGE = 50;
+
 const resourceSearch = ref("");
+const resourcePage = ref(1);
+const resourceList = useTemplateRef<HTMLElement>("resourceList");
+
+// Some layouts list people elsewhere, which changes what there is to page through
+watch([resourceSearch, layout], () => {
+  resourcePage.value = 1;
+});
+
+/** The pager is under the list, so start the new page from its top */
+const goToResourcePage = async (page: number) => {
+  resourcePage.value = page;
+
+  await nextTick();
+  resourceList.value?.scrollIntoView();
+};
 
 const groupedResources = computed(() => {
   const query = resourceSearch.value.trim().toLowerCase();
@@ -807,6 +827,90 @@ const groupedResources = computed(() => {
       }),
     }))
     .sort((a, b) => a.label.localeCompare(b.label));
+});
+
+const matchingResourceCount = computed(() =>
+  groupedResources.value.reduce((sum, group) => sum + group.items.length, 0),
+);
+
+// One page of resources, running through the groups in order. A group can
+// continue onto the next page, so it keeps its full count for the heading.
+const pagedResourceGroups = computed(() => {
+  const start = (resourcePage.value - 1) * RESOURCES_PER_PAGE;
+  const end = start + RESOURCES_PER_PAGE;
+  let offset = 0;
+
+  return groupedResources.value
+    .map((group) => {
+      const items = group.items.slice(
+        Math.max(start - offset, 0),
+        Math.max(end - offset, 0),
+      );
+
+      offset += group.items.length;
+
+      return { ...group, items, total: group.items.length };
+    })
+    .filter((group) => group.items.length > 0);
+});
+
+/* -------------------------------------------------------------------------- */
+/*                                  Relations                                 */
+/* -------------------------------------------------------------------------- */
+
+const RELATIONS_PER_PAGE = 50;
+
+const relationSearch = ref("");
+const relationPage = ref(1);
+
+watch(relationSearch, () => {
+  relationPage.value = 1;
+});
+
+const matchingRelations = computed(() => {
+  const query = relationSearch.value.trim().toLowerCase();
+
+  const matches = (...values: string[]) =>
+    !query || values.some((value) => value.toLowerCase().includes(query));
+
+  return {
+    internal: internalRelations.value.filter((relation) =>
+      matches(
+        resourceTitle(relation.sourceId),
+        relationLabel(relation.type),
+        resourceTitle(relation.targetId),
+      ),
+    ),
+    external: externalRelations.value.filter((relation) =>
+      matches(
+        resourceTitle(relation.sourceId),
+        relationLabel(relation.type),
+        relation.targetType,
+        relation.target,
+      ),
+    ),
+  };
+});
+
+const matchingRelationCount = computed(
+  () =>
+    matchingRelations.value.internal.length +
+    matchingRelations.value.external.length,
+);
+
+// One page of the list, which runs through the internal relations first
+const pagedRelations = computed(() => {
+  const { internal, external } = matchingRelations.value;
+  const start = (relationPage.value - 1) * RELATIONS_PER_PAGE;
+  const end = start + RELATIONS_PER_PAGE;
+
+  return {
+    internal: internal.slice(start, end),
+    external: external.slice(
+      Math.max(start - internal.length, 0),
+      Math.max(end - internal.length, 0),
+    ),
+  };
 });
 
 const recordClick = (resourceId: string) => {
@@ -1843,7 +1947,10 @@ const citation = computed(() => {
               >
                 <!-- Resources -->
                 <template #resources>
-                  <div class="flex flex-col gap-8">
+                  <div
+                    ref="resourceList"
+                    class="flex scroll-mt-24 flex-col gap-8"
+                  >
                     <UInput
                       v-if="outputResources.length > 5"
                       v-model="resourceSearch"
@@ -1883,7 +1990,7 @@ const citation = computed(() => {
                     </UCard>
 
                     <section
-                      v-for="group in groupedResources"
+                      v-for="group in pagedResourceGroups"
                       :key="group.type"
                       class="flex flex-col gap-3"
                     >
@@ -1893,7 +2000,7 @@ const citation = computed(() => {
                         <UIcon :name="group.icon" class="size-4" />
                         {{ group.label }}
                         <span class="font-normal tabular-nums">
-                          ({{ group.items.length }})
+                          ({{ group.total }})
                         </span>
                       </h2>
 
@@ -2115,6 +2222,18 @@ const citation = computed(() => {
                         </ul>
                       </UCard>
                     </section>
+
+                    <div
+                      v-if="matchingResourceCount > RESOURCES_PER_PAGE"
+                      class="flex justify-center"
+                    >
+                      <UPagination
+                        :page="resourcePage"
+                        :total="matchingResourceCount"
+                        :items-per-page="RESOURCES_PER_PAGE"
+                        @update:page="goToResourcePage"
+                      />
+                    </div>
                   </div>
                 </template>
 
@@ -2221,7 +2340,7 @@ const citation = computed(() => {
                         </div>
                       </template>
 
-                      <FlowRelationsGraph
+                      <FlowRelationsExplorer
                         :relations="{
                           internal: internalRelations,
                           external: externalRelations,
@@ -2232,12 +2351,32 @@ const citation = computed(() => {
 
                     <UCard :ui="{ body: 'p-0 sm:p-0' }">
                       <template #header>
-                        <h2 class="font-semibold">All relations</h2>
+                        <div
+                          class="flex flex-wrap items-center justify-between gap-2"
+                        >
+                          <h2 class="font-semibold">All relations</h2>
+
+                          <UInput
+                            v-if="relationCount > RELATIONS_PER_PAGE"
+                            v-model="relationSearch"
+                            icon="i-lucide-search"
+                            placeholder="Search relations..."
+                            aria-label="Search relations"
+                            class="w-full sm:w-72"
+                          />
+                        </div>
                       </template>
+
+                      <p
+                        v-if="!matchingRelationCount"
+                        class="px-4 py-6 text-sm text-(--ui-text-muted) sm:px-6"
+                      >
+                        No relations match your search.
+                      </p>
 
                       <ul class="divide-y divide-(--ui-border) text-sm">
                         <li
-                          v-for="relation in internalRelations"
+                          v-for="relation in pagedRelations.internal"
                           :key="relation.id"
                           class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4 sm:px-6"
                         >
@@ -2261,7 +2400,7 @@ const citation = computed(() => {
                         </li>
 
                         <li
-                          v-for="relation in externalRelations"
+                          v-for="relation in pagedRelations.external"
                           :key="relation.id"
                           class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4 sm:px-6"
                         >
@@ -2314,6 +2453,17 @@ const citation = computed(() => {
                           </span>
                         </li>
                       </ul>
+
+                      <div
+                        v-if="matchingRelationCount > RELATIONS_PER_PAGE"
+                        class="flex justify-center border-t border-(--ui-border) px-4 py-3"
+                      >
+                        <UPagination
+                          v-model:page="relationPage"
+                          :total="matchingRelationCount"
+                          :items-per-page="RELATIONS_PER_PAGE"
+                        />
+                      </div>
                     </UCard>
                   </div>
                 </template>
