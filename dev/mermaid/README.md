@@ -18,3 +18,4 @@ Mermaid diagrams of the app, drawn from the code as of commit `dc3ed8b`. Each fi
 | [12-public-discovery.md](12-public-discovery.md) | Public pages: view, org profiles, stars, clicks, search |
 | [13-frontend-routes.md](13-frontend-routes.md) | Page map, layouts and the auth middleware |
 | [14-notifications.md](14-notifications.md) | Which actions send notifications, and to whom |
+| [15-identifier-metadata.md](15-identifier-metadata.md) | Metadata and metrics behind identifiers: tables, scraping, reading |

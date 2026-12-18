@@ -118,6 +118,20 @@ const resourceTitle = (id: string) =>
   resources.value.find((resource) => resource.id === id)?.title ||
   "Untitled resource";
 
+/**
+ * What the identifier's source says, leaving out what it doesn't have: "Nature ·
+ * Springer · 2020 · CC BY 4.0". Its numbers are in DiscoverResourceMetrics.
+ */
+const publicationDetails = (metadata?: IdentifierSummary | null) =>
+  [
+    metadata?.container,
+    metadata?.publisher,
+    metadata?.publishedDate.slice(0, 4),
+    metadata?.licenseName,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
 /** Where a resource identifier resolves to, or undefined for an unsafe URL */
 const resolveIdentifier = (type: string, value: string) =>
   type === "url"
@@ -1922,6 +1936,13 @@ const citation = computed(() => {
                                 {{ resource.description }}
                               </p>
 
+                              <p
+                                v-if="publicationDetails(resource.metadata)"
+                                class="text-sm text-(--ui-text-muted)"
+                              >
+                                {{ publicationDetails(resource.metadata) }}
+                              </p>
+
                               <div
                                 class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
                               >
@@ -1966,8 +1987,10 @@ const citation = computed(() => {
                                 </span>
 
                                 <DiscoverResourceMetrics
+                                  :resource-id="resource.id"
                                   :resource-type="resource.resourceType"
                                   :clicks="resource.clicks"
+                                  :metadata="resource.metadata"
                                 />
                               </div>
                             </div>
@@ -2422,7 +2445,10 @@ const citation = computed(() => {
                 <!-- Impact -->
                 <template #impact>
                   <div class="flex flex-col gap-4">
-                    <DiscoverImpactCloud />
+                    <DiscoverImpactCloud
+                      :collection-id="collectionId || 0"
+                      :resources="resources"
+                    />
 
                     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                       <UCard>

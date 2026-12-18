@@ -346,6 +346,64 @@ model Resource {
   @@index([versionId])
 }
 
+// What the source behind an identifier says about it: DataCite for a DOI, GitHub
+// for a repository, UniProt for a protein, and so on. One row per identifier,
+// shared by every resource that uses it, so cloning resources into a new draft
+// doesn't copy or re-fetch anything. 
+// Filled in by scrapers
+model IdentifierMetadata {
+  identifierType String // same values as Resource.identifierType
+  identifier     String // normalized by normalizeIdentifier, so each has one spelling
+
+  source String @default("") // datacite | github | uniprot | ...
+
+  // Columns hold what nearly every type has; "" when it doesn't apply. 
+  publisher     String @default("") // needed mainly for dois: Zenodo, a repository owner, an ontology's consortium
+  publishedDate String @default("") // as precise as is known: 2020, 2020-09 or 2020-09-16
+  licenseName   String @default("")
+  licenseUrl    String @default("")
+
+  // Everything specific to the type, shaped by its scraper's detailsSchema.
+  // DOI:           {"container": "Nature", "creators": [...], "subjects": [...]}
+  // GH Repository: {"language": "Python", "topics": [...], "archived": false}
+  // Protein:       {"organism": "Homo sapiens", "gene": "TP53", "length": 393}
+  // Ontology:      {"version": "2026-11-01", "prefix": "GO"}
+  details Json @default("{}")
+
+  // How the last lookup went. A failed one keeps the metadata already stored
+  status      String    @default("") // ok | notFound | failed | rateLimited
+  lastError   String    @default("")
+  fetchedAt   DateTime? // last success; null when there has been none
+  nextFetchAt DateTime  @default(now()) // not looked up again before this
+
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+
+  IdentifierMetric IdentifierMetric[]
+
+  @@id([identifierType, identifier])
+}
+
+// An identifier's current numbers, for showing impact: a repository's stars, the
+// publications about a gene, a protein's structures, an ontology's terms.
+// Overwritten on each lookup; no history is kept. Sources of the same metric
+// overlap, so never add them up.
+model IdentifierMetric {
+  identifierType String
+  identifier     String
+  metadata       IdentifierMetadata @relation(fields: [identifierType, identifier], references: [identifierType, identifier], onDelete: Cascade)
+
+  metric String // a name from shared/utils/identifierMetrics.ts
+  source String // who counted: github | pubmed | uniprot | crossref | ...
+
+  value Float // counts can outgrow Int; whole numbers stay exact
+
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+
+  @@id([identifierType, identifier, metric, source])
+}
+
 model InternalRelation {
   id String @id @default(cuid())
 

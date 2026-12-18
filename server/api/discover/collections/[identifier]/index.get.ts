@@ -78,6 +78,7 @@ export default defineEventHandler(async (event) => {
     ...version,
     isLatestVersion:
       allVersions.length > 1 ? allVersions[0]?.id === version.id : true,
+    Resource: await withIdentifierMetadata(version.Resource),
     stars,
     Versions: allVersions,
     views: fakeViewCount(version.collectionId),

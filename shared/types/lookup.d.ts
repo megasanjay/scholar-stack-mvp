@@ -15,3 +15,15 @@ interface RorOrganization {
   parent: string;
   state: string;
 }
+
+/** What a public page shows about a resource's identifier */
+interface IdentifierSummary {
+  /** What it is part of, e.g. a journal; "" for most types */
+  container: string;
+  licenseName: string;
+  /** By name, see IDENTIFIER_METRICS. Only those a source reported */
+  metrics: Record<string, number>;
+  /** As precise as is known: 2020, 2020-09 or 2020-09-16 */
+  publishedDate: string;
+  publisher: string;
+}

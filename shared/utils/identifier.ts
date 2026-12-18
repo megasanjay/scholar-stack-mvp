@@ -228,6 +228,34 @@ export const detectIdentifier = (
   return null;
 };
 
+/**
+ * The form of a DOI to compare and look up by: bare and lowercase, since DOIs
+ * are case-insensitive and the registry pattern also accepts a "doi:" prefix.
+ */
+export const normalizeDoi = (doi: string): string =>
+  doi.trim().toLowerCase().replace(/^doi:/, "");
+
+/**
+ * One spelling per identifier, so every resource using it finds the same
+ * IdentifierMetadata row. Both the scrapers and the app rely on this: add a case
+ * for types that can be written in more than one way.
+ */
+export const normalizeIdentifier = (
+  identifierType: string,
+  identifier: string,
+): string => {
+  switch (identifierType) {
+    case "doi":
+      return normalizeDoi(identifier);
+    // Repository paths are case-insensitive
+    case "github":
+    case "gitlab":
+      return identifier.trim().toLowerCase();
+    default:
+      return identifier.trim();
+  }
+};
+
 /** The identifier that names what a collection is about, by collection type */
 export const SUBJECT_IDENTIFIER_TYPES: Record<string, string> = {
   organization: "ror",

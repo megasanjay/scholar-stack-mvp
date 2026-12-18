@@ -98,6 +98,7 @@ The schema is in [prisma/schema.prisma](prisma/schema.prisma), and the generated
 | `pnpm build`                                                         | Generate the Prisma client and build for production                                                                      |
 | `pnpm preview`                                                       | Preview the production build                                                                                             |
 | `pnpm scripts:sync:identifiers [--dry-run]`                          | Sync `app/assets/json/prefix.json` with the identifiers.org registry                                                     |
+| `pnpm scrapers:run`                                                  | Look up metadata and metrics for identifiers that are due ([how](scrapers/README.md))                                    |
 | `pnpm scripts:assign:workspace:slug <workspaceId> <slug \| --clear>` | Set, change or clear an organization workspace's public slug                                                             |
 | `pnpm scripts:truncate:tables`                                       | Empty all tables in the database (destructive)                                                                           |
 | `pnpm scripts:curated:import <batch.json>... [--dry-run] [--draft]`  | Import curated collections of real outputs into the ghost account's workspace ([how](dev/curated-collections/README.md)) |

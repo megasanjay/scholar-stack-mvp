@@ -30,6 +30,7 @@ erDiagram
   Resource ||--o{ InternalRelation : "source"
   Resource ||--o{ InternalRelation : "target"
   Resource ||--o{ ExternalRelation : "source"
+  IdentifierMetadata ||--o{ IdentifierMetric : "has"
   Resource |o--o{ Resource : "originalResource (draft copy of)"
 
   User {
@@ -110,6 +111,25 @@ erDiagram
     int versionId FK
     int clicks
   }
+  IdentifierMetadata {
+    string identifierType PK "doi | github | uniprot | ..."
+    string identifier PK "normalized"
+    string source "datacite | github | ..."
+    string publisher
+    string publishedDate
+    string licenseName
+    json details "specific to the type"
+    string status "ok | notFound | failed | rateLimited"
+    datetime fetchedAt "last success"
+    datetime nextFetchAt
+  }
+  IdentifierMetric {
+    string identifierType PK
+    string identifier PK "normalized"
+    string metric PK "citations | stars | structures | ..."
+    string source PK "github | pubmed | uniprot | ..."
+    float value "current, no history"
+  }
   InternalRelation {
     string id PK
     string sourceId FK
@@ -147,6 +167,8 @@ erDiagram
 
 ## Rules the schema can't express
 
+- **Identifier metadata is matched by value.** `IdentifierMetadata` (and its `IdentifierMetric` rows) has no foreign key to `Resource`: rows are looked up by type and normalized identifier, so every resource with the same DOI shares them. [scrapers/](../../scrapers/README.md) fills them, apart from the app, which only reads them. They are refreshed over time and not part of a frozen version.
+- **Metric sources are never added up.** Several sources can count the same thing in `IdentifierMetric`, such as citations. Use one source, or the highest, per identifier, and count each identifier once per collection.
 - **One draft per collection.** At most one `Version` with `published = false`. Enforced in `collectionNewVersion` and checked again in `validateCollectionDraftVersion`.
 - **One pending move request per collection.** Enforced in `move-request/index.post.ts`.
 - **Collections outlive workspaces.** `Collection.workspaceId` is `onDelete: Restrict`, because published versions may carry DOIs.
