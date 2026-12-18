@@ -424,10 +424,10 @@ const openAddRelationDrawer = (sourceid = "") => {
   drawerAction.value = "Add";
 
   // Pre-fill the outside target with example data
-  const mockTarget = mockIdentifier();
+  const mockTarget = mockTypedIdentifier();
 
   form.type = "Cites";
-  form.resourceType = "JournalArticle";
+  form.resourceType = mockTarget.resourceType;
   form.externalTarget = mockTarget.identifier;
   form.targetType = mockTarget.identifierType;
 

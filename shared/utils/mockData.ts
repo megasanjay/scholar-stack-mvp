@@ -1,5 +1,9 @@
 import { faker } from "@faker-js/faker";
 import { MAX_DESCRIPTION_LENGTH } from "./limits";
+import {
+  MOCK_NOTEBOOK_URLS,
+  MOCK_PROJECT_IDENTIFIERS,
+} from "./mockIdentifiers";
 
 /**
  * Mock data for prefilling forms during development.
@@ -7,7 +11,8 @@ import { MAX_DESCRIPTION_LENGTH } from "./limits";
  * collections, resources, creators and changelogs read like a real project.
  * Every domain keeps its own vocabulary so the pieces of one item agree with
  * each other (a retinal imaging dataset is not described as a soil survey).
- * Organizations are fictional on purpose.
+ * People and organizations are fictional on purpose; resource identifiers are
+ * real (see mockIdentifiers.ts).
  */
 
 export interface ResearchDomain {
@@ -225,14 +230,6 @@ const INSTITUTIONS = [
   "Eastmoor College",
 ];
 
-const GITHUB_ORGS = [
-  "northbridge-bmi",
-  "lakeshore-datalab",
-  "westhaven-ehs",
-  "halvorsen-genomics",
-  "pacificcrest-ml",
-];
-
 const pick = <T>(items: readonly T[]): T => faker.helpers.arrayElement(items);
 
 /** A random research domain, to keep several mock items on one topic */
@@ -275,41 +272,60 @@ export interface MockIdentifier {
 export const mockVersionLabel = () =>
   `v${faker.number.int({ max: 3, min: 0 })}.${faker.number.int({ max: 9, min: 0 })}.${faker.number.int({ max: 5, min: 0 })}`;
 
-/** A Zenodo-style DOI, the kind most datasets and software releases get */
-const mockZenodoDoi = () =>
-  `10.9898/zenodo.${faker.number.int({ max: 15999999, min: 10000000 })}`;
+/** Real identifiers on the domain's topic */
+const identifiersFor = (domain: ResearchDomain) => {
+  const identifiers = MOCK_PROJECT_IDENTIFIERS[domain.project];
 
-/** A bioRxiv/medRxiv-style DOI */
-const mockPreprintDoi = () => {
-  const date = faker.date.past({ years: 2 });
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+  if (!identifiers) {
+    throw new Error(`No mock identifiers for "${domain.project}"`);
+  }
 
-  return `10.1101/${date.getFullYear()}.${month}.${day}.${faker.number.int({ max: 999999, min: 100000 })}`;
+  return identifiers;
 };
 
-/** A journal-style DOI */
-const mockArticleDoi = () =>
-  `10.${pick(["1038", "1016", "1371", "1186"])}/${pick(["s41597", "j.envres", "journal.pone", "s12874"])}-${new Date().getFullYear() - faker.number.int({ max: 3, min: 0 })}-${faker.number.int({ max: 99999, min: 10000 })}`;
+const mockNotebookUrl = (extension: string) =>
+  pick(MOCK_NOTEBOOK_URLS[extension] ?? []);
 
-const mockRepository = (domain: ResearchDomain) =>
-  `${pick(GITHUB_ORGS)}/${slugify(pick(domain.toolStems))}-${pick(["toolkit", "pipeline", "analysis", "py"])}`;
+/** A real identifier and the type of resource it belongs to */
+export const mockTypedIdentifier = (): MockIdentifier & {
+  resourceType: string;
+} => {
+  const { articles, datasets, preprints, repositories } =
+    identifiersFor(pickDomain());
 
-/** A believable identifier, either a DOI, a GitHub repository or a URL */
-export const mockIdentifier = (): MockIdentifier =>
-  pick<() => MockIdentifier>([
-    () => ({ identifier: mockZenodoDoi(), identifierType: "doi" }),
-    () => ({ identifier: mockArticleDoi(), identifierType: "doi" }),
-    () => ({ identifier: mockPreprintDoi(), identifierType: "doi" }),
-    () => ({
-      identifier: mockRepository(pickDomain()),
+  return pick([
+    {
+      identifier: pick(datasets),
+      identifierType: "doi",
+      resourceType: "Dataset",
+    },
+    {
+      identifier: pick(articles),
+      identifierType: "doi",
+      resourceType: "JournalArticle",
+    },
+    {
+      identifier: pick(preprints),
+      identifierType: "doi",
+      resourceType: "Preprint",
+    },
+    {
+      identifier: pick(repositories),
       identifierType: "github",
-    }),
-    () => ({
-      identifier: `https://osf.io/${faker.string.alphanumeric({ casing: "lower", length: 5 })}/`,
+      resourceType: "Software",
+    },
+    {
+      identifier: mockNotebookUrl(pick(NOTEBOOK_KINDS).extension),
       identifierType: "url",
-    }),
-  ])();
+      resourceType: "ComputationalNotebook",
+    },
+  ]);
+};
+
+/** A real identifier: a DOI, a GitHub repository or a URL */
+export const mockIdentifier = (): MockIdentifier => {
+  return mockTypedIdentifier();
+};
 
 /** A collection title and description */
 export const mockCollection = (domain: ResearchDomain = pickDomain()) => {
@@ -413,12 +429,14 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
 
   const software = pick(SOFTWARE_KINDS);
   const notebook = pick(NOTEBOOK_KINDS);
+  const { articles, datasets, preprints, repositories } =
+    identifiersFor(domain);
 
   const options: MockResource[] = [
     {
       title: `${capitalize(modality)} data from ${domain.population}`,
       description: `De-identified ${modality} data collected as part of the ${domain.project}. Files are organized by participant and visit, and include a data dictionary, collection protocols and quality control flags. Access is managed under a data use agreement.`,
-      identifier: mockZenodoDoi(),
+      identifier: pick(datasets),
       identifierType: "doi",
       resourceSubType: MODALITY_SUB_TYPES[modality],
       resourceType: "Dataset",
@@ -426,7 +444,7 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
     {
       title: `${tool}: ${software.noun} for ${task}`,
       description: `${tool} provides a tested, documented ${software.description} for ${task}. It was developed for the ${domain.project} and is released under the MIT license. Installation instructions and examples are available in the repository.`,
-      identifier: mockRepository(domain),
+      identifier: pick(repositories),
       identifierType: "github",
       resourceSubType: software.subType,
       resourceType: "Software",
@@ -434,7 +452,7 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
     {
       title: `${method} shows that ${finding}`,
       description: `We applied ${method.toLowerCase()} to data from ${domain.population} to study ${domain.topic}. Our results suggest that ${finding}. We discuss the implications for future studies and release all code and derived data.`,
-      identifier: mockArticleDoi(),
+      identifier: pick(articles),
       identifierType: "doi",
       resourceSubType: "ResearchArticle",
       resourceType: "JournalArticle",
@@ -443,7 +461,7 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
       {
         title: `${method} for ${task}: a systematic review`,
         description: `We systematically searched the literature for studies that used ${method.toLowerCase()} for ${task}, and summarize their designs, data and reported performance. The protocol was registered before the search began.`,
-        identifier: mockArticleDoi(),
+        identifier: pick(articles),
         identifierType: "doi",
         resourceSubType: "SystematicReview",
         resourceType: "JournalArticle",
@@ -451,7 +469,7 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
       {
         title: `${capitalize(task)}: a review of current methods`,
         description: `A narrative review of approaches to ${task}, written for researchers new to the ${domain.project}. We compare the main methods, their assumptions and the open problems that remain.`,
-        identifier: mockArticleDoi(),
+        identifier: pick(articles),
         identifierType: "doi",
         resourceSubType: "ReviewArticle",
         resourceType: "JournalArticle",
@@ -459,7 +477,7 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
       {
         title: `Lessons from the ${domain.project}: a commentary on ${task}`,
         description: `A short commentary on what the ${domain.project} learned about ${task}, and what other studies of ${domain.topic} could do differently.`,
-        identifier: mockArticleDoi(),
+        identifier: pick(articles),
         identifierType: "doi",
         resourceSubType: "Commentary",
         resourceType: "JournalArticle",
@@ -469,14 +487,14 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
       {
         title: `${method} for ${task}: a preprint`,
         description: `This preprint describes how we used ${method.toLowerCase()} for ${task} in the ${domain.project}. It has not yet been peer reviewed.`,
-        identifier: mockPreprintDoi(),
+        identifier: pick(preprints),
         identifierType: "doi",
         resourceType: "Preprint",
       },
       {
         title: `${capitalize(task)} in the ${domain.project}: a working paper`,
         description: `A working paper on our approach to ${task}, shared for comment before submission. Figures and conclusions may change in later drafts.`,
-        identifier: mockPreprintDoi(),
+        identifier: pick(preprints),
         identifierType: "doi",
         resourceSubType: "WorkingPaper",
         resourceType: "Preprint",
@@ -485,7 +503,7 @@ export const mockResource = (domain: ResearchDomain = pickDomain()) => {
     {
       title: `Notebook: reproducing the main figures for ${task}`,
       description: `${notebook.description} that downloads the published ${modality} data, runs the analysis end to end and regenerates every figure in the paper. Expected runtime is about 20 minutes on a laptop.`,
-      identifier: `https://github.com/${mockRepository(domain)}/blob/main/notebooks/figures.${notebook.extension}`,
+      identifier: mockNotebookUrl(notebook.extension),
       identifierType: "url",
       resourceSubType: notebook.subType,
       resourceType: "ComputationalNotebook",

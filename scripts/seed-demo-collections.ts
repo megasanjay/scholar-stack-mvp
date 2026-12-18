@@ -26,12 +26,7 @@ import { faker } from "@faker-js/faker";
 import { createId } from "@paralleldrive/cuid2";
 import { PrismaPg } from "@prisma/adapter-pg";
 import DEMO_RESOURCES from "./data/demo-resources.json";
-import {
-  cloneNextDraft,
-  identifierKey,
-  publishDraft,
-  type Tx,
-} from "./lib/drafts";
+import { cloneNextDraft, publishDraft, type Tx } from "./lib/drafts";
 import { type Prisma, PrismaClient } from "../shared/generated/client";
 import { MAX_DESCRIPTION_LENGTH } from "../shared/utils/limits";
 import {
@@ -39,9 +34,9 @@ import {
   mockCollection,
   mockCollectionDetails,
   mockCreator,
-  mockIdentifier,
   mockOrganizationCreator,
   mockResource,
+  mockTypedIdentifier,
   pickDomain,
   type ResearchDomain,
 } from "../shared/utils/mockData";
@@ -126,48 +121,28 @@ const internalRelationType = (source: string, target: string) => {
   return "IsSupplementTo";
 };
 
+/**
+ * What a resource points at, whatever its version label. Drafts may list one
+ * identifier under two labels, but the mock pool is small enough that seeded
+ * collections would fill up with such repeats.
+ */
+const sourceKey = (r: { identifier: string; identifierType: string }) =>
+  `${r.identifierType}:${r.identifier.toLowerCase()}`;
+
+/** How a resource relates to outside work, by the type of that work */
+const EXTERNAL_RELATION: Record<string, string> = {
+  ComputationalNotebook: "References",
+  Dataset: "IsDerivedFrom",
+  JournalArticle: "IsCitedBy",
+  Preprint: "IsReferencedBy",
+  Software: "Requires",
+};
+
 /** An identifier outside the collection and how a resource relates to it */
 const mockExternalTarget = () => {
-  const { identifier, identifierType } = mockIdentifier();
+  const target = mockTypedIdentifier();
 
-  if (identifierType === "github") {
-    return {
-      identifier,
-      identifierType,
-      resourceType: "Software",
-      type: "Requires",
-    };
-  }
-
-  if (identifierType === "url") {
-    return {
-      identifier,
-      identifierType,
-      resourceType: "Other",
-      type: "References",
-    };
-  }
-
-  return pick([
-    {
-      identifier,
-      identifierType,
-      resourceType: "JournalArticle",
-      type: "IsCitedBy",
-    },
-    {
-      identifier,
-      identifierType,
-      resourceType: "Dataset",
-      type: "IsDerivedFrom",
-    },
-    {
-      identifier,
-      identifierType,
-      resourceType: "Preprint",
-      type: "IsReferencedBy",
-    },
-  ]);
+  return { ...target, type: EXTERNAL_RELATION[target.resourceType]! };
 };
 
 const fit = (text: string) =>
@@ -260,7 +235,7 @@ class Draft {
 
     for (const resource of version.Resource) {
       this.resources.push(resource);
-      this.identifiers.add(identifierKey(resource));
+      this.identifiers.add(sourceKey(resource));
       this.titles.add(resource.title);
     }
 
@@ -285,7 +260,7 @@ class Draft {
     for (let attempt = 0; attempt < 20; attempt++) {
       const mock = mockPooledResource(this.domain, this.titles);
 
-      if (this.identifiers.has(identifierKey(mock))) continue;
+      if (this.identifiers.has(sourceKey(mock))) continue;
 
       const id = createId();
 
@@ -306,7 +281,7 @@ class Draft {
       });
 
       this.resources.push(resource);
-      this.identifiers.add(identifierKey(resource));
+      this.identifiers.add(sourceKey(resource));
       this.titles.add(resource.title);
 
       return resource;
@@ -329,7 +304,7 @@ class Draft {
 
       if (
         mock.resourceType === previous.resourceType &&
-        mock.identifier !== previous.identifier
+        !this.identifiers.has(sourceKey(mock))
       ) {
         ({ identifier, identifierType } = mock);
       }
@@ -357,7 +332,7 @@ class Draft {
     });
 
     this.resources.push(release);
-    this.identifiers.add(identifierKey(release));
+    this.identifiers.add(sourceKey(release));
 
     await this.addInternalRelation(release, previous, "IsNewVersionOf");
 
