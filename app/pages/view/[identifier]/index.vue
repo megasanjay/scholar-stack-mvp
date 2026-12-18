@@ -119,18 +119,30 @@ const resourceTitle = (id: string) =>
   "Untitled resource";
 
 /**
- * What the identifier's source says, leaving out what it doesn't have: "Nature ·
- * Springer · 2020 · CC BY 4.0". Its numbers are in DiscoverResourceMetrics.
+ * Everything the identifier's source says, leaving out what it doesn't have.
+ * Its numbers are in DiscoverResourceMetrics.
  */
 const publicationDetails = (metadata?: IdentifierSummary | null) =>
   [
-    metadata?.container,
-    metadata?.publisher,
-    metadata?.publishedDate.slice(0, 4),
-    metadata?.licenseName,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+    { label: "Publisher", value: metadata?.publisher },
+    { label: "Published in", value: metadata?.container },
+    { label: "Date", value: metadata?.publishedDate },
+    { label: "License", value: metadata?.licenseName },
+  ].filter(({ value }) => value);
+
+/** Whether "Details" has anything to show */
+const resourceHasDetails = (resource: Parameters<typeof resourceMetrics>[0]) =>
+  publicationDetails(resource.metadata).length > 0 ||
+  resourceMetrics(resource).length > 0;
+
+/** Resources whose details are open */
+const openDetails = ref<string[]>([]);
+
+const toggleDetails = (id: string) => {
+  openDetails.value = openDetails.value.includes(id)
+    ? openDetails.value.filter((openId) => openId !== id)
+    : [...openDetails.value, id];
+};
 
 /** Where a resource identifier resolves to, or undefined for an unsafe URL */
 const resolveIdentifier = (type: string, value: string) =>
@@ -1879,7 +1891,7 @@ const citation = computed(() => {
                           <li
                             v-for="resource in group.items"
                             :key="resource.id"
-                            class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start sm:px-6"
+                            class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:flex-wrap sm:items-start sm:px-6"
                           >
                             <UTooltip
                               :text="
@@ -1936,13 +1948,6 @@ const citation = computed(() => {
                                 {{ resource.description }}
                               </p>
 
-                              <p
-                                v-if="publicationDetails(resource.metadata)"
-                                class="text-sm text-(--ui-text-muted)"
-                              >
-                                {{ publicationDetails(resource.metadata) }}
-                              </p>
-
                               <div
                                 class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
                               >
@@ -1985,64 +1990,116 @@ const citation = computed(() => {
                                     {{ resource.identifier }}
                                   </span>
                                 </span>
-
-                                <DiscoverResourceMetrics
-                                  :resource-id="resource.id"
-                                  :resource-type="resource.resourceType"
-                                  :clicks="resource.clicks"
-                                  :metadata="resource.metadata"
-                                />
                               </div>
                             </div>
 
-                            <div class="flex shrink-0 items-center gap-1">
-                              <UTooltip text="Copy link">
+                            <!-- Links at the top, Details at the end of the identifier's line -->
+                            <div
+                              class="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:items-end sm:self-stretch"
+                            >
+                              <div class="flex shrink-0 items-center gap-1">
+                                <UTooltip text="Copy link">
+                                  <UButton
+                                    color="neutral"
+                                    variant="ghost"
+                                    size="sm"
+                                    icon="i-lucide-copy"
+                                    aria-label="Copy link"
+                                    :disabled="
+                                      !resolveIdentifier(
+                                        resource.identifierType,
+                                        resource.identifier,
+                                      )
+                                    "
+                                    @click="
+                                      copyToClipboard(
+                                        resolveIdentifier(
+                                          resource.identifierType,
+                                          resource.identifier,
+                                        ) ?? '',
+                                      )
+                                    "
+                                  />
+                                </UTooltip>
+
                                 <UButton
                                   color="neutral"
-                                  variant="ghost"
+                                  variant="outline"
                                   size="sm"
-                                  icon="i-lucide-copy"
-                                  aria-label="Copy link"
+                                  trailing-icon="i-lucide-arrow-up-right"
+                                  :to="
+                                    resolveIdentifier(
+                                      resource.identifierType,
+                                      resource.identifier,
+                                    )
+                                  "
                                   :disabled="
                                     !resolveIdentifier(
                                       resource.identifierType,
                                       resource.identifier,
                                     )
                                   "
-                                  @click="
-                                    copyToClipboard(
-                                      resolveIdentifier(
-                                        resource.identifierType,
-                                        resource.identifier,
-                                      ) ?? '',
-                                    )
-                                  "
-                                />
-                              </UTooltip>
+                                  target="_blank"
+                                  @click="recordClick(resource.id)"
+                                >
+                                  Open
+                                </UButton>
+                              </div>
 
                               <UButton
+                                v-if="resourceHasDetails(resource)"
+                                class="sm:-me-2.5 sm:-mb-1"
                                 color="neutral"
-                                variant="outline"
+                                variant="ghost"
                                 size="sm"
-                                trailing-icon="i-lucide-arrow-up-right"
-                                :to="
-                                  resolveIdentifier(
-                                    resource.identifierType,
-                                    resource.identifier,
-                                  )
+                                trailing-icon="i-lucide-chevron-down"
+                                :ui="{
+                                  trailingIcon: [
+                                    'transition-transform',
+                                    openDetails.includes(resource.id) &&
+                                      'rotate-180',
+                                  ],
+                                }"
+                                :aria-expanded="
+                                  openDetails.includes(resource.id)
                                 "
-                                :disabled="
-                                  !resolveIdentifier(
-                                    resource.identifierType,
-                                    resource.identifier,
-                                  )
-                                "
-                                target="_blank"
-                                @click="recordClick(resource.id)"
+                                :aria-controls="`details-${resource.id}`"
+                                @click="toggleDetails(resource.id)"
                               >
-                                Open
+                                Details
                               </UButton>
                             </div>
+
+                            <dl
+                              v-show="openDetails.includes(resource.id)"
+                              :id="`details-${resource.id}`"
+                              class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 border-t border-(--ui-border) pt-3 text-xs sm:ml-13 sm:w-[calc(100%-3.25rem)]"
+                            >
+                              <template
+                                v-for="detail in publicationDetails(
+                                  resource.metadata,
+                                )"
+                                :key="detail.label"
+                              >
+                                <dt class="text-(--ui-text-muted)">
+                                  {{ detail.label }}
+                                </dt>
+
+                                <dd class="text-(--ui-text-highlighted)">
+                                  {{ detail.value }}
+                                </dd>
+                              </template>
+
+                              <template v-if="resourceMetrics(resource).length">
+                                <dt class="text-(--ui-text-muted)">Metrics</dt>
+
+                                <dd>
+                                  <DiscoverResourceMetrics
+                                    :metrics="resourceMetrics(resource)"
+                                  />
+                                </dd>
+                              </template>
+                            </dl>
                           </li>
                         </ul>
                       </UCard>

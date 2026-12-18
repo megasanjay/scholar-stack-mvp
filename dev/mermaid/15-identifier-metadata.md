@@ -70,7 +70,7 @@ flowchart LR
   API --> With["withIdentifierMetadata(resources)"]
   With --> Q["One query for all identifiers,<br/>fetchedAt not null,<br/>metrics included"]
   Q --> Sum["resource.metadata<br/>IdentifierSummary or null"]
-  Sum --> Line["Each resource<br/>line: publisher, year, license<br/>badges: counts"]
+  Sum --> Line["Details of each resource<br/>publisher, journal, date,<br/>license, counts"]
   Sum --> Impact["Impact tab<br/>totals per metric"]
 ```
 
