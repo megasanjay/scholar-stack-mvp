@@ -66,7 +66,9 @@ const typeLabel = (identifierType: string) =>
  * the sample match. prefix.json itself stays exactly as identifiers.org has it.
  * @returns the example, or undefined if the sample cannot be made to match
  */
-const exampleIdentifier = (identifierType: string): string | undefined => {
+export const exampleIdentifier = (
+  identifierType: string,
+): string | undefined => {
   const prefix = PREFIX_JSON.find((p) => p.value === identifierType);
 
   if (!prefix) {

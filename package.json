@@ -22,6 +22,7 @@
     "scrapers:run": "tsx ./scrapers/run.ts",
     "scripts:assign:workspace:slug": "tsx ./scripts/assign-workspace-slug.ts",
     "scripts:seed:demo": "tsx ./scripts/seed-demo-collections.ts",
+    "scripts:seed:everything": "tsx ./scripts/seed-everything-collection.ts",
     "scripts:generate:demo-resources": "tsx ./scripts/generate-demo-resources.ts",
     "scripts:curated:import": "tsx ./scripts/import-curated-collections.ts",
     "scripts:curated:history": "tsx ./scripts/import-curated-collections.ts --history",

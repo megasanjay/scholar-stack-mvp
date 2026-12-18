@@ -100,6 +100,7 @@ The schema is in [prisma/schema.prisma](prisma/schema.prisma), and the generated
 | `pnpm scripts:sync:identifiers [--dry-run]`                          | Sync `app/assets/json/prefix.json` with the identifiers.org registry                                                     |
 | `pnpm scrapers:run`                                                  | Look up metadata and metrics for identifiers that are due ([how](scrapers/README.md))                                    |
 | `pnpm scripts:assign:workspace:slug <workspaceId> <slug \| --clear>` | Set, change or clear an organization workspace's public slug                                                             |
+| `pnpm scripts:seed:everything [--dry-run]`                           | Add The Everything Collection, a large made-up test project, to the ghost workspace                                      |
 | `pnpm scripts:truncate:tables`                                       | Empty all tables in the database (destructive)                                                                           |
 | `pnpm scripts:curated:import <batch.json>... [--dry-run] [--draft]`  | Import curated collections of real outputs into the ghost account's workspace ([how](dev/curated-collections/README.md)) |
 | `pnpm reset`                                                         | Remove `node_modules` and build output, then reinstall                                                                   |
