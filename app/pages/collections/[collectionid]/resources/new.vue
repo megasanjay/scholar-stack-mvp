@@ -100,6 +100,8 @@ const selectedIdentifierType = computed(() =>
   findIdentifierType(state.identifierType),
 );
 
+useSuggestedResourceType(state);
+
 // Re-check the identifier against the newly chosen type
 const onIdentifierTypeChosen = () => {
   if (state.identifier) {

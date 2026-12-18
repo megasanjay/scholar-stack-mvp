@@ -15,7 +15,7 @@
         "urlPattern": "http://www.3dmet.dna.affrc.go.jp/cgi/show_data.php?acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "3dmet"
   },
   {
@@ -34,7 +34,7 @@
         "urlPattern": "https://data.4dnucleome.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "4dn"
   },
   {
@@ -53,7 +53,7 @@
         "urlPattern": "http://genome.crg.es/datasets/abs2005/entries/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "abs"
   },
   {
@@ -72,7 +72,7 @@
         "urlPattern": "https://accessclinicaldata.niaid.nih.gov/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.nacd"
   },
   {
@@ -91,7 +91,7 @@
         "urlPattern": "https://gen3.datacommons.io/ga4gh/drs/v1/objects/dg.4825/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.4825"
   },
   {
@@ -110,7 +110,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/IEB/Research/Acembly/av.cgi?db=worm&c=Gene&l={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "aceview.worm"
   },
   {
@@ -129,7 +129,7 @@
         "urlPattern": "http://aclame.ulb.ac.be/perl/Aclame/Genomes/mge_view.cgi?view=info&id=mge:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "mge"
   },
   {
@@ -148,7 +148,7 @@
         "urlPattern": "http://addgene.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Plasmid",
     "value": "addgene"
   },
   {
@@ -176,7 +176,7 @@
         "urlPattern": "http://bio2rdf.org/affymetrix:{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "affy.probeset"
   },
   {
@@ -195,7 +195,7 @@
         "urlPattern": "http://wasabi.lutzonilab.net/pub/displayTaxonInfo?aftol_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "aftol.taxonomy"
   },
   {
@@ -214,7 +214,7 @@
         "urlPattern": "http://ddr.nal.usda.gov/dspace/handle/10113/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "agricola"
   },
   {
@@ -233,7 +233,7 @@
         "urlPattern": "http://www.allergome.org/script/dettaglio.php?id_molecule={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "allergome"
   },
   {
@@ -252,7 +252,7 @@
         "urlPattern": "https://amzn.com/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "asin"
   },
   {
@@ -271,7 +271,7 @@
         "urlPattern": "https://amoebadb.org/amoeba/app/record/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "amoebadb"
   },
   {
@@ -290,7 +290,7 @@
         "urlPattern": "http://www.whocc.no/atc_ddd_index/?code={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "atc"
   },
   {
@@ -309,7 +309,7 @@
         "urlPattern": "http://www.whocc.no/atcvet/atcvet_index/?code={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "atcvet"
   },
   {
@@ -328,7 +328,7 @@
         "urlPattern": "https://animaldiversity.org/accounts/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "adw"
   },
   {
@@ -347,7 +347,7 @@
         "urlPattern": "https://www.animalgenome.org/QTLdb/q?id=QTL_ID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "cattleqtldb"
   },
   {
@@ -366,7 +366,7 @@
         "urlPattern": "https://www.animalgenome.org/QTLdb/q?id=QTL_ID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "chickenqtldb"
   },
   {
@@ -385,7 +385,7 @@
         "urlPattern": "https://www.animalgenome.org/QTLdb/q?id=QTL_ID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "pigqtldb"
   },
   {
@@ -404,7 +404,7 @@
         "urlPattern": "https://www.animalgenome.org/QTLdb/q?id=QTL_ID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "qtldb"
   },
   {
@@ -423,7 +423,7 @@
         "urlPattern": "https://www.animalgenome.org/QTLdb/q?id=QTL_ID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "sheepqtldb"
   },
   {
@@ -442,7 +442,7 @@
         "urlPattern": "https://guolab.wchscu.cn/AnimalTFDB4//#/family_summary/TF/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "atfdb.family"
   },
   {
@@ -461,7 +461,7 @@
         "urlPattern": "http://ardb.cbcb.umd.edu/cgi/search.cgi?db=L&amp;field=ni&amp;term={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ardb"
   },
   {
@@ -480,7 +480,7 @@
         "urlPattern": "http://antibodyregistry.org/AB_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Antibody",
     "value": "antibodyregistry"
   },
   {
@@ -499,7 +499,7 @@
         "urlPattern": "http://www.antweb.org/specimen.do?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "Specimen",
     "value": "antweb"
   },
   {
@@ -518,7 +518,7 @@
         "urlPattern": "https://gen3.theanvil.io/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.373f"
   },
   {
@@ -537,7 +537,7 @@
         "urlPattern": "https://gen3.theanvil.io/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.anv0"
   },
   {
@@ -556,7 +556,7 @@
         "urlPattern": "https://data.terra.bio/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "drs.anv0"
   },
   {
@@ -575,7 +575,7 @@
         "urlPattern": "https://aopwiki.org/aops/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "aop"
   },
   {
@@ -594,7 +594,7 @@
         "urlPattern": "https://aopwiki.org/relationships/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "aop.relationships"
   },
   {
@@ -613,7 +613,7 @@
         "urlPattern": "https://aopwiki.org/events/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "aop.events"
   },
   {
@@ -632,7 +632,7 @@
         "urlPattern": "https://aopwiki.org/stressors/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "aop.stressor"
   },
   {
@@ -651,7 +651,7 @@
         "urlPattern": "http://aps.unmc.edu/AP/database/query_output.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "apd"
   },
   {
@@ -670,7 +670,7 @@
         "urlPattern": "http://bipaa.genouest.org/apps/grs-2.3/grs?reportID=aphidbase_transcript_report&objectID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "aphidbase.transcript"
   },
   {
@@ -689,7 +689,7 @@
         "urlPattern": "http://cicblade.dep.usal.es:8080/APID/Interactions.action?protein={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "apid.interactions"
   },
   {
@@ -708,7 +708,7 @@
         "urlPattern": "http://www.arachnoserver.org/toxincard.html?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "arachnoserver"
   },
   {
@@ -727,7 +727,7 @@
         "urlPattern": "https://n2t.net/ark:{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "ark"
   },
   {
@@ -755,7 +755,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/arrayexpress-repository/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "arrayexpress"
   },
   {
@@ -774,7 +774,7 @@
         "urlPattern": "https://www.ebi.ac.uk/arrayexpress/arrays/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "arrayexpress.platform"
   },
   {
@@ -793,7 +793,7 @@
         "urlPattern": "https://www.arraymap.org/pgx:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "arraymap"
   },
   {
@@ -812,7 +812,7 @@
         "urlPattern": "https://arxiv.org/abs/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Preprint",
     "value": "arxiv"
   },
   {
@@ -831,7 +831,7 @@
         "urlPattern": "http://asap.ahabs.wisc.edu/asap/feature_info.php?LocationID=WIS&FeatureID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "asap"
   },
   {
@@ -850,7 +850,7 @@
         "urlPattern": "http://www.aspergillusgenome.org/cgi-bin/locus.pl?dbid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "aspgd.locus"
   },
   {
@@ -869,7 +869,7 @@
         "urlPattern": "http://www.aspergillusgenome.org/cgi-bin/protein/proteinPage.pl?dbid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "aspgd.protein"
   },
   {
@@ -888,7 +888,7 @@
         "urlPattern": "http://ascl.net/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "ascl"
   },
   {
@@ -907,7 +907,7 @@
         "urlPattern": "https://www.atcc.org/products/{$id}"
       }
     ],
-    "type": "other",
+    "type": "PhysicalObject",
     "value": "atcc"
   },
   {
@@ -926,7 +926,7 @@
         "urlPattern": "https://permalink.obvsg.at/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "obv"
   },
   {
@@ -945,7 +945,7 @@
         "urlPattern": "http://autism.mindspec.org/GeneDetail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "autdb"
   },
   {
@@ -964,7 +964,7 @@
         "urlPattern": "http://bacmap.wishartlab.com/organisms/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "bacmap.biog"
   },
   {
@@ -983,7 +983,7 @@
         "urlPattern": "http://bacmap.wishartlab.com/maps/{$id}/index.html"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "bacmap.map"
   },
   {
@@ -1002,7 +1002,7 @@
         "urlPattern": "https://bacdive.dsmz.de/strain/{$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "bacdive"
   },
   {
@@ -1021,7 +1021,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/nucest/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "bdgp.est"
   },
   {
@@ -1040,7 +1040,7 @@
         "urlPattern": "http://flypush.imgen.bcm.tmc.edu/pscreen/details.php?line={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "bdgp.insertion"
   },
   {
@@ -1059,7 +1059,7 @@
         "urlPattern": "http://beetlebase.org/cgi-bin/gbrowse/BeetleBase3.gff3/?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "beetlebase"
   },
   {
@@ -1078,7 +1078,7 @@
         "urlPattern": "http://www.begdb.com/index.php?action=oneMolecule&state=show&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "begdb"
   },
   {
@@ -1097,7 +1097,7 @@
         "urlPattern": "http://bgee.unil.ch/bgee/bgee?page=gene_family&action=family_details&gene_family_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "bgee.family"
   },
   {
@@ -1116,7 +1116,7 @@
         "urlPattern": "https://www.bgee.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "bgee.gene"
   },
   {
@@ -1135,7 +1135,7 @@
         "urlPattern": "http://bgee.unil.ch/bgee/bgee?page=anatomy&action=organ_details&organ_id={$id}&organ_children=on"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bgee.organ"
   },
   {
@@ -1154,7 +1154,7 @@
         "urlPattern": "http://bgee.unil.ch/bgee/bgee?page=anatomy&action=organs&stage_id={$id}&stage_children=on"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bgee.stage"
   },
   {
@@ -1173,7 +1173,7 @@
         "urlPattern": "http://bigg.ucsd.edu/compartments/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bigg.compartment"
   },
   {
@@ -1192,7 +1192,7 @@
         "urlPattern": "http://bigg.ucsd.edu/models/universal/metabolites/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "bigg.metabolite"
   },
   {
@@ -1211,7 +1211,7 @@
         "urlPattern": "http://bigg.ucsd.edu/models/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "bigg.model"
   },
   {
@@ -1230,7 +1230,7 @@
         "urlPattern": "http://bigg.ucsd.edu/models/universal/reactions/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bigg.reaction"
   },
   {
@@ -1249,7 +1249,7 @@
         "urlPattern": "http://www.bindingdb.org/rwd/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "bindingdb"
   },
   {
@@ -1268,7 +1268,7 @@
         "urlPattern": "https://datalab.rwth-aachen.de/MINDER/resource/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Sample",
     "value": "biominder"
   },
   {
@@ -1296,7 +1296,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/bao/terms?obo_id=BAO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "bao"
   },
   {
@@ -1315,7 +1315,7 @@
         "urlPattern": "https://cgap.nci.nih.gov/Pathways/BioCarta/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biocarta.pathway"
   },
   {
@@ -1334,7 +1334,7 @@
         "urlPattern": "https://www.biocatalogue.org/services/{$id}"
       }
     ],
-    "type": "other",
+    "type": "APIService",
     "value": "biocatalogue.service"
   },
   {
@@ -1353,7 +1353,7 @@
         "urlPattern": "http://biocyc.org/getid?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biocyc"
   },
   {
@@ -1372,7 +1372,7 @@
         "urlPattern": "https://gen3.biodatacatalyst.nhlbi.nih.gov/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "4503"
   },
   {
@@ -1391,7 +1391,7 @@
         "urlPattern": "https://gen3.biodatacatalyst.nhlbi.nih.gov/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.4503"
   },
   {
@@ -1410,7 +1410,7 @@
         "urlPattern": "https://query.biodeep.cn/metabolite/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "biodeep"
   },
   {
@@ -1429,7 +1429,7 @@
         "urlPattern": "https://biofactoid.org/document/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biofactoid"
   },
   {
@@ -1448,7 +1448,7 @@
         "urlPattern": "http://thebiogrid.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biogrid"
   },
   {
@@ -1467,7 +1467,7 @@
         "urlPattern": "https://biokb.lcsb.uni.lu/fact/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biokc"
   },
   {
@@ -1486,7 +1486,7 @@
         "urlPattern": "https://w3id.org/biolink/vocab/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "biolink"
   },
   {
@@ -1505,7 +1505,7 @@
         "urlPattern": "https://bmrb.io/data_library/summary/index.php?bmrbId={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "bmrb"
   },
   {
@@ -1551,7 +1551,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100107/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "biomodels.db"
   },
   {
@@ -1570,7 +1570,7 @@
         "urlPattern": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bionumbers"
   },
   {
@@ -1589,7 +1589,7 @@
         "urlPattern": "http://bioportal.bioontology.org/ontologies/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "bioportal"
   },
   {
@@ -1626,7 +1626,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/bioproject?term={$id}"
       }
     ],
-    "type": "other",
+    "type": "Project",
     "value": "bioproject"
   },
   {
@@ -1663,7 +1663,7 @@
         "urlPattern": "https://www.ebi.ac.uk/biosamples/sample/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Sample",
     "value": "biosample"
   },
   {
@@ -1682,7 +1682,7 @@
         "urlPattern": "https://biosimulations.org/projects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SimulationModel",
     "value": "biosimulations"
   },
   {
@@ -1701,7 +1701,7 @@
         "urlPattern": "https://biosimulators.org/simulators/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "biosimulators"
   },
   {
@@ -1720,7 +1720,7 @@
         "urlPattern": "https://www.ebi.ac.uk/biostudies/studies/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biostudies"
   },
   {
@@ -1739,7 +1739,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/biosystems/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "biosystems"
   },
   {
@@ -1758,7 +1758,7 @@
         "urlPattern": "https://bio.tools/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "biotools"
   },
   {
@@ -1777,7 +1777,7 @@
         "urlPattern": "https://bitbucket.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "bitbucket"
   },
   {
@@ -1796,7 +1796,7 @@
         "urlPattern": "http://bitterdb.agri.huji.ac.il/bitterdb/compound.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "bitterdb.cpd"
   },
   {
@@ -1815,7 +1815,7 @@
         "urlPattern": "http://bitterdb.agri.huji.ac.il/Receptor.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "bitterdb.rec"
   },
   {
@@ -1834,7 +1834,7 @@
         "urlPattern": "https://data.bloodpac.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.5b0d"
   },
   {
@@ -1853,7 +1853,7 @@
         "urlPattern": "https://bdsc.indiana.edu/stocks/{$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "bdsc"
   },
   {
@@ -1872,7 +1872,7 @@
         "urlPattern": "https://bbp.epfl.ch/nexus/web/studios/public/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bbkg"
   },
   {
@@ -1891,7 +1891,7 @@
         "urlPattern": "https://bbp.epfl.ch/nexus/web/studios/public/topological-sampling/studios/data:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bbtp"
   },
   {
@@ -1910,7 +1910,7 @@
         "urlPattern": "http://www.boldsystems.org/index.php/Taxbrowser_Taxonpage?taxid={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "bold.taxonomy"
   },
   {
@@ -1929,7 +1929,7 @@
         "urlPattern": "https://www.brenda-enzymes.org/php/result_flat.php4?ecno={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "brenda"
   },
   {
@@ -1957,7 +1957,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/bto/terms?obo_id=BTO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "bto"
   },
   {
@@ -1976,7 +1976,7 @@
         "urlPattern": "https://www.broadinstitute.org/annotation/genome/magnaporthe_grisea/GeneDetails.html?sp={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "broad"
   },
   {
@@ -1995,7 +1995,7 @@
         "urlPattern": "http://bugs.sgul.ac.uk/bugsbase/tabs/experiment.php?expt_id={$id}&action=view"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "bugbase.expt"
   },
   {
@@ -2014,7 +2014,7 @@
         "urlPattern": "http://bugs.sgul.ac.uk/bugsbase/tabs/protocol.php?protocol_id={$id}&amp;action=view"
       }
     ],
-    "type": "other",
+    "type": "Protocol",
     "value": "bugbase.protocol"
   },
   {
@@ -2033,7 +2033,7 @@
         "urlPattern": "https://bykdb.lyon.inserm.fr/data/html/annotated/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "bykdb"
   },
   {
@@ -2061,7 +2061,7 @@
         "urlPattern": "http://www.cabri.org/CABRI/srs-bin/wgetz?-e+-page+EntryPage+[{$id}]"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "cabri"
   },
   {
@@ -2080,7 +2080,7 @@
         "urlPattern": "https://www.ccdc.cam.ac.uk/services/structures?pid=csd:{$id}&sid=IDORG"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "csd"
   },
   {
@@ -2099,7 +2099,7 @@
         "urlPattern": "https://www.cameo3d.org/sp/targets/target/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "cameo"
   },
   {
@@ -2118,7 +2118,7 @@
         "urlPattern": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "cdpd"
   },
   {
@@ -2137,7 +2137,7 @@
         "urlPattern": "https://cadsrapi.nci.nih.gov/cadsrapi4/GetXML?query=DataElement[@publicId={$id}]"
       }
     ],
-    "type": "other",
+    "type": "MetadataSchema",
     "value": "cadsr"
   },
   {
@@ -2156,7 +2156,7 @@
         "urlPattern": "http://www.candidagenome.org/cgi-bin/locus.pl?dbid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "cgd"
   },
   {
@@ -2175,7 +2175,7 @@
         "urlPattern": "https://caninedc.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.c78ne"
   },
   {
@@ -2194,7 +2194,7 @@
         "urlPattern": "http://www.bioinsilico.org/cgi-bin/CAPSDB/getCAPScluster?nidcl={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "caps"
   },
   {
@@ -2222,7 +2222,7 @@
         "urlPattern": "https://scholia.toolforge.org/cas/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "cas"
   },
   {
@@ -2250,7 +2250,7 @@
         "urlPattern": "https://www.checklistbank.org/dataset/3LR/taxon/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "col"
   },
   {
@@ -2269,7 +2269,7 @@
         "urlPattern": "http://www.cathdb.info/domain/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "cath.domain"
   },
   {
@@ -2288,7 +2288,7 @@
         "urlPattern": "http://www.cathdb.info/cathnode/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "cath"
   },
   {
@@ -2307,7 +2307,7 @@
         "urlPattern": "http://www.cathdb.info/cathnode/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "cath.superfamily"
   },
   {
@@ -2326,7 +2326,7 @@
         "urlPattern": "http://www.cazy.org/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "cazy"
   },
   {
@@ -2345,7 +2345,7 @@
         "urlPattern": "http://www.cbioportal.org/study?id={$id}#summary"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "cbioportal"
   },
   {
@@ -2364,7 +2364,7 @@
         "urlPattern": "https://www.ccdc.cam.ac.uk/services/structures?pid=ccdc:{$id}&sid=IDORG"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "ccdc"
   },
   {
@@ -2383,7 +2383,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/cco/terms?obo_id=CCO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "cco"
   },
   {
@@ -2402,7 +2402,7 @@
         "urlPattern": "http://cellimagelibrary.org/images/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MicroscopyImage",
     "value": "cellimage"
   },
   {
@@ -2430,7 +2430,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/clo/terms?short_form=CLO_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "clo"
   },
   {
@@ -2458,7 +2458,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/cl/terms?obo_id=CL:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "cl"
   },
   {
@@ -2477,7 +2477,7 @@
         "urlPattern": "http://www.cellsignal.com/products/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Antibody",
     "value": "cst.ab"
   },
   {
@@ -2496,7 +2496,7 @@
         "urlPattern": "http://www.cellsignal.com/reference/pathway/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "cst"
   },
   {
@@ -2515,7 +2515,7 @@
         "urlPattern": "https://www.cellrepo.com/repositories/{$id}"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "cellrepo"
   },
   {
@@ -2534,7 +2534,7 @@
         "urlPattern": "https://www.cellosaurus.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "cellosaurus"
   },
   {
@@ -2553,7 +2553,7 @@
         "urlPattern": "http://cgsc.biology.yale.edu/Site.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "cgsc"
   },
   {
@@ -2572,7 +2572,7 @@
         "urlPattern": "http://www.jcvi.org/charprotdb/index.cgi/view/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "charprot"
   },
   {
@@ -2609,7 +2609,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/chebi/terms?obo_id=CHEBI:{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chebi"
   },
   {
@@ -2628,7 +2628,7 @@
         "urlPattern": "https://www.checklistbank.org/dataset/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "clb"
   },
   {
@@ -2647,7 +2647,7 @@
         "urlPattern": "https://www.ebi.ac.uk/chembl/id_lookup/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chembl"
   },
   {
@@ -2684,7 +2684,7 @@
         "urlPattern": "https://rdf.ebi.ac.uk/resource/chembl/molecule/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chembl.compound"
   },
   {
@@ -2721,7 +2721,7 @@
         "urlPattern": "https://www.ebi.ac.uk/chembl/target/inspect/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chembl.target"
   },
   {
@@ -2740,7 +2740,7 @@
         "urlPattern": "http://cdb.ics.uci.edu/cgibin/ChemicalDetailWeb.py?chemical_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chemdb"
   },
   {
@@ -2759,7 +2759,7 @@
         "urlPattern": "https://www.ebi.ac.uk/pdbe-srv/pdbechem/chemicalCompound/show/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "pdb-ccd"
   },
   {
@@ -2778,7 +2778,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/cheminf/classes?obo_id=CHEMINF:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "cheminf"
   },
   {
@@ -2797,7 +2797,7 @@
         "urlPattern": "https://chem.nlm.nih.gov/chemidplus/rn/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chemidplus"
   },
   {
@@ -2816,7 +2816,7 @@
         "urlPattern": "http://www.chemspider.com/Chemical-Structure.{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "chemspider"
   },
   {
@@ -2835,7 +2835,7 @@
         "urlPattern": "https://chicagoland.pandemicresponsecommons.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.63d5"
   },
   {
@@ -2854,7 +2854,7 @@
         "urlPattern": "https://doulix.com/constructs/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dlxc"
   },
   {
@@ -2873,7 +2873,7 @@
         "urlPattern": "https://civicdb.org/links/assertions/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "civic.aid"
   },
   {
@@ -2892,7 +2892,7 @@
         "urlPattern": "https://civicdb.org/links/diseases/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "civic.did"
   },
   {
@@ -2911,7 +2911,7 @@
         "urlPattern": "https://civicdb.org/links/evidence/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "civic.eid"
   },
   {
@@ -2930,7 +2930,7 @@
         "urlPattern": "https://civicdb.org/links/feature/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "civic.fid"
   },
   {
@@ -2949,7 +2949,7 @@
         "urlPattern": "https://civicdb.org/links/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "civic.gid"
   },
   {
@@ -2968,7 +2968,7 @@
         "urlPattern": "https://civicdb.org/links/molecular_profile/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "civic.mpid"
   },
   {
@@ -2987,7 +2987,7 @@
         "urlPattern": "https://civicdb.org/links/sources/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "civic.sid"
   },
   {
@@ -3006,7 +3006,7 @@
         "urlPattern": "https://civicdb.org/links/drugs/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "civic.tid"
   },
   {
@@ -3025,7 +3025,7 @@
         "urlPattern": "https://civicdb.org/links/variant/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "civic.vid"
   },
   {
@@ -3044,7 +3044,7 @@
         "urlPattern": "https://civicdb.org/links/variant_group/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "civic.vgid"
   },
   {
@@ -3063,7 +3063,7 @@
         "urlPattern": "http://classyfire.wishartlab.com/tax_nodes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "classyfire"
   },
   {
@@ -3082,7 +3082,7 @@
         "urlPattern": "http://bioinformatics.hsanmartino.it/hypercldb/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "cldb"
   },
   {
@@ -3101,7 +3101,7 @@
         "urlPattern": "https://clinicaltrials.gov/ct2/show/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalTrial",
     "value": "clinicaltrials"
   },
   {
@@ -3120,7 +3120,7 @@
         "urlPattern": "http://www.ncbi.nlm.nih.gov/clinvar/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "clinvar.record"
   },
   {
@@ -3139,7 +3139,7 @@
         "urlPattern": "http://www.ncbi.nlm.nih.gov/clinvar?term={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "clinvar.submission"
   },
   {
@@ -3158,7 +3158,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/clinvar/submitters/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "clinvar.submitter"
   },
   {
@@ -3177,7 +3177,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/clinvar/variation/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "clinvar"
   },
   {
@@ -3196,7 +3196,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/research/cog/cog/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "cog"
   },
   {
@@ -3215,7 +3215,7 @@
         "urlPattern": "https://github.com/combine-org/combine-specifications/blob/main/specifications/{$id}.md"
       }
     ],
-    "type": "other",
+    "type": "TechnicalStandard",
     "value": "combine.specifications"
   },
   {
@@ -3234,7 +3234,7 @@
         "urlPattern": "https://www.ebi.ac.uk/complexportal/complex/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "complexportal"
   },
   {
@@ -3253,7 +3253,7 @@
         "urlPattern": "https://comptox.epa.gov/dashboard/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "comptox"
   },
   {
@@ -3272,7 +3272,7 @@
         "urlPattern": "http://compluyeast2dpage.dacya.ucm.es/cgi-bin/2d/2d.cgi?ac={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "compulyeast"
   },
   {
@@ -3291,7 +3291,7 @@
         "urlPattern": "http://www.conoserver.org/?page=card&table=protein&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "conoserver"
   },
   {
@@ -3310,7 +3310,7 @@
         "urlPattern": "http://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi?REQUEST=CCDS&DATA={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ccds"
   },
   {
@@ -3329,7 +3329,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/Structure/cdd/cddsrv.cgi?uid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "cdd"
   },
   {
@@ -3348,7 +3348,7 @@
         "urlPattern": "https://worldwide.espacenet.com/classification?locale=en_EP#!/CPC={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "cpc"
   },
   {
@@ -3367,7 +3367,7 @@
         "urlPattern": "http://ccr.coriell.org/Sections/Search/Sample_Detail.aspx?Ref={$id}"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "coriell"
   },
   {
@@ -3386,7 +3386,7 @@
         "urlPattern": "https://www.animalgenome.org/CorrDB/q/?id=CorrID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "corrdb"
   },
   {
@@ -3405,7 +3405,7 @@
         "urlPattern": "https://mips.helmholtz-muenchen.de/corum/?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "corum"
   },
   {
@@ -3424,7 +3424,7 @@
         "urlPattern": "http://cancer.sanger.ac.uk/cosmic/gene/overview?ln={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "cosmic"
   },
   {
@@ -3443,7 +3443,7 @@
         "urlPattern": "http://crispr.i2bc.paris-saclay.fr/cgi-bin/crispr/SpecieProperties_db.cgi?Taxon_id[]={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "crisprdb"
   },
   {
@@ -3462,7 +3462,7 @@
         "urlPattern": "http://www.crop2ml.org/cropmdb/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SimulationModel",
     "value": "crop2ml"
   },
   {
@@ -3481,7 +3481,7 @@
         "urlPattern": "https://cryptodb.org/cryptodb/app/record/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "cryptodb"
   },
   {
@@ -3500,7 +3500,7 @@
         "urlPattern": "https://www.ebi.ac.uk/thornton-srv/databases/CSA/SearchResults.php?PDBID={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "csa"
   },
   {
@@ -3519,7 +3519,7 @@
         "urlPattern": "https://cstr.cn/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "cstr"
   },
   {
@@ -3538,7 +3538,7 @@
         "urlPattern": "http://ctdbase.org/detail.go?type=chem&acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ctd.chemical"
   },
   {
@@ -3557,7 +3557,7 @@
         "urlPattern": "http://ctdbase.org/detail.go?type=disease&db=MESH&acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ctd.disease"
   },
   {
@@ -3576,7 +3576,7 @@
         "urlPattern": "http://ctdbase.org/detail.go?type=gene&acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ctd.gene"
   },
   {
@@ -3595,7 +3595,7 @@
         "urlPattern": "http://epsf.bmad.bii.a-star.edu.sg/cube/db/data/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "cubedb"
   },
   {
@@ -3614,7 +3614,7 @@
         "urlPattern": "http://cutdb.burnham.org/relation/show/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pmap.cutdb"
   },
   {
@@ -3633,7 +3633,7 @@
         "urlPattern": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "dailymed"
   },
   {
@@ -3652,7 +3652,7 @@
         "urlPattern": "https://dandiarchive.org/dandiset/{$id}"
       }
     ],
-    "type": "other",
+    "type": "NeurophysiologyData",
     "value": "dandi"
   },
   {
@@ -3671,7 +3671,7 @@
         "urlPattern": "http://darcsite.genzentrum.lmu.de/darc/view.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "darc"
   },
   {
@@ -3690,7 +3690,7 @@
         "urlPattern": "http://lisanwanglab.org/DASHR/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "dashr"
   },
   {
@@ -3709,7 +3709,7 @@
         "urlPattern": "https://dashr1.lisanwanglab.org/entry/hsa-mir-200a#{$id}#exprPerTissueTable"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "dashr.expression"
   },
   {
@@ -3728,7 +3728,7 @@
         "urlPattern": "https://dataguids.org/ga4gh/dos/v1/dataobjects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ga4ghdos"
   },
   {
@@ -3747,7 +3747,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dbgap"
   },
   {
@@ -3766,7 +3766,7 @@
         "urlPattern": "https://dip.doe-mbi.ucla.edu/dip/DIPview.cgi?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dip"
   },
   {
@@ -3785,7 +3785,7 @@
         "urlPattern": "http://doqcs.ncbs.res.in/template.php?&y=accessiondetails&an={$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "doqcs.model"
   },
   {
@@ -3804,7 +3804,7 @@
         "urlPattern": "http://doqcs.ncbs.res.in/template.php?&y=pathwaydetails&pn={$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "doqcs.pathway"
   },
   {
@@ -3823,7 +3823,7 @@
         "urlPattern": "https://www.datanator.info/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "datanator.gene"
   },
   {
@@ -3842,7 +3842,7 @@
         "urlPattern": "https://www.datanator.info/metabolite/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "datanator.metabolite"
   },
   {
@@ -3861,7 +3861,7 @@
         "urlPattern": "https://datanator.info/reaction/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "datanator.reaction"
   },
   {
@@ -3880,7 +3880,7 @@
         "urlPattern": "https://cn.dataone.org/cn/v2/resolve/%7B{$id}%7D"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "d1id"
   },
   {
@@ -3899,7 +3899,7 @@
         "urlPattern": "http://planttfdb.cbi.pku.edu.cn/tf.php?sp=Ath&did={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "datf"
   },
   {
@@ -3918,7 +3918,7 @@
         "urlPattern": "http://www.transcriptionfactor.org/index.cgi?Search/Domain+domain:{$id}+cat:DBD"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dbd"
   },
   {
@@ -3955,7 +3955,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ena/data/view/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dbest"
   },
   {
@@ -3974,7 +3974,7 @@
         "urlPattern": "http://webapps2.ucalgary.ca/~groupii/cgi-bin/intron.cgi?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dbg2introns"
   },
   {
@@ -3993,7 +3993,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/probe/?term={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dbprobe"
   },
   {
@@ -4021,7 +4021,7 @@
         "urlPattern": "https://epd.expasy.org/cgi-bin/snp2tfbs/snpviewer_form_parser.cgi?snpid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dbsnp"
   },
   {
@@ -4040,7 +4040,7 @@
         "urlPattern": "https://uniresolver.io/#did:{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "did"
   },
   {
@@ -4059,7 +4059,7 @@
         "urlPattern": "http://degradome.uniovi.es/cgi-bin/protease/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "degradome"
   },
   {
@@ -4078,7 +4078,7 @@
         "urlPattern": "http://www.depod.bioss.uni-freiburg.de/showp.php?gene={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "depod"
   },
   {
@@ -4097,7 +4097,7 @@
         "urlPattern": "https://dos-gdc.ucsc-cgp-dev.org/ga4gh/dos/v1/dataobjects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dev.ga4ghdos"
   },
   {
@@ -4116,7 +4116,7 @@
         "urlPattern": "http://dictybase.org/db/cgi-bin/feature_page.pl?primary_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dictybase.est"
   },
   {
@@ -4135,7 +4135,7 @@
         "urlPattern": "http://dictybase.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dictybase.gene"
   },
   {
@@ -4154,7 +4154,7 @@
         "urlPattern": "https://docid.africapidalliance.org/docid/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "docid"
   },
   {
@@ -4173,7 +4173,7 @@
         "urlPattern": "https://disprot.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "disprot"
   },
   {
@@ -4192,7 +4192,7 @@
         "urlPattern": "https://www.disprot.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "disprot.region"
   },
   {
@@ -4220,7 +4220,7 @@
         "urlPattern": "https://scholia.toolforge.org/doi/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "doi"
   },
   {
@@ -4239,7 +4239,7 @@
         "urlPattern": "https://registry.dome-ml.org/review/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "dome"
   },
   {
@@ -4258,7 +4258,7 @@
         "urlPattern": "http://orion.rnet.missouri.edu/~nz953/DOMMINO/index.php/result/show_network/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "dommino"
   },
   {
@@ -4277,7 +4277,7 @@
         "urlPattern": "http://csbl.bmb.uga.edu/DOOR/operon.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "door"
   },
   {
@@ -4296,7 +4296,7 @@
         "urlPattern": "https://www.dpvweb.net/dpv/showdpv/?dpvno={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dpv"
   },
   {
@@ -4315,7 +4315,7 @@
         "urlPattern": "http://antirrhinum.net/cgi-bin/ace/generic/tree/DragonDB?name={$id}&amp;class=Allele"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dragondb.allele"
   },
   {
@@ -4334,7 +4334,7 @@
         "urlPattern": "http://antirrhinum.net/cgi-bin/ace/generic/tree/DragonDB?name={$id};class=DNA"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dragondb.dna"
   },
   {
@@ -4353,7 +4353,7 @@
         "urlPattern": "http://antirrhinum.net/cgi-bin/ace/generic/tree/DragonDB?name={$id}&amp;class=Locus"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dragondb.locus"
   },
   {
@@ -4372,7 +4372,7 @@
         "urlPattern": "http://antirrhinum.net/cgi-bin/ace/generic/tree/DragonDB?name={$id};class=Peptide"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dragondb.protein"
   },
   {
@@ -4391,7 +4391,7 @@
         "urlPattern": "http://www.flyrnai.org/cgi-bin/RNAi_gene_lookup_public.pl?gname={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "drsc"
   },
   {
@@ -4410,7 +4410,7 @@
         "urlPattern": "https://go.drugbank.com/drugs/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "drugbank"
   },
   {
@@ -4429,7 +4429,7 @@
         "urlPattern": "http://www.drugbank.ca/biodb/bio_entities/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "drugbankv4.target"
   },
   {
@@ -4448,7 +4448,7 @@
         "urlPattern": "https://drugcentral.org/drugcard/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "drugcentral"
   },
   {
@@ -4467,7 +4467,7 @@
         "urlPattern": "http://e-cyanobacterium.org/bcs/entity/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ecyano.entity"
   },
   {
@@ -4486,7 +4486,7 @@
         "urlPattern": "https://www.e-cyanobacterium.org/experiments-repository/?action=detail&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ecyano.experiment"
   },
   {
@@ -4505,7 +4505,7 @@
         "urlPattern": "http://e-cyanobacterium.org/models/model/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "ecyano.model"
   },
   {
@@ -4524,7 +4524,7 @@
         "urlPattern": "http://e-cyanobacterium.org/bcs/rule/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ecyano.rule"
   },
   {
@@ -4543,7 +4543,7 @@
         "urlPattern": "http://www.york.ac.uk/res/thomas/Gene.cfm?recordID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "echobase"
   },
   {
@@ -4562,7 +4562,7 @@
         "urlPattern": "http://www.ecogene.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ecogene"
   },
   {
@@ -4581,7 +4581,7 @@
         "urlPattern": "http://ecoliwiki.net/colipedia/index.php/{$id}:Gene"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ecoliwiki"
   },
   {
@@ -4609,7 +4609,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/edam/classes/http%253A%252F%252Fedamontology.org%252F{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "edam"
   },
   {
@@ -4628,7 +4628,7 @@
         "urlPattern": "http://eggnog.embl.de/version_3.0/cgi/search.py?search_term_0={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "eggnog"
   },
   {
@@ -4647,7 +4647,7 @@
         "urlPattern": "https://www.ebi.ac.uk/pdbe/entry/emdb/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "emdb"
   },
   {
@@ -4666,7 +4666,7 @@
         "urlPattern": "http://elm.eu.org/elms/elmPages/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "elm"
   },
   {
@@ -4685,7 +4685,7 @@
         "urlPattern": "https://www.ebi.ac.uk/empiar/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "empiar"
   },
   {
@@ -4704,7 +4704,7 @@
         "urlPattern": "https://www.encodeproject.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "encode"
   },
   {
@@ -4750,7 +4750,7 @@
         "urlPattern": "http://uswest.ensembl.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ensembl"
   },
   {
@@ -4769,7 +4769,7 @@
         "urlPattern": "https://bacteria.ensembl.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ensembl.bacteria"
   },
   {
@@ -4788,7 +4788,7 @@
         "urlPattern": "https://fungi.ensembl.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ensembl.fungi"
   },
   {
@@ -4807,7 +4807,7 @@
         "urlPattern": "https://metazoa.ensembl.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ensembl.metazoa"
   },
   {
@@ -4826,7 +4826,7 @@
         "urlPattern": "https://plants.ensembl.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ensembl.plant"
   },
   {
@@ -4845,7 +4845,7 @@
         "urlPattern": "https://protists.ensembl.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ensembl.protist"
   },
   {
@@ -4864,7 +4864,7 @@
         "urlPattern": "https://envipath.org/package/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "envipath"
   },
   {
@@ -4892,7 +4892,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/envo/terms?obo_id=ENVO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "envo"
   },
   {
@@ -4911,7 +4911,7 @@
         "urlPattern": "https://portal.occ-data.org/loginga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.7c5b"
   },
   {
@@ -4966,7 +4966,7 @@
         "urlPattern": "https://www.genome.jp/dbget-bin/www_bget?ec:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ec-code"
   },
   {
@@ -4985,7 +4985,7 @@
         "urlPattern": "https://epd.expasy.org/cgi-bin/epd/query_result.pl?out_format=NICE&Entry_0={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "epd"
   },
   {
@@ -5004,7 +5004,7 @@
         "urlPattern": "https://www.clinicaltrialsregister.eu/ctr-search/search?query={$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalTrial",
     "value": "euclinicaltrials"
   },
   {
@@ -5023,7 +5023,7 @@
         "urlPattern": "https://ega-archive.org/identifiers/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ega"
   },
   {
@@ -5051,7 +5051,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/ega/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ega.dataset"
   },
   {
@@ -5079,7 +5079,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/ega/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ega.study"
   },
   {
@@ -5107,7 +5107,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/nuccore/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ena.embl"
   },
   {
@@ -5126,7 +5126,7 @@
         "urlPattern": "https://nanocommons.github.io/identifiers/registry#{$id}"
       }
     ],
-    "type": "other",
+    "type": "PhysicalObject",
     "value": "erm"
   },
   {
@@ -5154,7 +5154,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/eco/terms?obo_id=ECO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "eco"
   },
   {
@@ -5173,7 +5173,7 @@
         "urlPattern": "http://exac.broadinstitute.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "exac.gene"
   },
   {
@@ -5192,7 +5192,7 @@
         "urlPattern": "http://exac.broadinstitute.org/transcript/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "exac.transcript"
   },
   {
@@ -5211,7 +5211,7 @@
         "urlPattern": "http://exac.broadinstitute.org/variant/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "exac.variant"
   },
   {
@@ -5248,7 +5248,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/efo/terms?obo_id=EFO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "efo"
   },
   {
@@ -5267,7 +5267,7 @@
         "urlPattern": "http://compbio.cs.queensu.ca/cgi-bin/compbio/search/main.cgi?search_mode=id&amp;id_type=snp_id&amp;id_val={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "fsnp"
   },
   {
@@ -5286,7 +5286,7 @@
         "urlPattern": "https://www.facebase.org/data/record/#1/isa:dataset/accession={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "facebase"
   },
   {
@@ -5305,7 +5305,7 @@
         "urlPattern": "https://w3id.org/faircookbook/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Protocol",
     "value": "fcb"
   },
   {
@@ -5324,7 +5324,7 @@
         "urlPattern": "https://lipids.fairmd.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "fairmd.lipids"
   },
   {
@@ -5343,7 +5343,7 @@
         "urlPattern": "https://fairsharing.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "fairsharing"
   },
   {
@@ -5371,7 +5371,7 @@
         "urlPattern": "https://sorgerlab.github.io/famplex/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "fplx"
   },
   {
@@ -5390,7 +5390,7 @@
         "urlPattern": "http://flowrepository.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "flowrepository"
   },
   {
@@ -5427,7 +5427,7 @@
         "urlPattern": "http://flybase.org/reports/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "fb"
   },
   {
@@ -5446,7 +5446,7 @@
         "urlPattern": "http://foodb.ca/compounds/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "foodb.compound"
   },
   {
@@ -5465,7 +5465,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/foodon/terms?obo_id=FOODON:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "foodon"
   },
   {
@@ -5493,7 +5493,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/fma/terms?obo_id=FMA:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "fma"
   },
   {
@@ -5512,7 +5512,7 @@
         "urlPattern": "http://func.mshri.on.ca/fly/genes/list_functional_scores/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "funcbase.fly"
   },
   {
@@ -5531,7 +5531,7 @@
         "urlPattern": "http://func.mshri.on.ca/human/genes/list_functional_scores/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "funcbase.human"
   },
   {
@@ -5550,7 +5550,7 @@
         "urlPattern": "http://func.mshri.on.ca/mouse/genes/list_functional_scores/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "funcbase.mouse"
   },
   {
@@ -5569,7 +5569,7 @@
         "urlPattern": "http://func.mshri.on.ca/yeast/genes/list_functional_scores/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "funcbase.yeast"
   },
   {
@@ -5588,7 +5588,7 @@
         "urlPattern": "http://data.crossref.org/fundingdata/funder/10.13039/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "funderregistry"
   },
   {
@@ -5607,7 +5607,7 @@
         "urlPattern": "http://www.fungalbarcoding.org/BioloMICS.aspx?Table=Fungal barcodes&Rec={$id}&Fields=All&ExactMatch=T"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "fbol"
   },
   {
@@ -5626,7 +5626,7 @@
         "urlPattern": "https://fungidb.org/fungidb/app/record/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "fungidb"
   },
   {
@@ -5645,7 +5645,7 @@
         "urlPattern": "http://www.gabipd.org/database/cgi-bin/GreenCards.pl.cgi?BioObjectId={$id}&Mode=ShowBioObject"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gabi"
   },
   {
@@ -5664,7 +5664,7 @@
         "urlPattern": "https://lobid.org/gnd/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "gnd"
   },
   {
@@ -5683,7 +5683,7 @@
         "urlPattern": "http://genatlas.medecine.univ-paris5.fr/fiche.php?symbol={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "genatlas"
   },
   {
@@ -5711,7 +5711,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ena/data/view/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "insdc.gca"
   },
   {
@@ -5730,7 +5730,7 @@
         "urlPattern": "http://purl.obolibrary.org/obo/GSSO_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "gsso"
   },
   {
@@ -5749,7 +5749,7 @@
         "urlPattern": "https://umgear.org/p?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "gear"
   },
   {
@@ -5768,7 +5768,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "geo"
   },
   {
@@ -5832,7 +5832,7 @@
         "urlPattern": "https://www.ebi.ac.uk/QuickGO/GTerm?id=GO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "go"
   },
   {
@@ -5851,7 +5851,7 @@
         "urlPattern": "https://geneontology.org/GO_REF/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "go_ref"
   },
   {
@@ -5870,7 +5870,7 @@
         "urlPattern": "http://plugins.biogps.org/cgi-bin/wp.cgi?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "genewiki"
   },
   {
@@ -5889,7 +5889,7 @@
         "urlPattern": "https://www.genecards.org/card/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "genecards"
   },
   {
@@ -5908,7 +5908,7 @@
         "urlPattern": "https://www.genedb.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "genedb"
   },
   {
@@ -5927,7 +5927,7 @@
         "urlPattern": "https://urgi.versailles.inra.fr/Genefarm/Gene/display_gene.htpl?GENE_ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "genefarm"
   },
   {
@@ -5946,7 +5946,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/gtr/tests/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "gtr"
   },
   {
@@ -5965,7 +5965,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/gtr/labs/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "gtrl"
   },
   {
@@ -5984,7 +5984,7 @@
         "urlPattern": "http://www.ensembl.org/Multi/GeneTree/Image?db=core;gt={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "genetree"
   },
   {
@@ -6003,7 +6003,7 @@
         "urlPattern": "https://www.ebi.ac.uk/interpro/genomeproperties/#{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "genprop"
   },
   {
@@ -6022,7 +6022,7 @@
         "urlPattern": "https://genomel.bionimbus.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.80b6"
   },
   {
@@ -6041,7 +6041,7 @@
         "urlPattern": "https://gold.jgi.doe.gov/resolver?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gold"
   },
   {
@@ -6060,7 +6060,7 @@
         "urlPattern": "https://portal.gdc.cancer.gov/cases/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gdc"
   },
   {
@@ -6079,7 +6079,7 @@
         "urlPattern": "https://www.cancerrxgene.org/translation/Drug/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "gdsc"
   },
   {
@@ -6098,7 +6098,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/protein/{$id}?report=genpept"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "genpept"
   },
   {
@@ -6117,7 +6117,7 @@
         "urlPattern": "http://purl.obolibrary.org/obo/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "geogeo"
   },
   {
@@ -6136,7 +6136,7 @@
         "urlPattern": "https://giardiadb.org/giardiadb/app/record/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "giardiadb"
   },
   {
@@ -6155,7 +6155,7 @@
         "urlPattern": "https://github.com/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "github"
   },
   {
@@ -6174,7 +6174,7 @@
         "urlPattern": "https://gitlab.com/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "gitlab"
   },
   {
@@ -6193,7 +6193,7 @@
         "urlPattern": "http://pharminfo.pharm.kyoto-u.ac.jp/services/glida/gpcr_information.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "glida.gpcr"
   },
   {
@@ -6212,7 +6212,7 @@
         "urlPattern": "http://pharminfo.pharm.kyoto-u.ac.jp/services/glida/ligand_information.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "glida.ligand"
   },
   {
@@ -6231,7 +6231,7 @@
         "urlPattern": "https://www.grid.ac/institutes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "grid"
   },
   {
@@ -6250,7 +6250,7 @@
         "urlPattern": "https://www.glycoepitope.jp/epitopes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "glycoepitope"
   },
   {
@@ -6269,7 +6269,7 @@
         "urlPattern": "https://glytoucan.org/Structures/Glycans/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "glycomedb"
   },
   {
@@ -6288,7 +6288,7 @@
         "urlPattern": "https://glyconavi.org/hub/?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "glyconavi"
   },
   {
@@ -6307,7 +6307,7 @@
         "urlPattern": "https://glycopost.glycosmos.org/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "glycopost"
   },
   {
@@ -6326,7 +6326,7 @@
         "urlPattern": "https://glytoucan.org/Structures/Glycans/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "glytoucan"
   },
   {
@@ -6345,7 +6345,7 @@
         "urlPattern": "https://urgi.versailles.inra.fr/gnpis/#result/term={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gnpis"
   },
   {
@@ -6364,7 +6364,7 @@
         "urlPattern": "https://www.ebi.ac.uk/QuickGO/GProtein?ac={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "goa"
   },
   {
@@ -6383,7 +6383,7 @@
         "urlPattern": "http://www.genomesonline.org/cgi-bin/GOLD/GOLDCards.cgi?goldstamp={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gold.genome"
   },
   {
@@ -6402,7 +6402,7 @@
         "urlPattern": "http://genomesonline.org/cgi-bin/GOLD/bin/GOLDCards.cgi?goldstamp={$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "gold.meta"
   },
   {
@@ -6421,7 +6421,7 @@
         "urlPattern": "http://gmd.mpimp-golm.mpg.de/Metabolites/{$id}.aspx"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "gmd"
   },
   {
@@ -6440,7 +6440,7 @@
         "urlPattern": "http://gmd.mpimp-golm.mpg.de/Analytes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "gmd.analyte"
   },
   {
@@ -6459,7 +6459,7 @@
         "urlPattern": "http://gmd.mpimp-golm.mpg.de/Spectrums/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SpectralData",
     "value": "gmd.gcms"
   },
   {
@@ -6478,7 +6478,7 @@
         "urlPattern": "http://gmd.mpimp-golm.mpg.de/profile/default.aspx?XemlId={$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "gmd.profile"
   },
   {
@@ -6497,7 +6497,7 @@
         "urlPattern": "http://gmd.mpimp-golm.mpg.de/ReferenceSubstances/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "gmd.ref"
   },
   {
@@ -6516,7 +6516,7 @@
         "urlPattern": "https://www.google.com/patents/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Patent",
     "value": "google.patent"
   },
   {
@@ -6535,7 +6535,7 @@
         "urlPattern": "http://www.gpcrdb.org/protein/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "gpcrdb"
   },
   {
@@ -6563,7 +6563,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/gpmdb/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "gpmdb"
   },
   {
@@ -6582,7 +6582,7 @@
         "urlPattern": "http://www.gramene.org/db/genes/search_gene?acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gramene.gene"
   },
   {
@@ -6601,7 +6601,7 @@
         "urlPattern": "http://www.gramene.org/db/ontology/search?id=GRO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "gro"
   },
   {
@@ -6620,7 +6620,7 @@
         "urlPattern": "http://www.gramene.org/db/protein/protein_search?protein_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "gramene.protein"
   },
   {
@@ -6639,7 +6639,7 @@
         "urlPattern": "http://www.gramene.org/db/qtl/qtl_display?qtl_accession_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gramene.qtl"
   },
   {
@@ -6658,7 +6658,7 @@
         "urlPattern": "http://www.gramene.org/db/ontology/search?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "gramene.taxonomy"
   },
   {
@@ -6677,7 +6677,7 @@
         "urlPattern": "http://greengenes.lbl.gov/cgi-bin/show_one_record_v2.pl?prokMSA_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "greengenes"
   },
   {
@@ -6696,7 +6696,7 @@
         "urlPattern": "https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomydetail?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "grin.taxonomy"
   },
   {
@@ -6715,7 +6715,7 @@
         "urlPattern": "http://bioinformatics.ramapo.edu/GRSDB2/geneview.php?geneID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "grsdb"
   },
   {
@@ -6734,7 +6734,7 @@
         "urlPattern": "https://www.gtexportal.org/home/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "gtex"
   },
   {
@@ -6753,7 +6753,7 @@
         "urlPattern": "https://gudmap.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "gudmap"
   },
   {
@@ -6772,7 +6772,7 @@
         "urlPattern": "https://www.ebi.ac.uk/gwas/studies/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gcst"
   },
   {
@@ -6791,7 +6791,7 @@
         "urlPattern": "https://www.gwascentral.org/marker/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gwascentral.marker"
   },
   {
@@ -6810,7 +6810,7 @@
         "urlPattern": "https://www.gwascentral.org/phenotype/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gwascentral.phenotype"
   },
   {
@@ -6829,7 +6829,7 @@
         "urlPattern": "https://www.gwascentral.org/study/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "gwascentral.study"
   },
   {
@@ -6857,7 +6857,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/atlas-experiments/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "gxa.expt"
   },
   {
@@ -6876,7 +6876,7 @@
         "urlPattern": "https://www.ebi.ac.uk/gxa/genes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "gxa.gene"
   },
   {
@@ -6895,7 +6895,7 @@
         "urlPattern": "http://h-invitational.jp/hinv/spsoup/locus_view?hix_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hinv.locus"
   },
   {
@@ -6914,7 +6914,7 @@
         "urlPattern": "http://h-invitational.jp/hinv/protein/protein_view.cgi?hip_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "hinv.protein"
   },
   {
@@ -6933,7 +6933,7 @@
         "urlPattern": "http://h-invitational.jp/hinv/spsoup/transcript_view?hit_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hinv.transcript"
   },
   {
@@ -6952,7 +6952,7 @@
         "urlPattern": "https://hamap.expasy.org/unirule/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "hamap"
   },
   {
@@ -6971,7 +6971,7 @@
         "urlPattern": "https://euhcvdb.lyon.inserm.fr/euHCVdb/do/displayHCVEntry?primaryAC={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hcvdb"
   },
   {
@@ -6990,7 +6990,7 @@
         "urlPattern": "https://externaldata.healdata.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.h35l"
   },
   {
@@ -7009,7 +7009,7 @@
         "urlPattern": "https://healdata.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.h34l"
   },
   {
@@ -7028,7 +7028,7 @@
         "urlPattern": "https://web.www.healthdatagateway.org/dataset/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "gateway"
   },
   {
@@ -7047,7 +7047,7 @@
         "urlPattern": "https://commons.heartdata.baker.edu.au/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "drs.heartdata"
   },
   {
@@ -7066,7 +7066,7 @@
         "urlPattern": "http://www.hgmd.cf.ac.uk/ac/gene.php?gene={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hgmd"
   },
   {
@@ -7085,7 +7085,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100671/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hgnc.family"
   },
   {
@@ -7104,7 +7104,7 @@
         "urlPattern": "https://www.genenames.org/cgi-bin/genefamilies/set/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hgnc.genefamily"
   },
   {
@@ -7123,7 +7123,7 @@
         "urlPattern": "https://www.genenames.org/data/genegroup/#!/group/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hgnc.genegroup"
   },
   {
@@ -7142,7 +7142,7 @@
         "urlPattern": "https://www.genenames.org/data/gene-symbol-report/#!/symbol/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hgnc.symbol"
   },
   {
@@ -7161,7 +7161,7 @@
         "urlPattern": "http://hogenom.univ-lyon1.fr/query_sequence?Go=Submit+Query&seq={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hogenom"
   },
   {
@@ -7180,7 +7180,7 @@
         "urlPattern": "https://v31.homd.org/genome/genome_description?gid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "homd.seq"
   },
   {
@@ -7199,7 +7199,7 @@
         "urlPattern": "https://www.homd.org/taxa/tax_description?otid={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "homd.taxon"
   },
   {
@@ -7218,7 +7218,7 @@
         "urlPattern": "http://research.nhgri.nih.gov/apps/homeodomain/web/index.cgi?mode=view&amp;view=proteins&amp;id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hdr"
   },
   {
@@ -7246,7 +7246,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/homologene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "homologene"
   },
   {
@@ -7265,7 +7265,7 @@
         "urlPattern": "http://pbil.univ-lyon1.fr/cgi-bin/view-tree.pl?query={$id}&db=HOVERGEN"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hovergen"
   },
   {
@@ -7284,7 +7284,7 @@
         "urlPattern": "http://www.hprd.org/protein/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "hprd"
   },
   {
@@ -7312,7 +7312,7 @@
         "urlPattern": "ftp://ftp.embl-heidelberg.de/pub/databases/protein_extras/hssp/{$id}.hssp.bz2"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "hssp"
   },
   {
@@ -7331,7 +7331,7 @@
         "urlPattern": "http://www.kazusa.or.jp/huge/gfpage/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "huge"
   },
   {
@@ -7350,7 +7350,7 @@
         "urlPattern": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "hgnc"
   },
   {
@@ -7369,7 +7369,7 @@
         "urlPattern": "http://biohackathon.org/resource/hco#{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "hco"
   },
   {
@@ -7406,7 +7406,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/doid/terms?obo_id=DOID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "doid"
   },
   {
@@ -7425,7 +7425,7 @@
         "urlPattern": "https://herv.img.cas.cz/s/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "erv"
   },
   {
@@ -7444,7 +7444,7 @@
         "urlPattern": "http://www.hmdb.ca/metabolites/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "hmdb"
   },
   {
@@ -7472,7 +7472,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/hp/terms?obo_id=HP:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "hp"
   },
   {
@@ -7500,7 +7500,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100898/{$id}"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "hpscreg"
   },
   {
@@ -7519,7 +7519,7 @@
         "urlPattern": "http://www.proteinatlas.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "hpa"
   },
   {
@@ -7538,7 +7538,7 @@
         "urlPattern": "http://www.humanproteomemap.org/spectrum.php?pep_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "hpm.peptide"
   },
   {
@@ -7557,7 +7557,7 @@
         "urlPattern": "http://www.humanproteomemap.org/protein.php?hpm_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "hpm.protein"
   },
   {
@@ -7576,7 +7576,7 @@
         "urlPattern": "https://bioinfo-mml.sjtu.edu.cn/ICEberg2/feature_page.php?ice_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "iceberg.element"
   },
   {
@@ -7595,7 +7595,7 @@
         "urlPattern": "https://bioinfo-mml.sjtu.edu.cn/ICEberg2/browse_result.php?type=fam&fam_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "iceberg.family"
   },
   {
@@ -7614,7 +7614,7 @@
         "urlPattern": "http://idp1.force.cs.is.nagoya-u.ac.jp/IDEAL/ideal.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ideal"
   },
   {
@@ -7633,7 +7633,7 @@
         "urlPattern": "https://registry.identifiers.org/registry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataPortal",
     "value": "identifiers.namespace"
   },
   {
@@ -7652,7 +7652,7 @@
         "urlPattern": "http://registry.api.hq.identifiers.org/semanticApi/getRegistryOntology#{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "idoo"
   },
   {
@@ -7671,7 +7671,7 @@
         "urlPattern": "https://resolver.api.identifiers.org/resolveMirId/MIR:{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataPortal",
     "value": "mir"
   },
   {
@@ -7699,7 +7699,7 @@
         "urlPattern": "https://github.com/identifiers-org/ontop/tree/main/idorg-ontology#idot{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "idot"
   },
   {
@@ -7718,7 +7718,7 @@
         "urlPattern": "https://idr.openmicroscopy.org/search/?query=Name:idr{$id}"
       }
     ],
-    "type": "other",
+    "type": "ImagingData",
     "value": "idr"
   },
   {
@@ -7746,7 +7746,7 @@
         "urlPattern": "https://www.ebi.ac.uk/intact/search?query={$id}#interaction"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "imex"
   },
   {
@@ -7765,7 +7765,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ipd/imgt/hla/alleles/?query=eq(name,%22{$id}%22)"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "imgt.hla"
   },
   {
@@ -7793,7 +7793,7 @@
         "urlPattern": "http://genius.embnet.dkfz-heidelberg.de/menu/cgi-bin/srs7.1.3.1/wgetz?-id+4ktAl1fNMTA+-e+[IMGT:'{$id}']"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "imgt.ligm"
   },
   {
@@ -7812,7 +7812,7 @@
         "urlPattern": "https://www.iedb.org/reference/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "iedb"
   },
   {
@@ -7831,7 +7831,7 @@
         "urlPattern": "https://immport.org/shared/study/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sdy"
   },
   {
@@ -7850,7 +7850,7 @@
         "urlPattern": "https://immport.org/shared/study/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "immport"
   },
   {
@@ -7896,7 +7896,7 @@
         "urlPattern": "http://rdf.openmolecules.net/?{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "inchi"
   },
   {
@@ -7933,7 +7933,7 @@
         "urlPattern": "https://scholia.toolforge.org/inchikey/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "inchikey"
   },
   {
@@ -7952,7 +7952,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ido/terms?obo_id=IDO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ido"
   },
   {
@@ -7971,7 +7971,7 @@
         "urlPattern": "https://purl.infoflora.ch/concept/ifloprop/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ifloprop"
   },
   {
@@ -7990,7 +7990,7 @@
         "urlPattern": "http://purl.obolibrary.org/obo/IAO_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "iao"
   },
   {
@@ -8027,7 +8027,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/protein/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "insdc.cds"
   },
   {
@@ -8046,7 +8046,7 @@
         "urlPattern": "https://www.ebi.ac.uk/intact/interaction/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "intact"
   },
   {
@@ -8065,7 +8065,7 @@
         "urlPattern": "https://www.ebi.ac.uk/intact/molecule/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "intact.molecule"
   },
   {
@@ -8084,7 +8084,7 @@
         "urlPattern": "https://caninecommons.cancer.gov/#/study/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "icdc"
   },
   {
@@ -8103,7 +8103,7 @@
         "urlPattern": "https://ice.ntp.niehs.nih.gov/api/v1/search?chemid={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ice.chem"
   },
   {
@@ -8122,7 +8122,7 @@
         "urlPattern": "http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=GeneDetail&gene_oid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "img.gene"
   },
   {
@@ -8141,7 +8141,7 @@
         "urlPattern": "http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=TaxonDetail&taxon_oid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "img.taxon"
   },
   {
@@ -8160,7 +8160,7 @@
         "urlPattern": "https://bioportal.bioontology.org/ontologies/ITO/?p=classes&conceptid=https://identifiers.org/ito:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ito"
   },
   {
@@ -8179,7 +8179,7 @@
         "urlPattern": "https://scicrunch.org/scicrunch/interlex/view/ilx_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ilx"
   },
   {
@@ -8198,7 +8198,7 @@
         "urlPattern": "https://icd.who.int/browse10/2019/en#/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "icd"
   },
   {
@@ -8217,7 +8217,7 @@
         "urlPattern": "http://igsn.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Sample",
     "value": "igsn"
   },
   {
@@ -8236,7 +8236,7 @@
         "urlPattern": "http://www.isni.org/isni/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "isni"
   },
   {
@@ -8264,7 +8264,7 @@
         "urlPattern": "https://www.ebi.ac.uk/interpro/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "interpro"
   },
   {
@@ -8283,7 +8283,7 @@
         "urlPattern": "http://www.fludb.org/brc/fluSegmentDetails.do?ncbiGenomicAccession={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ird.segment"
   },
   {
@@ -8302,7 +8302,7 @@
         "urlPattern": "http://wodaklab.org/iRefWeb/interaction/show/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "irefweb"
   },
   {
@@ -8330,7 +8330,7 @@
         "urlPattern": "http://isbndb.com/search-all.html?kw={$id}"
       }
     ],
-    "type": "other",
+    "type": "Book",
     "value": "isbn"
   },
   {
@@ -8349,7 +8349,7 @@
         "urlPattern": "https://www-is.biotoul.fr/scripts/ficheIS.php?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "isfinder"
   },
   {
@@ -8377,7 +8377,7 @@
         "urlPattern": "https://portal.issn.org/resource/ISSN/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Journal",
     "value": "issn"
   },
   {
@@ -8396,7 +8396,7 @@
         "urlPattern": "http://www.guidetopharmacology.org/GRAC/FamilyDisplayForward?familyId={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "iuphar.family"
   },
   {
@@ -8415,7 +8415,7 @@
         "urlPattern": "http://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "iuphar.ligand"
   },
   {
@@ -8434,7 +8434,7 @@
         "urlPattern": "http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "iuphar.receptor"
   },
   {
@@ -8453,7 +8453,7 @@
         "urlPattern": "http://jglobal.jst.go.jp/en/redirect?Nikkaji_No={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "jcsd"
   },
   {
@@ -8472,7 +8472,7 @@
         "urlPattern": "http://www.jcm.riken.go.jp/cgi-bin/jcm/jcm_number?JCM={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "jcm"
   },
   {
@@ -8491,7 +8491,7 @@
         "urlPattern": "http://jaxmice.jax.org/strain/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "jaxmice"
   },
   {
@@ -8510,7 +8510,7 @@
         "urlPattern": "http://jcggdb.jp/idb/jcggdb/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "jcggdb"
   },
   {
@@ -8529,7 +8529,7 @@
         "urlPattern": "https://jcoin.datacommons.io/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.6vts"
   },
   {
@@ -8548,7 +8548,7 @@
         "urlPattern": "https://jcoin.datacommons.io/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "6vts"
   },
   {
@@ -8567,7 +8567,7 @@
         "urlPattern": "http://data.europa.eu/89h/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "eu89h"
   },
   {
@@ -8586,7 +8586,7 @@
         "urlPattern": "http://www.jstor.org/stable/{$id}"
       }
     ],
-    "type": "other",
+    "type": "JournalArticle",
     "value": "jstor"
   },
   {
@@ -8623,7 +8623,7 @@
         "urlPattern": "http://jjj.biochem.sun.ac.za/models/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "jws"
   },
   {
@@ -8642,7 +8642,7 @@
         "urlPattern": "https://www.kaggle.com/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "kaggle"
   },
   {
@@ -8661,7 +8661,7 @@
         "urlPattern": "https://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "kegg.compound"
   },
   {
@@ -8680,7 +8680,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "kegg.disease"
   },
   {
@@ -8699,7 +8699,7 @@
         "urlPattern": "https://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "kegg.drug"
   },
   {
@@ -8718,7 +8718,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "kegg.environ"
   },
   {
@@ -8737,7 +8737,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "kegg.genes"
   },
   {
@@ -8756,7 +8756,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "kegg.genome"
   },
   {
@@ -8775,7 +8775,7 @@
         "urlPattern": "https://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "kegg.glycan"
   },
   {
@@ -8794,7 +8794,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "kegg.metagenome"
   },
   {
@@ -8813,7 +8813,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "kegg.module"
   },
   {
@@ -8832,7 +8832,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "kegg.orthology"
   },
   {
@@ -8851,7 +8851,7 @@
         "urlPattern": "https://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "kegg.pathway"
   },
   {
@@ -8870,7 +8870,7 @@
         "urlPattern": "https://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "kegg.reaction"
   },
   {
@@ -8889,7 +8889,7 @@
         "urlPattern": "https://data.kidsfirstdrc.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.f82a1a"
   },
   {
@@ -8908,7 +8908,7 @@
         "urlPattern": "https://data.kidsfirstdrc.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "f82a1a"
   },
   {
@@ -8936,7 +8936,7 @@
         "urlPattern": "http://purl.bioontology.org/ontology/KISAO/kisao:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "biomodels.kisao"
   },
   {
@@ -8955,7 +8955,7 @@
         "urlPattern": "http://www.knapsackfamily.com/knapsack_core/information.php?word={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "knapsack"
   },
   {
@@ -8974,7 +8974,7 @@
         "urlPattern": "https://app.knetminer.com/genepage/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "knetminer"
   },
   {
@@ -8993,7 +8993,7 @@
         "urlPattern": "http://www.kegg.jp/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "kegg"
   },
   {
@@ -9012,7 +9012,7 @@
         "urlPattern": "https://www.gleif.org/lei/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "lei"
   },
   {
@@ -9031,7 +9031,7 @@
         "urlPattern": "https://s3.us-east-2.amazonaws.com/lg.cede/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "lgai.cede"
   },
   {
@@ -9050,7 +9050,7 @@
         "urlPattern": "https://licebase.org/?q={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "licebase"
   },
   {
@@ -9069,7 +9069,7 @@
         "urlPattern": "https://metadatacatalogue.lifewatch.eu/srv/eng/catalog.search#/metadata/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "lw"
   },
   {
@@ -9097,7 +9097,7 @@
         "urlPattern": "http://ligand-depot.rutgers.edu/pyapps/ldHandler.py?formid=cc-index-search&target={$id}&operation=ccid"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ligandexpo"
   },
   {
@@ -9116,7 +9116,7 @@
         "urlPattern": "https://www.ebi.ac.uk/compneur-srv/LGICdb/HTML/{$id}.php"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "lgic"
   },
   {
@@ -9135,7 +9135,7 @@
         "urlPattern": "https://ligandbook.org/package/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ligandbook"
   },
   {
@@ -9154,7 +9154,7 @@
         "urlPattern": "http://www.mypresto5.com/ligandbox/cgi-bin/liginf.cgi?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ligandbox"
   },
   {
@@ -9173,7 +9173,7 @@
         "urlPattern": "http://lincsportal.ccs.miami.edu/cells/#/view/{$id}"
       }
     ],
-    "type": "other",
+    "type": "CellLine",
     "value": "lincs.cell"
   },
   {
@@ -9201,7 +9201,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/lincs/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "lincs.data"
   },
   {
@@ -9220,7 +9220,7 @@
         "urlPattern": "http://lincs.hms.harvard.edu/db/proteins/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "lincs.protein"
   },
   {
@@ -9239,7 +9239,7 @@
         "urlPattern": "http://lincsportal.ccs.miami.edu/SmallMolecules/#/view/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "lincs.smallmolecule"
   },
   {
@@ -9258,7 +9258,7 @@
         "urlPattern": "https://doulix.com/biomodules/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "dlxb"
   },
   {
@@ -9277,7 +9277,7 @@
         "urlPattern": "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml#{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "linguist"
   },
   {
@@ -9305,7 +9305,7 @@
         "urlPattern": "https://scholia.toolforge.org/lipidmaps/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "lipidmaps"
   },
   {
@@ -9324,7 +9324,7 @@
         "urlPattern": "https://lipidbank.jp/data/{$id}.cdx"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "lipidbank"
   },
   {
@@ -9343,7 +9343,7 @@
         "urlPattern": "https://ngdc.cncb.ac.cn/lncbook/gene?geneid={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "lncbook"
   },
   {
@@ -9398,7 +9398,7 @@
         "urlPattern": "http://uswest.ensembl.org/Homo_sapiens/LRG/Summary?lrg={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "lrg"
   },
   {
@@ -9417,7 +9417,7 @@
         "urlPattern": "https://www.ebi.ac.uk/thornton-srv/m-csa/search/?s={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "macie"
   },
   {
@@ -9436,7 +9436,7 @@
         "urlPattern": "https://pmb-bordeaux.fr/maggot/metadata/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "maggot"
   },
   {
@@ -9455,7 +9455,7 @@
         "urlPattern": "http://www.maizegdb.org/cgi-bin/displaylocusrecord.cgi?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "maizegdb.locus"
   },
   {
@@ -9492,7 +9492,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/mp/terms?obo_id=MP:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mp"
   },
   {
@@ -9511,7 +9511,7 @@
         "urlPattern": "https://mmp.sfb.uit.no/databases/marcat/#/records/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mmp.cat"
   },
   {
@@ -9530,7 +9530,7 @@
         "urlPattern": "https://mmp.sfb.uit.no/databases/mardb/#/records/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mmp.db"
   },
   {
@@ -9549,7 +9549,7 @@
         "urlPattern": "https://mmp.sfb.uit.no/databases/marfun/#/records/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mmp.fun"
   },
   {
@@ -9568,7 +9568,7 @@
         "urlPattern": "https://mmp.sfb.uit.no/databases/marref/#/records/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mmp.ref"
   },
   {
@@ -9596,7 +9596,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ms/terms?obo_id=MS:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ms"
   },
   {
@@ -9624,7 +9624,7 @@
         "urlPattern": "https://massbank.jp/MassBank/RecordDisplay?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "SpectralData",
     "value": "massbank"
   },
   {
@@ -9652,7 +9652,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/massive/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "massive"
   },
   {
@@ -9680,7 +9680,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/mamo/terms?short_form={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mamo"
   },
   {
@@ -9699,7 +9699,7 @@
         "urlPattern": "https://matrixdb.expasy.org/association/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "matrixdb.association"
   },
   {
@@ -9718,7 +9718,7 @@
         "urlPattern": "https://medical-data-models.org/forms/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Questionnaire",
     "value": "mdm"
   },
   {
@@ -9737,7 +9737,7 @@
         "urlPattern": "http://purl.bioontology.org/ontology/MEDDRA/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "meddra"
   },
   {
@@ -9756,7 +9756,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/medgen/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "medgen"
   },
   {
@@ -9775,7 +9775,7 @@
         "urlPattern": "https://mediadive.dsmz.de/medium/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mediadive.medium"
   },
   {
@@ -9794,7 +9794,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/maxo/terms?obo_id=MAXO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "maxo"
   },
   {
@@ -9822,7 +9822,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/mesh/?term={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mesh"
   },
   {
@@ -9841,7 +9841,7 @@
         "urlPattern": "http://www.nlm.nih.gov/medlineplus/ency/article/{$id}.htm"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "medlineplus"
   },
   {
@@ -9860,7 +9860,7 @@
         "urlPattern": "http://www.mmmp.org/MMMP/public/biomap/viewBiomap.mmmp?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mmmp.biomaps"
   },
   {
@@ -9879,7 +9879,7 @@
         "urlPattern": "https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "merops"
   },
   {
@@ -9898,7 +9898,7 @@
         "urlPattern": "https://www.ebi.ac.uk/merops/cgi-bin/famsum?family={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "merops.family"
   },
   {
@@ -9917,7 +9917,7 @@
         "urlPattern": "https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "merops.inhibitor"
   },
   {
@@ -9936,7 +9936,7 @@
         "urlPattern": "http://www.nlm.nih.gov/cgi/mesh/2012/MB_cgi?mode=&index={$id}&view=expanded"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mesh.2012"
   },
   {
@@ -9955,7 +9955,7 @@
         "urlPattern": "http://www.nlm.nih.gov/cgi/mesh/2013/MB_cgi?mode=&index={$id}&view=expanded"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mesh.2013"
   },
   {
@@ -9974,7 +9974,7 @@
         "urlPattern": "https://mb2.ddbj.nig.ac.jp/study/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "metabobank"
   },
   {
@@ -9993,7 +9993,7 @@
         "urlPattern": "https://metabolicatlas.org/identifier/MetabolicAtlas/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "metatlas"
   },
   {
@@ -10021,7 +10021,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metabolights/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "metabolights"
   },
   {
@@ -10049,7 +10049,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/metabolome_express/MEX{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "mex"
   },
   {
@@ -10068,7 +10068,7 @@
         "urlPattern": "http://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Project&ProjectID={$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "mw.project"
   },
   {
@@ -10096,7 +10096,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/metabolomics_workbench/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "mw.study"
   },
   {
@@ -10115,7 +10115,7 @@
         "urlPattern": "https://metacyc.org/compound?orgid=META&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "metacyc.compound"
   },
   {
@@ -10134,7 +10134,7 @@
         "urlPattern": "https://metacyc.org/META/NEW-IMAGE?type=REACTION&object={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "metacyc.reaction"
   },
   {
@@ -10153,7 +10153,7 @@
         "urlPattern": "https://gnss-metadata.eu/MOID/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "moid"
   },
   {
@@ -10172,7 +10172,7 @@
         "urlPattern": "http://w3id.org/nfdi4ing/metadata4ing#{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "m4i"
   },
   {
@@ -10191,7 +10191,7 @@
         "urlPattern": "https://www.metanetx.org/chem_info/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "metanetx.chemical"
   },
   {
@@ -10210,7 +10210,7 @@
         "urlPattern": "https://www.metanetx.org/comp_info/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "metanetx.compartment"
   },
   {
@@ -10229,7 +10229,7 @@
         "urlPattern": "https://www.metanetx.org/equa_info/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "metanetx.reaction"
   },
   {
@@ -10248,7 +10248,7 @@
         "urlPattern": "http://metlin.scripps.edu/metabo_info.php?molid={$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "metlin"
   },
   {
@@ -10276,7 +10276,7 @@
         "urlPattern": "https://mged.sourceforge.net/ontologies/MGEDontology.php#{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mo"
   },
   {
@@ -10295,7 +10295,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metagenomics/analyses/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mgnify.analysis"
   },
   {
@@ -10314,7 +10314,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metagenomics/genomes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mgnify.genome"
   },
   {
@@ -10333,7 +10333,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metagenomics/projects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mgnify.proj"
   },
   {
@@ -10352,7 +10352,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metagenomics/proteins/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mgnify.protein"
   },
   {
@@ -10371,7 +10371,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metagenomics/samples/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Sample",
     "value": "mgnify.samp"
   },
   {
@@ -10390,7 +10390,7 @@
         "urlPattern": "https://www.ebi.ac.uk/metagenomics/studies/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "mgnify.study"
   },
   {
@@ -10418,7 +10418,7 @@
         "urlPattern": "https://www.ebi.ac.uk/intact/query/interaction_id:MPIDB-INT-{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mpid"
   },
   {
@@ -10437,7 +10437,7 @@
         "urlPattern": "http://www.genoscope.cns.fr/agc/microscope/mage/info.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "microscope"
   },
   {
@@ -10456,7 +10456,7 @@
         "urlPattern": "http://microsporidiadb.org/micro/showRecord.do?name=GeneRecordClasses.GeneRecordClass&source_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "microsporidia"
   },
   {
@@ -10475,7 +10475,7 @@
         "urlPattern": "https://data.midrc.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ImagingData",
     "value": "dg.md1r"
   },
   {
@@ -10494,7 +10494,7 @@
         "urlPattern": "http://immunet.cn/bdb/index.php/mimoset/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mimodb"
   },
   {
@@ -10513,7 +10513,7 @@
         "urlPattern": "https://hdl.handle.net/hdl:20.500.12633/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "minid.test"
   },
   {
@@ -10532,7 +10532,7 @@
         "urlPattern": "https://hdl.handle.net/hdl:20.500.12582/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "minid"
   },
   {
@@ -10560,7 +10560,7 @@
         "urlPattern": "https://mint.bio.uniroma2.it/index.php/results-interactions/?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mint"
   },
   {
@@ -10579,7 +10579,7 @@
         "urlPattern": "http://bioinfo.iitk.ac.in/MIPModDB/result.php?code={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mipmod"
   },
   {
@@ -10598,7 +10598,7 @@
         "urlPattern": "http://www.mirbase.org/cgi-bin/mature.pl?mature_acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "mirbase.mature"
   },
   {
@@ -10617,7 +10617,7 @@
         "urlPattern": "http://www.mirbase.org/cgi-bin/mirna_entry.pl?acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "mirbase"
   },
   {
@@ -10636,7 +10636,7 @@
         "urlPattern": "http://comgen.pl/mirex1/?page=results/record&name={$id}&exref=pp2a&limit=yes"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "mirex"
   },
   {
@@ -10655,7 +10655,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100005/{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataPortal",
     "value": "miriam.collection"
   },
   {
@@ -10674,7 +10674,7 @@
         "urlPattern": "https://resolver.api.identifiers.org/resolveMirId/{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataPortal",
     "value": "miriam.resource"
   },
   {
@@ -10693,7 +10693,7 @@
         "urlPattern": "http://rhesus.amu.edu.pl/mirnest/copy/details.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "mirnest"
   },
   {
@@ -10712,7 +10712,7 @@
         "urlPattern": "http://mirtarbase.mbc.nctu.edu.tw/php/detail.php?mirtid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mirtarbase"
   },
   {
@@ -10731,7 +10731,7 @@
         "urlPattern": "https://www.mlcommons.org/mlc-id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "mlc"
   },
   {
@@ -10750,7 +10750,7 @@
         "urlPattern": "http://www.mmrrc.org/catalog/getSDS.php?mmrrc_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "mmrrc"
   },
   {
@@ -10769,7 +10769,7 @@
         "urlPattern": "https://mobidb.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "mobidb"
   },
   {
@@ -10788,7 +10788,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/mcro/classes?obo_id=MCRO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mcro"
   },
   {
@@ -10807,7 +10807,7 @@
         "urlPattern": "https://modeldb.science/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SimulationModel",
     "value": "modeldb"
   },
   {
@@ -10826,7 +10826,7 @@
         "urlPattern": "https://modeldb.science/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "modeldb.concept"
   },
   {
@@ -10845,7 +10845,7 @@
         "urlPattern": "http://www.molbase.com/en/index.php?app=search&search_keyword={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "molbase"
   },
   {
@@ -10864,7 +10864,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/mi/terms?obo_id=MI:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mi"
   },
   {
@@ -10883,7 +10883,7 @@
         "urlPattern": "http://www.ncbi.nlm.nih.gov/Structure/mmdb/mmdbsrv.cgi?uid={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "mmdb"
   },
   {
@@ -10902,7 +10902,7 @@
         "urlPattern": "https://molmedb.upol.cz/mol/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "molmedb"
   },
   {
@@ -10921,7 +10921,7 @@
         "urlPattern": "http://purl.obolibrary.org/obo/MONDO_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mondo"
   },
   {
@@ -10940,7 +10940,7 @@
         "urlPattern": "https://morpheus.gitlab.io/models/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SimulationModel",
     "value": "morpheus"
   },
   {
@@ -10977,7 +10977,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ma/terms?obo_id=MA:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ma"
   },
   {
@@ -11014,7 +11014,7 @@
         "urlPattern": "http://www.informatics.jax.org/accession/MGI:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "mgi"
   },
   {
@@ -11033,7 +11033,7 @@
         "urlPattern": "http://multicellds.org/MultiCellDB/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "multicellds.collection"
   },
   {
@@ -11052,7 +11052,7 @@
         "urlPattern": "http://multicellds.org/MultiCellDB/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "multicellds.cell_line"
   },
   {
@@ -11071,7 +11071,7 @@
         "urlPattern": "http://multicellds.org/MultiCellDB/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "multicellds.snapshot"
   },
   {
@@ -11090,7 +11090,7 @@
         "urlPattern": "http://www.mycobank.org/Biolomics.aspx?Table=Mycobank&MycoBankNr_={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "mycobank"
   },
   {
@@ -11109,7 +11109,7 @@
         "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "myco.lepra"
   },
   {
@@ -11128,7 +11128,7 @@
         "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "myco.marinum"
   },
   {
@@ -11147,7 +11147,7 @@
         "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "myco.smeg"
   },
   {
@@ -11166,7 +11166,7 @@
         "urlPattern": "https://mycobrowser.epfl.ch/genes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "myco.tuber"
   },
   {
@@ -11185,7 +11185,7 @@
         "urlPattern": "https://nanbyodata.jp/disease/NANDO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "nando"
   },
   {
@@ -11204,7 +11204,7 @@
         "urlPattern": "https://nanostardb.org/nanostar/{$id}"
       }
     ],
-    "type": "other",
+    "type": "PhysicalObject",
     "value": "nanostar"
   },
   {
@@ -11223,7 +11223,7 @@
         "urlPattern": "http://rssf.i2bc.paris-saclay.fr/NAPP/Niveau2.php?specie={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "napp"
   },
   {
@@ -11242,7 +11242,7 @@
         "urlPattern": "http://www.narcis.nl/publication/RecordID/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "narcis"
   },
   {
@@ -11261,7 +11261,7 @@
         "urlPattern": "https://genelab-data.ndc.nasa.gov/genelab/accession/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ngl"
   },
   {
@@ -11280,7 +11280,7 @@
         "urlPattern": "http://arabidopsis.info/StockInfo?NASC_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "nasc"
   },
   {
@@ -11299,7 +11299,7 @@
         "urlPattern": "http://nbn-resolving.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "nbn"
   },
   {
@@ -11327,7 +11327,7 @@
         "urlPattern": "http://www.hipaaspace.com/Medical_Billing/Coding/National.Drug.Codes/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ndc"
   },
   {
@@ -11346,7 +11346,7 @@
         "urlPattern": "https://w3id.org/nmdc/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetagenomicData",
     "value": "nmdc"
   },
   {
@@ -11365,7 +11365,7 @@
         "urlPattern": "https://repo.napdi.org/study/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "napdi"
   },
   {
@@ -11384,7 +11384,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/datasets/genome/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "assembly"
   },
   {
@@ -11403,7 +11403,7 @@
         "urlPattern": "https://locate.be-md.ncbi.nlm.nih.gov/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ncbidrs"
   },
   {
@@ -11431,7 +11431,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ncbigene"
   },
   {
@@ -11450,7 +11450,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/nuccore/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "nucleotide"
   },
   {
@@ -11469,7 +11469,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/protein/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ncbiprotein"
   },
   {
@@ -11533,7 +11533,7 @@
         "urlPattern": "https://purl.uniprot.org/taxonomy/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "taxonomy"
   },
   {
@@ -11552,7 +11552,7 @@
         "urlPattern": "https://nci-crdc.datacommons.io/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.4dfc"
   },
   {
@@ -11571,7 +11571,7 @@
         "urlPattern": "https://nci-crdc.datacommons.io/login/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.nci35"
   },
   {
@@ -11590,7 +11590,7 @@
         "urlPattern": "http://ncim.nci.nih.gov/ncimbrowser/ConceptReport.jsp?dictionary=NCI%20MetaThesaurus&code={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ncim"
   },
   {
@@ -11609,7 +11609,7 @@
         "urlPattern": "http://pid.nci.nih.gov/search/pathway_landing.shtml?what=graphic&jpg=on&pathway_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pid.pathway"
   },
   {
@@ -11637,7 +11637,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ncit/terms?short_form=NCIT_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ncit"
   },
   {
@@ -11665,7 +11665,7 @@
         "urlPattern": "http://purl.bioontology.org/ontology/BIRNLEX/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "neurolex"
   },
   {
@@ -11684,7 +11684,7 @@
         "urlPattern": "http://neuromorpho.org/neuron_info.jsp?neuron_name={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "neuromorpho"
   },
   {
@@ -11703,7 +11703,7 @@
         "urlPattern": "http://senselab.med.yale.edu/NeuronDB/NeuronProp.aspx?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "neurondb"
   },
   {
@@ -11722,7 +11722,7 @@
         "urlPattern": "https://assets.nemoarchive.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "nemo"
   },
   {
@@ -11741,7 +11741,7 @@
         "urlPattern": "https://neurovault.org/collections/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ImagingData",
     "value": "neurovault.collection"
   },
   {
@@ -11760,7 +11760,7 @@
         "urlPattern": "https://neurovault.org/images/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ImagingData",
     "value": "neurovault.image"
   },
   {
@@ -11779,7 +11779,7 @@
         "urlPattern": "http://nematode.lab.nig.ac.jp/db2/ShowCloneInfo.php?clone={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "nextdb"
   },
   {
@@ -11798,7 +11798,7 @@
         "urlPattern": "https://www.nextprot.org/db/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "nextprot"
   },
   {
@@ -11817,7 +11817,7 @@
         "urlPattern": "https://staging.gen3.biodatacatalyst.nhlbi.nih.gov/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.712c"
   },
   {
@@ -11836,7 +11836,7 @@
         "urlPattern": "http://lgsun.grc.nia.nih.gov/cgi-bin/pro3?sname1={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "niaest"
   },
   {
@@ -11855,7 +11855,7 @@
         "urlPattern": "https://ibdgc.datacommons.io/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.ea80"
   },
   {
@@ -11874,7 +11874,7 @@
         "urlPattern": "http://www.nbrc.nite.go.jp/NBRC2/NBRCCatalogueDetailServlet?ID=NBRC&CAT={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "nbrc"
   },
   {
@@ -11893,7 +11893,7 @@
         "urlPattern": "http://database.deepsolar.space:18080/dbs/nlfff/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "nlfff"
   },
   {
@@ -11912,7 +11912,7 @@
         "urlPattern": "https://nmrshiftdb.nmr.uni-koeln.de/molecule/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SpectralData",
     "value": "nmrshiftdb2"
   },
   {
@@ -11931,7 +11931,7 @@
         "urlPattern": "http://www.noncode.org/NONCODERv3/ncrna.php?ncid={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "noncodev3"
   },
   {
@@ -11950,7 +11950,7 @@
         "urlPattern": "http://www.bioinfo.org/NONCODEv4/show_gene.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "noncodev4.gene"
   },
   {
@@ -11969,7 +11969,7 @@
         "urlPattern": "http://www.bioinfo.org/NONCODEv4/show_rna.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "noncodev4.rna"
   },
   {
@@ -11988,7 +11988,7 @@
         "urlPattern": "https://bioinfo.cristal.univ-lille.fr/norine/result.jsp?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "norine"
   },
   {
@@ -12007,7 +12007,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/nmrcv/terms?curie=NMR:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "nmr"
   },
   {
@@ -12026,7 +12026,7 @@
         "urlPattern": "http://www.receptors.org/nucleardb/proteins/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "nuclearbd"
   },
   {
@@ -12072,7 +12072,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/nuccore/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "insdc"
   },
   {
@@ -12091,7 +12091,7 @@
         "urlPattern": "https://pmb-bordeaux.fr/dataexplorer/?ds={$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "odam.explorer"
   },
   {
@@ -12110,7 +12110,7 @@
         "urlPattern": "https://ordb.biotech.ttu.edu/OdorDB/Data/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "odor"
   },
   {
@@ -12129,7 +12129,7 @@
         "urlPattern": "https://oid-base.com/cgi-bin/display?a=display&oid={$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "oid"
   },
   {
@@ -12148,7 +12148,7 @@
         "urlPattern": "https://ordb.biotech.ttu.edu/ORDB/Data/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ordb"
   },
   {
@@ -12167,7 +12167,7 @@
         "urlPattern": "https://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "oma.grp"
   },
   {
@@ -12186,7 +12186,7 @@
         "urlPattern": "https://omabrowser.org/oma/hog/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "oma.hog"
   },
   {
@@ -12205,7 +12205,7 @@
         "urlPattern": "https://omabrowser.org/oma/vps/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "oma.protein"
   },
   {
@@ -12224,7 +12224,7 @@
         "urlPattern": "https://www.omia.org/OMIA{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "omia"
   },
   {
@@ -12243,7 +12243,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/omit/terms?short_form=OMIT_{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "omit"
   },
   {
@@ -12262,7 +12262,7 @@
         "urlPattern": "https://www.worldcat.org/oclc/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "oclc"
   },
   {
@@ -12290,7 +12290,7 @@
         "urlPattern": "http://mirror.omim.org/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "mim"
   },
   {
@@ -12318,7 +12318,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00000706/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ocid"
   },
   {
@@ -12355,7 +12355,7 @@
         "urlPattern": "https://bioportal.bioontology.org/ontologies/OBI?p=classes&conceptid=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2F{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "obi"
   },
   {
@@ -12374,7 +12374,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/opl/classes?obo_id=OPL:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "opl"
   },
   {
@@ -12393,7 +12393,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/obcs/classes?obo_id=OBCS:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "obcs"
   },
   {
@@ -12412,7 +12412,7 @@
         "urlPattern": "http://purl.bioontology.org/ontology/OPB?conceptid=http%3A%2F%2Fbhi.washington.edu%2FOPB%23{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "opb"
   },
   {
@@ -12431,7 +12431,7 @@
         "urlPattern": "https://opencitations.net/index/ci/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "oci"
   },
   {
@@ -12450,7 +12450,7 @@
         "urlPattern": "https://odc-sci.org/data/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "odc.sci"
   },
   {
@@ -12469,7 +12469,7 @@
         "urlPattern": "https://odc-tbi.org/data/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "odc.tbi"
   },
   {
@@ -12488,7 +12488,7 @@
         "urlPattern": "http://pmb-bordeaux.fr/getdata/json/{$id}/datapackage?links=1"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "odam"
   },
   {
@@ -12507,7 +12507,7 @@
         "urlPattern": "https://w3id.org/oc/corpus/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "occ"
   },
   {
@@ -12526,7 +12526,7 @@
         "urlPattern": "https://w3id.org/oc/meta/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "omid"
   },
   {
@@ -12545,7 +12545,7 @@
         "urlPattern": "http://opm.phar.umich.edu/protein.php?pdbid={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "opm"
   },
   {
@@ -12564,7 +12564,7 @@
         "urlPattern": "https://orcid.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "orcid"
   },
   {
@@ -12583,7 +12583,7 @@
         "urlPattern": "http://cerevisiae.oridb.org/details.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "oridb.sacch"
   },
   {
@@ -12602,7 +12602,7 @@
         "urlPattern": "http://pombe.oridb.org/details.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "oridb.schizo"
   },
   {
@@ -12630,7 +12630,7 @@
         "urlPattern": "http://www.orpha.net/consor/cgi-bin/OC_Exp.php?Lng=EN&Expert={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "orphanet"
   },
   {
@@ -12649,7 +12649,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/ordo/terms/http%253A%252F%252Fwww.orpha.net%252FORDO%252F{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "orphanet.ordo"
   },
   {
@@ -12668,7 +12668,7 @@
         "urlPattern": "http://cegg.unige.ch/orthodb/results?searchtext={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "orthodb"
   },
   {
@@ -12687,7 +12687,7 @@
         "urlPattern": "http://oryzatagline.cirad.fr/cgi-bin/general_mutant.pl?line={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "otl"
   },
   {
@@ -12706,7 +12706,7 @@
         "urlPattern": "https://shigen.nig.ac.jp/rice/oryzabase/reference/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "oryzabase.reference"
   },
   {
@@ -12725,7 +12725,7 @@
         "urlPattern": "http://www.shigen.nig.ac.jp/rice/oryzabaseV4/gene/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "oryzabase.gene"
   },
   {
@@ -12744,7 +12744,7 @@
         "urlPattern": "http://www.shigen.nig.ac.jp/rice/oryzabaseV4/strain/inducedMutationLine/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "oryzabase.mutant"
   },
   {
@@ -12763,7 +12763,7 @@
         "urlPattern": "http://www.shigen.nig.ac.jp/rice/oryzabaseV4/devstageineachorgan/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "oryzabase.stage"
   },
   {
@@ -12782,7 +12782,7 @@
         "urlPattern": "http://www.shigen.nig.ac.jp/rice/oryzabaseV4/strain/wildCore/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "oryzabase.strain"
   },
   {
@@ -12801,7 +12801,7 @@
         "urlPattern": "http://www.p3db.org/protein.php?id={$id}&amp;ref=0"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "p3db.protein"
   },
   {
@@ -12820,7 +12820,7 @@
         "urlPattern": "http://www.p3db.org/phosphosite.php?id={$id}&ref=0"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "p3db.site"
   },
   {
@@ -12839,7 +12839,7 @@
         "urlPattern": "http://fossilworks.org/?a=taxonInfo&taxon_no={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "paleodb"
   },
   {
@@ -12858,7 +12858,7 @@
         "urlPattern": "http://www.pantherdb.org/panther/family.do?clsAccession={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "panther.family"
   },
   {
@@ -12877,7 +12877,7 @@
         "urlPattern": "http://www.pantree.org/node/annotationNode.jsp?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "panther.node"
   },
   {
@@ -12896,7 +12896,7 @@
         "urlPattern": "http://www.pantherdb.org/pathway/pathwayDiagram.jsp?catAccession={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "panther.pathway"
   },
   {
@@ -12915,7 +12915,7 @@
         "urlPattern": "http://www.pantherdb.org/pathway/pathCatDetail.do?clsAccession={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "panther.pthcmp"
   },
   {
@@ -12934,7 +12934,7 @@
         "urlPattern": "https://caps.ncbs.res.in/pass2.8/?q=superfamily/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "pass2"
   },
   {
@@ -12953,7 +12953,7 @@
         "urlPattern": "http://www.pathwaycommons.org/pc/record2.do?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pathwaycommons"
   },
   {
@@ -12990,7 +12990,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/pw/terms?obo_id=PW:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "pw"
   },
   {
@@ -13018,7 +13018,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/pato/terms?obo_id=PATO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "pato"
   },
   {
@@ -13037,7 +13037,7 @@
         "urlPattern": "http://pax-db.org/#!species/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "paxdb.organism"
   },
   {
@@ -13056,7 +13056,7 @@
         "urlPattern": "http://pax-db.org/#!protein/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "paxdb.protein"
   },
   {
@@ -13075,7 +13075,7 @@
         "urlPattern": "http://www.pazar.info/cgi-bin/tf_search.cgi?geneID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pazar"
   },
   {
@@ -13094,7 +13094,7 @@
         "urlPattern": "https://discover.pennsieve.io/package/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ps"
   },
   {
@@ -13113,7 +13113,7 @@
         "urlPattern": "https://pepbank.io/p/{$id}/studies"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pepbankio"
   },
   {
@@ -13132,7 +13132,7 @@
         "urlPattern": "https://db.systemsbiology.net/sbeams/cgi/PeptideAtlas/Summarize_Peptide?query=QUERY&searchForThis={$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "peptideatlas"
   },
   {
@@ -13151,7 +13151,7 @@
         "urlPattern": "http://www.peptideatlas.org/PASS/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "peptideatlas.dataset"
   },
   {
@@ -13170,7 +13170,7 @@
         "urlPattern": "https://redoxibase.toulouse.inrae.fr/display_perox/view_perox/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "peroxibase"
   },
   {
@@ -13189,7 +13189,7 @@
         "urlPattern": "https://www.ebi.ac.uk/interpro/entry/pfam/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pfam"
   },
   {
@@ -13208,7 +13208,7 @@
         "urlPattern": "http://www.pharmgkb.org/disease/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pharmgkb.disease"
   },
   {
@@ -13227,7 +13227,7 @@
         "urlPattern": "http://www.pharmgkb.org/drug/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "pharmgkb.drug"
   },
   {
@@ -13246,7 +13246,7 @@
         "urlPattern": "http://www.pharmgkb.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "pharmgkb.gene"
   },
   {
@@ -13265,7 +13265,7 @@
         "urlPattern": "http://www.pharmgkb.org/pathway/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pharmgkb.pathways"
   },
   {
@@ -13284,7 +13284,7 @@
         "urlPattern": "http://phenol-explorer.eu/foods/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "phenolexplorer"
   },
   {
@@ -13303,7 +13303,7 @@
         "urlPattern": "http://kinase.bioinformatics.tw/showall.jsp?type=Kinase&info=Gene&name={$id}&drawing=0&sorting=0&kinome=1"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "phosphopoint.kinase"
   },
   {
@@ -13322,7 +13322,7 @@
         "urlPattern": "http://kinase.bioinformatics.tw/showall.jsp?type=PhosphoProtein&info=Gene&name={$id}&drawing=0&sorting=0&kinome=0"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "phosphopoint.protein"
   },
   {
@@ -13341,7 +13341,7 @@
         "urlPattern": "http://www.phosphosite.org/proteinAction.do?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "phosphosite.protein"
   },
   {
@@ -13360,7 +13360,7 @@
         "urlPattern": "http://www.phosphosite.org/siteAction.do?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "phosphosite.residue"
   },
   {
@@ -13379,7 +13379,7 @@
         "urlPattern": "http://phylomedb.org/?seqid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "phylomedb"
   },
   {
@@ -13398,7 +13398,7 @@
         "urlPattern": "https://models.physiomeproject.org/exposure/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "pmr"
   },
   {
@@ -13417,7 +13417,7 @@
         "urlPattern": "https://models.physiomeproject.org/workspace/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "pmr.workspace"
   },
   {
@@ -13436,7 +13436,7 @@
         "urlPattern": "http://www.phytozome.net/genePage.php?crown&method=0&search=1&detail=1&searchText=locusname:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "phytozome.locus"
   },
   {
@@ -13455,7 +13455,7 @@
         "urlPattern": "https://omics.bjcancer.org/pina/quickSearch.action?keyword={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pina"
   },
   {
@@ -13474,7 +13474,7 @@
         "urlPattern": "http://piroplasmadb.org/piro/showRecord.do?name=GeneRecordClasses.GeneRecordClass&source_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "piroplasma"
   },
   {
@@ -13493,7 +13493,7 @@
         "urlPattern": "https://pir.georgetown.edu/cgi-bin/ipcSF?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pirsf"
   },
   {
@@ -13512,7 +13512,7 @@
         "urlPattern": "https://pk-db.com/data/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pkdb"
   },
   {
@@ -13549,7 +13549,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols/ontologies/eo/terms?obo_id=EO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "eo"
   },
   {
@@ -13586,7 +13586,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/po/terms?obo_id=PO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "po"
   },
   {
@@ -13605,7 +13605,7 @@
         "urlPattern": "https://plantreactome.gramene.org/content/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "plant_reactome"
   },
   {
@@ -13624,7 +13624,7 @@
         "urlPattern": "http://planttfdb.cbi.pku.edu.cn/tf.php?uid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "planttfdb"
   },
   {
@@ -13643,7 +13643,7 @@
         "urlPattern": "http://plasmodb.org/plasmo/showRecord.do?name=GeneRecordClasses.GeneRecordClass&source_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "plasmodb"
   },
   {
@@ -13662,7 +13662,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100286/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "pmp"
   },
   {
@@ -13681,7 +13681,7 @@
         "urlPattern": "http://www.pocketome.org/files/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "pocketome"
   },
   {
@@ -13700,7 +13700,7 @@
         "urlPattern": "https://polbase.neb.com/polymerases/{$id}#sequences"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "polbase"
   },
   {
@@ -13719,7 +13719,7 @@
         "urlPattern": "https://www.pgscatalog.org/pgs/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "StatisticalModel",
     "value": "pgs"
   },
   {
@@ -13738,7 +13738,7 @@
         "urlPattern": "https://www.pombase.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "pombase"
   },
   {
@@ -13757,7 +13757,7 @@
         "urlPattern": "https://www.ebi.ac.uk/pride/archive/assays/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "pride"
   },
   {
@@ -13785,7 +13785,7 @@
         "urlPattern": "https://www.omicsdi.org/dataset/pride/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "pride.project"
   },
   {
@@ -13804,7 +13804,7 @@
         "urlPattern": "http://www.bioinf.manchester.ac.uk/cgi-bin/dbbrowser/sprint/searchprintss.cgi?prints_accn={$id}&display_opts=Prints&category=None&queryform=false&regexpr=off"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "prints"
   },
   {
@@ -13823,7 +13823,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/probonto/terms/http%253A%252F%252Fwww.probonto.org%252Fontology%2523{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "probonto"
   },
   {
@@ -13842,7 +13842,7 @@
         "urlPattern": "http://prodom.prabi.fr/prodom/current/cgi-bin/request.pl?question=DBEN&query={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "prodom"
   },
   {
@@ -13861,7 +13861,7 @@
         "urlPattern": "https://progenetix.org/services/ids/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "pgx"
   },
   {
@@ -13880,7 +13880,7 @@
         "urlPattern": "http://www.proglycprot.org/detail.aspx?ProId={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "proglyc"
   },
   {
@@ -13899,7 +13899,7 @@
         "urlPattern": "https://prosite.expasy.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "prosite"
   },
   {
@@ -13918,7 +13918,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/sites/entrez?Db=proteinclusters&Cmd=DetailsSearch&Term={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "protclustdb"
   },
   {
@@ -13937,7 +13937,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ontology-lookup/?termId={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "psipar"
   },
   {
@@ -14001,7 +14001,7 @@
         "urlPattern": "https://www.wwpdb.org/pdb?id=pdb_0000{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "pdb"
   },
   {
@@ -14029,7 +14029,7 @@
         "urlPattern": "http://www.rcsb.org/ligand/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "pdb.ligand"
   },
   {
@@ -14048,7 +14048,7 @@
         "urlPattern": "https://proteinensemble.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "ped"
   },
   {
@@ -14067,7 +14067,7 @@
         "urlPattern": "https://proteinensemble.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "ped.ensemble"
   },
   {
@@ -14086,7 +14086,7 @@
         "urlPattern": "https://bioinformatics.cineca.it/PMDB/user//search.php?idsearch={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "pmdb"
   },
   {
@@ -14114,7 +14114,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/mod/terms?obo_id=MOD:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "mod"
   },
   {
@@ -14151,7 +14151,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/pr/terms?obo_id=PR:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "pr"
   },
   {
@@ -14170,7 +14170,7 @@
         "urlPattern": "http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "px"
   },
   {
@@ -14189,7 +14189,7 @@
         "urlPattern": "https://www.proteomicsdb.org/#human/proteinDetails/{$id}/peptides/"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "proteomicsdb.peptide"
   },
   {
@@ -14208,7 +14208,7 @@
         "urlPattern": "https://www.proteomicsdb.org/#human/proteinDetails/{$id}/summary"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "proteomicsdb.protein"
   },
   {
@@ -14227,7 +14227,7 @@
         "urlPattern": "http://www.protonet.cs.huji.ac.il/requested/cluster_card.php?cluster={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "protonet.cluster"
   },
   {
@@ -14246,7 +14246,7 @@
         "urlPattern": "http://www.protonet.cs.huji.ac.il/requested/protein_card.php?protein_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "protonet.proteincard"
   },
   {
@@ -14265,7 +14265,7 @@
         "urlPattern": "http://idp1.force.cs.is.nagoya-u.ac.jp/pscdb/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "pscdb"
   },
   {
@@ -14284,7 +14284,7 @@
         "urlPattern": "http://www.pseudomonas.com/feature/show/?locus_tag={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "pseudomonas"
   },
   {
@@ -14303,7 +14303,7 @@
         "urlPattern": "https://pubchem.ncbi.nlm.nih.gov/bioassay/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "pubchem.bioassay"
   },
   {
@@ -14331,7 +14331,7 @@
         "urlPattern": "https://scholia.toolforge.org/pubchem/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "pubchem.compound"
   },
   {
@@ -14350,7 +14350,7 @@
         "urlPattern": "https://pubchem.ncbi.nlm.nih.gov/substance/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "pubchem.substance"
   },
   {
@@ -14405,7 +14405,7 @@
         "urlPattern": "https://scholia.toolforge.org/pubmed/{$id}"
       }
     ],
-    "type": "other",
+    "type": "JournalArticle",
     "value": "pubmed"
   },
   {
@@ -14433,7 +14433,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/pmc/articles/{$id}/?tool=pubmed"
       }
     ],
-    "type": "other",
+    "type": "JournalArticle",
     "value": "pmc"
   },
   {
@@ -14452,7 +14452,7 @@
         "urlPattern": "https://pypi.org/project/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Library",
     "value": "pypi"
   },
   {
@@ -14471,7 +14471,7 @@
         "urlPattern": "https://rapdb.dna.affrc.go.jp/locus/?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "rapdb.locus"
   },
   {
@@ -14490,7 +14490,7 @@
         "urlPattern": "https://rapdb.dna.affrc.go.jp/viewer/gene_detail/irgsp1?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "rapdb.transcript"
   },
   {
@@ -14518,7 +14518,7 @@
         "urlPattern": "https://www.alliancegenome.org/gene/RGD:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "rgd"
   },
   {
@@ -14537,7 +14537,7 @@
         "urlPattern": "http://rgd.mcw.edu/rgdweb/report/qtl/main.html?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "rgd.qtl"
   },
   {
@@ -14556,7 +14556,7 @@
         "urlPattern": "http://rgd.mcw.edu/rgdweb/report/strain/main.html?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "OrganismStrain",
     "value": "rgd.strain"
   },
   {
@@ -14575,7 +14575,7 @@
         "urlPattern": "https://www.re3data.org/repository/{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataPortal",
     "value": "re3data"
   },
   {
@@ -14594,7 +14594,7 @@
         "urlPattern": "https://reactome.org/content/detail/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "reactome"
   },
   {
@@ -14613,7 +14613,7 @@
         "urlPattern": "http://rebase.neb.com/rebase/enz/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "rebase"
   },
   {
@@ -14632,7 +14632,7 @@
         "urlPattern": "https://www.rebuildingakidney.org/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "rbk"
   },
   {
@@ -14651,7 +14651,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/protein/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "refseq"
   },
   {
@@ -14670,7 +14670,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/datasets/genome/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "refseq.gcf"
   },
   {
@@ -14698,7 +14698,7 @@
         "urlPattern": "http://purl.obolibrary.org/obo/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "ro"
   },
   {
@@ -14717,7 +14717,7 @@
         "urlPattern": "https://repeatsdb.org/protein/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "repeatsdb.protein"
   },
   {
@@ -14736,7 +14736,7 @@
         "urlPattern": "https://repeatsdb.org/structure/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "repeatsdb.structure"
   },
   {
@@ -14755,7 +14755,7 @@
         "urlPattern": "https://raid.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Project",
     "value": "raid"
   },
   {
@@ -14774,7 +14774,7 @@
         "urlPattern": "https://scicrunch.org/resolver/RRID:{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "rrid"
   },
   {
@@ -14793,7 +14793,7 @@
         "urlPattern": "https://proteininformationresource.org/cgi-bin/resid?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "resid"
   },
   {
@@ -14812,7 +14812,7 @@
         "urlPattern": "https://rfam.org/family/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "rfam"
   },
   {
@@ -14840,7 +14840,7 @@
         "urlPattern": "https://www.rhea-db.org/rhea/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "rhea"
   },
   {
@@ -14859,7 +14859,7 @@
         "urlPattern": "http://rice.plantbiology.msu.edu/cgi-bin/ORF_infopage.cgi?&orf={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ricegap"
   },
   {
@@ -14878,7 +14878,7 @@
         "urlPattern": "http://bis.zju.edu.cn/ricenetdb/compounddetails.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ricenetdb.compound"
   },
   {
@@ -14897,7 +14897,7 @@
         "urlPattern": "http://bis.zju.edu.cn/ricenetdb/genedetails.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ricenetdb.gene"
   },
   {
@@ -14916,7 +14916,7 @@
         "urlPattern": "http://bis.zju.edu.cn/ricenetdb/miRNAdetails.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "ricenetdb.mirna"
   },
   {
@@ -14935,7 +14935,7 @@
         "urlPattern": "http://bis.zju.edu.cn/ricenetdb/proteindetails.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ricenetdb.protein"
   },
   {
@@ -14954,7 +14954,7 @@
         "urlPattern": "http://bis.zju.edu.cn/ricenetdb/reactiondetails.php?ID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ricenetdb.reaction"
   },
   {
@@ -14973,7 +14973,7 @@
         "urlPattern": "https://rism.online/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "rism"
   },
   {
@@ -14992,7 +14992,7 @@
         "urlPattern": "http://rna.rega.kuleuven.be/rnamods/rnashow.pl?{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "rnamods"
   },
   {
@@ -15011,7 +15011,7 @@
         "urlPattern": "https://rnacentral.org/rna/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "rnacentral"
   },
   {
@@ -15030,7 +15030,7 @@
         "urlPattern": "https://ror.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "ror"
   },
   {
@@ -15049,7 +15049,7 @@
         "urlPattern": "http://www.kazusa.or.jp/rouge/gfpage/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "rouge"
   },
   {
@@ -15068,7 +15068,7 @@
         "urlPattern": "https://run.biosimulations.org/simulations/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SimulationData",
     "value": "runbiosimulations"
   },
   {
@@ -15087,7 +15087,7 @@
         "urlPattern": "http://sabiork.h-its.org/newSearch?q={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "sabiork.compound"
   },
   {
@@ -15106,7 +15106,7 @@
         "urlPattern": "http://sabiork.h-its.org/newSearch?q=ecnumber:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sabiork.ec"
   },
   {
@@ -15125,7 +15125,7 @@
         "urlPattern": "http://sabiork.h-its.org/kineticLawEntry.jsp?viewData=true&kinlawid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sabiork.kineticrecord"
   },
   {
@@ -15144,7 +15144,7 @@
         "urlPattern": "http://sabiork.h-its.org/newSearch?q=sabioreactionid:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sabiork.reaction"
   },
   {
@@ -15190,7 +15190,7 @@
         "urlPattern": "https://www.alliancegenome.org/gene/SGD:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "sgd"
   },
   {
@@ -15209,7 +15209,7 @@
         "urlPattern": "http://pathway.yeastgenome.org/YEAST/new-image?type=PATHWAY&object={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sgd.pathways"
   },
   {
@@ -15228,7 +15228,7 @@
         "urlPattern": "https://covid19.sfb.uit.no/api/records/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "covid19"
   },
   {
@@ -15247,7 +15247,7 @@
         "urlPattern": "http://www.sasbdb.org/data/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "sasbdb"
   },
   {
@@ -15266,7 +15266,7 @@
         "urlPattern": "http://biomodels.net/rdf/vocabulary.rdf#{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "biomodels.vocabulary"
   },
   {
@@ -15285,7 +15285,7 @@
         "urlPattern": "http://stormo.wustl.edu/ScerTF/details/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "scretf"
   },
   {
@@ -15304,7 +15304,7 @@
         "urlPattern": "https://sciflection.com/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "sciflection"
   },
   {
@@ -15332,7 +15332,7 @@
         "urlPattern": "http://scop.mrc-lmb.cam.ac.uk/scop/search.cgi?sunid={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "scop"
   },
   {
@@ -15351,7 +15351,7 @@
         "urlPattern": "https://sed-ml.org/urns.html#format:{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataFormat",
     "value": "sedml.format"
   },
   {
@@ -15370,7 +15370,7 @@
         "urlPattern": "https://sed-ml.org/urns.html#language:{$id}"
       }
     ],
-    "type": "other",
+    "type": "DataFormat",
     "value": "sedml.language"
   },
   {
@@ -15389,7 +15389,7 @@
         "urlPattern": "http://modelseed.org/biochem/compounds/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "seed.compound"
   },
   {
@@ -15408,7 +15408,7 @@
         "urlPattern": "http://modelseed.org/biochem/reactions/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "seed.reaction"
   },
   {
@@ -15427,7 +15427,7 @@
         "urlPattern": "https://registry.identifiers.org/deprecation/resources/MIR:00100729/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "seed"
   },
   {
@@ -15446,7 +15446,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/sio/terms?short_form={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "sio"
   },
   {
@@ -15483,7 +15483,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/so/terms?obo_id=SO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "so"
   },
   {
@@ -15520,7 +15520,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/sra/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "insdc.sra"
   },
   {
@@ -15539,7 +15539,7 @@
         "urlPattern": "http://sideeffects.embl.de/drugs/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "sider.drug"
   },
   {
@@ -15558,7 +15558,7 @@
         "urlPattern": "http://sideeffects.embl.de/se/{$id}/"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sider.effect"
   },
   {
@@ -15577,7 +15577,7 @@
         "urlPattern": "http://www.signaling-gateway.org/molecule/query?afcsid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "signaling-gateway"
   },
   {
@@ -15596,7 +15596,7 @@
         "urlPattern": "https://www.signalingpathways.org/datasets/dataset.jsf?doi={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "spp"
   },
   {
@@ -15615,7 +15615,7 @@
         "urlPattern": "https://signor.uniroma2.it/relation_result.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "signor"
   },
   {
@@ -15634,7 +15634,7 @@
         "urlPattern": "http://search.sisuproject.fi/#/variant/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "sisu"
   },
   {
@@ -15653,7 +15653,7 @@
         "urlPattern": "http://www-bionet.sscc.ru/sitex/index.php?siteid={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "sitex"
   },
   {
@@ -15672,7 +15672,7 @@
         "urlPattern": "http://smpdb.ca/view/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "smpdb"
   },
   {
@@ -15691,7 +15691,7 @@
         "urlPattern": "http://smart.embl-heidelberg.de/smart/do_annotation.pl?DOMAIN={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "smart"
   },
   {
@@ -15710,7 +15710,7 @@
         "urlPattern": "https://browser.ihtsdotools.org/?perspective=full&conceptId1={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "snomedct"
   },
   {
@@ -15729,7 +15729,7 @@
         "urlPattern": "https://ccg.epfl.ch/cgi-bin/snp2tfbs/snpviewer_form_parser.cgi?snpid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "snp2tfbs"
   },
   {
@@ -15748,7 +15748,7 @@
         "urlPattern": "https://archive.softwareheritage.org/browse/swh:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Software",
     "value": "swh"
   },
   {
@@ -15767,7 +15767,7 @@
         "urlPattern": "http://solgenomics.net/phenome/locus_display.pl?locus_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "sgn"
   },
   {
@@ -15786,7 +15786,7 @@
         "urlPattern": "https://legacy.soybase.org/sbt/search/search_results.php?category=SNP&search_term={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "soybase"
   },
   {
@@ -15805,7 +15805,7 @@
         "urlPattern": "https://services.scicrunch.io/sparc/drs/v1/package/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sparc.drs"
   },
   {
@@ -15824,7 +15824,7 @@
         "urlPattern": "https://spdx.org/licenses/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "spdx"
   },
   {
@@ -15843,7 +15843,7 @@
         "urlPattern": "https://sdbs.db.aist.go.jp/CompoundView.aspx?sdbsno={$id}"
       }
     ],
-    "type": "other",
+    "type": "SpectralData",
     "value": "sdbs"
   },
   {
@@ -15862,7 +15862,7 @@
         "urlPattern": "http://www.cs.tau.ac.il/~spike/maps/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "spike.map"
   },
   {
@@ -15881,7 +15881,7 @@
         "urlPattern": "http://mona.fiehnlab.ucdavis.edu/#/spectra/splash/{$id}"
       }
     ],
-    "type": "other",
+    "type": "SpectralData",
     "value": "splash"
   },
   {
@@ -15900,7 +15900,7 @@
         "urlPattern": "http://psb.kobic.re.kr/STAP/refinement1/result.php?search={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "stap"
   },
   {
@@ -15919,7 +15919,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/stato/classes?obo_id=STATO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "stato"
   },
   {
@@ -15938,7 +15938,7 @@
         "urlPattern": "http://stitch.embl.de/interactions/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "stitch"
   },
   {
@@ -15957,7 +15957,7 @@
         "urlPattern": "https://www.storedb.org/?{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "storedb"
   },
   {
@@ -15976,7 +15976,7 @@
         "urlPattern": "https://skm.nib.si/search/identifiers/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "skm"
   },
   {
@@ -16004,7 +16004,7 @@
         "urlPattern": "https://string-db.org/cgi/network?identifier={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "string"
   },
   {
@@ -16023,7 +16023,7 @@
         "urlPattern": "http://substrate.burnham.org/protein/annotation/{$id}/html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "pmap.substratedb"
   },
   {
@@ -16042,7 +16042,7 @@
         "urlPattern": "http://genolist.pasteur.fr/SubtiList/genome.cgi?external_query+{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "subtilist"
   },
   {
@@ -16061,7 +16061,7 @@
         "urlPattern": "http://www.subtiwiki.uni-goettingen.de/wiki/index.php/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "subtiwiki"
   },
   {
@@ -16080,7 +16080,7 @@
         "urlPattern": "http://sugarbind.expasy.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "sugarbind"
   },
   {
@@ -16099,7 +16099,7 @@
         "urlPattern": "http://supfam.org/SUPERFAMILY/cgi-bin/scop.cgi?ipid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "supfam"
   },
   {
@@ -16118,7 +16118,7 @@
         "urlPattern": "https://swissmodel.expasy.org/repository/uniprot/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "swiss-model"
   },
   {
@@ -16137,7 +16137,7 @@
         "urlPattern": "http://www.swisslipids.org/#/entity/SLM:{$id}/"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "slm"
   },
   {
@@ -16156,7 +16156,7 @@
         "urlPattern": "http://swissregulon.unibas.ch/query/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "swissregulon"
   },
   {
@@ -16175,7 +16175,7 @@
         "urlPattern": "https://repo-prod.prod.sagebase.org/ga4gh/drs/v1/objects/syn{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "synapse"
   },
   {
@@ -16212,7 +16212,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/sbo/terms?obo_id=SBO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "sbo"
   },
   {
@@ -16231,7 +16231,7 @@
         "urlPattern": "http://www.t3db.org/toxins/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "t3db"
   },
   {
@@ -16250,7 +16250,7 @@
         "urlPattern": "http://arabidopsis.org/servlets/TairObject?accession={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "tair.gene"
   },
   {
@@ -16269,7 +16269,7 @@
         "urlPattern": "https://www.arabidopsis.org/locus?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "tair.name"
   },
   {
@@ -16288,7 +16288,7 @@
         "urlPattern": "https://www.arabidopsis.org/locus?accession={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "tair.locus"
   },
   {
@@ -16307,7 +16307,7 @@
         "urlPattern": "http://arabidopsis.org/servlets/TairObject?accession={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "tair.protein"
   },
   {
@@ -16326,7 +16326,7 @@
         "urlPattern": "http://diana.imis.athena-innovation.gr/DianaTools/index.php?r=tarbase/index&mirnas={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "tarbase"
   },
   {
@@ -16354,7 +16354,7 @@
         "urlPattern": "http://purl.bioontology.org/ontology/TEDDY/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "biomodels.teddy"
   },
   {
@@ -16373,7 +16373,7 @@
         "urlPattern": "http://ciliate.org/index.php/feature/details/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "tgd"
   },
   {
@@ -16392,7 +16392,7 @@
         "urlPattern": "http://www.jcvi.org/cgi-bin/tigrfams/HmmReportPage.cgi?acc={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "tigrfam"
   },
   {
@@ -16411,7 +16411,7 @@
         "urlPattern": "https://www.uniprot.org/tissues/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "tissuelist"
   },
   {
@@ -16430,7 +16430,7 @@
         "urlPattern": "https://grch38.togovar.org/variant/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "togovar"
   },
   {
@@ -16449,7 +16449,7 @@
         "urlPattern": "http://topdb.enzim.hu/?m=show&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "topdb"
   },
   {
@@ -16468,7 +16468,7 @@
         "urlPattern": "http://clipserve.clip.ubc.ca/topfind/proteins/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "topfind"
   },
   {
@@ -16487,7 +16487,7 @@
         "urlPattern": "http://toxodb.org/toxo/showRecord.do?name=GeneRecordClasses.GeneRecordClass&source_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "toxoplasma"
   },
   {
@@ -16506,7 +16506,7 @@
         "urlPattern": "http://www.tcdb.org/search/result.php?tc={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "tcdb"
   },
   {
@@ -16525,7 +16525,7 @@
         "urlPattern": "https://transyt.bio.di.uminho.pt/reactions/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "transyt"
   },
   {
@@ -16544,7 +16544,7 @@
         "urlPattern": "http://tolweb.org/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "tol"
   },
   {
@@ -16563,7 +16563,7 @@
         "urlPattern": "http://purl.org/phylo/treebase/phylows/study/{$id}?format=html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "treebase"
   },
   {
@@ -16582,7 +16582,7 @@
         "urlPattern": "http://www.treefam.org/family/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "treefam"
   },
   {
@@ -16601,7 +16601,7 @@
         "urlPattern": "http://biomeddb.org/Disease/Details?DISEASEID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "tricdb"
   },
   {
@@ -16620,7 +16620,7 @@
         "urlPattern": "http://trichdb.org/trichdb/showRecord.do?name=GeneRecordClasses.GeneRecordClass&source_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "trichdb"
   },
   {
@@ -16639,7 +16639,7 @@
         "urlPattern": "http://tritrypdb.org/tritrypdb/showRecord.do?name=GeneRecordClasses.GeneRecordClass&source_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "tritrypdb"
   },
   {
@@ -16658,7 +16658,7 @@
         "urlPattern": "https://db.idrblab.net/ttd/data/drug/details/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "ttd.drug"
   },
   {
@@ -16677,7 +16677,7 @@
         "urlPattern": "https://db.idrblab.net/ttd/data/target/details/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "ttd.target"
   },
   {
@@ -16705,7 +16705,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/uberon/terms?obo_id=UBERON:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "uberon"
   },
   {
@@ -16724,7 +16724,7 @@
         "urlPattern": "http://www.ubio.org/browser/details.php?namebankID={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "ubio.namebank"
   },
   {
@@ -16743,7 +16743,7 @@
         "urlPattern": "http://www.umbbd.ethz.ch/servlets/rule.jsp?rule={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "umbbd.rule"
   },
   {
@@ -16762,7 +16762,7 @@
         "urlPattern": "http://umbbd.ethz.ch/servlets/pageservlet?ptype=c&compID={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "umbbd.compound"
   },
   {
@@ -16781,7 +16781,7 @@
         "urlPattern": "http://umbbd.ethz.ch/servlets/pageservlet?ptype=ep&enzymeID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "umbbd.enzyme"
   },
   {
@@ -16800,7 +16800,7 @@
         "urlPattern": "http://umbbd.ethz.ch/servlets/pageservlet?ptype=p&pathway_abbr={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "umbbd.pathway"
   },
   {
@@ -16819,7 +16819,7 @@
         "urlPattern": "http://umbbd.ethz.ch/servlets/pageservlet?ptype=r&reacID={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "umbbd.reaction"
   },
   {
@@ -16838,7 +16838,7 @@
         "urlPattern": "https://gen3.agha.umccr.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "dg.um33r90"
   },
   {
@@ -16866,7 +16866,7 @@
         "urlPattern": "http://linkedlifedata.com/resource/umls/id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "umls"
   },
   {
@@ -16885,7 +16885,7 @@
         "urlPattern": "http://www.ncbi.nlm.nih.gov/UniGene/clust.cgi?UGID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "unigene"
   },
   {
@@ -16904,7 +16904,7 @@
         "urlPattern": "http://www.unimod.org/modifications_view.php?editid1={$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "unimod"
   },
   {
@@ -16932,7 +16932,7 @@
         "urlPattern": "https://www.ebi.ac.uk/cgi-bin/dbfetch?db=uniparc&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "uniparc"
   },
   {
@@ -16951,7 +16951,7 @@
         "urlPattern": "http://www.grenoble.prabi.fr/obiwarehouse/unipathway/upc?upid={$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "unipathway.compound"
   },
   {
@@ -16970,7 +16970,7 @@
         "urlPattern": "http://www.grenoble.prabi.fr/obiwarehouse/unipathway/ucr?upid={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "unipathway.reaction"
   },
   {
@@ -16989,7 +16989,7 @@
         "urlPattern": "http://purl.uniprot.org/annotation/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "uniprot.chain"
   },
   {
@@ -17026,7 +17026,7 @@
         "urlPattern": "http://purl.uniprot.org/uniprot/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "uniprot.isoform"
   },
   {
@@ -17054,7 +17054,7 @@
         "urlPattern": "http://purl.uniprot.org/uniprot/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "uniprot"
   },
   {
@@ -17082,7 +17082,7 @@
         "urlPattern": "https://precision.fda.gov/uniisearch/srs/unii/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "unii"
   },
   {
@@ -17101,7 +17101,7 @@
         "urlPattern": "https://www.uniprot.org/uniref/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "uniref"
   },
   {
@@ -17120,7 +17120,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/genome/sts/sts.cgi?uid={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "unists"
   },
   {
@@ -17139,7 +17139,7 @@
         "urlPattern": "http://unite.ut.ee/bl_forw.php?nimi={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "unite"
   },
   {
@@ -17167,7 +17167,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols4/ontologies/uo/terms?obo_id=UO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "uo"
   },
   {
@@ -17204,7 +17204,7 @@
         "urlPattern": "https://db.systemsbiology.net/sbeams/cgi/PeptideAtlas/ShowObservedSpectrum?usi=mzspec:{$id}"
       }
     ],
-    "type": "other",
+    "type": "ProteomicsData",
     "value": "mzspec"
   },
   {
@@ -17213,7 +17213,7 @@
     "pattern": "^https?:\\/\\/.*$",
     "placeholder": "https://example.com/123",
     "resources": [],
-    "type": "other",
+    "type": "",
     "value": "url"
   },
   {
@@ -17232,7 +17232,7 @@
         "urlPattern": "http://patft.uspto.gov/netacgi/nph-Parser?Sect2=PTO1&Sect2=HITOFF&p=1&u=/netahtml/PTO/search-bool.html&r=1&f=G&l=50&d=PALL&RefSrch=yes&Query=PN/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Patent",
     "value": "uspto"
   },
   {
@@ -17251,7 +17251,7 @@
         "urlPattern": "https://utrdb.cloud.ba.infn.it/cgi-bin/utrdb/utrdb?e={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "utrdb"
   },
   {
@@ -17270,7 +17270,7 @@
         "urlPattern": "https://va.data-commons.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.va03"
   },
   {
@@ -17289,7 +17289,7 @@
         "urlPattern": "https://webchem.ncbr.muni.cz/Platform/ValidatorDb/{$id}"
       }
     ],
-    "type": "other",
+    "type": "StructuralData",
     "value": "validatordb"
   },
   {
@@ -17326,7 +17326,7 @@
         "urlPattern": "https://www.ebi.ac.uk/ols/ontologies/vario/terms?obo_id=VariO:{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "vario"
   },
   {
@@ -17345,7 +17345,7 @@
         "urlPattern": "http://www.vbase2.org/vgene.php?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vbase2"
   },
   {
@@ -17364,7 +17364,7 @@
         "urlPattern": "http://vbrc.org/gene_detail.asp?gene_id={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vbrc"
   },
   {
@@ -17383,7 +17383,7 @@
         "urlPattern": "https://vcell.org/biomodel-{$id}"
       }
     ],
-    "type": "other",
+    "type": "SystemsBiologyModel",
     "value": "vcell"
   },
   {
@@ -17402,7 +17402,7 @@
         "urlPattern": "https://vectorbase.org/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vectorbase"
   },
   {
@@ -17421,7 +17421,7 @@
         "urlPattern": "https://vegbank.org/cite/{$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "vegbank"
   },
   {
@@ -17440,7 +17440,7 @@
         "urlPattern": "https://vpodc.data-commons.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.f738"
   },
   {
@@ -17459,7 +17459,7 @@
         "urlPattern": "https://vpodc.data-commons.org/ga4gh/drs/v1/objects/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ClinicalData",
     "value": "dg.vp07"
   },
   {
@@ -17478,7 +17478,7 @@
         "urlPattern": "http://www.mgc.ac.cn/cgi-bin/VFs/gene.cgi?GeneID={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vfdb.gene"
   },
   {
@@ -17497,7 +17497,7 @@
         "urlPattern": "http://www.mgc.ac.cn/cgi-bin/VFs/genus.cgi?Genus={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vfdb.genus"
   },
   {
@@ -17516,7 +17516,7 @@
         "urlPattern": "https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vgnc"
   },
   {
@@ -17535,7 +17535,7 @@
         "urlPattern": "http://www.viprbrc.org/brc/viprStrainDetails.do?strainName={$id}&decorator=arena"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vipr"
   },
   {
@@ -17554,7 +17554,7 @@
         "urlPattern": "http://viralzone.expasy.org/all_by_protein/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "viralzone"
   },
   {
@@ -17573,7 +17573,7 @@
         "urlPattern": "http://crdd.osdd.net/servers/virsirnadb/record.php?details={$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "virsirna"
   },
   {
@@ -17592,7 +17592,7 @@
         "urlPattern": "http://virtualflybrain.org/reports/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Ontology",
     "value": "vfb"
   },
   {
@@ -17611,7 +17611,7 @@
         "urlPattern": "http://viaf.org/viaf/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Other",
     "value": "viaf"
   },
   {
@@ -17630,7 +17630,7 @@
         "urlPattern": "https://www.vmh.life/gene/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "vmhgene"
   },
   {
@@ -17649,7 +17649,7 @@
         "urlPattern": "https://www.vmh.life/metabolite/{$id}"
       }
     ],
-    "type": "other",
+    "type": "MetabolomicsData",
     "value": "vmhmetabolite"
   },
   {
@@ -17668,7 +17668,7 @@
         "urlPattern": "https://www.vmh.life/reaction/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "vmhreaction"
   },
   {
@@ -17687,7 +17687,7 @@
         "urlPattern": "http://www.wikidata.org/entity/{$id}"
       }
     ],
-    "type": "other",
+    "type": "",
     "value": "wikidata"
   },
   {
@@ -17706,7 +17706,7 @@
         "urlPattern": "http://www.wikigenes.org/e/gene/e/{$id}.html"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "wikigenes"
   },
   {
@@ -17734,7 +17734,7 @@
         "urlPattern": "http://www.wikipathways.org/instance/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "wikipathways"
   },
   {
@@ -17762,7 +17762,7 @@
         "urlPattern": "http://dbpedia.org/page/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "wikipedia.en"
   },
   {
@@ -17781,7 +17781,7 @@
         "urlPattern": "http://worfdb.dfci.harvard.edu/html/index.php?search_type=name&page=showresultrc&race_query={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "worfdb"
   },
   {
@@ -17800,7 +17800,7 @@
         "urlPattern": "http://www.marinespecies.org/aphia.php?p=taxdetails&id={$id}"
       }
     ],
-    "type": "other",
+    "type": "BiodiversityData",
     "value": "worms"
   },
   {
@@ -17837,7 +17837,7 @@
         "urlPattern": "https://www.alliancegenome.org/gene/WB:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "wb"
   },
   {
@@ -17856,7 +17856,7 @@
         "urlPattern": "https://www.wormbase.org/species/c_elegans/rnai/{$id}"
       }
     ],
-    "type": "other",
+    "type": "TranscriptomicsData",
     "value": "wb.rnai"
   },
   {
@@ -17875,7 +17875,7 @@
         "urlPattern": "https://www.wormbase.org/db/seq/protein?name={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "wormpep"
   },
   {
@@ -17894,7 +17894,7 @@
         "urlPattern": "https://www.xenbase.org/entry/{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "xenbase"
   },
   {
@@ -17913,7 +17913,7 @@
         "urlPattern": "https://xframework.id/{$id}"
       }
     ],
-    "type": "other",
+    "type": "Text",
     "value": "xfid"
   },
   {
@@ -17932,7 +17932,7 @@
         "urlPattern": "http://www-deletion.stanford.edu/cgi-bin/YDPM/YDPM_search.cgi?thelist={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "ydpm"
   },
   {
@@ -17951,7 +17951,7 @@
         "urlPattern": "http://metarray.ucsc.edu/cgi-bin/intron/yirIntrondb?orfName={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "yid"
   },
   {
@@ -17970,7 +17970,7 @@
         "urlPattern": "http://intron.ucsc.edu/cgi-bin/yeast4.3/intronreports.pl?outputformat=full&amp;orfName={$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "yeastintron"
   },
   {
@@ -17989,7 +17989,7 @@
         "urlPattern": "http://yetfasco.ccbr.utoronto.ca/showPFM.php?mot={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "yetfasco"
   },
   {
@@ -18008,7 +18008,7 @@
         "urlPattern": "http://yeastrc.org/pdr/viewProtein.do?id={$id}"
       }
     ],
-    "type": "other",
+    "type": "Dataset",
     "value": "yrcpdr"
   },
   {
@@ -18045,7 +18045,7 @@
         "urlPattern": "https://test.alliancegenome.org/gene/ZFIN:{$id}"
       }
     ],
-    "type": "other",
+    "type": "GenomicData",
     "value": "zfin"
   },
   {
@@ -18064,7 +18064,7 @@
         "urlPattern": "http://zinc15.docking.org/substances/{$id}"
       }
     ],
-    "type": "other",
+    "type": "ChemicalData",
     "value": "zinc"
   }
 ]

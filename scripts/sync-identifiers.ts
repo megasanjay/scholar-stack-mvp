@@ -11,7 +11,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { z } from "zod";
+import {
+  findResourceSubType,
+  findResourceType,
+} from "../shared/utils/resourceType";
 import { LABEL_OVERRIDES } from "./lib/identifier-labels";
+import { RESOURCE_TYPE_BY_PREFIX } from "./lib/identifier-resource-types";
 
 const RESOLVER_DATASET_URL =
   "https://registry.api.identifiers.org/resolutionApi/getResolverDataset";
@@ -39,7 +44,7 @@ const EXTRA_PREFIXES: Prefix[] = [
     pattern: "^https?:\\/\\/.*$",
     placeholder: "https://example.com/123",
     resources: [],
-    type: "other",
+    type: RESOURCE_TYPE_BY_PREFIX.get("url") ?? "",
     value: "url",
   },
 ];
@@ -115,10 +120,7 @@ const fetchNamespaces = async () => {
 
 const buildPrefixes = (
   namespaces: z.infer<typeof RegistryNamespace>[],
-  current: Prefix[],
 ): Prefix[] => {
-  const currentByValue = new Map(current.map((p) => [p.value, p]));
-
   const prefixes = namespaces
     // A namespace without resources cannot be resolved to a link
     .filter((ns) => ns.resources?.length)
@@ -138,12 +140,41 @@ const buildPrefixes = (
           urlPattern: r.urlPattern,
         }))
         .sort(byLowercase((r) => r.name)),
-      // `type` is ours, not the registry's: keep whatever was set by hand
-      type: currentByValue.get(ns.prefix)?.type ?? "other",
+      // Ours, not the registry's: see lib/identifier-resource-types.ts
+      type: RESOURCE_TYPE_BY_PREFIX.get(ns.prefix) ?? "",
       value: ns.prefix,
     }));
 
   return [...prefixes, ...EXTRA_PREFIXES].sort(byLowercase((p) => p.label));
+};
+
+/**
+ * Stop on a resource type the app does not have, and point out prefixes that
+ * are new to the registry and still need one.
+ */
+const checkResourceTypes = (prefixes: Prefix[]) => {
+  const unknown = prefixes.filter(
+    (p) => p.type && !findResourceSubType(p.type) && !findResourceType(p.type),
+  );
+
+  if (unknown.length > 0) {
+    throw new Error(
+      `Unknown resource type in identifier-resource-types.ts: ${unknown
+        .map((p) => `${p.type} (${p.value})`)
+        .join(", ")}`,
+    );
+  }
+
+  const unassigned = prefixes.filter(
+    (p) => !RESOURCE_TYPE_BY_PREFIX.has(p.value),
+  );
+
+  if (unassigned.length > 0) {
+    console.warn(
+      "\nWarning: add these to scripts/lib/identifier-resource-types.ts. Their type is blank until then.",
+    );
+    printList("No resource type", unassigned);
+  }
 };
 
 const diffPrefixes = (current: Prefix[], next: Prefix[]) => {
@@ -265,7 +296,10 @@ const main = async () => {
     `${issues.length} registry issue(s) written to ${path.relative(process.cwd(), ISSUES_FILE)}`,
   );
 
-  const next = buildPrefixes(namespaces, current);
+  const next = buildPrefixes(namespaces);
+
+  checkResourceTypes(next);
+
   const { added, changed, removed } = diffPrefixes(current, next);
 
   printList("Added", added);

@@ -14,6 +14,24 @@ export const getIdentifierTypeLabel = (value?: string | null) =>
 export const isIdentifierTypeDeprecated = (value?: string | null) =>
   findIdentifierType(value)?.deprecated ?? false;
 
+/**
+ * The kind of resource an identifier type usually points to.
+ * @returns undefined for types too general to tell, like DOI or URL
+ */
+export const getSuggestedResourceType = (value?: string | null) => {
+  const suggested = findIdentifierType(value)?.type;
+
+  if (!suggested) {
+    return undefined;
+  }
+
+  const subType = findResourceSubType(suggested);
+
+  return subType
+    ? { resourceSubType: subType.value, resourceType: subType.parentType }
+    : { resourceSubType: undefined, resourceType: suggested };
+};
+
 // URL is the most common type, so it leads the list; then active, then deprecated
 const sortRank = (p: IdentifierType) =>
   p.value === "url" ? 0 : p.deprecated ? 2 : 1;
