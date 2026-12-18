@@ -4,6 +4,7 @@ import { breakpointsTailwind, useBreakpoints } from "@vueuse/core";
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "inbox",
 });
 
 useSeoMeta({

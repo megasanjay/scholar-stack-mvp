@@ -4,6 +4,7 @@ import type { NavigationMenuItem } from "@nuxt/ui";
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "settings",
 });
 
 const route = useRoute();
@@ -69,7 +70,7 @@ const navItems: NavigationMenuItem[] = [
           </aside>
 
           <div class="min-w-0 flex-1">
-            <NuxtPage />
+            <SkeletonBoundary nested><NuxtPage /></SkeletonBoundary>
           </div>
         </div>
       </UPageBody>

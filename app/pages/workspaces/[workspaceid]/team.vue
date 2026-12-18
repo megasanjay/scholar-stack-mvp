@@ -5,6 +5,7 @@ import type { FormSubmitEvent } from "#ui/types";
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "team",
 });
 
 const { user } = useUserSession();

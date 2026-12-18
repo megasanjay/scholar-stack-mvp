@@ -3,7 +3,7 @@ import type { DropdownMenuItem } from "@nuxt/ui";
 import { useWorkspaceStore } from "@/stores/workspace";
 
 const toast = useToast();
-const route = useRoute();
+const route = useHeaderRoute();
 
 const workspaceStore = useWorkspaceStore();
 const collectionStore = useCollectionStore();
@@ -165,37 +165,59 @@ const selectWorkspace = (workspaceid: string) => {
   fetchAllWorkspaces(workspaceid);
 };
 
-// watch for route changes and update selected workspace
-watchEffect(() => {
-  const workspaceid = route.params.workspaceid as string | undefined;
-  const collectionid = route.params.collectionid as string | undefined;
-  const resourceid = route.params.resourceid as string | undefined;
+// Collection URLs don't include the workspace, so ask which one it's in
+const selectCollection = async (collectionid: string) => {
+  const id = parseInt(collectionid);
+  const isOpen = () => route.value.params.collectionid === collectionid;
 
-  if (workspaceid) {
-    selectWorkspace(workspaceid);
+  selectedCollection.value = id;
+  collectionStore.getLoading = true;
+
+  try {
+    const { workspaceId } = await $fetch(`/api/collections/${id}/permissions`);
+
+    // Another page was opened in the meantime
+    if (!isOpen()) return;
+
+    selectWorkspace(workspaceId);
+    await fetchAllCollections(workspaceId, id);
+  } catch (error) {
+    console.error(error);
+  } finally {
+    if (isOpen()) collectionStore.getLoading = false;
   }
+};
 
-  if (collectionid) {
-    const id = parseInt(collectionid);
+// Update the selection when the route changes
+watch(
+  () => route.value.params.workspaceid as string | undefined,
+  (workspaceid) => {
+    if (workspaceid) selectWorkspace(workspaceid);
+  },
+  { immediate: true },
+);
 
-    selectedCollection.value = id;
+watch(
+  () => route.value.params.collectionid as string | undefined,
+  (collectionid) => {
+    if (collectionid) selectCollection(collectionid);
+  },
+  { immediate: true },
+);
 
-    // Collection URLs don't include the workspace, so ask which one it's in
-    $fetch(`/api/collections/${id}/permissions`)
-      .then(({ workspaceId }) => {
-        selectWorkspace(workspaceId);
-        fetchAllCollections(workspaceId, id);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+watch(
+  () =>
+    [route.value.params.collectionid, route.value.params.resourceid] as (
+      string | undefined
+    )[],
+  ([collectionid, resourceid]) => {
+    if (!collectionid || !resourceid) return;
 
-  if (collectionid && resourceid) {
     selectedResource.value = resourceid;
     fetchAllResources(parseInt(collectionid), resourceid);
-  }
-});
+  },
+  { immediate: true },
+);
 
 const navigateToWorkspace = (workspaceid: string) => {
   navigateTo(`/workspaces/${workspaceid}`);
@@ -327,7 +349,10 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
         :title="currentWorkspace?.title"
         :items="workspaceItems"
         :current-id="currentWorkspace?.id"
-        :loading="workspaceStore.getLoading && !currentWorkspace"
+        :loading="
+          (workspaceStore.getLoading || collectionStore.getLoading) &&
+          !currentWorkspace
+        "
         :current="!route.params.collectionid"
         switch-label="Switch workspace"
       />

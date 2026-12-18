@@ -1,16 +1,16 @@
 <script setup lang="ts">
-const route = useRoute();
+const route = useHeaderRoute();
 
 const currentLayout = computed(() => {
-  if (route.params.resourceid) {
+  if (route.value.params.resourceid) {
     return "resource-layout";
   }
 
-  if (route.params.collectionid) {
+  if (route.value.params.collectionid) {
     return "collections-layout";
   }
 
-  if (route.params.workspaceid) {
+  if (route.value.params.workspaceid) {
     return "workspace-layout";
   }
 
@@ -44,15 +44,18 @@ const currentLayout = computed(() => {
       <UContainer>
         <HeaderWorkspacesSubMenu
           v-if="currentLayout === 'workspace-layout'"
-          :key="route.fullPath"
+          :key="`workspace-${route.params.workspaceid}`"
         />
 
-        <HeaderCollectionsSubMenu v-else :key="route.fullPath" />
+        <HeaderCollectionsSubMenu
+          v-else
+          :key="`collection-${route.params.collectionid}`"
+        />
       </UContainer>
     </div>
 
     <main>
-      <slot />
+      <SkeletonBoundary><slot /></SkeletonBoundary>
     </main>
   </div>
 </template>

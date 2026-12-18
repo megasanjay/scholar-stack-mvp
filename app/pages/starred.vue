@@ -4,6 +4,7 @@ import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 definePageMeta({
   layout: "dashboard-root",
   middleware: ["auth"],
+  skeleton: "list",
 });
 
 useSeoMeta({

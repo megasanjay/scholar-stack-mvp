@@ -23,7 +23,7 @@
     </UHeader>
 
     <UMain>
-      <slot />
+      <SkeletonBoundary><slot /></SkeletonBoundary>
     </UMain>
   </div>
 </template>

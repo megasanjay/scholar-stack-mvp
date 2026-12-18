@@ -4,6 +4,7 @@ import { useWorkspaceStore } from "@/stores/workspace";
 definePageMeta({
   layout: "dashboard-root",
   middleware: ["auth"],
+  skeleton: "workspaces",
 });
 
 useSeoMeta({

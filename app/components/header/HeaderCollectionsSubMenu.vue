@@ -1,20 +1,21 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
 
-const route = useRoute();
+const route = useHeaderRoute();
 
-const { collectionid } = route.params as { collectionid: string };
+const { collectionid } = route.value.params as { collectionid: string };
 
 const basePath = `/collections/${collectionid}`;
 
-const isActive = (path: string) => route.path.startsWith(`${basePath}${path}`);
+const isActive = (path: string) =>
+  route.value.path.startsWith(`${basePath}${path}`);
 
 const leftNavItems = computed<NavigationMenuItem[]>(() => [
   {
     label: "Overview",
     to: basePath,
     icon: "i-lucide-layout-dashboard",
-    active: route.path === basePath,
+    active: route.value.path === basePath,
   },
   {
     label: "Resources",

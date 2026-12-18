@@ -5,6 +5,7 @@ import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "collection",
 });
 
 const toast = useToast();

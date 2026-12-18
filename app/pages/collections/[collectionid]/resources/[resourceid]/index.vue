@@ -7,7 +7,11 @@ import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 import RESOURCE_SUBTYPE_JSON from "@/assets/json/resource-sub-type.json";
 import { displayDateDifference, displayLongDate } from "~/utils/displayDates";
 
-definePageMeta({ layout: "app-layout", middleware: ["auth"] });
+definePageMeta({
+  layout: "app-layout",
+  middleware: ["auth"],
+  skeleton: "columns",
+});
 
 const toast = useToast();
 const route = useRoute();

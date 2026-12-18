@@ -4,6 +4,7 @@ import type { FormErrorEvent, FormSubmitEvent, FormError } from "#ui/types";
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "columns",
 });
 
 const { collectionid } = useRoute().params as {

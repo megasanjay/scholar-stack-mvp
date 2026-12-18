@@ -6,6 +6,8 @@ import type { FormSubmitEvent } from "#ui/types";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 import LICENSE_JSON from "@/assets/json/license.json";
 
+definePageMeta({ skeleton: "form" });
+
 const toast = useToast();
 
 const { collectionid } = useRoute().params as { collectionid: string };

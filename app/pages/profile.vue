@@ -5,6 +5,7 @@ import type { FormSubmitEvent } from "#ui/types";
 definePageMeta({
   layout: "dashboard-root",
   middleware: ["auth"],
+  skeleton: "form",
 });
 
 useSeoMeta({

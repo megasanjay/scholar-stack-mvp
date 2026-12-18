@@ -5,6 +5,7 @@ import { NuxtLink } from "#components";
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "workspace",
 });
 
 const toast = useToast();

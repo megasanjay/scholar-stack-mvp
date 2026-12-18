@@ -1537,66 +1537,6 @@ const citation = computed(() => {
                     >
                   </li>
                 </ul>
-
-                <!-- At-a-glance details: website, project period, license -->
-                <div
-                  v-if="hasDetails"
-                  class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-(--ui-text-toned)"
-                >
-                  <ULink
-                    v-if="website"
-                    :to="website.url"
-                    target="_blank"
-                    rel="noopener"
-                    class="flex min-w-0 items-center gap-1.5"
-                  >
-                    <UIcon
-                      name="i-lucide-globe"
-                      class="size-4 shrink-0 text-(--ui-text-muted)"
-                    />
-
-                    <span class="max-w-72 truncate">{{ website.display }}</span>
-                  </ULink>
-
-                  <UTooltip v-if="projectPeriod" :text="projectPeriod.tooltip">
-                    <span class="flex items-center gap-1.5">
-                      <UIcon
-                        name="i-lucide-calendar-range"
-                        class="size-4 shrink-0 text-(--ui-text-muted)"
-                      />
-                      {{ projectPeriod.label }}
-                      <UBadge
-                        :color="projectPeriod.status.color"
-                        variant="subtle"
-                        size="sm"
-                      >
-                        {{ projectPeriod.status.label }}
-                      </UBadge>
-                    </span>
-                  </UTooltip>
-
-                  <UTooltip
-                    v-if="license"
-                    :text="
-                      license.description
-                        ? `${license.description} · ${license.id}`
-                        : license.id
-                    "
-                  >
-                    <ULink
-                      :to="license.url"
-                      target="_blank"
-                      rel="noopener"
-                      class="flex items-center gap-1.5"
-                    >
-                      <UIcon
-                        name="i-lucide-scale"
-                        class="size-4 shrink-0 text-(--ui-text-muted)"
-                      />
-                      {{ license.label }}
-                    </ULink>
-                  </UTooltip>
-                </div>
               </div>
 
               <!-- Actions -->
@@ -1684,6 +1624,77 @@ const citation = computed(() => {
                 <p v-else class="text-(--ui-text-muted) italic">
                   No description provided.
                 </p>
+              </div>
+
+              <!-- At-a-glance details: website, project period, license -->
+              <div
+                v-if="!hasSidebar && hasDetails"
+                class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-(--ui-text-toned)"
+              >
+                <UTooltip v-if="website" :text="website.url">
+                  <ULink
+                    :to="website.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="group flex max-w-full min-w-0 items-center gap-1.5"
+                  >
+                    <UIcon
+                      name="i-lucide-globe"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
+                    <span
+                      class="max-w-md truncate underline-offset-4 group-hover:underline"
+                      >{{ website.display }}</span
+                    >
+                  </ULink>
+                </UTooltip>
+
+                <UTooltip v-if="projectPeriod" :text="projectPeriod.tooltip">
+                  <span class="flex items-center gap-1.5">
+                    <UIcon
+                      name="i-lucide-calendar-range"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+                    {{ projectPeriod.label }}
+                    <span
+                      class="ml-1 flex items-center gap-1.5 text-(--ui-text-muted)"
+                    >
+                      <UChip
+                        standalone
+                        inset
+                        size="md"
+                        :color="projectPeriod.status.color"
+                      />
+                      {{ projectPeriod.status.label }}
+                    </span>
+                  </span>
+                </UTooltip>
+
+                <UTooltip
+                  v-if="license"
+                  :text="
+                    license.description
+                      ? `${license.description} · ${license.id}`
+                      : license.id
+                  "
+                >
+                  <ULink
+                    :to="license.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="group flex items-center gap-1.5"
+                  >
+                    <UIcon
+                      name="i-lucide-scale"
+                      class="size-4 shrink-0 text-(--ui-text-muted)"
+                    />
+
+                    <span class="underline-offset-4 group-hover:underline">{{
+                      license.label
+                    }}</span>
+                  </ULink>
+                </UTooltip>
               </div>
 
               <!-- Keywords / research interests / research areas -->
@@ -1838,7 +1849,7 @@ const citation = computed(() => {
                       v-model="resourceSearch"
                       icon="i-lucide-search"
                       placeholder="Filter resources by title, type, description or identifier…"
-                      class="w-full sm:max-w-md"
+                      class="w-full"
                     >
                       <template v-if="resourceSearch" #trailing>
                         <UButton

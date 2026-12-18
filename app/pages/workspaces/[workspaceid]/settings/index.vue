@@ -5,6 +5,8 @@ import type { FormSubmitEvent } from "#ui/types";
 
 import { useWorkspaceStore } from "@/stores/workspace";
 
+definePageMeta({ skeleton: "form" });
+
 const toast = useToast();
 const workspaceStore = useWorkspaceStore();
 

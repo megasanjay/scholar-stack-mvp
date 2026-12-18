@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
 
-const route = useRoute();
+const route = useHeaderRoute();
 
-const { workspaceid } = route.params as { workspaceid: string };
+const { workspaceid } = route.value.params as { workspaceid: string };
 
 const basePath = `/workspaces/${workspaceid}`;
 
@@ -12,13 +12,13 @@ const leftNavItems = computed<NavigationMenuItem[]>(() => [
     label: "Overview",
     to: basePath,
     icon: "i-lucide-layout-dashboard",
-    active: route.path === basePath,
+    active: route.value.path === basePath,
   },
   {
     label: "Team",
     to: `${basePath}/team`,
     icon: "i-lucide-users",
-    active: route.path.startsWith(`${basePath}/team`),
+    active: route.value.path.startsWith(`${basePath}/team`),
   },
 ]);
 
@@ -27,7 +27,7 @@ const rightNavItems = computed<NavigationMenuItem[]>(() => [
     label: "Settings",
     to: `${basePath}/settings`,
     icon: "i-lucide-settings",
-    active: route.path.startsWith(`${basePath}/settings`),
+    active: route.value.path.startsWith(`${basePath}/settings`),
   },
 ]);
 </script>

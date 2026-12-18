@@ -7,6 +7,7 @@ definePageMeta({
   name: "resource:new",
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "columns",
 });
 
 useSeoMeta({ title: "Add a new resource" });

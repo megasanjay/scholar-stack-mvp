@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from "@nuxt/ui";
 
+definePageMeta({ skeleton: "team" });
+
 const { user } = useUserSession();
 
 const toast = useToast();

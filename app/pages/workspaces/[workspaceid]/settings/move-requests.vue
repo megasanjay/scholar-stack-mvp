@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ skeleton: "list" });
+
 const toast = useToast();
 const route = useRoute();
 

@@ -7,6 +7,7 @@ definePageMeta({
   name: "resource:edit",
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "columns",
 });
 
 useSeoMeta({ title: "Edit resource" });

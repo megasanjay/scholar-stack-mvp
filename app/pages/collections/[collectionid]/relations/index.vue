@@ -4,7 +4,11 @@ import type { FormError, FormErrorEvent } from "#ui/types";
 import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 import RESOURCE_TYPE_JSON from "@/assets/json/resource-type.json";
 
-definePageMeta({ layout: "app-layout", middleware: ["auth"] });
+definePageMeta({
+  layout: "app-layout",
+  middleware: ["auth"],
+  skeleton: "list",
+});
 
 useSeoMeta({ title: "Relations" });
 

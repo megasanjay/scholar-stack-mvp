@@ -2,6 +2,7 @@
 definePageMeta({
   layout: "app-layout",
   middleware: ["auth"],
+  skeleton: "columns",
 });
 
 const { collectionid } = useRoute().params as {
