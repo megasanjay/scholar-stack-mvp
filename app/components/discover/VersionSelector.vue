@@ -20,6 +20,30 @@ const emit = defineEmits<{
 
 const { $dayjs } = useNuxtApp();
 
+const PAGE_SIZE = 20;
+
+const pageOf = (id: number) =>
+  Math.floor(
+    Math.max(
+      props.versions.findIndex((version) => version.id === id),
+      0,
+    ) / PAGE_SIZE,
+  ) + 1;
+
+// Open on the version being viewed
+const page = ref(pageOf(props.selectedVersionIdentifier));
+
+watch(
+  () => props.selectedVersionIdentifier,
+  (id) => {
+    page.value = pageOf(id);
+  },
+);
+
+const pageVersions = computed(() =>
+  props.versions.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE),
+);
+
 const latestVersionId = computed(() => props.versions[0]?.id);
 </script>
 
@@ -58,7 +82,7 @@ const latestVersionId = computed(() => props.versions[0]?.id);
     <UCard :ui="{ body: 'p-0 sm:p-0' }">
       <ol>
         <li
-          v-for="(version, index) in versions"
+          v-for="(version, index) in pageVersions"
           :key="version.id"
           class="relative flex items-center gap-4 px-4 py-4 sm:px-6"
           :class="{
@@ -71,7 +95,7 @@ const latestVersionId = computed(() => props.versions[0]?.id);
             class="relative flex w-3 shrink-0 items-center justify-center self-stretch"
           >
             <span
-              v-if="index < versions.length - 1"
+              v-if="index < pageVersions.length - 1"
               class="absolute top-1/2 -bottom-4 w-px bg-(--ui-border)"
             />
 
@@ -162,5 +186,13 @@ const latestVersionId = computed(() => props.versions[0]?.id);
         </li>
       </ol>
     </UCard>
+
+    <UPagination
+      v-if="versions.length > PAGE_SIZE"
+      v-model:page="page"
+      :items-per-page="PAGE_SIZE"
+      :total="versions.length"
+      class="self-center"
+    />
   </div>
 </template>

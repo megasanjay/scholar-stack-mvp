@@ -32,6 +32,8 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  const datacite = dataciteConfig();
+
   // Run the whole publish in one transaction so a failure can't leave a
   // published version without a new draft after it
   await prisma.$transaction(
@@ -112,6 +114,10 @@ export default defineEventHandler(async (event) => {
           message: "This version is already being published",
           statusCode: 409,
         });
+      }
+
+      if (datacite && !collection.private) {
+        await queueDois(tx, datacite.prefix, collectionId, [draftVersion.id]);
       }
 
       /**
@@ -195,6 +201,14 @@ export default defineEventHandler(async (event) => {
       });
     },
     { timeout: 30_000 },
+  );
+
+  // Not awaited: publishing has succeeded, whether or not DataCite can be
+  // reached. server/plugins/doiSync.ts tries again if this fails
+  event.waitUntil(
+    syncCollectionDois(collectionId).catch((error) =>
+      console.error("Couldn't sync DOIs with DataCite", error),
+    ),
   );
 
   return {

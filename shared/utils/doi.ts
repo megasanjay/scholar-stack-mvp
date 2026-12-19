@@ -1,18 +1,15 @@
 /**
- * Placeholder: these DOIs aren't registered, so they don't resolve. Replace it
- * with our own prefix from DataCite once we have one.
- *
- * Until then the public API and the metadata files identify collections by their
- * URL. When DOIs are registered, also add them in server/utils/publicApi.
+ * Shown on public pages while no DOI prefix is set up. These DOIs aren't
+ * registered, so they don't resolve, and they never leave the public page.
  */
-export const DOI_PREFIX = "10.9898";
+export const PLACEHOLDER_DOI_PREFIX = "10.9898";
 
-/** The DOI of a collection, whatever the version */
-export const buildCollectionDoi = (collectionId: number | string) =>
-  `${DOI_PREFIX}/sciconnect.${collectionId}`;
-
-/** The DOI of one published version */
-export const buildVersionDoi = (
+/** The DOI of a collection, whatever the version. Named after its c page */
+export const buildCollectionDoi = (
+  prefix: string,
   collectionId: number | string,
-  versionId: number | string,
-) => `${buildCollectionDoi(collectionId)}.${versionId}`;
+) => `${prefix}/sciconnect.c${collectionId}`;
+
+/** The DOI of one published version. Named after its v page */
+export const buildVersionDoi = (prefix: string, versionId: number | string) =>
+  `${prefix}/sciconnect.v${versionId}`;

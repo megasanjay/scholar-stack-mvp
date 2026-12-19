@@ -262,6 +262,9 @@ export const buildRoCrate = (collection: PublishedCollection) => {
         license,
         publisher,
         url: rootId,
+        ...(collection.doi && {
+          identifier: `https://doi.org/${collection.doi}`,
+        }),
         ...(collection.keywords.length && { keywords: collection.keywords }),
         ...(creators.length && { creator: creators }),
         ...(funding.length && { funding }),

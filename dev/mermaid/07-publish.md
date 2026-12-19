@@ -56,12 +56,16 @@ sequenceDiagram
     API->>DB: ROLLBACK
     API-->>UI: 409 already being published
   end
+  opt DOIs are set up, collection not private
+    API->>DB: queueDois (new version, collection, previous version)
+  end
   API->>DB: delete resources with action = delete
   API->>DB: clear action + originalResourceId on create/update/clone
   API->>DB: delete relations with action = delete
   API->>DB: collectionNewVersion → clone published version into a new Draft
   API->>DB: COMMIT
   API-->>UI: 201 success
+  API--)API: syncCollectionDois in the background (20-dois.md)
   Note over UI: Version is public at /view/v{versionId}<br/>(unless collection is private)
 ```
 

@@ -166,11 +166,18 @@ const targetUrl = (type: string, value: string) =>
 
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
 const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
+
+// Null while a DOI is being registered. Until DOIs are set up at all, these are
+// placeholders that don't resolve
 const collectionDoi = computed(() =>
-  buildCollectionDoi(collectionId.value ?? ""),
+  data.value && !data.value.dois.enabled
+    ? buildCollectionDoi(PLACEHOLDER_DOI_PREFIX, data.value.collectionId)
+    : (data.value?.dois.collection ?? null),
 );
 const versionDoi = computed(() =>
-  buildVersionDoi(collectionId.value ?? "", data.value?.id ?? ""),
+  data.value && !data.value.dois.enabled
+    ? buildVersionDoi(PLACEHOLDER_DOI_PREFIX, data.value.id)
+    : (data.value?.dois.version ?? null),
 );
 
 /* -------------------------------------------------------------------------- */
@@ -559,8 +566,7 @@ const collectionImage = computed(() =>
 /**
  * Describes the page for search engines, following the layout: a person or
  * organization page is a profile of them, and any other collection is a
- * citable bundle of resources. The DOIs shown on the page aren't minted yet,
- * so they're left out.
+ * citable bundle of resources, with its DOI once that is registered.
  */
 const schemaNodes = computed(() => {
   if (!data.value) return [];
@@ -659,6 +665,9 @@ const schemaNodes = computed(() => {
       description,
       image,
       url: versionUrl.value,
+      identifier: data.value.dois.version
+        ? `https://doi.org/${data.value.dois.version}`
+        : undefined,
       version: data.value.name || undefined,
       datePublished: data.value.publishedOn ?? undefined,
       keywords: keywords.value.length ? keywords.value : undefined,
@@ -1324,18 +1333,25 @@ const metadataFormats = computed(() => [
 /*                               Cite and share                               */
 /* -------------------------------------------------------------------------- */
 
+const doiLinks = (doi: string | null) =>
+  doi
+    ? [
+        {
+          label: "DOI",
+          icon: "i-simple-icons-doi",
+          display: doi,
+          url: `https://doi.org/${doi}`,
+        },
+      ]
+    : [];
+
 const linkGroups = computed(() => [
   {
     title: "This version",
     icon: "i-lucide-tag",
     description: `Always resolves to version ${data.value?.name}, even after newer versions are published.`,
     links: [
-      {
-        label: "DOI",
-        icon: "i-simple-icons-doi",
-        display: versionDoi.value,
-        url: `https://doi.org/${versionDoi.value}`,
-      },
+      ...doiLinks(versionDoi.value),
       {
         label: "URL",
         icon: "i-lucide-link",
@@ -1350,12 +1366,7 @@ const linkGroups = computed(() => [
     description:
       "Always resolves to the newest published version of this collection.",
     links: [
-      {
-        label: "DOI",
-        icon: "i-simple-icons-doi",
-        display: collectionDoi.value,
-        url: `https://doi.org/${collectionDoi.value}`,
-      },
+      ...doiLinks(collectionDoi.value),
       {
         label: "URL",
         icon: "i-lucide-link",
@@ -1371,8 +1382,11 @@ const citation = computed(() => {
   const year = data.value?.publishedOn
     ? $dayjs(data.value.publishedOn).format("YYYY")
     : "n.d.";
+  const link = versionDoi.value
+    ? `https://doi.org/${versionDoi.value}`
+    : versionUrl.value;
 
-  return `${names ? `${names}. ` : ""}(${year}). ${data.value?.collectionTitle} (Version ${data.value?.name}) [Collection]. SciConnect. https://doi.org/${versionDoi.value}`;
+  return `${names ? `${names}. ` : ""}(${year}). ${data.value?.collectionTitle} (Version ${data.value?.name}) [Collection]. SciConnect. ${link}`;
 });
 </script>
 

@@ -237,6 +237,7 @@ model Collection {
   CollectionMoveRequest CollectionMoveRequest[]
   AgentTokenCollection  AgentTokenCollection[]
   Activity              Activity[]
+  Doi                   Doi[]
 
   @@index([workspaceId])
 }
@@ -341,6 +342,7 @@ model Version {
   InternalRelation InternalRelation[]
   ExternalRelation ExternalRelation[]
   Activity         Activity[]
+  Doi              Doi[]
 
   // At most one unpublished draft per collection is enforced in code
   // (collectionNewVersion): Prisma can't express a partial unique index
@@ -349,6 +351,55 @@ model Version {
   // Published-version counts and latest published version; the
   // (collectionId, published) prefix also serves draft lookups
   @@index([collectionId, published, created])
+}
+
+// A DOI of ours, and the work left to do for it at DataCite. Only made once a
+// prefix is set up (dev/mermaid/20-dois.md). Rows of another prefix, such as
+// the test one, are ignored.
+model Doi {
+  doi String @id // 10.1234/sciconnect.c2 or 10.1234/sciconnect.v6
+
+  // Restrict: a registered DOI can't be taken back, so neither can its page
+  collectionId Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Restrict)
+
+  // Null for the collection's own DOI, which stands for all its versions
+  versionId Int?
+  version   Version? @relation(fields: [versionId], references: [id], onDelete: Restrict)
+
+  registeredOn DateTime? // when DataCite first accepted it; null until then
+
+  // Set while DataCite doesn't have the latest metadata
+  pendingSince DateTime?
+
+  attempts      Int       @default(0) // failed ones since it last worked
+  lastError     String    @default("")
+  nextAttemptAt DateTime  @default(now())
+  lockedUntil   DateTime? // being sent by a server right now
+
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+
+  DoiUpdate DoiUpdate[]
+
+  @@index([collectionId])
+  @@index([versionId])
+  @@index([pendingSince])
+}
+
+// Every record DataCite accepted, so changes to a published version's DOI
+// metadata can be traced. Never edited.
+model DoiUpdate {
+  id String @id @default(cuid(2))
+
+  doi          String
+  registration Doi    @relation(fields: [doi], references: [doi], onDelete: Cascade)
+
+  metadata Json // the DataCite record as sent
+
+  created DateTime @default(now())
+
+  @@index([doi, created])
 }
 
 model Resource {

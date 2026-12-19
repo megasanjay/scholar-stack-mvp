@@ -56,13 +56,15 @@ const apiLinks = (identifier: string) => {
  * returns and the metadata exports are built from. Fields are listed one by
  * one so that new columns don't become public by accident. Unlike the public
  * page's own endpoint, reading this doesn't count as a view.
- *
- * The DOIs shown on the public page aren't registered yet, so they're left out.
+ * @param identifier - c<collectionId> or v<versionId>
+ * @param options.includePendingDois - Also give DOIs that aren't registered yet.
+ * Only for the records that register them
  */
-export const getPublishedCollection = async (event: H3Event) => {
-  const { id, isCollection } = parseIdentifier(
-    getRouterParam(event, "identifier") ?? "",
-  );
+export const loadPublishedCollection = async (
+  identifier: string,
+  { includePendingDois = false } = {},
+) => {
+  const { id, isCollection } = parseIdentifier(identifier);
 
   const version = await prisma.version.findFirst({
     include: {
@@ -87,6 +89,10 @@ export const getPublishedCollection = async (event: H3Event) => {
     where: { collectionId: version.collectionId, published: true },
   });
 
+  const dois = await collectionDois(version.collectionId, {
+    includePending: includePendingDois,
+  });
+
   const { collection } = version;
   const details = TYPE_DETAILS[version.type] ?? DEFAULT_DETAILS;
   const license = details.license ? version.license : "";
@@ -94,6 +100,8 @@ export const getPublishedCollection = async (event: H3Event) => {
   return {
     id: `v${version.id}`,
     collectionId: `c${collection.id}`,
+    doi: dois.versions.get(version.id) ?? null,
+    collectionDoi: dois.collection,
     type: version.type,
     title: version.collectionTitle || "Untitled collection",
     description: version.collectionDescription,
@@ -180,6 +188,7 @@ export const getPublishedCollection = async (event: H3Event) => {
     },
     versions: versions.map(({ id: versionId, name, publishedOn }) => ({
       id: `v${versionId}`,
+      doi: dois.versions.get(versionId) ?? null,
       publishedOn: publishedOn?.toISOString() ?? null,
       url: `${SITE_URL}/api/v1/collections/v${versionId}`,
       version: name,
@@ -190,5 +199,9 @@ export const getPublishedCollection = async (event: H3Event) => {
 };
 
 export type PublishedCollection = Awaited<
-  ReturnType<typeof getPublishedCollection>
+  ReturnType<typeof loadPublishedCollection>
 >;
+
+/** The published version a public API route was asked for */
+export const getPublishedCollection = (event: H3Event) =>
+  loadPublishedCollection(getRouterParam(event, "identifier") ?? "");

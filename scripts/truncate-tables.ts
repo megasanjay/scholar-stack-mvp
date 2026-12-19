@@ -9,8 +9,8 @@
  *
  * Cleared: Collection and everything that cascades from it (CollectionAccess,
  * CollectionMoveRequest, Starred, Version, Resource, InternalRelation,
- * ExternalRelation, AgentTokenCollection, Activity, including the workspaces'
- * entries), plus Invite and Notification. One TRUNCATE statement, so either
+ * ExternalRelation, AgentTokenCollection, Doi, DoiUpdate, Activity, including
+ * the workspaces' entries), plus Invite and Notification. One TRUNCATE statement, so either
  * every table is cleared or none is.
  *
  * IDs carry on from where they were: a c<collectionId> or v<versionId> must

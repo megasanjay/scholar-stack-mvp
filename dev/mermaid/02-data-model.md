@@ -198,6 +198,22 @@ erDiagram
     string agentName "set when an agent did it"
     string tokenId FK
   }
+  Doi {
+    string doi PK
+    int collectionId FK
+    int versionId FK "null for the collection's own"
+    datetime registeredOn "null until DataCite accepts it"
+    datetime pendingSince "set while there is something to send"
+    int attempts
+    string lastError
+    datetime nextAttemptAt
+    datetime lockedUntil
+  }
+  DoiUpdate {
+    string id PK
+    string doi FK
+    json metadata "the record as sent"
+  }
   Notification {
     string id PK
     string userId FK

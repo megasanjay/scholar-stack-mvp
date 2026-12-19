@@ -40,7 +40,7 @@ flowchart LR
   Client --> DX["GET .../datacite.xml"] --> Load
   Client --> RO["GET .../ro-crate"] --> Load
   Client --> Spec["GET /api/v1/openapi.json"]
-  Load --> Json["JSON"] & Datacite["DataCite JSON<br/>(no DOI until they are registered)"] & Crate["RO-Crate 1.3<br/>(keeps relations)"]
+  Load --> Json["JSON"] & Datacite["DataCite JSON<br/>(with its DOI once registered)"] & Crate["RO-Crate 1.3<br/>(keeps relations)"]
 ```
 
 ## Signed-in search (command palette)

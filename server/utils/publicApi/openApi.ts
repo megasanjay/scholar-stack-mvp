@@ -65,6 +65,14 @@ const versionRoute = (
 const COLLECTION = object({
   id: { description: "The version, e.g. `v4`", type: "string" },
   collectionId: { description: "The collection, e.g. `c1`", type: "string" },
+  doi: {
+    description: "This version's DOI, or null while it has none",
+    type: ["string", "null"],
+  },
+  collectionDoi: {
+    description: "The DOI of the collection across all its versions, or null",
+    type: ["string", "null"],
+  },
   type: string,
   title: string,
   description: { description: "Markdown", type: "string" },
@@ -139,6 +147,7 @@ const COLLECTION = object({
   }),
   versions: list({
     id: string,
+    doi: nullableString,
     publishedOn: nullableString,
     url: string,
     version: string,

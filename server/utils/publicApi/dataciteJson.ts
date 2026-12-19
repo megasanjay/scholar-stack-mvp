@@ -4,15 +4,18 @@ export const dataciteCollectionType = (type: string) =>
   COLLECTION_TYPE_JSON.find(({ value }) => value === type)?.label ?? "Other";
 
 /**
- * A DataCite 4.7 record in the JSON form its REST API uses. It has no `doi`: ours
- * aren't registered yet, so the record is identified by its URL instead.
- * Relations between resources have no place in a DataCite record.
+ * A DataCite 4.7 record of a version, in the JSON form its REST API uses. This is
+ * also what its DOI is registered with. Without a DOI, the record is identified
+ * by its URL alone. DataCite keeps the fields that an update leaves out, so empty
+ * lists are included to clear them. Relations between resources have no place in
+ * a DataCite record.
  */
 export const buildDataciteJson = (collection: PublishedCollection) => {
   const { endDate, startDate } = collection;
   const issued = collection.publishedOn?.slice(0, 10);
 
   return {
+    ...(collection.doi && { doi: collection.doi }),
     alternateIdentifiers: [
       {
         alternateIdentifier: collection.links.html,
@@ -49,24 +52,7 @@ export const buildDataciteJson = (collection: PublishedCollection) => {
     })),
     publicationYear: (issued ?? new Date().toISOString()).slice(0, 4),
     publisher: { name: "SciConnect" },
-    relatedIdentifiers: [
-      {
-        relatedIdentifier: `${SITE_URL}/view/${collection.collectionId}`,
-        relatedIdentifierType: "URL",
-        relationType: "IsVersionOf",
-        resourceTypeGeneral: "Collection",
-      },
-      ...(collection.websiteUrl
-        ? [
-            {
-              relatedIdentifier: collection.websiteUrl,
-              relatedIdentifierType: "URL",
-              relationType: "IsDocumentedBy",
-            },
-          ]
-        : []),
-      ...collection.resources.flatMap(resourceJson),
-    ],
+    relatedIdentifiers: versionRelations(collection),
     rightsList: collection.license
       ? [
           {
@@ -87,6 +73,36 @@ export const buildDataciteJson = (collection: PublishedCollection) => {
     },
     url: collection.links.html,
     version: collection.version,
+  };
+};
+
+/**
+ * The record of a collection's own DOI, which stands for all its versions:
+ * described like the latest one, but listing the versions, not the resources.
+ * @param latest - The collection's latest published version
+ */
+export const buildCollectionDataciteJson = (latest: PublishedCollection) => {
+  const { version: _version, ...record } = buildDataciteJson(latest);
+  const url = `${SITE_URL}/view/${latest.collectionId}`;
+  const firstPublished = latest.versions.at(-1)?.publishedOn?.slice(0, 10);
+  const lastPublished = latest.publishedOn?.slice(0, 10);
+
+  return {
+    ...record,
+    doi: latest.collectionDoi,
+    alternateIdentifiers: [
+      { alternateIdentifier: url, alternateIdentifierType: "URL" },
+    ],
+    dates: [
+      ...(firstPublished
+        ? [{ date: firstPublished, dateType: "Created" }]
+        : []),
+      ...(lastPublished ? [{ date: lastPublished, dateType: "Updated" }] : []),
+      ...record.dates.filter(({ dateType }) => dateType !== "Issued"),
+    ],
+    publicationYear: firstPublished?.slice(0, 4) ?? record.publicationYear,
+    relatedIdentifiers: collectionRelations(latest),
+    url,
   };
 };
 
@@ -123,22 +139,4 @@ const creatorJson = (creator: PublishedCollection["creators"][number]) => {
           ]
         : [],
   };
-};
-
-const resourceJson = (resource: PublishedCollection["resources"][number]) => {
-  const type = DATACITE_RELATED_IDENTIFIER_TYPES[resource.identifierType];
-  const relatedIdentifier = type ? resource.identifier : resource.url;
-
-  if (!relatedIdentifier) return [];
-
-  return [
-    {
-      relatedIdentifier,
-      relatedIdentifierType: type ?? "URL",
-      relationType: "HasPart",
-      resourceTypeGeneral: isValidResourceType(resource.resourceType)
-        ? resource.resourceType
-        : "Other",
-    },
-  ];
 };

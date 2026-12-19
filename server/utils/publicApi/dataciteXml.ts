@@ -75,29 +75,10 @@ const creatorXml = (creator: PublishedCollection["creators"][number]) => {
   return `<creator>${parts.join("")}</creator>`;
 };
 
-const relatedResourceXml = (
-  resource: PublishedCollection["resources"][number],
-) => {
-  const type = DATACITE_RELATED_IDENTIFIER_TYPES[resource.identifierType];
-  const identifier = type ? resource.identifier : resource.url;
-
-  if (!identifier) return "";
-
-  const attributes = {
-    relatedIdentifierType: type ?? "URL",
-    relationType: "HasPart",
-    resourceTypeGeneral: isValidResourceType(resource.resourceType)
-      ? resource.resourceType
-      : "Other",
-  };
-
-  return element("relatedIdentifier", identifier, attributes);
-};
-
 /**
  * A DataCite 4.7 record in XML, with the same details as buildDataciteJson:
- * change them together. DataCite expects a DOI as the identifier, but ours
- * aren't registered yet, so it's the version's URL for now.
+ * change them together. DataCite expects a DOI as the identifier; a version
+ * without one has its URL there instead.
  */
 export const buildDataciteXml = (collection: PublishedCollection) => {
   const issued = collection.publishedOn?.slice(0, 10) ?? "";
@@ -115,24 +96,10 @@ export const buildDataciteXml = (collection: PublishedCollection) => {
       : "",
   ].filter(Boolean);
 
-  const relatedIdentifiers = [
-    element(
-      "relatedIdentifier",
-      `${SITE_URL}/view/${collection.collectionId}`,
-      {
-        relatedIdentifierType: "URL",
-        relationType: "IsVersionOf",
-        resourceTypeGeneral: "Collection",
-      },
-    ),
-    collection.websiteUrl
-      ? element("relatedIdentifier", collection.websiteUrl, {
-          relatedIdentifierType: "URL",
-          relationType: "IsDocumentedBy",
-        })
-      : "",
-    ...collection.resources.map(relatedResourceXml),
-  ].filter(Boolean);
+  const relatedIdentifiers = versionRelations(collection).map(
+    ({ relatedIdentifier, ...attributes }) =>
+      element("relatedIdentifier", relatedIdentifier, attributes),
+  );
 
   const fundingReferences = collection.fundingReferences.map((funding) => {
     const parts = [
@@ -157,7 +124,13 @@ export const buildDataciteXml = (collection: PublishedCollection) => {
       "xsi:schemaLocation":
         "http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.7/metadata.xsd",
     })}>`,
-    `  ${element("identifier", collection.links.html, { identifierType: "URL" })}`,
+    `  ${
+      collection.doi
+        ? element("identifier", collection.doi, { identifierType: "DOI" })
+        : element("identifier", collection.links.html, {
+            identifierType: "URL",
+          })
+    }`,
     // DataCite requires at least one creator; :unav marks it as unavailable
     ...group(
       "creators",
@@ -176,6 +149,16 @@ export const buildDataciteXml = (collection: PublishedCollection) => {
       ),
     ),
     ...group("dates", dates),
+    ...group(
+      "alternateIdentifiers",
+      collection.doi
+        ? [
+            element("alternateIdentifier", collection.links.html, {
+              alternateIdentifierType: "URL",
+            }),
+          ]
+        : [],
+    ),
     `  ${element("version", collection.version)}`,
     ...group(
       "rightsList",

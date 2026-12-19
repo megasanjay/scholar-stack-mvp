@@ -74,8 +74,15 @@ export default defineEventHandler(async (event) => {
     where: { id: version.id },
   });
 
+  const dois = await collectionDois(version.collectionId);
+
   return {
     ...version,
+    dois: {
+      collection: dois.collection,
+      enabled: dois.enabled,
+      version: dois.versions.get(version.id) ?? null,
+    },
     endDate: formatPartialDate(version.endDate, version.endDatePrecision),
     startDate: formatPartialDate(version.startDate, version.startDatePrecision),
     isLatestVersion:

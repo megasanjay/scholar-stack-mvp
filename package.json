@@ -21,6 +21,7 @@
     "scripts:backfill:version-identity": "tsx ./scripts/backfill-version-identity.ts",
     "scripts:prune:activity": "tsx ./scripts/prune-activity.ts",
     "scripts:remind:agent-expiry": "tsx ./scripts/remind-agent-expiry.ts",
+    "scripts:queue:dois": "tsx ./scripts/queue-dois.ts",
     "scripts:sync:identifiers": "tsx ./scripts/sync-identifiers.ts",
     "scrapers:run": "tsx ./scrapers/run.ts",
     "scripts:assign:workspace:slug": "tsx ./scripts/assign-workspace-slug.ts",
