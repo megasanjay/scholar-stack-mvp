@@ -6,7 +6,13 @@ const adapter = new PrismaPg({
 });
 
 const prismaClientSingleton = () => {
-  return new PrismaClient({ adapter });
+  // Version.provenance is an internal record, so it is left out of every result
+  // unless a query selects it. The cast keeps the client interchangeable with
+  // Prisma.TransactionClient; the types still list the column
+  return new PrismaClient({
+    adapter,
+    omit: { version: { provenance: true } },
+  }) as unknown as PrismaClient;
 };
 
 // eslint-disable-next-line no-shadow-restricted-names

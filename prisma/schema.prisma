@@ -324,6 +324,12 @@ model Version {
   published   Boolean   @default(false)
   publishedOn DateTime?
 
+  // What agents changed and who approved it: a VersionProvenance
+  // (shared/types/provenance.d.ts). Written once, when publishing, so it
+  // outlives the activity log. Null for drafts and for versions published
+  // before it was recorded
+  provenance Json?
+
   views Int @default(0)
 
   created DateTime @default(now())

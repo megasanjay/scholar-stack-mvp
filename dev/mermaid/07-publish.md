@@ -49,7 +49,8 @@ sequenceDiagram
     API-->>UI: 422 write a changelog
   end
   API->>DB: collectionNextVersionName (calver inc from last published)
-  API->>DB: updateMany draft SET published, name, publishedOn<br/>WHERE id AND published = false
+  API->>DB: draftProvenance (draft's actions + its activity entries)<br/>before either is cleared
+  API->>DB: updateMany draft SET published, name, publishedOn, provenance<br/>WHERE id AND published = false
   alt count ≠ 1 (someone else published first)
     API->>DB: ROLLBACK
     API-->>UI: 409 already being published
@@ -62,6 +63,16 @@ sequenceDiagram
   API-->>UI: 201 success
   Note over UI: Version is public at /view/v{versionId}<br/>(unless collection is private)
 ```
+
+## Provenance
+
+Activity entries are pruned after a year, so publishing saves a summary in `Version.provenance` ([VersionProvenance](../../shared/types/provenance.d.ts)). It is written once, in the publish transaction, and never changed.
+
+- **Contents:** for each agent its name, the dates of its first and last change, and how many resources and relations it added, edited and removed; the name of the person who published; and which of the version's resources an agent added, including those carried over from earlier versions.
+- **What counts** is the draft's final state ([buildProvenance](../../shared/utils/provenance.ts)). Something added and removed again doesn't. A resource an agent added stays the agent's after a person edits it, unlike the label in the draft. Agents are told apart by name.
+- **For members only.** The pages where a draft's resources and relations are reviewed show what agents changed so far (`GET .../provenance/draft`), the publish page previews the record, and the Activity page lists it for every published version (`GET .../provenance`). It isn't on the public pages, in the public API or in exports. The Prisma client leaves the column out unless a query selects it ([prisma.ts](../../server/utils/prisma.ts)), so routes that return whole versions don't expose it.
+- **`null` means not recorded**, not "no agents": the version was published earlier, or by a script. Resources agents added in such a version are not counted in later ones.
+- **Names are stored**, unlike in the activity log, so the approver's name outlives their account. The publish page says so.
 
 ## Discarding the draft
 

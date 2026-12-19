@@ -756,6 +756,12 @@ const duplicationRelationExists = computed(() => {
       </UPageHeader>
 
       <UPageBody>
+        <ProvenanceDraft
+          :collectionid="collectionid"
+          :revision="allRelations"
+          class="mb-6"
+        />
+
         <div>
           <UEmpty
             v-if="showAgentOnly && Object.keys(groupedResources).length === 0"

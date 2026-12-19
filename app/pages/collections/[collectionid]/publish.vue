@@ -78,6 +78,7 @@ const {
 } = await useFetch<{
   errors: ValidationError[];
   nextVersion: string;
+  provenance: VersionProvenance | null;
   valid: boolean;
 }>(`/api/collections/${collectionid}/validate`, {
   lazy: true,
@@ -892,6 +893,19 @@ const publishCollection = async () => {
                   </span>
                 </li>
               </ul>
+            </UCard>
+
+            <UCard v-if="validationResults?.provenance">
+              <template #header>
+                <h2 class="font-semibold">Provenance</h2>
+              </template>
+
+              <ProvenanceSummary :provenance="validationResults.provenance" />
+
+              <p class="mt-4 text-xs text-(--ui-text-muted)">
+                Kept with this version as a permanent record, including your
+                name, even if you delete your account. It isn't shown publicly.
+              </p>
             </UCard>
 
             <UCard>

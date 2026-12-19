@@ -74,7 +74,7 @@ Personal workspaces have this log too. With one person in them, it is mostly age
 ## Privacy
 
 - **Who can see it:** see the table at the top (`collectionMinViewerPermission`, `workspaceMinAdminPermission`). Neither log is part of the public pages or exports, and agents can't read them.
-- **Names are looked up, not stored.** Entries point to the person who made a change (`userId`) and, for team changes, the one it was about (`subjectId`). Deleting an account clears both, and the log shows "Deleted user". Don't put a person's name in `summary`, or it would outlive their account.
+- **Names are looked up, not stored.** Entries point to the person who made a change (`userId`) and, for team changes, the one it was about (`subjectId`). Deleting an account clears both, and the log shows "Deleted user". Don't put a person's name in `summary`, or it would outlive their account. A published version's [provenance](07-publish.md#provenance) does keep its approver's name.
 - **Email addresses are never shown.** Someone without a name is an "Unnamed user".
 - **A collection's log belongs to it.** It moves with it to another workspace, whose members can then see the earlier history, and is deleted with it.
 - **A workspace's log stays with the workspace**, including entries about collections and people that have left.
@@ -83,4 +83,4 @@ Personal workspaces have this log too. With one person in them, it is mostly age
 
 [scripts/prune-activity.ts](../../scripts/prune-activity.ts) (`pnpm scripts:prune:activity`) deletes collection entries older than a year. A [GitHub Actions workflow](../../.github/workflows/prune-activity.yml) runs it every Sunday, using the `DATABASE_URL` repository secret. It can also be started by hand, where it only counts entries unless `dry-run` is unchecked.
 
-Entries of a draft that is still open are kept, because they label what agents changed. Workspace entries are kept for as long as the workspace exists.
+Entries of a draft that is still open are kept, because they label what agents changed and publishing works out the version's permanent [provenance](07-publish.md#provenance) from them. Workspace entries are kept for as long as the workspace exists.

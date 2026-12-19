@@ -21,7 +21,11 @@ const { collectionid } = route.params as { collectionid: string };
       />
 
       <UPageBody>
-        <ActivityFeed :url="`/api/collections/${collectionid}/activity`" />
+        <div class="flex flex-col gap-10">
+          <ProvenanceVersions :collectionid="collectionid" />
+
+          <ActivityFeed :url="`/api/collections/${collectionid}/activity`" />
+        </div>
       </UPageBody>
     </UPage>
   </UContainer>

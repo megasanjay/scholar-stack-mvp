@@ -293,6 +293,12 @@ const STAT_ICON_CLASSES: Record<string, string> = {
             description="Resources in a published version can't be changed. Start a new draft version to add or edit resources."
           />
 
+          <ProvenanceDraft
+            v-if="!isPublished"
+            :collectionid="collectionid"
+            :revision="collection"
+          />
+
           <!-- Stats -->
           <div
             v-if="resources.length"

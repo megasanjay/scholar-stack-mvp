@@ -102,7 +102,7 @@ The review request's notification opens the draft filtered to what agents change
 
 Agent changes go into the same [activity log](18-activity-log.md) as everyone else's, with the agent's name and the person it acted as. The workspace's agent settings list the latest 50 made by agents. Creating and revoking tokens is recorded in the workspace's log, for its owners and admins.
 
-A draft's resources and relations are labeled when an agent was the last to change them (`draftAgentNames`). The label goes away once a person edits the item, and publishing starts a new draft without labels.
+A draft's resources and relations are labeled when an agent was the last to change them (`draftAgentNames`). The label goes away once a person edits the item, and publishing starts a new draft without labels. What agents contributed is saved in the published version for good: see [Provenance](07-publish.md#provenance).
 
 ## Risks and limits
 

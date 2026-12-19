@@ -110,6 +110,7 @@ erDiagram
     json fundingReferences
     bool published
     datetime publishedOn
+    json provenance "set when published"
     string changelog
   }
   Resource {

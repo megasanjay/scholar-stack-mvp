@@ -1,5 +1,7 @@
+import type { Prisma } from "#shared/generated/client";
+
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  const { user } = await requireUserSession(event);
   await collectionMinAdminPermission(event);
 
   const { collectionid } = event.context.params as { collectionid: string };
@@ -87,10 +89,15 @@ export default defineEventHandler(async (event) => {
 
       const name = await collectionNextVersionName(collectionId, tx);
 
+      // Also before the draft is claimed: it needs the draft's actions, and
+      // the version published before this one
+      const provenance = await draftProvenance(draftVersion, user.id, tx);
+
       const claimed = await tx.version.updateMany({
         data: {
           changelog,
           name,
+          provenance: provenance as unknown as Prisma.InputJsonObject,
           published: true,
           publishedOn: new Date(), // todo: update this as a utc datetime
         },

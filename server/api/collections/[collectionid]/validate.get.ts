@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  await requireUserOrAgent(event);
+  const { agent, userId } = await requireUserOrAgent(event);
   await collectionMinViewerPermission(event);
 
   const { collectionid } = event.context.params as { collectionid: string };
@@ -20,9 +20,18 @@ export default defineEventHandler(async (event) => {
 
   const validationResults = await validateCollectionDraftVersion(event);
 
+  // Shown to whoever is about to publish. Agents can't
+  const draft = agent
+    ? null
+    : await prisma.version.findFirst({
+        select: { id: true, collectionId: true },
+        where: { collectionId, published: false },
+      });
+
   return {
     errors: validationResults.errors || [],
     nextVersion: await collectionNextVersionName(collectionId),
+    provenance: draft ? await draftProvenance(draft, userId) : null,
     statusCode: 200,
     valid: validationResults.valid || false,
   };

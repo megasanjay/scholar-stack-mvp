@@ -25,4 +25,4 @@ flowchart TD
 
 Once the transaction is saved, the user's uploaded image and those of the deleted workspaces are removed from storage.
 
-Agent tokens cascade too, so the person's agents stop working. Their entries in the [activity log](18-activity-log.md) stay, shown as "Deleted user". Workspaces with other members also record that someone left, and who became the owner if the only owner did.
+Agent tokens cascade too, so the person's agents stop working. Their entries in the [activity log](18-activity-log.md) stay, shown as "Deleted user". Versions they published keep their name as the approver, in the version's [provenance](07-publish.md#provenance). Workspaces with other members also record that someone left, and who became the owner if the only owner did.
