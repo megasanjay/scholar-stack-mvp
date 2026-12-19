@@ -370,9 +370,18 @@ month that cite the datasets in my collection, and add them.</code></pre>
           <UAlert
             color="info"
             variant="subtle"
-            icon="i-lucide-shield-check"
+            icon="i-lucide-circle-check"
+            title="What agents can do"
+            description="Agents can add, edit and remove resources and relations in a draft. An agent acts as the person who created its token, and stops working if that person loses access."
+            class="mb-4"
+          />
+
+          <UAlert
+            color="info"
+            variant="subtle"
+            icon="i-lucide-ban"
             title="What agents can't do"
-            description="Agents can add, edit and remove resources and relations in a draft. They can't publish, delete collections, or change settings and members. An agent acts as the person who created its token, and stops working if that person loses access."
+            description="Agents can't publish, delete collections, or change settings and members."
             class="mb-4"
           />
 
