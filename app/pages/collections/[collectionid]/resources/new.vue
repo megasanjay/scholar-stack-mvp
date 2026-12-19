@@ -341,6 +341,9 @@ const disableEditing = computed(() => {
                   are more than 700 types to choose from, covering data
                   repositories, scientific databases, archives and registries.
                   Use a URL if it has nothing more permanent.
+                  <ULink to="/identifiers" target="_blank" class="text-primary"
+                    >See all types</ULink
+                  >
                 </p>
               </template>
 

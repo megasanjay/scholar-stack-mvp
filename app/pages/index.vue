@@ -49,22 +49,91 @@ const problems = [
   },
 ];
 
-// A few of the active types in app/assets/json/prefix.json, which has more than
-// 700. Not imported here, because the file is large
+// A few of the active types in app/assets/json/prefix.json, with its labels and
+// example identifiers. IdentifierTypeMarquee goes through the rest
 const identifierExamples = [
-  "DOI",
-  "arXiv",
-  "PubMed",
-  "GitHub",
-  "PyPI",
-  "Software Heritage",
-  "Gene Expression Omnibus",
-  "Protein Data Bank",
-  "UniProt",
-  "BioProject",
-  "ClinicalTrials.gov",
-  "ISBN",
-  "Wikidata",
+  { label: "DOI", example: "10.1038/nbt1156", icon: "i-lucide-fingerprint" },
+  {
+    label: "Gene Expression Omnibus (GEO)",
+    example: "GDS1234",
+    icon: "i-lucide-database",
+  },
+  {
+    label: "GitHub",
+    example: "identifiers-org/registry",
+    icon: "i-lucide-code",
+  },
+  {
+    label: "Protein Data Bank (PDB)",
+    example: "2gc4",
+    icon: "i-lucide-flask-conical",
+  },
+  { label: "arXiv", example: "0807.4956v1", icon: "i-lucide-file-text" },
+  {
+    label: "ClinicalTrials.gov (NCT)",
+    example: "NCT00222573",
+    icon: "i-lucide-clipboard-list",
+  },
+  {
+    label: "UniProt Knowledgebase (UniProtKB)",
+    example: "P0DP23",
+    icon: "i-lucide-flask-conical",
+  },
+  { label: "ORCID", example: "0000-0002-5355-2576", icon: "i-lucide-user" },
+  {
+    label: "Sequence Read Archive (SRA)",
+    example: "SRX000007",
+    icon: "i-lucide-database",
+  },
+  { label: "PyPI", example: "numpy", icon: "i-lucide-code" },
+  { label: "PubMed (PMID)", example: "16333295", icon: "i-lucide-file-text" },
+  {
+    label: "Research Resource Identifier (RRID)",
+    example: "AB_262044",
+    icon: "i-lucide-flask-conical",
+  },
+  { label: "DANDI Archive", example: "000017", icon: "i-lucide-database" },
+  { label: "ISBN", example: "9781584885658", icon: "i-lucide-book-open" },
+  {
+    label: "Electron Microscopy Data Bank (EMDB)",
+    example: "EMD-1001",
+    icon: "i-lucide-database",
+  },
+  {
+    label: "Software Heritage (SWHID)",
+    example: "1:rev:309cf2674ee7a0749978cf8265ab91a60aea0f7d",
+    icon: "i-lucide-archive",
+  },
+  {
+    label: "Database of Genotypes and Phenotypes (dbGaP)",
+    example: "phs000768.v2.p1",
+    icon: "i-lucide-database",
+  },
+  { label: "ROR", example: "03yrm5c26", icon: "i-lucide-building-2" },
+  { label: "BioProject", example: "PRJDB3", icon: "i-lucide-folder-kanban" },
+  {
+    label: "PubMed Central (PMCID)",
+    example: "PMC3084216",
+    icon: "i-lucide-file-text",
+  },
+  {
+    label: "Addgene Plasmid Repository",
+    example: "50943",
+    icon: "i-lucide-flask-conical",
+  },
+  { label: "PRIDE Project", example: "PXD000440", icon: "i-lucide-database" },
+  {
+    label: "International Generic Sample Number (IGSN)",
+    example: "AU124",
+    icon: "i-lucide-test-tube",
+  },
+  { label: "Wikidata", example: "Q2207226", icon: "i-lucide-globe" },
+  { label: "MetaboLights", example: "MTBLS1", icon: "i-lucide-database" },
+  {
+    label: "European Genome-phenome Archive (EGA) Dataset",
+    example: "EGAD00000000001",
+    icon: "i-lucide-database",
+  },
 ];
 
 // The collection types in app/assets/json/collection-type.json
@@ -424,17 +493,52 @@ const logos = [
           scientific databases, archives and registries. If an output has none,
           use its URL.
         </p>
-
-        <ul class="mt-6 flex flex-wrap justify-center gap-2">
-          <li v-for="example in identifierExamples" :key="example">
-            <UBadge :label="example" color="neutral" variant="subtle" />
-          </li>
-
-          <li>
-            <UBadge label="and many more" color="neutral" variant="outline" />
-          </li>
-        </ul>
       </div>
+
+      <!-- The moving copies repeat, so screen readers get this list instead -->
+      <ul class="sr-only">
+        <li v-for="type in identifierExamples" :key="type.label">
+          {{ type.label }}
+        </li>
+      </ul>
+
+      <!-- Fixed height, so the page doesn't jump when the rows load -->
+      <div
+        class="h-40 space-y-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+        aria-hidden="true"
+      >
+        <ClientOnly>
+          <Vue3Marquee
+            clone
+            pause-on-hover
+            pause-on-reduced-motion
+            :duration="160"
+          >
+            <IdentifierTypeCard
+              v-for="type in identifierExamples"
+              :key="type.label"
+              v-bind="type"
+              class="mx-2"
+            />
+          </Vue3Marquee>
+
+          <IdentifierTypeMarquee
+            :exclude="identifierExamples.map(({ label }) => label)"
+          />
+        </ClientOnly>
+      </div>
+
+      <div class="text-center">
+        <UButton
+          label="See every identifier type"
+          to="/identifiers"
+          color="neutral"
+          variant="link"
+          trailing-icon="i-lucide-arrow-right"
+        />
+      </div>
+
+      <IdentifierCredit class="mx-auto w-full max-w-4xl" />
     </UPageSection>
 
     <!-- How it works -->

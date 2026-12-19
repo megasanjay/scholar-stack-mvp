@@ -29,8 +29,8 @@ const headerItems = computed<NavigationMenuItem[]>(() => [
   },
 ]);
 
-// The mobile menu also carries the Dashboard link, which the bar hides on
-// small screens
+// The mobile menu also carries the Dashboard and Log in links, which the bar
+// hides on small screens
 const mobileItems = computed<NavigationMenuItem[]>(() => [
   ...(isLoggedIn.value
     ? [
@@ -42,6 +42,16 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
       ]
     : []),
   ...headerItems.value,
+  ...(isLoggedIn.value
+    ? []
+    : [
+        {
+          class: "sm:hidden",
+          label: "Log in",
+          icon: "i-lucide-log-in",
+          to: loginPath(route.fullPath),
+        },
+      ]),
 ]);
 </script>
 
@@ -96,7 +106,8 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
             />
           </UTooltip>
 
-          <UColorModeButton />
+          <!-- Also in the footer, for phones -->
+          <UColorModeButton class="hidden sm:inline-flex" />
 
           <USeparator orientation="vertical" class="mx-1 hidden h-5 sm:block" />
 

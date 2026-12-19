@@ -84,11 +84,13 @@ const items = computed<DropdownMenuItem[][]>(() => [
   <AuthState>
     <template #default="{ loggedIn }">
       <div v-if="!loggedIn" class="flex items-center gap-2">
+        <!-- No room on phones, where it is in the public layout's menu -->
         <UButton
           :to="loginLink"
           label="Log in"
           color="neutral"
           variant="ghost"
+          class="hidden sm:inline-flex"
         />
 
         <UButton to="/signup" label="Get started" />

@@ -138,7 +138,7 @@ Each resource and relation has an \`action\`: \`clone\` (unchanged since the las
 
 - \`title\`: required, up to ${MAX_RESOURCE_TITLE_LENGTH} characters.
 - \`description\`: required, but may be \`""\`. Up to ${MAX_RESOURCE_DESCRIPTION_LENGTH} characters.
-- \`identifierType\`: one of ${identifierTypeCount} [identifiers.org](https://registry.identifiers.org) prefixes, from data repositories, scientific databases, archives and registries, or \`url\`. Examples: \`doi\`, \`arxiv\`, \`pubmed\`, \`github\`, \`pypi\`, \`geo\`, \`uniprot\`, \`pdb\`, \`clinicaltrials\`. Use a DOI when the output has one, otherwise the identifier from the repository or database that holds it. Use \`url\` only when there is nothing more stable.
+- \`identifierType\`: one of ${identifierTypeCount} [identifiers.org](https://registry.identifiers.org) prefixes, from data repositories, scientific databases, archives and registries, or \`url\`. \`GET /api/discover/identifier-types\` lists them all with examples; send the \`value\`. Examples: \`doi\`, \`arxiv\`, \`pubmed\`, \`github\`, \`pypi\`, \`geo\`, \`uniprot\`, \`pdb\`, \`clinicaltrials\`. Use a DOI when the output has one, otherwise the identifier from the repository or database that holds it. Use \`url\` only when there is nothing more stable.
 - \`identifier\`: the bare identifier, such as \`10.1038/s41586-020-2649-2\` or \`numpy/numpy\`, not a link. For \`url\`, the full address.
 - \`resourceType\`: required, from the list below.
 - \`resourceSubType\`: optional, from the list below.

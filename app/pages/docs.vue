@@ -476,16 +476,16 @@ Identifier:  doi:10.9898/zenodo.1234567</code></pre>
 
           <p class="text-muted">
             When you add a resource, search the type list for the repository or
-            database it is in. The types come from the
-            <ULink
-              to="https://registry.identifiers.org/registry"
-              target="_blank"
-              class="text-primary"
-              >identifiers.org registry</ULink
-            >. If an output has several identifiers, use the one its publisher
-            or repository asks people to cite. Use a URL only when there is
-            nothing else, because ordinary links can break.
+            database it is in, or
+            <ULink to="/identifiers" class="text-primary"
+              >browse every type</ULink
+            >
+            first. If an output has several identifiers, use the one its
+            publisher or repository asks people to cite. Use a URL only when
+            there is nothing else, because ordinary links can break.
           </p>
+
+          <IdentifierCredit class="mt-6" />
         </section>
 
         <USeparator />
