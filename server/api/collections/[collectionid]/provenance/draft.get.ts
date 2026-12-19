@@ -13,5 +13,9 @@ export default defineEventHandler(async (event) => {
     where: { collectionId, published: false },
   });
 
-  return { provenance: draft ? await draftProvenance(draft, user.id) : null };
+  const [provenance] = await nameAgentOwners([
+    draft ? await draftProvenance(draft, user.id) : null,
+  ]);
+
+  return { provenance: provenance ?? null };
 });

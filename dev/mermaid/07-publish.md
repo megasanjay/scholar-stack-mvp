@@ -68,11 +68,13 @@ sequenceDiagram
 
 Activity entries are pruned after a year, so publishing saves a summary in `Version.provenance` ([VersionProvenance](../../shared/types/provenance.d.ts)). It is written once, in the publish transaction, and never changed.
 
-- **Contents:** for each agent its name, the dates of its first and last change, and how many resources and relations it added, edited and removed; the name of the person who published; and which of the version's resources an agent added, including those carried over from earlier versions.
-- **What counts** is the draft's final state ([buildProvenance](../../shared/utils/provenance.ts)). Something added and removed again doesn't. A resource an agent added stays the agent's after a person edits it, unlike the label in the draft. Agents are told apart by name.
+- **Contents:** for each agent its name, that it is software, who it acted for, the dates of its first and last change, and how many resources and relations it added, edited and removed; the name of the person who published; and which of the version's resources an agent added, including those carried over from earlier versions.
+- **What counts** is the draft's final state ([buildProvenance](../../shared/utils/provenance.ts)). Something added and removed again doesn't. A resource an agent added stays the agent's after a person edits it, unlike the label in the draft. Agents are told apart by name and by who they acted for, so two people's agents with the same name stay separate, and one that got a new token stays the same.
 - **For members only.** The pages where a draft's resources and relations are reviewed show what agents changed so far (`GET .../provenance/draft`), the publish page previews the record, and the Activity page lists it for every published version (`GET .../provenance`). It isn't on the public pages, in the public API or in exports. The Prisma client leaves the column out unless a query selects it ([prisma.ts](../../server/utils/prisma.ts)), so routes that return whole versions don't expose it.
 - **`null` means not recorded**, not "no agents": the version was published earlier, or by a script. Resources agents added in such a version are not counted in later ones.
-- **Names are stored**, unlike in the activity log, so the approver's name outlives their account. The publish page says so.
+- **An agent is its own actor**: software, not a contributor. Its access comes from the person who created its token, but its changes are never counted as theirs, and it is never added to a version's creators.
+- **Who an agent acted for** is saved as an account id (`actedForId`) and the name is looked up when shown ([nameAgentOwners](../../server/utils/provenance/nameAgentOwners.ts)), so it becomes "Deleted user" with the account. Versions published before this was recorded don't have it.
+- **The approver's name is stored**, unlike in the activity log, so the approver's name outlives their account. The publish page says so.
 
 ## Discarding the draft
 

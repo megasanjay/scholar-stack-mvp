@@ -10,14 +10,15 @@ defineProps<{
   <ul class="flex flex-col gap-3 text-sm">
     <li
       v-for="agent in provenance.agents"
-      :key="agent.name"
+      :key="`${agent.actedForId} ${agent.name}`"
       class="flex items-start gap-2.5"
     >
       <UIcon name="i-lucide-bot" class="mt-0.5 size-4 shrink-0" />
 
       <span class="min-w-0">
-        {{ describeAgentChanges(agent) }} by agent
+        {{ describeAgentChanges(agent) }} by the software agent
         <span class="font-medium break-words">{{ agent.name }}</span>
+        {{ agent.actedForName ? `acting for ${agent.actedForName}` : "" }}
 
         <span class="block text-xs text-(--ui-text-dimmed)">
           {{ agentChangeDates(agent) }}

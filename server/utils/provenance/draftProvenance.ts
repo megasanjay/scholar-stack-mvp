@@ -42,7 +42,13 @@ export default async function draftProvenance(
 
   const entries = await client.activity.findMany({
     orderBy: { created: "asc" },
-    select: { action: true, agentName: true, created: true, targetId: true },
+    select: {
+      action: true,
+      agentName: true,
+      created: true,
+      targetId: true,
+      userId: true,
+    },
     where: { ...where, targetId: { not: null } },
   });
 

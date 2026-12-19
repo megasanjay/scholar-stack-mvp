@@ -28,10 +28,14 @@ export default defineEventHandler(async (event) => {
         where: { collectionId, published: false },
       });
 
+  const [provenance] = await nameAgentOwners([
+    draft ? await draftProvenance(draft, userId) : null,
+  ]);
+
   return {
     errors: validationResults.errors || [],
     nextVersion: await collectionNextVersionName(collectionId),
-    provenance: draft ? await draftProvenance(draft, userId) : null,
+    provenance: provenance ?? null,
     statusCode: 200,
     valid: validationResults.valid || false,
   };

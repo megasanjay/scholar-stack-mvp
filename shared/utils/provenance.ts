@@ -11,6 +11,8 @@ interface ProvenanceSource {
     agentName: string | null;
     created: Date;
     targetId: string | null;
+    /** Who made the change, or who the agent acted for */
+    userId: string | null;
   }[];
   /** agentResourceIds of the version published before this one */
   previousAgentResourceIds: string[];
@@ -19,6 +21,13 @@ interface ProvenanceSource {
 }
 
 const noCounts = (): ProvenanceCounts => ({ added: 0, edited: 0, removed: 0 });
+
+/**
+ * Tells agents apart: by name, and by who they acted for, as two people can
+ * give their agents the same name. Null when a person made the change.
+ */
+const agentKey = (entry?: ProvenanceSource["entries"][number]) =>
+  entry?.agentName ? JSON.stringify([entry.userId, entry.agentName]) : null;
 
 const hasCounts = ({ added, edited, removed }: ProvenanceCounts) =>
   added + edited + removed > 0;
@@ -29,8 +38,9 @@ const hasCounts = ({ added, edited, removed }: ProvenanceCounts) =>
  *
  * Only what is left in the draft counts: something added and removed again
  * doesn't. An item an agent added stays the agent's when a person edits it, and
- * one it edited counts for every agent that did. Agents are told apart by name,
- * so one that was given a new token stays the same agent.
+ * one it edited counts for every agent that did. Agents are told apart by
+ * name and by who they acted for, so one that was given a new token stays the
+ * same agent.
  */
 export const buildProvenance = ({
   approvedBy,
@@ -50,20 +60,24 @@ export const buildProvenance = ({
       entriesByTarget.set(entry.targetId, list);
     }
 
-    if (!entry.agentName) continue;
+    const key = agentKey(entry);
+
+    if (!entry.agentName || !key) continue;
 
     const at = entry.created.toISOString();
-    const agent = agents.get(entry.agentName);
+    const agent = agents.get(key);
 
     if (agent) {
       agent.to = at;
     } else {
-      agents.set(entry.agentName, {
+      agents.set(key, {
         name: entry.agentName,
+        actedForId: entry.userId,
         from: at,
         relations: noCounts(),
         resources: noCounts(),
         to: at,
+        type: "software",
       });
     }
   }
@@ -77,11 +91,11 @@ export const buildProvenance = ({
   const count = (
     kind: "relations" | "resources",
     item: DraftItem,
-    creator: string | null | undefined,
+    creator: string | null,
   ) => {
     const history = entriesByTarget.get(item.id) ?? [];
-    const add = (name: string, change: keyof ProvenanceCounts) => {
-      const agent = agents.get(name);
+    const add = (key: string, change: keyof ProvenanceCounts) => {
+      const agent = agents.get(key);
 
       if (agent) agent[kind][change]++;
     };
@@ -91,7 +105,9 @@ export const buildProvenance = ({
         action.endsWith(".delete"),
       );
 
-      if (removal?.agentName) add(removal.agentName, "removed");
+      const remover = agentKey(removal);
+
+      if (remover) add(remover, "removed");
 
       return;
     }
@@ -101,14 +117,16 @@ export const buildProvenance = ({
     if (item.action === "create" && creator) add(creator, "added");
 
     const editors = new Set(
-      history.flatMap(({ action, agentName }) =>
-        action.endsWith(".update") && agentName && agentName !== creator
-          ? [agentName]
-          : [],
-      ),
+      history.flatMap((entry) => {
+        const editor = agentKey(entry);
+
+        return entry.action.endsWith(".update") && editor && editor !== creator
+          ? [editor]
+          : [];
+      }),
     );
 
-    for (const name of editors) add(name, "edited");
+    for (const editor of editors) add(editor, "edited");
   };
 
   const kept = resources.filter(({ action }) => action !== "delete");
@@ -116,7 +134,7 @@ export const buildProvenance = ({
   const agentResourceIds = new Set(previousAgentResourceIds);
 
   for (const resource of resources) {
-    const creator = addedBy(resource.id)?.agentName;
+    const creator = agentKey(addedBy(resource.id));
 
     count("resources", resource, creator);
 
@@ -138,7 +156,7 @@ export const buildProvenance = ({
     // own. They came with the resource
     const creation = addedBy(relation.id) ?? addedBy(relation.sourceId);
 
-    count("relations", relation, creation?.agentName);
+    count("relations", relation, agentKey(creation));
   }
 
   return {

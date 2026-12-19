@@ -14,9 +14,13 @@ export default defineEventHandler(async (event) => {
     where: { collectionId, published: true },
   });
 
-  return versions.map((version) => ({
+  // Null when it was published before provenance was recorded
+  const provenances = await nameAgentOwners(
+    versions.map(({ provenance }) => provenance as VersionProvenance | null),
+  );
+
+  return versions.map((version, index) => ({
     ...version,
-    // Null when it was published before provenance was recorded
-    provenance: version.provenance as VersionProvenance | null,
+    provenance: provenances[index] ?? null,
   }));
 });
