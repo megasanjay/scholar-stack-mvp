@@ -62,9 +62,17 @@ export default async function deleteUserAccount(userId: string) {
         continue;
       }
 
+      // The entries stay, but lose the name once the account is gone
+      const actor = { agent: null, userId };
+
       const otherOwner = others.some((member) => member.role === "owner");
 
       if (role !== "owner" || otherOwner) {
+        await recordActivity(tx, actor, {
+          action: "member.leave",
+          workspaceId: workspace.id,
+        });
+
         continue;
       }
 
@@ -86,6 +94,12 @@ export default async function deleteUserAccount(userId: string) {
             workspaceId: workspace.id,
           },
         },
+      });
+
+      await recordActivity(tx, actor, {
+        action: "owner.promote",
+        subjectId: successor.userId,
+        workspaceId: workspace.id,
       });
     }
 

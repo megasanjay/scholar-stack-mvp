@@ -73,6 +73,17 @@ export default defineEventHandler(async (event) => {
       });
     }
 
+    await logActivity(tx, event, {
+      action: "collection.create",
+      collectionId: created.id,
+    });
+
+    await logActivity(tx, event, {
+      action: "collection.createIn",
+      summary: title,
+      workspaceId: workspaceid,
+    });
+
     return created;
   });
 

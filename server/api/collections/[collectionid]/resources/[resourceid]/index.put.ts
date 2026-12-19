@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
 
   const bodySchema = z
     .object({
@@ -140,28 +140,37 @@ export default defineEventHandler(async (event) => {
     resource.action = "update";
   }
 
-  const updatedResource = await prisma.resource.update({
-    data: {
-      title,
-      action: resource.action || "update",
-      description,
-      identifier,
-      identifierType,
-      resourceSubType: resourceSubType || null,
-      resourceType,
-      versionLabel,
-    },
-    where: {
-      id: resourceid,
-    },
-  });
+  await prisma.$transaction(async (tx) => {
+    // Only a new resource's identifier and version label can change
+    if (resource.action === "create") {
+      await lockDraftVersion(tx, version.id);
+      await requireUniqueResource(tx, version.id, parsedBody.data, resource.id);
+    }
 
-  if (!updatedResource) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "Something went wrong",
+    await tx.resource.update({
+      data: {
+        title,
+        action: resource.action || "update",
+        description,
+        identifier,
+        identifierType,
+        resourceSubType: resourceSubType || null,
+        resourceType,
+        versionLabel,
+      },
+      where: {
+        id: resourceid,
+      },
     });
-  }
+
+    await logActivity(tx, event, {
+      action: "resource.update",
+      collectionId,
+      summary: title,
+      targetId: resource.id,
+      versionId: version.id,
+    });
+  });
 
   await touchCollection(collectionId);
 

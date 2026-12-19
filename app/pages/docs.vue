@@ -18,6 +18,7 @@ const sections = [
   { id: "resources", label: "Resources", icon: "i-lucide-file-text" },
   { id: "relations", label: "Relations", icon: "i-lucide-git-fork" },
   { id: "publishing", label: "Publishing", icon: "i-lucide-send" },
+  { id: "agents", label: "Agents", icon: "i-lucide-bot" },
   { id: "faq", label: "FAQ", icon: "i-lucide-circle-help" },
 ];
 
@@ -73,6 +74,29 @@ const steps = [
     title: "Publish",
     description:
       "Review the changelog and publish a version. Published collections appear in the catalog.",
+  },
+];
+
+const agentSteps = [
+  {
+    title: "Create a token",
+    description:
+      "In your workspace's settings, open Agents and add one. Choose the collections it can edit and when its access ends. The token is shown only once.",
+  },
+  {
+    title: "Set up your agent",
+    description:
+      "Store the token as a secret where your agent runs, for example in an environment variable. Don't paste it into a prompt or a shared document.",
+  },
+  {
+    title: "Tell it what to do",
+    description:
+      "Point it to the agent instructions and say what to look for. Run it whenever you like, or on a schedule.",
+  },
+  {
+    title: "Review and publish",
+    description:
+      "Collection admins get a notification when the agent is done. Changes it made are labeled in the draft. Fix or remove anything wrong, then publish.",
   },
 ];
 
@@ -193,6 +217,12 @@ const faq = [
             title="Roles"
             description="Workspace owners and admins can invite members, change roles and manage settings. Members can create and edit collections."
           />
+
+          <p class="text-muted mt-4">
+            Every workspace has an Activity page in its settings, where owners
+            and admins can see who gave an agent access, joined, left or changed
+            roles.
+          </p>
         </section>
 
         <USeparator />
@@ -205,6 +235,11 @@ const faq = [
             behind it, the code that analyzed it. Each collection keeps a draft
             you can edit freely and a history of published versions, with a
             changelog of what changed between them.
+          </p>
+
+          <p class="text-muted mt-4">
+            The Activity tab shows who changed what, including any agents. Only
+            members of the collection's workspace can see it.
           </p>
         </section>
 
@@ -278,6 +313,75 @@ Identifier:  doi:10.9898/zenodo.1234567</code></pre>
             icon="i-lucide-triangle-alert"
             title="Published versions can't be edited"
             description="To fix a mistake, update the draft and publish a new version."
+          />
+        </section>
+
+        <USeparator />
+
+        <section id="agents" class="scroll-mt-24">
+          <h2 class="mb-2 text-2xl font-semibold">Agents</h2>
+
+          <p class="text-muted mb-6">
+            If you use an AI agent or have a script of your own, it can keep
+            your collections up to date. You run it and choose what it looks
+            for; SciConnect gives it limited access to your drafts.
+          </p>
+
+          <ol class="mb-6 flex flex-col gap-4">
+            <li
+              v-for="(step, index) in agentSteps"
+              :key="step.title"
+              class="flex gap-4"
+            >
+              <span
+                class="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
+              >
+                {{ index + 1 }}
+              </span>
+
+              <div>
+                <p class="font-medium">{{ step.title }}</p>
+
+                <p class="text-muted text-sm">{{ step.description }}</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="text-muted mb-4">For example, you could tell your agent:</p>
+
+          <pre
+            class="bg-elevated mb-4 overflow-x-auto rounded-lg p-4 text-sm whitespace-pre-wrap"
+          ><code>Read https://sciconnect.io/agents.md and follow it. Your token is in
+the SCICONNECT_TOKEN environment variable. Find papers from the last
+month that cite the datasets in my collection, and add them.</code></pre>
+
+          <UButton
+            to="/agents.md"
+            external
+            target="_blank"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-file-text"
+            class="mb-6"
+          >
+            Agent instructions
+          </UButton>
+
+          <UAlert
+            color="info"
+            variant="subtle"
+            icon="i-lucide-shield-check"
+            title="What agents can't do"
+            description="Agents can add, edit and remove resources and relations in a draft. They can't publish, delete collections, or change settings and members. An agent acts as the person who created its token, and stops working if that person loses access."
+            class="mb-4"
+          />
+
+          <UAlert
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-triangle-alert"
+            title="Agents and people share one draft"
+            description="Discarding a draft removes everyone's unpublished changes, not just the agent's. Agents can also make mistakes, so check new resources before you publish."
           />
         </section>
 

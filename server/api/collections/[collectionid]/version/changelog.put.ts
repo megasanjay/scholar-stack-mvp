@@ -68,17 +68,20 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const updatedVersion = await prisma.version.update({
-    data: {
-      changelog,
-    },
-    where: { id: latestVersion.id },
-  });
+  if (changelog !== latestVersion.changelog) {
+    await prisma.$transaction(async (tx) => {
+      await tx.version.update({
+        data: {
+          changelog,
+        },
+        where: { id: latestVersion.id },
+      });
 
-  if (!updatedVersion) {
-    throw createError({
-      message: "Something went wrong",
-      statusCode: 404,
+      await logActivity(tx, event, {
+        action: "changelog.update",
+        collectionId,
+        versionId: latestVersion.id,
+      });
     });
   }
 

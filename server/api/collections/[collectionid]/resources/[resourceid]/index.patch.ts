@@ -4,7 +4,7 @@
  * are deleted outright, so there is nothing to restore for them.
  */
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const { resourceid } = event.context.params as { resourceid: string };
@@ -58,9 +58,19 @@ export default defineEventHandler(async (event) => {
 
   const action = unchanged ? "clone" : "update";
 
-  await prisma.resource.update({
-    data: { action },
-    where: { id: resource.id },
+  await prisma.$transaction(async (tx) => {
+    await tx.resource.update({
+      data: { action },
+      where: { id: resource.id },
+    });
+
+    await logActivity(tx, event, {
+      action: "resource.restore",
+      collectionId,
+      summary: resource.title,
+      targetId: resource.id,
+      versionId: draftVersion.id,
+    });
   });
 
   await touchCollection(collectionId);

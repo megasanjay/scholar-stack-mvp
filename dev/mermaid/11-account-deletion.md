@@ -22,3 +22,5 @@ flowchart TD
   DelUser --> Cascade["Cascades: WorkspaceMember, CollectionAccess,<br/>Starred, Notification, move requests made"]
   Cascade --> Clear["clearUserSession → /login"]
 ```
+
+Agent tokens cascade too, so the person's agents stop working. Their entries in the [activity log](18-activity-log.md) stay, shown as "Deleted user". Workspaces with other members also record that someone left, and who became the owner if the only owner did.

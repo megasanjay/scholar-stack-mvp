@@ -5,12 +5,13 @@
  *   pnpm scripts:truncate:tables --force   # allow a non-local DATABASE_URL
  *
  * Kept: User, LinkedAccount, Workspace, WorkspaceMember,
- * WorkspaceSlugRedirect, Feedback.
+ * WorkspaceSlugRedirect, Feedback, AgentToken.
  *
  * Cleared: Collection and everything that cascades from it (CollectionAccess,
  * CollectionMoveRequest, Starred, Version, Resource, InternalRelation,
- * ExternalRelation), plus Invite and Notification. One TRUNCATE statement, so
- * either every table is cleared or none is.
+ * ExternalRelation, AgentTokenCollection, Activity, including the workspaces'
+ * entries), plus Invite and Notification. One TRUNCATE statement, so either
+ * every table is cleared or none is.
  *
  * Workspace members are kept so `pnpm scripts:seed:demo` can seed straight
  * afterwards.

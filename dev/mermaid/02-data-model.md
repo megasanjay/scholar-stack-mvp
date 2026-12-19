@@ -12,6 +12,9 @@ erDiagram
   User ||--o{ CollectionMoveRequest : "requests"
   User |o--o{ CollectionMoveRequest : "responds to"
 
+  User ||--o{ AgentToken : "agents act as"
+
+  Workspace ||--o{ AgentToken : "limits"
   Workspace ||--o{ WorkspaceMember : "has"
   Workspace ||--o{ Invite : "has pending"
   Workspace ||--o{ Collection : "holds (onDelete Restrict)"
@@ -23,6 +26,15 @@ erDiagram
   Collection ||--o{ CollectionAccess : "grants"
   Collection ||--o{ Starred : "starred by"
   Collection ||--o{ CollectionMoveRequest : "moved by"
+  Collection ||--o{ AgentTokenCollection : "open to"
+  Collection |o--o{ Activity : "history"
+  Workspace |o--o{ Activity : "history"
+
+  AgentToken ||--o{ AgentTokenCollection : "covers"
+  AgentToken |o--o{ Activity : "made"
+  User |o--o{ Activity : "made"
+  User |o--o{ Activity : "is about"
+  Version |o--o{ Activity : "changed"
 
   Version ||--o{ Resource : "contains"
   Version ||--o{ InternalRelation : "contains"
@@ -155,6 +167,34 @@ erDiagram
   Starred {
     string userId PK
     int collectionId PK
+  }
+  AgentToken {
+    string id PK
+    string name
+    string tokenHash UK "SHA-256"
+    string hint "last 4 characters"
+    string userId FK
+    string workspaceId FK
+    bool allCollections
+    datetime expires
+    datetime lastUsed
+  }
+  AgentTokenCollection {
+    string tokenId PK
+    int collectionId PK
+  }
+  Activity {
+    string id PK
+    string action "resource.create | collection.publish | ..."
+    string summary "never a person's name"
+    string targetId "resource or relation, may be gone"
+    int collectionId FK "or workspaceId, never both"
+    string workspaceId FK
+    int versionId FK
+    string userId FK "null once deleted"
+    string subjectId FK "who a team change is about"
+    string agentName "set when an agent did it"
+    string tokenId FK
   }
   Notification {
     string id PK

@@ -1,5 +1,7 @@
 interface ResourceType {
   id: string;
+  // Set when an agent was the last to change it in this draft
+  agentName?: string | null;
   title: string;
   versionLabel: string | null;
   description: string;

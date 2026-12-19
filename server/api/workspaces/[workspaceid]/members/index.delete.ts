@@ -139,6 +139,13 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await logActivity(tx, event, {
+      workspaceId: workspaceid,
+      ...(userid === loggedInUserId
+        ? { action: "member.leave" }
+        : { action: "member.remove", subjectId: userid }),
+    });
+
     // No need to tell users who left on their own
     if (userid !== loggedInUserId) {
       await tx.notification.create({

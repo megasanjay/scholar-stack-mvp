@@ -41,6 +41,12 @@ const leftNavItems = computed<NavigationMenuItem[]>(() => [
     icon: "i-lucide-history",
     active: isActive("/changelog"),
   },
+  {
+    label: "Activity",
+    to: `${basePath}/activity`,
+    icon: "i-lucide-activity",
+    active: isActive("/activity"),
+  },
 ]);
 
 const rightNavItems = computed<NavigationMenuItem[]>(() => [

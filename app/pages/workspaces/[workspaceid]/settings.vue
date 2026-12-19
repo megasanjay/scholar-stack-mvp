@@ -35,6 +35,11 @@ const navItems = computed<NavigationMenuItem[]>(() => [
     to: `${basePath}/hidden-collections`,
     badge: workspace.value?.hiddenCollectionsCount || undefined,
   },
+  {
+    label: "Agents",
+    icon: "i-lucide-bot",
+    to: `${basePath}/agents`,
+  },
   // Only owners and admins can accept or decline move requests
   ...(workspace.value?.role === "member"
     ? []
@@ -44,6 +49,16 @@ const navItems = computed<NavigationMenuItem[]>(() => [
           icon: "i-lucide-folder-input",
           to: `${basePath}/move-requests`,
           badge: workspace.value?.pendingMoveRequestsCount || undefined,
+        },
+      ]),
+  // Only owners and admins can see it
+  ...(workspace.value?.role === "member"
+    ? []
+    : [
+        {
+          label: "Activity",
+          icon: "i-lucide-activity",
+          to: `${basePath}/activity`,
         },
       ]),
 ]);

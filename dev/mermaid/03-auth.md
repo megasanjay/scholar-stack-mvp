@@ -2,6 +2,8 @@
 
 Sessions come from `nuxt-auth-utils`: a sealed, encrypted cookie that holds the user's id, email, name and `emailVerified`. Its `Session` row must exist for the cookie to count: `server/middleware/userSession.ts` checks it on every request, and logging out deletes it, which also ends any copy of the cookie. Sessions last 30 days. Passwords are argon2 hashes (`server/utils/password.ts`). Login and signup are rate limited in memory, per process (`server/utils/rateLimit.ts`).
 
+Agents sign in with a token instead of a session, and only on the routes that accept one: see [17-agent-access.md](17-agent-access.md).
+
 ## Signup
 
 ```mermaid

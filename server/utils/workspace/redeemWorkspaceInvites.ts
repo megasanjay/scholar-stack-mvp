@@ -66,6 +66,14 @@ export default async function redeemWorkspaceInvites(
     skipDuplicates: true,
   });
 
+  for (const { workspace } of invites) {
+    await recordActivity(
+      tx,
+      { agent: null, userId: user.id },
+      { action: "member.join", workspaceId: workspace.id },
+    );
+  }
+
   const name = userDisplayName(user);
 
   await tx.notification.createMany({

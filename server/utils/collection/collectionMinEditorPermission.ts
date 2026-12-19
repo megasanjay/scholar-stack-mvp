@@ -1,8 +1,5 @@
 export default defineEventHandler(async (event) => {
-  const session = await requireUserSession(event);
-
-  const { user } = session;
-  const userId = user.id;
+  const { userId } = await requireUserOrAgent(event);
 
   // Check if the collection exists in the workspace
   const collectionId = await collectionExists(event);

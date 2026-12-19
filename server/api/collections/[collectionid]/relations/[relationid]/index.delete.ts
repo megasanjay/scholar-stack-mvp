@@ -4,7 +4,7 @@
  * restored.
  */
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const { relationid } = event.context.params as { relationid: string };
@@ -15,19 +15,29 @@ export default defineEventHandler(async (event) => {
 
   const where = { id: relationid };
 
-  if (draft.relation.originalRelationId) {
-    const data = { action: "delete" };
+  await prisma.$transaction(async (tx) => {
+    if (draft.relation.originalRelationId) {
+      const data = { action: "delete" };
 
-    if (draft.external) {
-      await prisma.externalRelation.update({ data, where });
+      if (draft.external) {
+        await tx.externalRelation.update({ data, where });
+      } else {
+        await tx.internalRelation.update({ data, where });
+      }
+    } else if (draft.external) {
+      await tx.externalRelation.delete({ where });
     } else {
-      await prisma.internalRelation.update({ data, where });
+      await tx.internalRelation.delete({ where });
     }
-  } else if (draft.external) {
-    await prisma.externalRelation.delete({ where });
-  } else {
-    await prisma.internalRelation.delete({ where });
-  }
+
+    await logActivity(tx, event, {
+      action: "relation.delete",
+      collectionId,
+      summary: draft.relation.type,
+      targetId: relationid,
+      versionId: version.id,
+    });
+  });
 
   await touchCollection(collectionId);
 

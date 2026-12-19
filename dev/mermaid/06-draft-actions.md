@@ -2,13 +2,13 @@
 
 Every resource and relation in a draft carries an `action` that records how it differs from the last published version. The UI uses it to show badges and the changelog; publishing uses it to decide what to keep.
 
-| action | Meaning |
-| --- | --- |
-| `clone` | Copied unchanged from the last published version |
-| `update` | Copied from the last published version, then edited |
-| `create` | New in this draft |
+| action   | Meaning                                                    |
+| -------- | ---------------------------------------------------------- |
+| `clone`  | Copied unchanged from the last published version           |
+| `update` | Copied from the last published version, then edited        |
+| `create` | New in this draft                                          |
 | `delete` | Copied from the last published version, marked for removal |
-| `null` | In a published version (publishing clears actions) |
+| `null`   | In a published version (publishing clears actions)         |
 
 ## Resources
 
@@ -34,6 +34,8 @@ stateDiagram-v2
 ```
 
 A published resource's identifier and version label can't change in a draft. To point at a new DOI or release, create a new version of the resource instead (see [08-resource-new-version.md](08-resource-new-version.md)).
+
+Adding a resource whose identifier and version label are already in the draft is refused with a 409 (`requireUniqueResource`), including when the existing one is marked `delete`: restore it instead. The same goes for a relation with the same source, target and type.
 
 ## Relations (internal and external)
 

@@ -112,6 +112,12 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await logActivity(tx, event, {
+      action: "admin.add",
+      collectionId,
+      subjectId: userid,
+    });
+
     return access;
   });
 

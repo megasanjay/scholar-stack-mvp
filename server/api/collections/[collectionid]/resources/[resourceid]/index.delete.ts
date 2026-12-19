@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const { collectionid, resourceid } = event.context.params as {
@@ -49,8 +49,18 @@ export default defineEventHandler(async (event) => {
 
   // If the resource is new, we can delete it
   if (resource.action === "create") {
-    await prisma.resource.delete({
-      where: { id: resourceid },
+    await prisma.$transaction(async (tx) => {
+      await tx.resource.delete({
+        where: { id: resourceid },
+      });
+
+      await logActivity(tx, event, {
+        action: "resource.delete",
+        collectionId,
+        summary: resource.title,
+        targetId: resourceid,
+        versionId: draftVersion.id,
+      });
     });
 
     await touchCollection(collectionId);
@@ -62,11 +72,21 @@ export default defineEventHandler(async (event) => {
   }
 
   // Mark the resource as deleted
-  await prisma.resource.update({
-    data: {
-      action: "delete",
-    },
-    where: { id: resourceid },
+  await prisma.$transaction(async (tx) => {
+    await tx.resource.update({
+      data: {
+        action: "delete",
+      },
+      where: { id: resourceid },
+    });
+
+    await logActivity(tx, event, {
+      action: "resource.delete",
+      collectionId,
+      summary: resource.title,
+      targetId: resourceid,
+      versionId: draftVersion.id,
+    });
   });
 
   await touchCollection(collectionId);

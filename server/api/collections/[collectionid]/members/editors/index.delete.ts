@@ -117,6 +117,12 @@ export default defineEventHandler(async (event) => {
       await tx.collectionAccess.delete({ where });
     }
 
+    await logActivity(tx, event, {
+      action: "editor.remove",
+      collectionId,
+      subjectId: userid,
+    });
+
     // No need to tell users who left on their own
     if (userid !== loggedInUserId) {
       await tx.notification.create({

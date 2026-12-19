@@ -130,55 +130,58 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const updatedCollection = await prisma.collection.update({
-    data: {
-      type,
-      ...(autoChangelog === undefined ? {} : { autoChangelog }),
-      subjectIdentifier: subject?.identifier ?? null,
-      subjectIdentifierType: subject?.identifierType ?? null,
-    },
-    where: { id: collectionId },
-  });
-
-  if (!updatedCollection) {
-    throw createError({
-      message: "Something went wrong",
-      statusCode: 404,
-    });
-  }
-
   const start = parsePartialDate(startDate);
   const end = parsePartialDate(endDate);
 
-  // Update the version
-  const updatedVersion = await prisma.version.update({
-    data: {
-      collectionTitle: title,
-      collectionDescription: description,
-      // Dedupe case-insensitively, keeping the first spelling
-      keywords: keywords.filter(
-        (keyword, index) =>
-          keywords.findIndex(
-            (other) => other.toLowerCase() === keyword.toLowerCase(),
-          ) === index,
-      ),
-      license,
-      websiteUrl,
-      startDate: start.date,
-      startDatePrecision: start.precision,
-      endDate: end.date,
-      endDatePrecision: end.precision,
-      fundingReferences,
-    },
-    where: { id: latestVersion.id },
-  });
-
-  if (!updatedVersion) {
-    throw createError({
-      message: "Something went wrong",
-      statusCode: 404,
+  await prisma.$transaction(async (tx) => {
+    const updatedCollection = await tx.collection.update({
+      data: {
+        type,
+        ...(autoChangelog === undefined ? {} : { autoChangelog }),
+        subjectIdentifier: subject?.identifier ?? null,
+        subjectIdentifierType: subject?.identifierType ?? null,
+      },
+      where: { id: collectionId },
     });
-  }
+
+    // Update the version
+    const updatedVersion = await tx.version.update({
+      data: {
+        collectionTitle: title,
+        collectionDescription: description,
+        // Dedupe case-insensitively, keeping the first spelling
+        keywords: keywords.filter(
+          (keyword, index) =>
+            keywords.findIndex(
+              (other) => other.toLowerCase() === keyword.toLowerCase(),
+            ) === index,
+        ),
+        license,
+        websiteUrl,
+        startDate: start.date,
+        startDatePrecision: start.precision,
+        endDate: end.date,
+        endDatePrecision: end.precision,
+        fundingReferences,
+      },
+      where: { id: latestVersion.id },
+    });
+
+    const changes = collectionDetailChanges(
+      { ...latestVersion, ...collection },
+      { ...updatedVersion, ...updatedCollection },
+    );
+
+    // The form can be saved without changing anything
+    if (changes.length > 0) {
+      await logActivity(tx, event, {
+        action: "collection.update",
+        collectionId,
+        summary: changes.join(", "),
+        versionId: latestVersion.id,
+      });
+    }
+  });
 
   return {
     message: "Collection updated",

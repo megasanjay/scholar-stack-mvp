@@ -5,7 +5,7 @@
  * relation carried over from a published version is marked for deletion).
  */
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
 
   const body = await parseRelationBody(event, relationUpdateBodySchema);
 
@@ -30,6 +30,8 @@ export default defineEventHandler(async (event) => {
   if (draft.external !== body.external) {
     // The target moved in or out of the collection: replace the relation
     const newRelationId = await prisma.$transaction(async (tx) => {
+      await lockDraftVersion(tx, version.id);
+
       if (draft.relation.originalRelationId) {
         const data = { action: "delete" };
         const where = { id: relationid };
@@ -45,7 +47,26 @@ export default defineEventHandler(async (event) => {
         await tx.internalRelation.delete({ where: { id: relationid } });
       }
 
-      return createDraftRelation(tx, version.id, sourceId, body);
+      const id = await createDraftRelation(tx, version.id, sourceId, body);
+
+      // The old relation may still be listed, marked for deletion
+      await logActivity(tx, event, {
+        action: "relation.delete",
+        collectionId,
+        summary: draft.relation.type,
+        targetId: relationid,
+        versionId: version.id,
+      });
+
+      await logActivity(tx, event, {
+        action: "relation.create",
+        collectionId,
+        summary: body.type,
+        targetId: id,
+        versionId: version.id,
+      });
+
+      return id;
     });
 
     await touchCollection(collectionId);
@@ -58,32 +79,42 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  if (body.external) {
-    await prisma.externalRelation.update({
-      data: {
-        resourceType: body.resourceType,
-        target: body.target,
-        targetType: body.targetType,
-        type: body.type,
-      },
-      where: { id: relationid },
-    });
-  } else {
-    const targetResource = await getRelationTargetResource(
-      version.id,
-      sourceId,
-      body.target,
-    );
+  await prisma.$transaction(async (tx) => {
+    if (body.external) {
+      await tx.externalRelation.update({
+        data: {
+          resourceType: body.resourceType,
+          target: body.target,
+          targetType: body.targetType,
+          type: body.type,
+        },
+        where: { id: relationid },
+      });
+    } else {
+      const targetResource = await getRelationTargetResource(
+        version.id,
+        sourceId,
+        body.target,
+      );
 
-    await prisma.internalRelation.update({
-      data: {
-        resourceType: targetResource.resourceType,
-        targetId: body.target,
-        type: body.type,
-      },
-      where: { id: relationid },
+      await tx.internalRelation.update({
+        data: {
+          resourceType: targetResource.resourceType,
+          targetId: body.target,
+          type: body.type,
+        },
+        where: { id: relationid },
+      });
+    }
+
+    await logActivity(tx, event, {
+      action: "relation.update",
+      collectionId,
+      summary: body.type,
+      targetId: relationid,
+      versionId: version.id,
     });
-  }
+  });
 
   // A relation carried over from a published version is an update only if
   // it now differs from the original

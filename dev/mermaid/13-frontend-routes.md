@@ -32,6 +32,8 @@ flowchart LR
       wsSettings["settings"]
       wsMove["settings/move-requests"]
       wsHidden["settings/hidden-collections"]
+      wsAgents["settings/agents"]
+      wsActivity["settings/activity"]
     end
     subgraph COL["/collections/:collectionid"]
       cHome["index: overview"]
@@ -42,6 +44,7 @@ flowchart LR
       cRel["relations"]
       cCreators["creators"]
       cChangelog["changelog"]
+      cActivity["activity"]
       cPublish["publish"]
       cSettings["settings"]
       cTeam["settings/team"]
@@ -60,6 +63,8 @@ flowchart LR
   org --> viewId
   wsSettings --> wsMove
   wsSettings --> wsHidden
+  wsSettings --> wsAgents
+  wsSettings --> wsActivity
   cSettings --> cTeam
 ```
 

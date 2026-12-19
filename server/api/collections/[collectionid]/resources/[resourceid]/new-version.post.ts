@@ -2,7 +2,7 @@ import { z } from "zod";
 import { createId } from "@paralleldrive/cuid2";
 
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const bodySchema = z
@@ -160,6 +160,9 @@ export default defineEventHandler(async (event) => {
 
   // Create the resource and its relations together so a failure leaves nothing half made
   const newResource = await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, version.id);
+    await requireUniqueResource(tx, version.id, parsedBody.data);
+
     const created = await tx.resource.create({
       data: {
         id: newResourceId,
@@ -213,6 +216,25 @@ export default defineEventHandler(async (event) => {
       await tx.resource.update({
         data: { action: "delete" },
         where: { id: resource.id },
+      });
+    }
+
+    await logActivity(tx, event, {
+      action: "resource.newVersion",
+      collectionId,
+      summary: `${created.title} (${versionLabel})`,
+      targetId: created.id,
+      versionId: version.id,
+    });
+
+    // The replaced resource shows up in the draft as a change of its own
+    if (replaceCurrent) {
+      await logActivity(tx, event, {
+        action: "resource.delete",
+        collectionId,
+        summary: resource.title,
+        targetId: resource.id,
+        versionId: version.id,
       });
     }
 

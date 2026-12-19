@@ -23,6 +23,10 @@ sequenceDiagram
     API-->>E: 400 needs a different one
   end
   API->>DB: BEGIN
+  API->>DB: lock the draft
+  alt identifier + versionLabel already in the draft
+    API-->>E: 409 with the existing resourceId
+  end
   API->>DB: create Resource (action create,<br/>canonicalId = new id, lineageId = old canonicalId,<br/>title/type copied)
   opt cloneRelations
     API->>DB: copy relations where old resource is SOURCE<br/>(skip ones marked delete), action create

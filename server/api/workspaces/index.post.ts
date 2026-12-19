@@ -33,27 +33,29 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const workspace = await prisma.workspace.create({
-    data: {
-      title: parsedBody.data.title,
-      description: parsedBody.data.description,
-      // Personal workspaces are only created at signup
-      type: "organization",
-      WorkspaceMember: {
-        create: {
-          role: "owner",
-          userId,
+  const workspace = await prisma.$transaction(async (tx) => {
+    const created = await tx.workspace.create({
+      data: {
+        title: parsedBody.data.title,
+        description: parsedBody.data.description,
+        // Personal workspaces are only created at signup
+        type: "organization",
+        WorkspaceMember: {
+          create: {
+            role: "owner",
+            userId,
+          },
         },
       },
-    },
-  });
-
-  if (!workspace) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to create workspace",
     });
-  }
+
+    await logActivity(tx, event, {
+      action: "workspace.create",
+      workspaceId: created.id,
+    });
+
+    return created;
+  });
 
   return {
     statusCode: 201,

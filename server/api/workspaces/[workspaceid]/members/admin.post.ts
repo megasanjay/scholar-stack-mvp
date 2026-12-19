@@ -117,6 +117,12 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await logActivity(tx, event, {
+      action: "workspaceAdmin.add",
+      subjectId: userid,
+      workspaceId: workspaceid,
+    });
+
     await tx.notification.create({
       data: {
         title: "You are now a workspace admin",

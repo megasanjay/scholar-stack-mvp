@@ -47,18 +47,27 @@ export default defineEventHandler(async (event) => {
 
   const { title, description } = parsedBody.data;
 
-  const updatedWorkspace = await prisma.workspace.update({
-    data: {
-      title,
-      description,
-    },
-    where: { id: workspaceid },
-  });
+  const changes = [
+    ...(title === workspace.title ? [] : ["Name"]),
+    ...(description === workspace.description ? [] : ["Description"]),
+  ];
 
-  if (!updatedWorkspace) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "Workspace not found",
+  // The form can be saved without changing anything
+  if (changes.length > 0) {
+    await prisma.$transaction(async (tx) => {
+      await tx.workspace.update({
+        data: {
+          title,
+          description,
+        },
+        where: { id: workspaceid },
+      });
+
+      await logActivity(tx, event, {
+        action: "workspace.update",
+        summary: changes.join(", "),
+        workspaceId: workspaceid,
+      });
     });
   }
 

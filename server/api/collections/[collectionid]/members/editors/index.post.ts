@@ -108,6 +108,12 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await logActivity(tx, event, {
+      action: "editor.add",
+      collectionId,
+      subjectId: userid,
+    });
+
     return access;
   });
 

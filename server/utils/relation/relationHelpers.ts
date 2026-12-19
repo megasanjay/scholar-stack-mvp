@@ -229,9 +229,25 @@ export const getRelationTargetResource = async (
   return targetResource;
 };
 
+const throwDuplicateRelation = (relation: {
+  id: string;
+  action: string | null;
+}): never => {
+  throw createError({
+    data: { relationId: relation.id },
+    message:
+      relation.action === "delete"
+        ? "This relation is marked for deletion. Restore it instead."
+        : "This relation already exists",
+    statusCode: 409,
+  });
+};
+
 /**
  * Create a relation of either kind in the draft version.
- * The caller has already checked the source resource.
+ * The caller has already checked the source resource and locked the draft.
+ * Throws a 409 for a duplicate, which validateCollectionDraftVersion would
+ * refuse to publish.
  */
 export const createDraftRelation = async (
   tx: Prisma.TransactionClient,
@@ -240,6 +256,15 @@ export const createDraftRelation = async (
   input: RelationTargetInput,
 ) => {
   if (input.external) {
+    const duplicate = await tx.externalRelation.findFirst({
+      select: { id: true, action: true },
+      where: { sourceId, target: input.target, type: input.type, versionId },
+    });
+
+    if (duplicate) {
+      throwDuplicateRelation(duplicate);
+    }
+
     const externalRelation = await tx.externalRelation.create({
       data: {
         action: "create",
@@ -270,6 +295,23 @@ export const createDraftRelation = async (
       message: "Cannot create a cyclic relation",
       statusCode: 400,
     });
+  }
+
+  // Validation counts the same type in the other direction as a duplicate too
+  const duplicate = await tx.internalRelation.findFirst({
+    select: { id: true, action: true },
+    where: {
+      OR: [
+        { sourceId, targetId: input.target },
+        { sourceId: input.target, targetId: sourceId },
+      ],
+      type: input.type,
+      versionId,
+    },
+  });
+
+  if (duplicate) {
+    throwDuplicateRelation(duplicate);
   }
 
   const internalRelation = await tx.internalRelation.create({

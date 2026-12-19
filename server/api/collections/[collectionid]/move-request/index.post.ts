@@ -91,6 +91,14 @@ export default defineEventHandler(async (event) => {
           toWorkspaceId,
         },
       });
+
+      await logCollectionMove(
+        tx,
+        event,
+        collectionId,
+        fromWorkspaceId,
+        toWorkspaceId,
+      );
     });
 
     return {
@@ -140,6 +148,12 @@ export default defineEventHandler(async (event) => {
         url: `/workspaces/${toWorkspaceId}/settings/move-requests`,
         userId: approver.userId,
       })),
+    });
+
+    await logActivity(tx, event, {
+      action: "move.request",
+      collectionId,
+      summary: `To ${toWorkspace.title}`,
     });
 
     return created;

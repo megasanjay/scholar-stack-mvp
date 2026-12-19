@@ -100,19 +100,23 @@ export default defineEventHandler(async (event) => {
   }
 
   // Update the version with the new creators
-  const updatedVersion = await prisma.version.update({
-    data: {
-      creators: json,
-    },
-    where: { id: version.id },
-  });
-
-  if (!updatedVersion) {
-    throw createError({
-      message: "Something went wrong",
-      statusCode: 404,
+  await prisma.$transaction(async (tx) => {
+    const updated = await tx.version.update({
+      data: {
+        creators: json,
+      },
+      where: { id: version.id },
     });
-  }
+
+    // Compare what the database returns: it may reorder the keys
+    if (JSON.stringify(updated.creators) !== JSON.stringify(version.creators)) {
+      await logActivity(tx, event, {
+        action: "creators.update",
+        collectionId,
+        versionId: version.id,
+      });
+    }
+  });
 
   return {
     creators,

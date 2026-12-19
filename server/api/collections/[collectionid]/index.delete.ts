@@ -68,6 +68,13 @@ export default defineEventHandler(async (event) => {
       });
     }
 
+    // In the workspace's log: the collection's own is deleted with it
+    await logActivity(tx, event, {
+      action: "collection.delete",
+      summary: collectionTitle,
+      workspaceId: workspaceid,
+    });
+
     await tx.notification.createMany({
       data: recipients.map((userId) => ({
         title: "Collection deleted",

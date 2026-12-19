@@ -178,7 +178,8 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        description: "We couldn't create a new resource",
+        description:
+          conflictMessage(error) ?? "We couldn't create a new resource",
         icon: "i-lucide-circle-alert",
       });
     })

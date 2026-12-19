@@ -78,6 +78,8 @@ interface CatalogRelations {
 
 interface AllRelationsItem {
   id: string;
+  // Set when an agent was the last to change it in this draft
+  agentName?: string | null;
   action: string | null;
   external: boolean;
   originalRelationId: string | null;

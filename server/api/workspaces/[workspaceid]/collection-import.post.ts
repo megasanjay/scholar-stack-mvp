@@ -488,6 +488,20 @@ export default defineEventHandler(async (event) => {
         }
       }
 
+      // One entry, not one for each resource and relation
+      await logActivity(tx, event, {
+        action: "collection.import",
+        collectionId: created.id,
+        summary: `${resources.length} ${resources.length === 1 ? "resource" : "resources"}`,
+        versionId: version.id,
+      });
+
+      await logActivity(tx, event, {
+        action: "collection.importIn",
+        summary: title,
+        workspaceId: workspaceid,
+      });
+
       return created;
     },
     { timeout: 30_000 },

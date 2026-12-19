@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinViewerPermission(event);
 
   const { collectionId, workspaceId } = await collectionContext(event);
@@ -45,5 +45,10 @@ export default defineEventHandler(async (event) => {
     ...version.ExternalRelation.map(formatExternalRelation),
   ];
 
-  return relations;
+  const agentNames = await draftAgentNames(version.id);
+
+  return relations.map((relation) => ({
+    ...relation,
+    agentName: agentNames.get(relation.id) ?? null,
+  }));
 });

@@ -74,11 +74,19 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    await prisma.invite.create({
-      data: {
-        emailAddress: user,
+    await prisma.$transaction(async (tx) => {
+      await tx.invite.create({
+        data: {
+          emailAddress: user,
+          workspaceId: workspaceid,
+        },
+      });
+
+      // Without the address: it would outlive the invitation
+      await logActivity(tx, event, {
+        action: "invite.create",
         workspaceId: workspaceid,
-      },
+      });
     });
   } catch (error) {
     if (isUniqueConstraintError(error)) {

@@ -18,6 +18,9 @@ flowchart LR
     b4["Collection admin removed"] --> m4["→ that user"]
     b5["Collection deleted"] --> m5["→ collectionTeamUserIds:<br/>coll. admins + editors +<br/>WS owners/admins, minus actor"]
   end
+  subgraph Agents
+    d1["Agent requests a review"] --> q1["→ coll. admins + WS owners/admins<br/>+ the user it acts as"]
+  end
   subgraph Move requests
     c1["Request created (pending)"] --> o1["→ destination owners/admins"]
     c2["Accepted / declined"] --> o2["→ requester"]

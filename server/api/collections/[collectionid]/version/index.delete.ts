@@ -54,6 +54,11 @@ export default defineEventHandler(async (event) => {
           statusCode: 500,
         });
       }
+
+      await logActivity(tx, event, {
+        action: "collection.discard",
+        collectionId,
+      });
     },
     { timeout: 30_000 },
   );

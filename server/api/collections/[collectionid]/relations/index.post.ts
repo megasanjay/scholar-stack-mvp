@@ -4,7 +4,7 @@
  * (`false`) or an identifier outside of it (`true`).
  */
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
 
   const body = await parseRelationBody(event, relationCreateBodySchema);
 
@@ -16,9 +16,21 @@ export default defineEventHandler(async (event) => {
 
   await getRelationSourceResource(version.id, source);
 
-  const relationId = await prisma.$transaction((tx) =>
-    createDraftRelation(tx, version.id, source, target),
-  );
+  const relationId = await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, version.id);
+
+    const id = await createDraftRelation(tx, version.id, source, target);
+
+    await logActivity(tx, event, {
+      action: "relation.create",
+      collectionId,
+      summary: body.type,
+      targetId: id,
+      versionId: version.id,
+    });
+
+    return id;
+  });
 
   await touchCollection(collectionId);
 

@@ -270,7 +270,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        description: "We couldn't save your resource",
+        description: conflictMessage(error) ?? "We couldn't save your resource",
         icon: "i-lucide-circle-alert",
       });
     })

@@ -36,3 +36,12 @@ export const MAX_IMPORT_RESOURCES = 5000;
 
 /** Most relations of each kind (internal, external) in one import */
 export const MAX_IMPORT_RELATIONS = 20_000;
+
+/** Longest name an agent token can have */
+export const MAX_AGENT_TOKEN_NAME_LENGTH = 60;
+
+/** Longest summary an agent can send with a review request */
+export const MAX_REVIEW_SUMMARY_LENGTH = 1000;
+
+/** How many days an agent token can last. There is no option without an end */
+export const AGENT_TOKEN_LIFETIMES = [30, 90, 180, 365] as const;

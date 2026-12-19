@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  await protectRoute(event);
+  await requireUserOrAgent(event);
   await collectionMinViewerPermission(event);
 
   const { collectionid } = event.context.params as { collectionid: string };

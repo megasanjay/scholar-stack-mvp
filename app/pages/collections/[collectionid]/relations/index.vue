@@ -610,9 +610,10 @@ const saveRelation = async () => {
       title: "Something went wrong",
       color: "error",
       description:
-        drawerAction.value === "Add"
+        conflictMessage(error) ??
+        (drawerAction.value === "Add"
           ? "We couldn't add your relation"
-          : "We couldn't update your relation",
+          : "We couldn't update your relation"),
       icon: "i-lucide-circle-alert",
     });
   } finally {
@@ -902,6 +903,27 @@ const duplicationRelationExists = computed(() => {
                         >
                           {{ getRelationStatus(relation.action)!.label }}
                         </UBadge>
+
+                        <UTooltip
+                          v-if="
+                            relation.agentName &&
+                            !currentCollection?.version?.published &&
+                            getRelationStatus(relation.action)
+                          "
+                          :text="`Last changed by the agent ${relation.agentName}`"
+                        >
+                          <UBadge
+                            color="neutral"
+                            variant="subtle"
+                            size="sm"
+                            icon="i-lucide-bot"
+                            class="max-w-48"
+                          >
+                            <span class="truncate">
+                              {{ relation.agentName }}
+                            </span>
+                          </UBadge>
+                        </UTooltip>
                       </div>
 
                       <div

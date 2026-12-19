@@ -58,6 +58,8 @@ export default defineEventHandler(async (event) => {
       throw noPendingRequest;
     }
 
+    await logActivity(tx, event, { action: "move.cancel", collectionId });
+
     // Tell the approvers it no longer needs a decision
     const notifications = approvers.map((approver) => ({
       title: "Move request withdrawn",

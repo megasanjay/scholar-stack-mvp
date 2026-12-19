@@ -76,3 +76,7 @@ flowchart LR
   UH["PUT collections/:id/unhide"] --> D["delete hidden viewer-only rows,<br/>set hidden = false on others"]
   S & N --> L["Workspace page lists it under<br/>settings → hidden collections"]
 ```
+
+## History
+
+Invitations, members joining and leaving, and role changes are recorded in the workspace's [activity log](18-activity-log.md), which its owners and admins can see.

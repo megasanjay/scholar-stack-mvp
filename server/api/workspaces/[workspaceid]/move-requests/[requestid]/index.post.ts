@@ -101,6 +101,19 @@ export default defineEventHandler(async (event) => {
         moveRequest.fromWorkspaceId,
         workspaceid,
       );
+
+      await logCollectionMove(
+        tx,
+        event,
+        moveRequest.collectionId,
+        moveRequest.fromWorkspaceId,
+        workspaceid,
+      );
+    } else {
+      await logActivity(tx, event, {
+        action: "move.decline",
+        collectionId: moveRequest.collectionId,
+      });
     }
 
     await tx.notification.create({

@@ -3,7 +3,7 @@
  * Only relations carried over from a published version can be restored.
  */
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const { relationid } = event.context.params as { relationid: string };
@@ -33,11 +33,21 @@ export default defineEventHandler(async (event) => {
   const data = { action: updatedAction };
   const where = { id: relationid };
 
-  if (draft.external) {
-    await prisma.externalRelation.update({ data, where });
-  } else {
-    await prisma.internalRelation.update({ data, where });
-  }
+  await prisma.$transaction(async (tx) => {
+    if (draft.external) {
+      await tx.externalRelation.update({ data, where });
+    } else {
+      await tx.internalRelation.update({ data, where });
+    }
+
+    await logActivity(tx, event, {
+      action: "relation.restore",
+      collectionId,
+      summary: draft.relation.type,
+      targetId: relationid,
+      versionId: version.id,
+    });
+  });
 
   await touchCollection(collectionId);
 

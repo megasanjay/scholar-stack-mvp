@@ -143,6 +143,21 @@ const status = computed(() => {
           {{ status.label }}
         </UBadge>
 
+        <UTooltip
+          v-if="status && resource.agentName"
+          :text="`Last changed by the agent ${resource.agentName}`"
+        >
+          <UBadge
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            icon="i-lucide-bot"
+            class="relative z-10 max-w-48"
+          >
+            <span class="truncate">{{ resource.agentName }}</span>
+          </UBadge>
+        </UTooltip>
+
         <UBadge
           v-if="resource.filledIn === false"
           color="warning"

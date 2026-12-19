@@ -94,6 +94,12 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await logActivity(tx, event, {
+      action: "admin.remove",
+      collectionId,
+      subjectId: userid,
+    });
+
     await tx.notification.create({
       data: {
         title: "Collection admin access removed",

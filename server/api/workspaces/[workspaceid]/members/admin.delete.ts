@@ -119,6 +119,12 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await logActivity(tx, event, {
+      action: "workspaceAdmin.remove",
+      subjectId: userid,
+      workspaceId: workspaceid,
+    });
+
     await tx.notification.create({
       data: {
         title: "Workspace admin access removed",

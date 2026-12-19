@@ -2,7 +2,7 @@ import { z } from "zod";
 import { createId } from "@paralleldrive/cuid2";
 
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const { collectionid } = event.context.params as { collectionid: string };
@@ -99,26 +99,39 @@ export default defineEventHandler(async (event) => {
   const resourceId = createId();
 
   // Add the resource to the collection version
-  const resource = await prisma.resource.create({
-    data: {
-      id: resourceId,
-      title,
-      action: "create",
-      canonicalId: resourceId,
-      description,
-      identifier,
-      identifierType,
-      resourceSubType: resourceSubType || null,
-      resourceType,
+  await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, version.id);
+    await requireUniqueResource(tx, version.id, parsedBody.data);
+
+    await tx.resource.create({
+      data: {
+        id: resourceId,
+        title,
+        action: "create",
+        canonicalId: resourceId,
+        description,
+        identifier,
+        identifierType,
+        resourceSubType: resourceSubType || null,
+        resourceType,
+        versionId: version.id,
+        versionLabel: versionLabel || null,
+      },
+    });
+
+    await logActivity(tx, event, {
+      action: "resource.create",
+      collectionId,
+      summary: title,
+      targetId: resourceId,
       versionId: version.id,
-      versionLabel: versionLabel || null,
-    },
+    });
   });
 
   await touchCollection(collectionId);
 
   return {
-    resourceId: resource.id,
+    resourceId,
     statusCode: 201,
   };
 });

@@ -46,19 +46,21 @@ flowchart LR
   CMa --> r6["publish, discard draft<br/>edit collection settings<br/>add / remove editors, promote to admin<br/>view move request"]
 ```
 
+Agent tokens go through the same viewer and editor checks as the user they act as, plus the token's own limits: see [17-agent-access.md](17-agent-access.md).
+
 ## Role matrix
 
-| Action | WS owner | WS admin | WS member + coll. admin | WS member + coll. editor | WS member (no access row) |
-| --- | :-: | :-: | :-: | :-: | :-: |
-| View collection | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Edit draft (resources, relations, creators) | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Publish / discard draft / settings | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Manage collection team | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Create collection | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Request a collection move | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Invite / remove workspace members | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Delete never-published collection | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Edit workspace, manage WS admins | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Action                                      | WS owner | WS admin | WS member + coll. admin | WS member + coll. editor | WS member (no access row) |
+| ------------------------------------------- | :------: | :------: | :---------------------: | :----------------------: | :-----------------------: |
+| View collection                             |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
+| Edit draft (resources, relations, creators) |    ✅    |    ✅    |           ✅            |            ✅            |            ❌             |
+| Publish / discard draft / settings          |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
+| Manage collection team                      |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
+| Create collection                           |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
+| Request a collection move                   |    ✅    |    ✅    |           ❌            |            ❌            |            ❌             |
+| Invite / remove workspace members           |    ✅    |    ✅    |           ❌            |            ❌            |            ❌             |
+| Delete never-published collection           |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
+| Edit workspace, manage WS admins            |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
 
 ## Collection team changes
 

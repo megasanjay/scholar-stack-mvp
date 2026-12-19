@@ -51,6 +51,11 @@ model User {
   LinkedAccount LinkedAccount[]
 
   Session Session[]
+
+  AgentToken AgentToken[]
+
+  Activity        Activity[] @relation("ActivityUser")
+  ActivityAboutMe Activity[] @relation("ActivitySubject")
 }
 
 // A signed-in browser. The cookie only counts while its row is here, so
@@ -127,6 +132,9 @@ model Workspace {
 
   MoveRequestsOut CollectionMoveRequest[] @relation("MoveRequestFrom")
   MoveRequestsIn  CollectionMoveRequest[] @relation("MoveRequestTo")
+
+  AgentToken AgentToken[]
+  Activity   Activity[]
 }
 
 // Slugs a workspace used to have, so old /org/<slug> links keep redirecting
@@ -230,6 +238,8 @@ model Collection {
   Starred               Starred[]
   CollectionAccess      CollectionAccess[]
   CollectionMoveRequest CollectionMoveRequest[]
+  AgentTokenCollection  AgentTokenCollection[]
+  Activity              Activity[]
 
   @@index([workspaceId])
 }
@@ -318,6 +328,7 @@ model Version {
   Resource         Resource[]
   InternalRelation InternalRelation[]
   ExternalRelation ExternalRelation[]
+  Activity         Activity[]
 
   // At most one unpublished draft per collection is enforced in code
   // (collectionNewVersion): Prisma can't express a partial unique index
@@ -538,4 +549,99 @@ model Feedback {
 
   @@index([created])
   @@index([userId])
+}
+
+// Lets someone's own agent (a script, a coding agent) edit drafts through the
+// API as that user. It never has more access than the user has at the time of
+// the request, and never more than an editor. Revoking it deletes the row.
+// See dev/mermaid/17-agent-access.md.
+model AgentToken {
+  id String @id @default(cuid())
+
+  name      String
+  tokenHash String @unique // SHA-256 of the token, which is shown only once
+  hint      String // last characters of the token, to tell tokens apart
+
+  // Who it acts as
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Only works on collections while they are in this workspace
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  // Every collection in the workspace, including ones added later. When false,
+  // only those in AgentTokenCollection
+  allCollections Boolean @default(false)
+
+  expires  DateTime
+  lastUsed DateTime?
+
+  created DateTime @default(now())
+
+  AgentTokenCollection AgentTokenCollection[]
+  Activity             Activity[]
+
+  @@index([userId])
+  @@index([workspaceId])
+}
+
+model AgentTokenCollection {
+  tokenId String
+  token   AgentToken @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+
+  collectionId Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@id([tokenId, collectionId])
+  @@index([collectionId])
+}
+
+// Who changed what: people, and agents acting as them. Each entry belongs to
+// either a collection or a workspace (its people, access and which collections
+// it holds), and is deleted with it. Written in the same transaction as the
+// change, and kept after a draft is discarded or a token revoked.
+// See dev/mermaid/18-activity-log.md.
+model Activity {
+  id String @id @default(cuid())
+
+  action  String // an ActivityAction (shared/utils/activity.ts)
+  summary String @default("") // what was changed, e.g. the resource's title. Never a person's name
+
+  // The resource or relation. Not a foreign key: it may be deleted
+  targetId String?
+
+  // Exactly one of these two is set
+  collectionId Int?
+  collection   Collection? @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  workspaceId String?
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  // The version that was changed
+  versionId Int?
+  version   Version? @relation(fields: [versionId], references: [id], onDelete: SetNull)
+
+  // Who made the change, or who the agent acted as. Null once their account is
+  // deleted
+  userId String?
+  user   User?   @relation("ActivityUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  // The person it was done to, for team changes
+  subjectId String?
+  subject   User?   @relation("ActivitySubject", fields: [subjectId], references: [id], onDelete: SetNull)
+
+  // Set when an agent made the change: its token's name at the time
+  agentName String?
+  tokenId   String?
+  token     AgentToken? @relation(fields: [tokenId], references: [id], onDelete: SetNull)
+
+  created DateTime @default(now())
+
+  @@index([collectionId, created])
+  @@index([workspaceId, created])
+  @@index([versionId, created])
+  @@index([userId])
+  @@index([subjectId])
+  @@index([tokenId])
 }

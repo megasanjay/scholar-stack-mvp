@@ -78,10 +78,12 @@ export default defineEventHandler(async (event) => {
        * Claim the draft first. A concurrent publish of the same draft waits on
        * this row lock, then matches no rows and rolls back.
        */
+      const name = await collectionNextVersionName(collectionId, tx);
+
       const claimed = await tx.version.updateMany({
         data: {
           changelog,
-          name: await collectionNextVersionName(collectionId, tx),
+          name,
           published: true,
           publishedOn: new Date(), // todo: update this as a utc datetime
         },
@@ -164,6 +166,19 @@ export default defineEventHandler(async (event) => {
           statusCode: 500,
         });
       }
+
+      await logActivity(tx, event, {
+        action: "collection.publish",
+        collectionId,
+        summary: name,
+        versionId: draftVersion.id,
+      });
+
+      await logActivity(tx, event, {
+        action: "collection.publishIn",
+        summary: `${draftVersion.collectionTitle || "Untitled collection"}, ${name}`,
+        workspaceId: workspaceid,
+      });
     },
     { timeout: 30_000 },
   );

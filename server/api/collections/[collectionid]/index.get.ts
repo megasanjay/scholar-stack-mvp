@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event);
+  await requireUserOrAgent(event);
 
   await collectionMinViewerPermission(event);
 
@@ -30,7 +30,14 @@ export default defineEventHandler(async (event) => {
     where: { collectionId },
   });
 
-  const resources = latestVersion?.Resource ?? [];
+  const agentNames = latestVersion
+    ? await draftAgentNames(latestVersion.id)
+    : new Map<string, string>();
+
+  const resources = (latestVersion?.Resource ?? []).map((resource) => ({
+    ...resource,
+    agentName: agentNames.get(resource.id) ?? null,
+  }));
 
   const draft =
     latestVersion && !latestVersion.published ? latestVersion : null;

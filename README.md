@@ -109,6 +109,10 @@ The schema is in [prisma/schema.prisma](prisma/schema.prisma), and the generated
 
 The ghost account hosts a **Curated Collections** workspace of real research outputs that an agent finds on the web. [dev/curated-collections/README.md](dev/curated-collections/README.md) has the step-by-step workflow.
 
+### Agents
+
+People can give their own AI agents and scripts a token to edit drafts through the API. Agents read their instructions at `/agents.md`, people at `/docs#agents`. [dev/mermaid/17-agent-access.md](dev/mermaid/17-agent-access.md) covers the design and how to open another route to agents.
+
 ### Dependencies
 
 Dependencies are pinned to exact versions (no `^` or `~`). `pnpm-workspace.yaml` sets a minimum release age of 5 days, so pnpm will not install a release newer than that.

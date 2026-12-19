@@ -69,19 +69,22 @@ export default defineEventHandler(async (event) => {
   }
 
   // Remove the user from the invited members list
-  const deletedRecord = await prisma.invite.deleteMany({
-    where: {
-      emailAddress,
-      workspaceId: workspaceid,
-    },
-  });
-
-  if (!deletedRecord) {
-    throw createError({
-      message: "The user could not be removed from the invited members list",
-      statusCode: 500,
+  await prisma.$transaction(async (tx) => {
+    const { count } = await tx.invite.deleteMany({
+      where: {
+        emailAddress,
+        workspaceId: workspaceid,
+      },
     });
-  }
+
+    // Someone may have answered or cancelled it since
+    if (count > 0) {
+      await logActivity(tx, event, {
+        action: "invite.cancel",
+        workspaceId: workspaceid,
+      });
+    }
+  });
 
   return {
     message: "The user has been removed from the invited members list",
