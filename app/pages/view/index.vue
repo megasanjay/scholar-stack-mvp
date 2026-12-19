@@ -43,7 +43,11 @@ const parsePage = (value: unknown) => {
 
 // The URL is the source of truth, so every view can be linked and shared
 const state = computed(() => ({
-  keyword: toList(route.query.keyword),
+  // Links can carry the same keyword in two spellings; keep the first
+  keyword: toList(route.query.keyword).filter(
+    (item, index, list) =>
+      list.findIndex((other) => isSameKeyword(other, item)) === index,
+  ),
   license: toList(route.query.license),
   org: toList(route.query.org),
   page: parsePage(route.query.page),
@@ -165,10 +169,12 @@ const filtersOpen = ref(false);
 
 const toggleFilter = (filter: ListFilter, value: string) => {
   const current = state.value[filter];
+  const isSame = (item: string) =>
+    filter === "keyword" ? isSameKeyword(item, value) : item === value;
 
   updateQuery({
-    [filter]: current.includes(value)
-      ? current.filter((item) => item !== value)
+    [filter]: current.some(isSame)
+      ? current.filter((item) => !isSame(item))
       : [...current, value],
   });
 };
@@ -253,7 +259,7 @@ const creatorLine = (names: string[]) => {
     <UPage>
       <template #left>
         <UPageAside>
-          <div class="mb-4 flex items-center justify-between">
+          <div class="mb-4 flex h-6 items-center justify-between">
             <h2 class="text-sm font-semibold text-(--ui-text-highlighted)">
               Filters
             </h2>
@@ -264,6 +270,7 @@ const creatorLine = (names: string[]) => {
               color="neutral"
               variant="link"
               label="Clear all"
+              class="px-0"
               @click="clearAll"
             />
           </div>
@@ -279,9 +286,11 @@ const creatorLine = (names: string[]) => {
       <UPageHeader
         title="Catalog"
         description="Search published collections of research resources. Each version is citable and kept as it was published."
+        :ui="{ root: 'border-b-0 pb-6', description: 'mt-2 text-base' }"
       />
 
-      <UPageBody>
+      <!-- The default body spacing is meant for page sections, not a list -->
+      <UPageBody class="mt-0 space-y-4">
         <!-- Search and sort -->
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
           <UInput
@@ -291,6 +300,7 @@ const creatorLine = (names: string[]) => {
             placeholder="Search by title, description, keyword, creator or organization"
             aria-label="Search the catalog"
             class="flex-1"
+            :ui="{ base: 'text-ellipsis' }"
             :loading="isLoading && !!searchInput"
             @keydown.enter="commitSearch"
           >
@@ -334,8 +344,8 @@ const creatorLine = (names: string[]) => {
         </div>
 
         <!-- Result summary and active filters -->
-        <div class="flex flex-wrap items-center gap-2 text-sm">
-          <span class="text-(--ui-text-muted) tabular-nums">
+        <div class="flex min-h-6 flex-wrap items-center gap-2 text-sm">
+          <span class="mr-1 text-(--ui-text-muted) tabular-nums">
             <template v-if="data?.count">
               Showing {{ resultRange }}
               {{ data.count === 1 ? "collection" : "collections" }}
@@ -344,16 +354,18 @@ const creatorLine = (names: string[]) => {
             <template v-else-if="!isLoading">No results</template>
           </span>
 
-          <UBadge
+          <UButton
             v-if="state.q"
-            color="neutral"
+            size="xs"
+            color="primary"
             variant="subtle"
-            class="cursor-pointer"
             trailing-icon="i-lucide-x"
+            :aria-label="`Clear search ${state.q}`"
+            class="max-w-full"
             @click="clearSearch"
           >
-            “{{ state.q }}”
-          </UBadge>
+            <span class="truncate">“{{ state.q }}”</span>
+          </UButton>
 
           <UButton
             v-for="chip in activeChips"
@@ -453,6 +465,7 @@ const creatorLine = (names: string[]) => {
             v-for="item in collections"
             :key="item.id"
             class="group relative transition-colors hover:bg-(--ui-bg-elevated)/50"
+            :ui="{ body: 'p-4 sm:p-5' }"
           >
             <div class="flex gap-4">
               <UAvatar
@@ -462,7 +475,7 @@ const creatorLine = (names: string[]) => {
                 class="hidden shrink-0 rounded-[25%] bg-transparent sm:flex"
               />
 
-              <div class="flex min-w-0 flex-1 flex-col gap-2">
+              <div class="flex min-w-0 flex-1 flex-col gap-3">
                 <div class="flex items-start justify-between gap-3">
                   <div class="min-w-0">
                     <NuxtLink
@@ -476,7 +489,7 @@ const creatorLine = (names: string[]) => {
 
                     <p
                       v-if="item.creators.length"
-                      class="truncate text-sm text-(--ui-text-muted)"
+                      class="mt-0.5 truncate text-sm text-(--ui-text-muted)"
                     >
                       {{ creatorLine(item.creators) }}
                     </p>
@@ -512,7 +525,9 @@ const creatorLine = (names: string[]) => {
                     <UButton
                       size="xs"
                       :color="
-                        state.keyword.includes(keyword) ? 'primary' : 'neutral'
+                        includesKeyword(state.keyword, keyword)
+                          ? 'primary'
+                          : 'neutral'
                       "
                       variant="soft"
                       :aria-label="`Filter by keyword ${keyword}`"
@@ -531,16 +546,15 @@ const creatorLine = (names: string[]) => {
                 </ul>
 
                 <div
-                  class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-(--ui-text-muted)"
+                  class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-(--ui-text-muted)"
                 >
-                  <UBadge
-                    color="neutral"
-                    variant="outline"
-                    size="sm"
-                    :icon="typeOption(item.type).icon"
-                  >
+                  <span class="flex items-center gap-1.5">
+                    <UIcon
+                      :name="typeOption(item.type).icon"
+                      class="size-3.5"
+                    />
                     {{ typeOption(item.type).label }}
-                  </UBadge>
+                  </span>
 
                   <NuxtLink
                     v-if="item.org"
@@ -604,7 +618,7 @@ const creatorLine = (names: string[]) => {
 
         <div
           v-if="data && data.count > data.pageSize"
-          class="mt-4 flex justify-center"
+          class="flex justify-center pt-4"
         >
           <UPagination
             :page="state.page"

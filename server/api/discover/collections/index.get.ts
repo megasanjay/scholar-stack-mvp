@@ -66,11 +66,17 @@ const conditions = (query: CatalogQuery, except?: Filter) => {
     );
   }
 
-  // Keywords narrow: a collection must carry all of the selected ones
-  if (except !== "keyword" && query.keyword.length) {
-    where.push(
-      sql<SqlBool>`${sql.ref("latest.keywords")} @> ARRAY[${sql.join(query.keyword)}]::text[]`,
-    );
+  // Keywords narrow: a collection must carry all of the selected ones.
+  // Authors type them freely, so letter case is ignored.
+  if (except !== "keyword") {
+    for (const keyword of query.keyword) {
+      where.push(
+        sql<SqlBool>`EXISTS (
+          SELECT 1 FROM unnest(${sql.ref("latest.keywords")}) AS kw
+          WHERE lower(kw) = lower(${keyword}::text)
+        )`,
+      );
+    }
   }
 
   return where;
@@ -254,19 +260,26 @@ export default defineEventHandler(async (event) => {
       .orderBy("count", "desc")
       .execute(),
 
-    // Keywords refine the current results, so count within them
+    // Keywords refine the current results, so count within them. Spellings that
+    // differ only by case are one option, labelled with the most common one.
     kysely()
       .selectFrom(
         filtered(query)
-          .select(
-            sql<string>`unnest(${sql.ref("latest.keywords")})`.as("value"),
-          )
+          .select([
+            "latest.collectionId",
+            sql<string>`unnest(${sql.ref("latest.keywords")})`.as("keyword"),
+          ])
           .as("k"),
       )
-      .select((eb) => ["k.value", eb.fn.countAll<string>().as("count")])
-      .groupBy("k.value")
+      .select((eb) => [
+        sql<string>`mode() WITHIN GROUP (ORDER BY ${eb.ref("k.keyword")})`.as(
+          "value",
+        ),
+        eb.fn.count<string>("k.collectionId").distinct().as("count"),
+      ])
+      .groupBy(sql`lower(${sql.ref("k.keyword")})`)
       .orderBy("count", "desc")
-      .orderBy("k.value")
+      .orderBy("value")
       .limit(FACET_KEYWORD_LIMIT)
       .execute(),
   ]);

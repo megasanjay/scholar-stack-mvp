@@ -40,15 +40,16 @@ const licenseLabel = (value: string) =>
 const withSelected = (
   options: FacetOption[],
   selected: string[],
+  isSame = (a: string, b: string) => a === b,
 ): FacetOption[] => [
   ...options,
   ...selected
-    .filter((value) => !options.some((option) => option.value === value))
+    .filter((value) => !options.some((option) => isSame(option.value, value)))
     .map((value) => ({ value, count: 0 })),
 ];
 
 const keywordOptions = computed(() =>
-  withSelected(props.facets.keywords, props.selected.keyword),
+  withSelected(props.facets.keywords, props.selected.keyword, isSameKeyword),
 );
 const licenseOptions = computed(() =>
   withSelected(props.facets.licenses, props.selected.license),
@@ -71,7 +72,7 @@ const visibleKeywords = computed(() => {
   const top = keywordOptions.value.slice(0, KEYWORD_PREVIEW);
   const hiddenSelected = keywordOptions.value
     .slice(KEYWORD_PREVIEW)
-    .filter((option) => props.selected.keyword.includes(option.value));
+    .filter((option) => includesKeyword(props.selected.keyword, option.value));
 
   return [...top, ...hiddenSelected];
 });
@@ -79,7 +80,7 @@ const visibleKeywords = computed(() => {
 
 <template>
   <div class="flex flex-col gap-6">
-    <fieldset v-if="typeOptions.length" class="flex flex-col gap-2">
+    <fieldset v-if="typeOptions.length" class="flex min-w-0 flex-col gap-2">
       <legend class="mb-2 text-sm font-semibold text-(--ui-text-highlighted)">
         Collection type
       </legend>
@@ -110,7 +111,7 @@ const visibleKeywords = computed(() => {
       </div>
     </fieldset>
 
-    <fieldset v-if="orgOptions.length" class="flex flex-col gap-2">
+    <fieldset v-if="orgOptions.length" class="flex min-w-0 flex-col gap-2">
       <legend class="mb-2 text-sm font-semibold text-(--ui-text-highlighted)">
         Organization
       </legend>
@@ -133,7 +134,7 @@ const visibleKeywords = computed(() => {
       </div>
     </fieldset>
 
-    <fieldset v-if="licenseOptions.length" class="flex flex-col gap-2">
+    <fieldset v-if="licenseOptions.length" class="flex min-w-0 flex-col gap-2">
       <legend class="mb-2 text-sm font-semibold text-(--ui-text-highlighted)">
         License
       </legend>
@@ -155,7 +156,7 @@ const visibleKeywords = computed(() => {
       </div>
     </fieldset>
 
-    <fieldset v-if="keywordOptions.length" class="flex flex-col gap-2">
+    <fieldset v-if="keywordOptions.length" class="flex min-w-0 flex-col gap-2">
       <legend class="mb-2 text-sm font-semibold text-(--ui-text-highlighted)">
         Keywords
       </legend>
@@ -166,7 +167,7 @@ const visibleKeywords = computed(() => {
         class="flex items-center justify-between gap-2"
       >
         <UCheckbox
-          :model-value="selected.keyword.includes(option.value)"
+          :model-value="includesKeyword(selected.keyword, option.value)"
           :label="option.value"
           :title="option.value"
           :ui="{ root: 'min-w-0', wrapper: 'min-w-0', label: 'truncate' }"
