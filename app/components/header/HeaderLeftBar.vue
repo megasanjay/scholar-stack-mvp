@@ -67,7 +67,7 @@ const fetchAllWorkspaces = async (workspaceid: string) => {
   workspaceStore.getLoading = false;
 
   if (error.value) {
-    console.log(error);
+    console.error(error.value);
 
     toast.add({
       title: "Something went wrong",
@@ -102,7 +102,7 @@ const fetchAllCollections = async (
   collectionStore.getLoading = false;
 
   if (error.value) {
-    console.log(error);
+    console.error(error.value);
 
     toast.add({
       title: "Something went wrong",
@@ -138,7 +138,7 @@ const fetchAllResources = async (
   resourceStore.getLoading = false;
 
   if (error.value) {
-    console.log(error);
+    console.error(error.value);
 
     toast.add({
       title: "Something went wrong",
@@ -172,6 +172,10 @@ const selectCollection = async (collectionid: string) => {
 
   selectedCollection.value = id;
   collectionStore.getLoading = true;
+
+  // $fetch doesn't send the user's cookies during SSR, so this would be a 401.
+  // The browser looks it up when the page hydrates
+  if (import.meta.server) return;
 
   try {
     const { workspaceId } = await $fetch(`/api/collections/${id}/permissions`);
