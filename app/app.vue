@@ -25,13 +25,15 @@ useHead({
   ],
 });
 
+// The image shown when a page is shared
+const shareImage =
+  "https://kalai.fairdataihub.org/api/generate?title=SciConnect&description=Connect%20the%20papers%2C%20datasets%20and%20code%20behind%20your%20research&app=SciConnect.io&org=fairdataihub";
+
 useSeoMeta({
-  ogImage:
-    "https://kalai.fairdataihub.org/api/generate?title=SciConnect&description=Some%20description%20here%0A&app=SciConnect&org=eyeact",
+  ogImage: shareImage,
   titleTemplate: "%s - SciConnect",
   twitterCard: "summary_large_image",
-  twitterImage:
-    "https://kalai.fairdataihub.org/api/generate?title=SciConnect&description=Some%20description%20here%0A&app=SciConnect&org=eyeact",
+  twitterImage: shareImage,
 });
 </script>
 

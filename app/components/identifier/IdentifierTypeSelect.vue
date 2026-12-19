@@ -12,8 +12,8 @@ const deprecated = computed(() => isIdentifierTypeDeprecated(model.value));
       v-model="model"
       value-key="value"
       :items="identifierTypeOptions"
-      :search-input="{ placeholder: 'Search types...' }"
-      placeholder="DOI"
+      :search-input="{ placeholder: 'Search 700+ types...' }"
+      placeholder="Choose a type"
       class="w-full"
       v-bind="$attrs"
     >

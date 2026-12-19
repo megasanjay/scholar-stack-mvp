@@ -4,7 +4,9 @@ definePageMeta({
 });
 
 useSeoMeta({
-  title: "Home",
+  title: "Connect your research outputs",
+  description:
+    "Bring the papers, datasets, code and protocols behind your research into one collection, show how they relate, and publish versions others can cite.",
 });
 
 const { loggedIn } = useUserSession();
@@ -26,11 +28,72 @@ const heroLinks = computed(() => [
   },
 ]);
 
+const problems = [
+  {
+    title: "Outputs are scattered",
+    description:
+      "The paper is with a journal, the data in a repository and the code on GitHub. Finding one doesn't mean finding the rest.",
+    icon: "i-lucide-unlink",
+  },
+  {
+    title: "Links don't explain themselves",
+    description:
+      "A list of links doesn't say which dataset a paper used, or which code produced a result.",
+    icon: "i-lucide-circle-help",
+  },
+  {
+    title: "Research keeps changing",
+    description:
+      "Data gets corrected and software gets new releases. Readers need to know what belonged together at the time.",
+    icon: "i-lucide-refresh-cw",
+  },
+];
+
+// A few of the active types in app/assets/json/prefix.json, which has more than
+// 700. Not imported here, because the file is large
+const identifierExamples = [
+  "DOI",
+  "arXiv",
+  "PubMed",
+  "GitHub",
+  "PyPI",
+  "Software Heritage",
+  "Gene Expression Omnibus",
+  "Protein Data Bank",
+  "UniProt",
+  "BioProject",
+  "ClinicalTrials.gov",
+  "ISBN",
+  "Wikidata",
+];
+
+// The collection types in app/assets/json/collection-type.json
+const audiences = [
+  {
+    title: "For a project",
+    description:
+      "Share everything behind a study in one link: its data, code, protocols and papers.",
+    icon: "i-lucide-folder-kanban",
+  },
+  {
+    title: "For a researcher",
+    description:
+      "Show your work across projects, including the datasets and software a publication list leaves out.",
+    icon: "i-lucide-user",
+  },
+  {
+    title: "For a lab or institution",
+    description:
+      "Present what your group has produced, and the people behind it, in one place.",
+    icon: "i-lucide-building-2",
+  },
+];
+
 const features = [
   {
     title: "Collections",
     description:
-      "Group the papers, datasets, code and protocols behind a project into one place that tells the whole story.",
+      "Group papers, datasets, code and protocols in one place. Your files stay where they are already published.",
     icon: "i-lucide-layers",
   },
   {
@@ -46,9 +109,9 @@ const features = [
     icon: "i-lucide-history",
   },
   {
-    title: "Persistent identifiers",
+    title: "Citable versions",
     description:
-      "Every published version gets a stable link that can be cited, shared and resolved for years to come.",
+      "Every published version has its own link and never changes, so a citation always leads to what its author saw.",
     icon: "i-lucide-fingerprint",
   },
   {
@@ -69,13 +132,13 @@ const steps = [
   {
     title: "Gather",
     description:
-      "Start a collection and add resources by DOI, URL or other identifier.",
+      "Start a collection and add outputs by their identifiers, from a DOI to a database accession number. There are no files to upload.",
     icon: "i-lucide-plus",
   },
   {
     title: "Connect",
     description:
-      "Link resources to each other and to outside work with typed relations.",
+      "Say how outputs relate to each other and to outside work: this paper cites that dataset, this code is derived from that.",
     icon: "i-lucide-link",
   },
   {
@@ -215,9 +278,9 @@ const logos = [
         </template>
 
         <template #description>
-          SciConnect brings papers, datasets, code and the people behind them
-          into versioned collections, so the links between research outputs are
-          as easy to find as the outputs themselves.
+          Research is more than a paper. SciConnect brings the papers, datasets,
+          code and protocols behind your work into one collection, shows how
+          they relate, and lets you publish versions others can cite.
         </template>
 
         <!-- Product preview -->
@@ -333,6 +396,16 @@ const logos = [
       </p>
     </UContainer>
 
+    <!-- Why -->
+    <UPageSection
+      headline="Why SciConnect"
+      title="Research is published in pieces"
+      description="Each output may have a good home of its own. What gets lost is how they fit together, and that is what SciConnect records."
+      :features="problems"
+      :ui="{ title: 'text-balance' }"
+      class="bg-elevated/40 border-default border-y"
+    />
+
     <!-- Features -->
     <UPageSection
       headline="Features"
@@ -340,7 +413,29 @@ const logos = [
       description="Built around the FAIR principles, so your work stays findable, accessible, interoperable and reusable."
       :features="features"
       :ui="{ title: 'text-balance' }"
-    />
+    >
+      <div class="text-center">
+        <h3 class="text-highlighted text-lg font-semibold">
+          Works with the repositories you already use
+        </h3>
+
+        <p class="text-muted mx-auto mt-1 max-w-2xl">
+          Choose from more than 700 types of identifier, from data repositories,
+          scientific databases, archives and registries. If an output has none,
+          use its URL.
+        </p>
+
+        <ul class="mt-6 flex flex-wrap justify-center gap-2">
+          <li v-for="example in identifierExamples" :key="example">
+            <UBadge :label="example" color="neutral" variant="subtle" />
+          </li>
+
+          <li>
+            <UBadge label="and many more" color="neutral" variant="outline" />
+          </li>
+        </ul>
+      </div>
+    </UPageSection>
 
     <!-- How it works -->
     <UPageSection
@@ -377,10 +472,20 @@ const logos = [
       </ol>
     </UPageSection>
 
+    <!-- Who it's for -->
+    <UPageSection
+      headline="Who it's for"
+      title="One study, one person or a whole institution"
+      description="Choose what your collection is about, and its public page is laid out to match."
+      :features="audiences"
+      :ui="{ title: 'text-balance' }"
+    />
+
     <!-- Agents -->
     <UPageSection
       headline="Agents"
       title="Get help keeping collections up to date"
+      class="bg-elevated/40 border-default border-y"
       description="Already use an AI agent or a script? Give it access to the collections you choose, and let it do some of the legwork."
       :features="agentFeatures"
       :links="[

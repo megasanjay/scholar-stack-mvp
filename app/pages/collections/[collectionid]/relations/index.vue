@@ -37,7 +37,7 @@ const TARGET_LOCATIONS = [
   },
   {
     icon: "mdi:earth",
-    label: "Elsewhere (DOI, URL, …)",
+    label: "Elsewhere (any identifier)",
     value: "external",
   },
 ];
@@ -1176,7 +1176,7 @@ const duplicationRelationExists = computed(() => {
                       <UFormField
                         name="externalTarget"
                         label="Identifier"
-                        help="Paste a DOI, URL, ORCID, or other identifier. We'll try to detect its type."
+                        help="Paste a DOI, a URL or an identifier from a data repository, database or registry. We'll try to detect its type; if we can't, choose from more than 700."
                       >
                         <UInput
                           v-model="form.externalTarget"

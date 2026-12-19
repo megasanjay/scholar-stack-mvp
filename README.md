@@ -2,7 +2,9 @@
 
 Reimagining the links between scientific research outputs and the people who need them.
 
-SciConnect lets researchers group related outputs (datasets, software, papers and more) into versioned **collections**, describe how those outputs relate to each other, and publish them for others to discover. Collections live in personal or organization **workspaces** and are managed by their members.
+The outputs of one study usually end up in different places: the paper with a journal, the data in a repository, the code on GitHub. Each can be found on its own, but how they fit together is easily lost. SciConnect records those connections.
+
+Researchers group related outputs (datasets, software, papers and more) into **collections**, describe how those outputs relate to each other, and publish fixed versions that others can find and cite. SciConnect doesn't host the outputs: they stay where they are published, and collections point to them by their identifiers. More than 700 identifier types are supported, from data repositories, scientific databases, archives and registries. Collections live in personal or organization **workspaces** and are managed by their members.
 
 ## Tech stack
 

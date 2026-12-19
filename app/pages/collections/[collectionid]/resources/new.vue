@@ -337,8 +337,10 @@ const disableEditing = computed(() => {
                 <h2 class="font-semibold">Identifier</h2>
 
                 <p class="text-sm text-(--ui-text-muted)">
-                  A persistent identifier lets others resolve and cite this
-                  resource.
+                  Use the identifier from wherever this resource lives. There
+                  are more than 700 types to choose from, covering data
+                  repositories, scientific databases, archives and registries.
+                  Use a URL if it has nothing more permanent.
                 </p>
               </template>
 
