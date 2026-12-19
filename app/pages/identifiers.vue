@@ -68,7 +68,7 @@ const isFiltered = computed(
 
 const hostname = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
-/** The example with its prefix, such as geo:GDS1234 */
+/** The example with its prefix, such as geo:GDS1234. A URL has no prefix */
 const compactIdentifier = ({
   example,
   value,
@@ -76,7 +76,7 @@ const compactIdentifier = ({
   example: string;
   value: string;
 }) =>
-  example.toLowerCase().startsWith(`${value}:`.toLowerCase())
+  value === "url" || example.toLowerCase().startsWith(`${value}:`.toLowerCase())
     ? example
     : `${value}:${example}`;
 
@@ -112,7 +112,7 @@ watchDebounced(
     <UPage>
       <UPageHeader
         title="Identifier types"
-        description="Every type of identifier you can use for a resource or relation, from data repositories, scientific databases, archives and registries. If an output has none of these, use its URL."
+        description="Every type of identifier you can use for a resource or relation, from data repositories, scientific databases, archives and registries."
         :ui="{ root: 'border-b-0 pb-6', description: 'mt-2 text-base' }"
       />
 

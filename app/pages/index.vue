@@ -490,8 +490,7 @@ const logos = [
 
         <p class="text-muted mx-auto mt-1 max-w-2xl">
           Choose from more than 700 types of identifier, from data repositories,
-          scientific databases, archives and registries. If an output has none,
-          use its URL.
+          scientific databases, archives and registries.
         </p>
       </div>
 
@@ -530,7 +529,7 @@ const logos = [
 
       <div class="text-center">
         <UButton
-          label="See every identifier type"
+          label="View the full list of identifier types"
           to="/identifiers"
           color="neutral"
           variant="link"

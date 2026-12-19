@@ -5,27 +5,31 @@ import { getProviderUrl } from "@/utils/identifierTypes";
  * Every identifier type that can be chosen, with an example. Only what is shown
  * on /identifiers and the landing page, because prefix.json is too large to send.
  */
-const identifierTypes = PREFIX_JSON.filter(
-  ({ deprecated, value }) => !deprecated && value !== "url",
-).map(({ label, placeholder, resources, type, value }) => {
-  // The same provider getProviderUrl picks: the official one, else the first
-  const active = resources.filter(({ deprecated }) => !deprecated);
-  const provider = active.find(({ official }) => official) ?? active[0];
-  const subType = findResourceSubType(type);
-  const resourceType = findResourceType(subType?.parentType ?? type);
+const identifierTypes = PREFIX_JSON.filter(({ deprecated }) => !deprecated).map(
+  ({ label, placeholder, resources, type, value }) => {
+    // The same provider getProviderUrl picks: the official one, else the first
+    const active = resources.filter(({ deprecated }) => !deprecated);
+    const provider = active.find(({ official }) => official) ?? active[0];
+    const subType = findResourceSubType(type);
+    const resourceType = findResourceType(subType?.parentType ?? type);
 
-  return {
-    example: placeholder,
-    // The record on the provider's own site, or else through identifiers.org
-    exampleUrl:
-      getProviderUrl(value, placeholder) ?? identifierLink(value, placeholder),
-    icon: resourceType?.icon ?? "lucide:fingerprint",
-    // What the identifiers usually point to. Some, like DOI, can be anything
-    kind: subType?.label ?? resourceType?.label ?? "Any kind",
-    label,
-    value,
-    websiteUrl: safeHttpUrl(provider?.resourceHomeUrl) ?? null,
-  };
-});
+    return {
+      example: placeholder,
+      // The record on the provider's own site, or else through identifiers.org
+      exampleUrl:
+        getProviderUrl(value, placeholder) ??
+        identifierLink(value, placeholder),
+      icon:
+        value === "url"
+          ? "lucide:link"
+          : (resourceType?.icon ?? "lucide:fingerprint"),
+      // What the identifiers usually point to. Some, like DOI, can be anything
+      kind: subType?.label ?? resourceType?.label ?? "Any kind",
+      label,
+      value,
+      websiteUrl: safeHttpUrl(provider?.resourceHomeUrl) ?? null,
+    };
+  },
+);
 
 export default defineEventHandler(() => identifierTypes);

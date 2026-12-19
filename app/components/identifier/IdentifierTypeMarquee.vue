@@ -30,7 +30,10 @@ const { data } = useLazyFetch("/api/discover/identifier-types", {
 // In a new order on each visit, since nobody stays for the whole list
 const types = computed(() =>
   (data.value ?? [])
-    .filter(({ label }) => !props.exclude?.includes(label))
+    // URL is not from a repository, which is what the cards are there to show
+    .filter(
+      ({ label, value }) => value !== "url" && !props.exclude?.includes(label),
+    )
     .map((type) => ({ order: Math.random(), type }))
     .sort((a, b) => a.order - b.order)
     .map(({ type }) => type),
