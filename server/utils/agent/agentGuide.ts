@@ -160,7 +160,7 @@ To something outside it:
 }
 \`\`\`
 
-Add a relation in one direction only. The reverse is worked out for you. To change one, \`PUT\` the same body without \`source\`, and with the relation's \`updated\` as you last read it.
+Add a relation in one direction only. The reverse is worked out for you, and adding it yourself between two resources in the collection gets a 409. To change one, \`PUT\` the same body without \`source\`, and with the relation's \`updated\` as you last read it.
 
 ### Request a review
 

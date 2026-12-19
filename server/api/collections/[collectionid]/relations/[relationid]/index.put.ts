@@ -76,6 +76,13 @@ export default defineEventHandler(async (event) => {
     }
 
     if (body.external) {
+      await requireUniqueRelation(
+        tx,
+        version.id,
+        { ...body, sourceId },
+        relationid,
+      );
+
       await tx.externalRelation.update({
         data: {
           resourceType: body.resourceType,
@@ -91,6 +98,13 @@ export default defineEventHandler(async (event) => {
         sourceId,
         body.target,
         tx,
+      );
+
+      await requireUniqueRelation(
+        tx,
+        version.id,
+        { ...body, sourceId },
+        relationid,
       );
 
       await tx.internalRelation.update({

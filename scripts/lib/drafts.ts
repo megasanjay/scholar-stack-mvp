@@ -88,7 +88,15 @@ export const validateDraft = async (tx: Tx, versionId: number) => {
 
   const seen = new Set<string>();
 
-  for (const r of version.InternalRelation) {
+  // Publishing removes relations marked for deletion
+  const internalRelations = version.InternalRelation.filter(
+    (r) => r.action !== "delete",
+  );
+  const externalRelations = version.ExternalRelation.filter(
+    (r) => r.action !== "delete",
+  );
+
+  for (const r of internalRelations) {
     if (!isValidRelationType(r.type)) {
       errors.push(`Relation ${r.id} has unknown type ${r.type}`);
     }
@@ -119,7 +127,7 @@ export const validateDraft = async (tx: Tx, versionId: number) => {
 
     if (
       mirror &&
-      version.InternalRelation.some(
+      internalRelations.some(
         (other) =>
           other.sourceId === r.targetId &&
           other.targetId === r.sourceId &&
@@ -132,7 +140,7 @@ export const validateDraft = async (tx: Tx, versionId: number) => {
 
   seen.clear();
 
-  for (const r of version.ExternalRelation) {
+  for (const r of externalRelations) {
     if (!isValidRelationType(r.type) || !isValidResourceType(r.resourceType)) {
       errors.push(`External relation ${r.id} has an unknown type`);
     }

@@ -232,25 +232,83 @@ export const getRelationTargetResource = async (
   return targetResource;
 };
 
-const throwDuplicateRelation = (relation: {
-  id: string;
-  action: string | null;
-}): never => {
-  throw createError({
-    data: { relationId: relation.id },
-    message:
-      relation.action === "delete"
-        ? "This relation is marked for deletion. Restore it instead."
-        : "This relation already exists",
-    statusCode: 409,
+/**
+ * Throw a 409 if the draft already has this relation, which
+ * validateCollectionDraftVersion would refuse to publish. Between two
+ * resources in the collection, the same type or its mirror in the other
+ * direction counts too: B IsCitedBy A repeats A Cites B.
+ *
+ * Call it after lockDraftVersion. Pass `exceptId` when changing a relation.
+ */
+export const requireUniqueRelation = async (
+  tx: Prisma.TransactionClient,
+  versionId: number,
+  relation: {
+    external: boolean;
+    sourceId: string;
+    target: string;
+    type: string;
+  },
+  exceptId?: string,
+) => {
+  const { external, sourceId, target, type } = relation;
+
+  const select = { id: true, action: true };
+  const notSelf = exceptId ? { id: { not: exceptId } } : {};
+
+  const same = external
+    ? await tx.externalRelation.findFirst({
+        select,
+        where: { ...notSelf, sourceId, target, type, versionId },
+      })
+    : await tx.internalRelation.findFirst({
+        select,
+        where: { ...notSelf, sourceId, targetId: target, type, versionId },
+      });
+
+  if (same) {
+    throw createError({
+      data: { relationId: same.id },
+      message:
+        same.action === "delete"
+          ? "This relation is marked for deletion. Restore it instead."
+          : "This relation already exists",
+      statusCode: 409,
+    });
+  }
+
+  if (external) return;
+
+  const mirror = mirrorRelationType(type);
+
+  const reversed = await tx.internalRelation.findMany({
+    select,
+    where: {
+      ...notSelf,
+      sourceId: target,
+      targetId: sourceId,
+      type: { in: mirror ? [type, mirror] : [type] },
+      versionId,
+    },
   });
+
+  // One marked for deletion can be replaced by its reverse
+  const conflict = reversed.find(({ action }) => action !== "delete");
+
+  if (conflict) {
+    throw createError({
+      data: { relationId: conflict.id },
+      message:
+        "This relation already exists in the other direction between these resources",
+      statusCode: 409,
+    });
+  }
 };
 
 /**
  * Create a relation of either kind in the draft version.
  * The caller has already checked the source resource and locked the draft.
- * Throws a 409 for a duplicate, which validateCollectionDraftVersion would
- * refuse to publish.
+ * Throws a 409 for a duplicate or mirrored relation.
  */
 export const createDraftRelation = async (
   tx: Prisma.TransactionClient,
@@ -259,14 +317,7 @@ export const createDraftRelation = async (
   input: RelationTargetInput,
 ) => {
   if (input.external) {
-    const duplicate = await tx.externalRelation.findFirst({
-      select: { id: true, action: true },
-      where: { sourceId, target: input.target, type: input.type, versionId },
-    });
-
-    if (duplicate) {
-      throwDuplicateRelation(duplicate);
-    }
+    await requireUniqueRelation(tx, versionId, { ...input, sourceId });
 
     const externalRelation = await tx.externalRelation.create({
       data: {
@@ -301,22 +352,7 @@ export const createDraftRelation = async (
     });
   }
 
-  // Validation counts the same type in the other direction as a duplicate too
-  const duplicate = await tx.internalRelation.findFirst({
-    select: { id: true, action: true },
-    where: {
-      OR: [
-        { sourceId, targetId: input.target },
-        { sourceId: input.target, targetId: sourceId },
-      ],
-      type: input.type,
-      versionId,
-    },
-  });
-
-  if (duplicate) {
-    throwDuplicateRelation(duplicate);
-  }
+  await requireUniqueRelation(tx, versionId, { ...input, sourceId });
 
   const internalRelation = await tx.internalRelation.create({
     data: {

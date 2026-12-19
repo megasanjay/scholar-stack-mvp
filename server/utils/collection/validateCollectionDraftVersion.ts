@@ -80,8 +80,11 @@ export default defineEventHandler(async (event) => {
     identifiers.push(identifier);
   }
 
+  // Publishing removes relations marked for deletion, so they can't conflict
   // Check if there are any relations with the same source and target
-  const internalRelations = version.InternalRelation;
+  const internalRelations = version.InternalRelation.filter(
+    (relation) => relation.action !== "delete",
+  );
 
   for (const relation of internalRelations) {
     if (relation.sourceId === relation.targetId) {
@@ -136,7 +139,9 @@ export default defineEventHandler(async (event) => {
   seenRelations.clear();
 
   // Check external relations
-  const externalRelations = version.ExternalRelation;
+  const externalRelations = version.ExternalRelation.filter(
+    (relation) => relation.action !== "delete",
+  );
 
   for (const relation of externalRelations) {
     const relationKey = `${relation.sourceId}:${relation.target}:${relation.type}`;

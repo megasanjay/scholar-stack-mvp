@@ -445,6 +445,12 @@ export default defineEventHandler(async (event) => {
         });
       }
 
+      // Relations already created. Repeats are skipped, keeping the first, as
+      // a version with them can't be published
+      const seenRelations = new Set<string>();
+      const relationKey = (source: string, type: string, target: string) =>
+        JSON.stringify([source, type, target]);
+
       // Create internal relations
       if (relations?.internal) {
         for (const relationData of relations.internal) {
@@ -457,6 +463,22 @@ export default defineEventHandler(async (event) => {
             );
             continue;
           }
+
+          const { type } = relationData;
+          const mirror = mirrorRelationType(type);
+          const key = relationKey(newSourceId, type, newTargetId);
+
+          // The same type or its mirror in the other direction counts too
+          if (
+            seenRelations.has(key) ||
+            seenRelations.has(relationKey(newTargetId, type, newSourceId)) ||
+            (mirror &&
+              seenRelations.has(relationKey(newTargetId, mirror, newSourceId)))
+          ) {
+            continue;
+          }
+
+          seenRelations.add(key);
 
           await tx.internalRelation.create({
             data: {
@@ -471,6 +493,8 @@ export default defineEventHandler(async (event) => {
         }
       }
 
+      seenRelations.clear();
+
       // Create external relations
       if (relations?.external) {
         for (const relationData of relations.external) {
@@ -482,6 +506,16 @@ export default defineEventHandler(async (event) => {
             );
             continue;
           }
+
+          const key = relationKey(
+            newSourceId,
+            relationData.type,
+            relationData.target,
+          );
+
+          if (seenRelations.has(key)) continue;
+
+          seenRelations.add(key);
 
           await tx.externalRelation.create({
             data: {

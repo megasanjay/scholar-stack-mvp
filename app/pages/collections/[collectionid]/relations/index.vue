@@ -1327,8 +1327,8 @@ const duplicationRelationExists = computed(() => {
                   v-if="mirrorRelationExists"
                   color="warning"
                   variant="subtle"
-                  title="This relation may already exist"
-                  description="The related resource already has the inverse relation back to this resource. You usually only need one of the two."
+                  title="This relation already exists"
+                  description="The related resource already has the inverse relation back to this resource. Only one of the two is needed."
                 />
 
                 <UAlert
@@ -1347,7 +1347,7 @@ const duplicationRelationExists = computed(() => {
                 icon="material-symbols:save-sharp"
                 size="lg"
                 :loading="savingRelation"
-                :disabled="duplicationRelationExists"
+                :disabled="duplicationRelationExists || mirrorRelationExists"
                 label="Save relation"
                 @click="createForm?.submit()"
               />

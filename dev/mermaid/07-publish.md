@@ -17,6 +17,7 @@ flowchart TD
   D --> D2["no duplicate source + target + type<br/>(internal checks both directions)"]
   D --> D3["IsNewVersionOf / IsPreviousVersionOf / IsVersionOf:<br/>versionLabel on source (and target if internal)"]
   D --> D4["internal: no explicit mirror pair<br/>(mirror comes from relation-type.json)"]
+  D -.- D0["relations marked delete are skipped"]
   C1 & C2 & D1 & D2 & D3 & D4 --> R{"Any errors?"}
   R -- yes --> Bad["{ valid: false, errors: [...] }<br/>shown on /publish"]
   R -- no --> Good["{ valid: true }"]

@@ -31,6 +31,21 @@ export default defineEventHandler(async (event) => {
       });
     }
 
+    // Its replacement may have been added since it was marked for deletion
+    await requireUniqueRelation(
+      tx,
+      version.id,
+      {
+        external: draft.external,
+        sourceId: draft.relation.sourceId,
+        target: draft.external
+          ? draft.relation.target
+          : draft.relation.targetId,
+        type: draft.relation.type,
+      },
+      relationid,
+    );
+
     const action = (await draftRelationChanged(draft, tx)) ? "update" : "clone";
 
     const data = { action };

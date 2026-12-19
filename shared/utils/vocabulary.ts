@@ -8,3 +8,7 @@ export const isValidCollectionType = (type?: string | null) =>
 /** True when the type is one of the DataCite relation types we offer */
 export const isValidRelationType = (type?: string | null) =>
   RELATION_TYPE_JSON.some((t) => t.value === type);
+
+/** The type that says the same from the other side: IsCitedBy for Cites */
+export const mirrorRelationType = (type: string) =>
+  RELATION_TYPE_JSON.find((t) => t.value === type)?.mirror || undefined;
