@@ -394,7 +394,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                   :icon="
                     sortOptions.find((o) => o.value === selectedSort)?.icon
                   "
-                  class="w-44"
+                  class="w-52"
                 />
 
                 <UFieldGroup>

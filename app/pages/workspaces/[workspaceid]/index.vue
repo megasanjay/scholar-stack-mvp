@@ -205,7 +205,7 @@ const clearFilters = () => {
                 sortOptions.find((option) => option.value === sortKey)?.icon
               "
               aria-label="Sort collections"
-              class="ml-auto w-44 shrink-0"
+              class="ml-auto w-52 shrink-0"
             />
           </div>
 
