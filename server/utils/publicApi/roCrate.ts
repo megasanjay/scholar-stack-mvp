@@ -19,7 +19,7 @@ const ref = (entity: { "@id": string }): Reference => ({
 });
 
 /** schema.org types for resources that are works; the rest are CreativeWork */
-const WORK_TYPES: Record<string, string> = {
+const WORK_TYPES: Record<string, string | string[]> = {
   Audiovisual: "MediaObject",
   Book: "Book",
   BookChapter: "Chapter",
@@ -36,7 +36,8 @@ const WORK_TYPES: Record<string, string> = {
   Preprint: "ScholarlyArticle",
   Presentation: "PresentationDigitalDocument",
   Report: "Report",
-  Software: "SoftwareSourceCode",
+  // RO-Crate requires source code to be a File too
+  Software: ["File", "SoftwareSourceCode"],
   Sound: "AudioObject",
 };
 
@@ -50,7 +51,16 @@ const OTHER_TYPES: Record<string, string> = {
   Service: "Service",
 };
 
-const schemaType = (identifierType: string, resourceType?: string | null) => {
+/**
+ * Types RO-Crate treats as data, which must be part of the crate. Works that a
+ * resource only relates to aren't, so they are described as CreativeWork
+ */
+const DATA_TYPES = new Set(["Dataset", "File", "MediaObject"]);
+
+const schemaType = (
+  identifierType: string,
+  resourceType?: string | null,
+): { isWork: boolean; type: string | string[] } => {
   if (identifierType === "orcid") return { isWork: false, type: "Person" };
   if (identifierType === "ror") return { isWork: false, type: "Organization" };
 
@@ -60,6 +70,23 @@ const schemaType = (identifierType: string, resourceType?: string | null) => {
     ? { isWork: false, type: other }
     : { isWork: true, type: WORK_TYPES[resourceType ?? ""] ?? "CreativeWork" };
 };
+
+const relatedType = (identifierType: string, resourceType?: string | null) => {
+  const { type } = schemaType(identifierType, resourceType);
+
+  return [type].flat().some((name) => DATA_TYPES.has(name))
+    ? "CreativeWork"
+    : type;
+};
+
+/** RO-Crate recommends a plain value over a list with one item */
+const unwrapSingles = (entity: Entity) =>
+  Object.fromEntries(
+    Object.entries(entity).map(([property, value]) => [
+      property,
+      Array.isArray(value) && value.length === 1 ? value[0] : value,
+    ]),
+  );
 
 /**
  * An RO-Crate 1.3 metadata document for a published version. The crate is
@@ -199,8 +226,10 @@ export const buildRoCrate = (collection: PublishedCollection) => {
       relation.type,
       describe({
         "@id": targetUrl,
-        "@type": schemaType(relation.targetType, relation.resourceType).type,
+        "@type": relatedType(relation.targetType, relation.resourceType),
         name: relation.target,
+        // Keeps what @type can't say about data outside the crate
+        ...(relation.resourceType && { additionalType: relation.resourceType }),
         url: targetUrl,
       }),
     );
@@ -241,6 +270,6 @@ export const buildRoCrate = (collection: PublishedCollection) => {
         ...(mentions.length && { mentions }),
       },
       ...entities.values(),
-    ],
+    ].map(unwrapSingles),
   };
 };
