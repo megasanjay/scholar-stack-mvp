@@ -116,6 +116,10 @@ const apiEndpoints = [
     description: "The same version as a DataCite JSON record.",
   },
   {
+    path: "/api/v1/collections/{id}/datacite.xml",
+    description: "The same DataCite record as XML.",
+  },
+  {
     path: "/api/v1/collections/{id}/ro-crate",
     description: "The same version as RO-Crate 1.3 linked data.",
   },

@@ -1,5 +1,8 @@
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 
+export const dataciteCollectionType = (type: string) =>
+  COLLECTION_TYPE_JSON.find(({ value }) => value === type)?.label ?? "Other";
+
 /**
  * A DataCite 4.7 record in the JSON form its REST API uses. It has no `doi`: ours
  * aren't registered yet, so the record is identified by its URL instead.
@@ -79,9 +82,7 @@ export const buildDataciteJson = (collection: PublishedCollection) => {
     subjects: [...new Set(collection.keywords)].map((subject) => ({ subject })),
     titles: [{ title: collection.title }],
     types: {
-      resourceType:
-        COLLECTION_TYPE_JSON.find(({ value }) => value === collection.type)
-          ?.label ?? "Other",
+      resourceType: dataciteCollectionType(collection.type),
       resourceTypeGeneral: "Collection",
     },
     url: collection.links.html,

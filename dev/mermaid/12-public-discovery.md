@@ -37,6 +37,7 @@ flowchart LR
   Client(("Script or agent")) --> List["GET /api/v1/collections"] --> Search["searchCatalog<br/>(shared with /view)"]
   Client --> One["GET /api/v1/collections/:identifier"] --> Load
   Client --> DC["GET .../datacite"] --> Load["getPublishedCollection:<br/>published, not private,<br/>only fields its type shows"]
+  Client --> DX["GET .../datacite.xml"] --> Load
   Client --> RO["GET .../ro-crate"] --> Load
   Client --> Spec["GET /api/v1/openapi.json"]
   Load --> Json["JSON"] & Datacite["DataCite JSON<br/>(no DOI until they are registered)"] & Crate["RO-Crate 1.3<br/>(keeps relations)"]

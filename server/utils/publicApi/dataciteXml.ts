@@ -1,54 +1,3 @@
-/**
- * Builds a DataCite Metadata Schema 4.7 XML record for a published
- * collection version. Resource-to-resource relations have no place in a
- * DataCite record, so only the collection's own metadata and its resources
- * (as HasPart) are included; the JSON export keeps everything.
- */
-
-interface DataciteCreator {
-  affiliation?: string | null;
-  creatorName: string;
-  familyName?: string | null;
-  givenName?: string | null;
-  identifier?: string | null;
-  identifierType?: string | null;
-  nameType?: string | null;
-}
-
-interface DataciteFundingReference {
-  funderName: string;
-  funderIdentifier?: string;
-  funderIdentifierType?: string;
-  awardNumber?: string;
-  awardTitle?: string;
-}
-
-interface DataciteResource {
-  identifier: string;
-  identifierType: string;
-  resourceType: string;
-}
-
-export interface DataciteInput {
-  doi: string;
-  title: string;
-  description: string;
-  creators: DataciteCreator[];
-  publisher: string;
-  publishedOn?: string | Date | null;
-  collectionTypeLabel: string;
-  version: string;
-  keywords: string[];
-  license: string;
-  websiteUrl: string;
-  /** Project dates: "2025", "2025-03" or "2025-03-01" */
-  startDate?: string | null;
-  endDate?: string | null;
-  fundingReferences: DataciteFundingReference[];
-  collectionDoi: string;
-  resources: DataciteResource[];
-}
-
 // Not allowed in XML 1.0, even escaped. Pasted text sometimes has them
 const INVALID_XML_CHARACTERS =
   // eslint-disable-next-line no-control-regex
@@ -89,18 +38,13 @@ const group = (name: string, children: string[], depth = 1) => {
   ];
 };
 
-const isoDate = (value?: string | Date | null) =>
-  value ? new Date(value).toISOString().slice(0, 10) : "";
-
-const creatorXml = (creator: DataciteCreator) => {
-  const nameType =
-    creator.nameType === "Organizational" ? "Organizational" : "Personal";
-  const scheme = creator.identifierType
-    ? DATACITE_NAME_IDENTIFIER_SCHEMES[creator.identifierType.toUpperCase()]
-    : undefined;
+const creatorXml = (creator: PublishedCollection["creators"][number]) => {
+  const { nameType } = creator;
+  const scheme =
+    DATACITE_NAME_IDENTIFIER_SCHEMES[creator.identifierType.toUpperCase()];
 
   const parts = [
-    element("creatorName", creator.creatorName, { nameType }),
+    element("creatorName", creator.name, { nameType }),
     nameType === "Personal" && creator.givenName
       ? element("givenName", creator.givenName)
       : "",
@@ -119,14 +63,11 @@ const creatorXml = (creator: DataciteCreator) => {
   return `<creator>${parts.join("")}</creator>`;
 };
 
-const relatedResourceXml = (resource: DataciteResource) => {
-  if (!resource.identifier || !resource.identifierType) return "";
-
-  const prefix = resource.identifierType.toLowerCase();
-  const type = DATACITE_RELATED_IDENTIFIER_TYPES[prefix];
-  const identifier = type
-    ? resource.identifier
-    : identifierLink(prefix, resource.identifier);
+const relatedResourceXml = (
+  resource: PublishedCollection["resources"][number],
+) => {
+  const type = DATACITE_RELATED_IDENTIFIER_TYPES[resource.identifierType];
+  const identifier = type ? resource.identifier : resource.url;
 
   if (!identifier) return "";
 
@@ -141,11 +82,16 @@ const relatedResourceXml = (resource: DataciteResource) => {
   return element("relatedIdentifier", identifier, attributes);
 };
 
-export const buildDataciteXml = (input: DataciteInput): string => {
-  const issued = isoDate(input.publishedOn);
-  const start = input.startDate ?? "";
-  const end = input.endDate ?? "";
-  const year = issued ? issued.slice(0, 4) : String(new Date().getFullYear());
+/**
+ * A DataCite 4.7 record in XML, with the same details as buildDataciteJson:
+ * change them together. DataCite expects a DOI as the identifier, but ours
+ * aren't registered yet, so it's the version's URL for now.
+ */
+export const buildDataciteXml = (collection: PublishedCollection) => {
+  const issued = collection.publishedOn?.slice(0, 10) ?? "";
+  const start = collection.startDate ?? "";
+  const end = collection.endDate ?? "";
+  const year = (issued || new Date().toISOString()).slice(0, 4);
 
   const dates = [
     issued ? element("date", issued, { dateType: "Issued" }) : "",
@@ -158,20 +104,25 @@ export const buildDataciteXml = (input: DataciteInput): string => {
   ].filter(Boolean);
 
   const relatedIdentifiers = [
-    element("relatedIdentifier", input.collectionDoi, {
-      relatedIdentifierType: "DOI",
-      relationType: "IsVersionOf",
-    }),
-    input.websiteUrl
-      ? element("relatedIdentifier", input.websiteUrl, {
+    element(
+      "relatedIdentifier",
+      `${SITE_URL}/view/${collection.collectionId}`,
+      {
+        relatedIdentifierType: "URL",
+        relationType: "IsVersionOf",
+        resourceTypeGeneral: "Collection",
+      },
+    ),
+    collection.websiteUrl
+      ? element("relatedIdentifier", collection.websiteUrl, {
           relatedIdentifierType: "URL",
           relationType: "IsDocumentedBy",
         })
       : "",
-    ...input.resources.map(relatedResourceXml),
+    ...collection.resources.map(relatedResourceXml),
   ].filter(Boolean);
 
-  const fundingReferences = input.fundingReferences.map((funding) => {
+  const fundingReferences = collection.fundingReferences.map((funding) => {
     const parts = [
       element("funderName", funding.funderName),
       funding.funderIdentifier
@@ -194,32 +145,34 @@ export const buildDataciteXml = (input: DataciteInput): string => {
       "xsi:schemaLocation":
         "http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.7/metadata.xsd",
     })}>`,
-    `  ${element("identifier", input.doi, { identifierType: "DOI" })}`,
+    `  ${element("identifier", collection.links.html, { identifierType: "URL" })}`,
     // DataCite requires at least one creator; :unav marks it as unavailable
     ...group(
       "creators",
-      input.creators.length > 0
-        ? input.creators.map(creatorXml)
+      collection.creators.length > 0
+        ? collection.creators.map(creatorXml)
         : [`<creator>${element("creatorName", ":unav")}</creator>`],
     ),
-    ...group("titles", [element("title", input.title)]),
-    `  ${element("publisher", input.publisher)}`,
+    ...group("titles", [element("title", collection.title)]),
+    `  ${element("publisher", "SciConnect")}`,
     `  ${element("publicationYear", year)}`,
-    `  ${element("resourceType", input.collectionTypeLabel, { resourceTypeGeneral: "Collection" })}`,
+    `  ${element("resourceType", dataciteCollectionType(collection.type), { resourceTypeGeneral: "Collection" })}`,
     ...group(
       "subjects",
-      input.keywords.map((keyword) => element("subject", keyword)),
+      [...new Set(collection.keywords)].map((keyword) =>
+        element("subject", keyword),
+      ),
     ),
     ...group("dates", dates),
-    `  ${element("version", input.version)}`,
+    `  ${element("version", collection.version)}`,
     ...group(
       "rightsList",
-      input.license
+      collection.license
         ? [
-            element("rights", input.license, {
-              rightsIdentifier: input.license,
+            element("rights", collection.license.id, {
+              rightsIdentifier: collection.license.id,
               rightsIdentifierScheme: "SPDX",
-              rightsURI: `https://spdx.org/licenses/${input.license}.html`,
+              rightsURI: collection.license.url,
               schemeURI: "https://spdx.org/licenses/",
             }),
           ]
@@ -227,9 +180,9 @@ export const buildDataciteXml = (input: DataciteInput): string => {
     ),
     ...group(
       "descriptions",
-      input.description
+      collection.description
         ? [
-            element("description", input.description, {
+            element("description", collection.description, {
               descriptionType: "Abstract",
             }),
           ]

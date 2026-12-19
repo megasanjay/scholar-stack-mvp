@@ -44,6 +44,7 @@ const apiLinks = (identifier: string) => {
 
   return {
     datacite: `${self}/datacite`,
+    dataciteXml: `${self}/datacite.xml`,
     html: `${SITE_URL}/view/${identifier}`,
     roCrate: `${self}/ro-crate`,
     self,

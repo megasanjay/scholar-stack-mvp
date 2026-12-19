@@ -166,11 +166,11 @@ const targetUrl = (type: string, value: string) =>
 
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
 const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
-const collectionDoi = computed(
-  () => `10.9898/sciconnect.${collectionId.value}`,
+const collectionDoi = computed(() =>
+  buildCollectionDoi(collectionId.value ?? ""),
 );
-const versionDoi = computed(
-  () => `10.9898/sciconnect.${collectionId.value}.${data.value?.id}`,
+const versionDoi = computed(() =>
+  buildVersionDoi(collectionId.value ?? "", data.value?.id ?? ""),
 );
 
 /* -------------------------------------------------------------------------- */
@@ -711,6 +711,11 @@ useHead({
             type: "application/vnd.datacite.datacite+json",
           },
           {
+            href: `${SITE_URL}${apiUrl.value}/datacite.xml`,
+            rel: DESCRIBED_BY,
+            type: "application/xml",
+          },
+          {
             href: `${SITE_URL}${apiUrl.value}/ro-crate`,
             rel: DESCRIBED_BY,
             type: "application/ld+json",
@@ -1139,7 +1144,8 @@ const downloadQRCode = () => {
   link.click();
 };
 
-const downloadFile = (contents: string, type: string, extension: string) => {
+/** The ending goes after the collection's title, e.g. ".json" */
+const downloadFile = (contents: string, type: string, ending: string) => {
   if (!data.value) return;
 
   const blob = new Blob([contents], { type });
@@ -1147,16 +1153,48 @@ const downloadFile = (contents: string, type: string, extension: string) => {
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = `${data.value.collectionTitle}.${extension}`;
+  link.download = `${data.value.collectionTitle}${ending}`;
   link.click();
 
   // prevent issues with slower devices
   setTimeout(() => URL.revokeObjectURL(url), 100);
 };
 
+/** Opens a file made in the browser in a new tab */
+const viewFile = (contents: string, type: string) => {
+  const url = URL.createObjectURL(
+    new Blob([contents], { type: `${type};charset=utf-8` }),
+  );
+
+  window.open(url, "_blank", "noopener");
+
+  // Long enough for the new tab to load it
+  setTimeout(() => URL.revokeObjectURL(url), 60 * 1000);
+};
+
+/** Saves one of the public API's records as a file */
+const downloadRecord = async (url: string, type: string, ending: string) => {
+  try {
+    const record = await $fetch<string>(url, { responseType: "text" });
+    // The API's JSON is all on one line
+    const contents = type.endsWith("json")
+      ? JSON.stringify(JSON.parse(record), null, 2)
+      : record;
+
+    downloadFile(contents, type, ending);
+  } catch {
+    toast.add({
+      title: "Couldn't download the metadata",
+      description: "Please try again in a moment",
+      color: "error",
+      icon: "material-symbols:error",
+    });
+  }
+};
+
 /** Full collection, including resource relations; the only format import accepts */
-const exportJson = () => {
-  if (!data.value) return;
+const buildExportJson = () => {
+  if (!data.value) return "";
 
   const exportData = {
     // Marks the file as a collection export; the importer rejects anything else
@@ -1205,65 +1243,55 @@ const exportJson = () => {
     websiteUrl: data.value.websiteUrl,
   };
 
-  downloadFile(JSON.stringify(exportData, null, 2), "application/json", "json");
+  return JSON.stringify(exportData, null, 2);
 };
 
-/** DataCite 4.7 record, for repositories and DOI registration */
-const exportXml = () => {
-  if (!data.value) return;
-
-  const xml = buildDataciteXml({
-    collectionDoi: collectionDoi.value,
-    collectionTypeLabel: collectionType(data.value.type).label,
-    creators: creators.value,
-    description: data.value.collectionDescription,
-    doi: versionDoi.value,
-    endDate: data.value.endDate,
-    fundingReferences: Array.isArray(data.value.fundingReferences)
-      ? (data.value.fundingReferences as unknown as FundingReference[])
-      : [],
-    keywords: data.value.keywords,
-    license: data.value.license,
-    publishedOn: data.value.publishedOn,
-    publisher: "SciConnect",
-    resources: resources.value,
-    startDate: data.value.startDate,
-    title: data.value.collectionTitle,
-    version: data.value.name,
-    websiteUrl: data.value.websiteUrl,
-  });
-
-  downloadFile(xml, "application/xml", "xml");
-};
-
-const downloadMetadataItems = computed(() => [
+// Each can be downloaded, or viewed in a new tab: at its public API address if
+// it has one (`viewUrl`), otherwise as a file made in the browser (`view`)
+const metadataFormats = computed(() => [
   {
     label: "JSON",
-    description: "Full collection; can be imported into a workspace",
+    description: "Full copy to import into a workspace",
     icon: "i-lucide-file-json",
-    onSelect: exportJson,
+    download: () =>
+      downloadFile(buildExportJson(), "application/json", ".json"),
+    view: () => viewFile(buildExportJson(), "application/json"),
   },
   {
     label: "DataCite XML",
-    description: "Metadata record for repositories and DOIs",
+    description: "Citation metadata for repository deposits",
     icon: "i-lucide-file-code",
-    onSelect: exportXml,
+    download: () =>
+      downloadRecord(
+        `${apiUrl.value}/datacite.xml`,
+        "application/xml",
+        "-datacite.xml",
+      ),
+    viewUrl: `${apiUrl.value}/datacite.xml`,
   },
   {
     label: "DataCite JSON",
-    description: "The same kind of record, for scripts and APIs",
+    description: "Citation metadata in JSON format",
     icon: "i-lucide-file-json",
-    to: `${apiUrl.value}/datacite`,
-    external: true,
-    target: "_blank",
+    download: () =>
+      downloadRecord(
+        `${apiUrl.value}/datacite`,
+        "application/json",
+        "-datacite.json",
+      ),
+    viewUrl: `${apiUrl.value}/datacite`,
   },
   {
     label: "RO-Crate",
-    description: "Linked data, including relations between resources",
+    description: "Linked data with resource relations",
     icon: "i-lucide-package",
-    to: `${apiUrl.value}/ro-crate`,
-    external: true,
-    target: "_blank",
+    download: () =>
+      downloadRecord(
+        `${apiUrl.value}/ro-crate`,
+        "application/ld+json",
+        "-ro-crate-metadata.json",
+      ),
+    viewUrl: `${apiUrl.value}/ro-crate`,
   },
 ]);
 
@@ -1436,10 +1464,10 @@ const citation = computed(() => {
                 </UBadge>
               </UFieldGroup>
 
-              <UDropdownMenu
-                :items="downloadMetadataItems"
+              <!-- Not a dropdown menu: a menu item can't hold a second button -->
+              <UPopover
                 :content="{ align: 'end' }"
-                :ui="{ content: 'w-72' }"
+                :ui="{ content: 'w-84 max-w-[calc(100vw-2rem)] p-1' }"
               >
                 <UButton
                   color="neutral"
@@ -1450,7 +1478,54 @@ const citation = computed(() => {
                 >
                   Download metadata
                 </UButton>
-              </UDropdownMenu>
+
+                <template #content="{ close }">
+                  <ul>
+                    <li
+                      v-for="format in metadataFormats"
+                      :key="format.label"
+                      class="flex items-center gap-1"
+                    >
+                      <UButton
+                        color="neutral"
+                        variant="ghost"
+                        :icon="format.icon"
+                        :aria-label="`Download ${format.label}`"
+                        class="min-w-0 flex-1 items-start text-left font-normal"
+                        @click="
+                          format.download();
+                          close();
+                        "
+                      >
+                        <span class="min-w-0">
+                          <span class="block">{{ format.label }}</span>
+
+                          <span class="block text-(--ui-text-muted)">
+                            {{ format.description }}
+                          </span>
+                        </span>
+                      </UButton>
+
+                      <UTooltip text="View in a new tab">
+                        <UButton
+                          color="neutral"
+                          variant="ghost"
+                          size="sm"
+                          icon="i-lucide-external-link"
+                          :aria-label="`View ${format.label} in a new tab`"
+                          :to="format.viewUrl"
+                          :external="!!format.viewUrl"
+                          :target="format.viewUrl ? '_blank' : undefined"
+                          @click="
+                            format.view?.();
+                            close();
+                          "
+                        />
+                      </UTooltip>
+                    </li>
+                  </ul>
+                </template>
+              </UPopover>
             </div>
           </DefineActions>
 

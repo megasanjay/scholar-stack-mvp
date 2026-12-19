@@ -141,6 +141,7 @@ const COLLECTION = object({
   }),
   links: object({
     datacite: string,
+    dataciteXml: string,
     html: string,
     roCrate: string,
     self: string,
@@ -241,6 +242,12 @@ export const openApiDocument = () => ({
       "A published version as a DataCite JSON record",
       "application/vnd.datacite.datacite+json",
       { type: "object" },
+    ),
+    "/api/v1/collections/{identifier}/datacite.xml": versionRoute(
+      "getCollectionDataciteXml",
+      "A published version as a DataCite XML record",
+      "application/xml",
+      string,
     ),
     "/api/v1/collections/{identifier}/ro-crate": versionRoute(
       "getCollectionRoCrate",
