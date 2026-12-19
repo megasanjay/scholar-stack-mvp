@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
       identifierType: z.string().min(1),
       // Mark the current version for removal from the collection
       replaceCurrent: z.boolean(),
-      versionLabel: z.string().trim().min(1),
+      versionLabel: z.string().trim().min(1).max(MAX_VERSION_LABEL_LENGTH),
     })
     .strict();
 

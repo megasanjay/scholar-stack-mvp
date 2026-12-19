@@ -8,8 +8,8 @@ export default defineEventHandler(async (event) => {
 
   const bodySchema = z
     .object({
-      title: z.string().min(1),
-      description: z.string(),
+      title: z.string().min(1).max(MAX_WORKSPACE_TITLE_LENGTH),
+      description: z.string().max(MAX_WORKSPACE_DESCRIPTION_LENGTH),
     })
     .strict();
 

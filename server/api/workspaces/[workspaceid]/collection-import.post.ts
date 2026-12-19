@@ -28,12 +28,13 @@ export default defineEventHandler(async (event) => {
   // Validate import data structure
   const creatorSchema = z
     .object({
-      affiliation: z.string(),
-      creatorName: z.string(),
-      familyName: z.string(),
-      givenName: z.string().min(1),
-      identifier: z.string(),
-      identifierType: z.string(),
+      affiliation: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+      // "family, given"
+      creatorName: z.string().max(MAX_CREATOR_FIELD_LENGTH * 2 + 2),
+      familyName: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+      givenName: z.string().min(1).max(MAX_CREATOR_FIELD_LENGTH),
+      identifier: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+      identifierType: z.string().max(MAX_CREATOR_FIELD_LENGTH),
       nameType: z.union([z.literal("Personal"), z.literal("Organizational")]),
     })
     .refine((data) => {
@@ -63,14 +64,26 @@ export default defineEventHandler(async (event) => {
     .object({
       format: z.literal(COLLECTION_EXPORT_FORMAT),
       formatVersion: z.literal(COLLECTION_EXPORT_FORMAT_VERSION),
-      title: z.string().min(1),
+      title: z
+        .string()
+        .min(1)
+        .max(
+          MAX_COLLECTION_TITLE_LENGTH,
+          `The collection title is longer than ${MAX_COLLECTION_TITLE_LENGTH} characters`,
+        ),
       // The exported version's name and notes; ignored, since imports always
       // start a new draft with an empty changelog
       version: z.string().optional(),
       changelog: z.string().optional(),
       description: z.string(),
       type: z.string(),
-      creators: z.array(creatorSchema).optional(),
+      creators: z
+        .array(creatorSchema)
+        .max(
+          MAX_CREATORS,
+          `An import can have at most ${MAX_CREATORS} creators`,
+        )
+        .optional(),
       keywords: z.array(z.string().trim().min(1).max(100)).max(25).default([]),
       license: z.string().trim().max(100).default(""),
       websiteUrl: z
@@ -101,18 +114,34 @@ export default defineEventHandler(async (event) => {
         .default([]),
       // The identifier type is derived from the collection type on import
       subjectIdentifier: z.string().trim().max(200).nullish(),
-      resources: z.array(
-        z.object({
-          id: z.string(),
-          title: z.string(),
-          description: z.string().optional(),
-          identifier: z.string(),
-          identifierType: z.string(),
-          resourceType: z.string(),
-          resourceSubType: z.string().nullish(),
-          versionLabel: z.string().nullish(),
-        }),
-      ),
+      resources: z
+        .array(
+          z.object({
+            id: z.string(),
+            title: z
+              .string()
+              .max(
+                MAX_RESOURCE_TITLE_LENGTH,
+                `A resource title is longer than ${MAX_RESOURCE_TITLE_LENGTH} characters`,
+              ),
+            description: z.string().optional(),
+            identifier: z.string(),
+            identifierType: z.string(),
+            resourceType: z.string(),
+            resourceSubType: z.string().nullish(),
+            versionLabel: z
+              .string()
+              .max(
+                MAX_VERSION_LABEL_LENGTH,
+                `A version label is longer than ${MAX_VERSION_LABEL_LENGTH} characters`,
+              )
+              .nullish(),
+          }),
+        )
+        .max(
+          MAX_IMPORT_RESOURCES,
+          `An import can have at most ${MAX_IMPORT_RESOURCES} resources`,
+        ),
       relations: z
         .object({
           internal: z
@@ -127,6 +156,10 @@ export default defineEventHandler(async (event) => {
                 mirror: z.boolean().optional(),
               }),
             )
+            .max(
+              MAX_IMPORT_RELATIONS,
+              `An import can have at most ${MAX_IMPORT_RELATIONS} relations of each kind`,
+            )
             .optional(),
           external: z
             .array(
@@ -137,6 +170,10 @@ export default defineEventHandler(async (event) => {
                 type: z.string(),
                 resourceType: z.string().nullish(),
               }),
+            )
+            .max(
+              MAX_IMPORT_RELATIONS,
+              `An import can have at most ${MAX_IMPORT_RELATIONS} relations of each kind`,
             )
             .optional(),
         })
@@ -171,9 +208,14 @@ export default defineEventHandler(async (event) => {
   const parsedImportData = importSchema.safeParse(importData);
 
   if (!parsedImportData.success) {
+    // Say which limit was passed, since the file itself is fine
+    const tooBig = parsedImportData.error.issues.find(
+      (issue) => issue.code === "too_big",
+    );
+
     throw createError({
       statusCode: 400,
-      statusMessage: "Invalid import file format",
+      statusMessage: tooBig?.message ?? "Invalid import file format",
     });
   }
 

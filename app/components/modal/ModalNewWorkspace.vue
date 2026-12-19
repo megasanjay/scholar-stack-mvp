@@ -94,6 +94,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UFormField label="Name" name="name" required>
           <UInput
             v-model="state.name"
+            :maxlength="MAX_WORKSPACE_TITLE_LENGTH"
             placeholder="e.g. Ophthalmology Research Lab"
             class="w-full"
             autofocus

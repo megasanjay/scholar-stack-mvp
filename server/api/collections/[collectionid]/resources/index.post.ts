@@ -12,13 +12,13 @@ export default defineEventHandler(async (event) => {
 
   const bodySchema = z
     .object({
-      title: z.string().min(1),
+      title: z.string().min(1).max(MAX_RESOURCE_TITLE_LENGTH),
       description: z.string().max(MAX_RESOURCE_DESCRIPTION_LENGTH),
       identifier: z.string().min(1),
       identifierType: z.string().min(1),
       resourceSubType: z.string().optional(),
       resourceType: z.string().refine(isValidResourceType),
-      versionLabel: z.string().optional(),
+      versionLabel: z.string().max(MAX_VERSION_LABEL_LENGTH).optional(),
     })
     .strict()
     // A sub type is optional, but when given it must sit under the type

@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
   const bodySchema = z
     .object({
       // Empty clears it: drafts can go without one, but publishing needs it
-      changelog: z.string(),
+      changelog: z.string().max(MAX_CHANGELOG_LENGTH),
     })
     .strict();
 

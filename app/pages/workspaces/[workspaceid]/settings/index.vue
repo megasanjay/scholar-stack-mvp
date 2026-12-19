@@ -12,8 +12,8 @@ const workspaceStore = useWorkspaceStore();
 
 const { workspaceid } = useRoute().params as { workspaceid: string };
 
-const TITLE_MAX = 100;
-const DESCRIPTION_MAX = 500;
+const TITLE_MAX = MAX_WORKSPACE_TITLE_LENGTH;
+const DESCRIPTION_MAX = MAX_WORKSPACE_DESCRIPTION_LENGTH;
 
 const {
   data: workspace,

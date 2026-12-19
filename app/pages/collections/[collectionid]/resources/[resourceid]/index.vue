@@ -1182,6 +1182,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
           >
             <UInput
               v-model="state.versionLabel"
+              :maxlength="MAX_VERSION_LABEL_LENGTH"
               placeholder="v1.0.0"
               class="w-full"
             />

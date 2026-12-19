@@ -5,30 +5,36 @@ export default defineEventHandler(async (event) => {
   await requireUserSession(event);
   await collectionMinEditorPermission(event);
 
-  const bodySchema = z.array(
-    z
-      .object({
-        affiliation: z.string(),
-        creatorIndex: z.number(),
-        creatorName: z.string(),
-        familyName: z.string(),
-        givenName: z.string().min(1),
-        identifier: z.string(),
-        identifierType: z.string(),
-        nameType: z.union([z.literal("Personal"), z.literal("Organizational")]),
-      })
-      .refine((data) => {
-        if (data.identifierType && !data.identifier) {
-          return false;
-        }
+  const bodySchema = z
+    .array(
+      z
+        .object({
+          affiliation: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+          creatorIndex: z.number(),
+          // "family, given"
+          creatorName: z.string().max(MAX_CREATOR_FIELD_LENGTH * 2 + 2),
+          familyName: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+          givenName: z.string().min(1).max(MAX_CREATOR_FIELD_LENGTH),
+          identifier: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+          identifierType: z.string().max(MAX_CREATOR_FIELD_LENGTH),
+          nameType: z.union([
+            z.literal("Personal"),
+            z.literal("Organizational"),
+          ]),
+        })
+        .refine((data) => {
+          if (data.identifierType && !data.identifier) {
+            return false;
+          }
 
-        if (data.identifier && !data.identifierType) {
-          return false;
-        }
+          if (data.identifier && !data.identifierType) {
+            return false;
+          }
 
-        return true;
-      }),
-  );
+          return true;
+        }),
+    )
+    .max(MAX_CREATORS);
 
   const body = await readBody(event);
 

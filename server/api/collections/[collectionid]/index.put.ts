@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
 
   const bodySchema = z
     .object({
-      title: z.string().min(1),
+      title: z.string().min(1).max(MAX_COLLECTION_TITLE_LENGTH),
       // Left as it is when not sent
       autoChangelog: z.boolean().optional(),
       description: z.string().max(MAX_DESCRIPTION_LENGTH),

@@ -3,8 +3,8 @@ import { z } from "zod";
 const signupSchema = z
   .object({
     emailAddress: emailSchema,
-    familyName: z.string().trim().min(1),
-    givenName: z.string().trim().min(1),
+    familyName: z.string().trim().min(1).max(MAX_USER_NAME_LENGTH),
+    givenName: z.string().trim().min(1).max(MAX_USER_NAME_LENGTH),
     password: newPasswordSchema,
   })
   .refine((data) => !passwordContainsPersonalInfo(data.password, data), {

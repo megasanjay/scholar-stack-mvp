@@ -296,6 +296,7 @@ const disableEditing = computed(() => {
                 <UFormField label="Title" name="title" required>
                   <UInput
                     v-model="state.title"
+                    :maxlength="MAX_RESOURCE_TITLE_LENGTH"
                     size="lg"
                     placeholder="e.g. Dataset for retinal imaging study"
                     class="w-full"
@@ -440,6 +441,7 @@ const disableEditing = computed(() => {
               >
                 <UInput
                   v-model="state.versionLabel"
+                  :maxlength="MAX_VERSION_LABEL_LENGTH"
                   placeholder="v1.0.0"
                   icon="i-lucide-tag"
                   class="w-full"

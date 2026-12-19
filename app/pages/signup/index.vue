@@ -134,6 +134,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UFormField label="Given name" name="givenName">
           <UInput
             v-model="state.givenName"
+            :maxlength="MAX_USER_NAME_LENGTH"
             type="text"
             size="xl"
             placeholder="Ada"
@@ -144,6 +145,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UFormField label="Family name" name="familyName">
           <UInput
             v-model="state.familyName"
+            :maxlength="MAX_USER_NAME_LENGTH"
             type="text"
             size="xl"
             placeholder="Lovelace"

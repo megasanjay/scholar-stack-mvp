@@ -946,6 +946,7 @@ function onError(event: FormErrorEvent) {
             <UFormField label="Given name" name="givenName" required>
               <UInput
                 v-model="selectedCreator.givenName"
+                :maxlength="MAX_CREATOR_FIELD_LENGTH"
                 placeholder="Ada"
                 class="w-full"
               />
@@ -954,6 +955,7 @@ function onError(event: FormErrorEvent) {
             <UFormField label="Family name" name="familyName">
               <UInput
                 v-model="selectedCreator.familyName"
+                :maxlength="MAX_CREATOR_FIELD_LENGTH"
                 placeholder="Lovelace"
                 class="w-full"
               />
@@ -968,6 +970,7 @@ function onError(event: FormErrorEvent) {
           >
             <UInput
               v-model="selectedCreator.givenName"
+              :maxlength="MAX_CREATOR_FIELD_LENGTH"
               placeholder="Northbridge University Data Science Core"
               class="w-full"
             />
@@ -984,6 +987,7 @@ function onError(event: FormErrorEvent) {
           >
             <UInput
               v-model="selectedCreator.affiliation"
+              :maxlength="MAX_CREATOR_FIELD_LENGTH"
               placeholder="Department of Biomedical Informatics, Northbridge University"
               icon="i-lucide-landmark"
               class="w-full"

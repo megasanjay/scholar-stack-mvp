@@ -22,6 +22,10 @@ const sizeClass = {
     class="prose:stone prose dark:prose-invert max-w-none"
     :class="[sizeClass[size], { 'pt-2': size === 'lg' }]"
   >
-    <MDC :value="props.content || 'No content provided'" />
+    <!-- Only the sanitized body is rendered. Front matter (the slot's data) is
+         left out, since it can pick the root component and its props -->
+    <MDC v-slot="{ body }" :value="props.content || 'No content provided'">
+      <MDCRenderer v-if="body" :body="sanitizeMarkdown(body)" />
+    </MDC>
   </div>
 </template>

@@ -119,6 +119,17 @@ const wordCount = computed(
 const saveChangelog = async () => {
   if (!canEdit.value || !isDirty.value || saveLoading.value) return;
 
+  if (changelog.value.length > MAX_CHANGELOG_LENGTH) {
+    toast.add({
+      title: "Changelog is too long",
+      color: "error",
+      description: `Shorten it to ${MAX_CHANGELOG_LENGTH.toLocaleString("en-US")} characters or fewer`,
+      icon: "i-lucide-circle-alert",
+    });
+
+    return;
+  }
+
   saveLoading.value = true;
 
   try {

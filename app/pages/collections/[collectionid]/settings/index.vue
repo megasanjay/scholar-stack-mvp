@@ -879,6 +879,7 @@ const deleteCollection = async () => {
         <UFormField label="Title" name="title" required>
           <UInput
             v-model="state.title"
+            :maxlength="MAX_COLLECTION_TITLE_LENGTH"
             placeholder="e.g. Retinal imaging dataset"
             class="w-full"
             size="lg"
