@@ -34,6 +34,12 @@ const { data, error } = await useFetch(
 if (error.value) {
   console.log(error.value);
 
+  // The page explains the problem itself, but crawlers and link checkers need
+  // the status too, not a 200
+  const event = useRequestEvent();
+
+  if (event) setResponseStatus(event, error.value.status ?? 500);
+
   toast.add({
     title: "Something went wrong",
     color: "error",

@@ -22,3 +22,4 @@ Mermaid diagrams of the app, drawn from the code as of commit `dc3ed8b`. Each fi
 | [16-resource-ids.md](16-resource-ids.md) | Internal, canonical and lineage IDs: what each means and when to use it |
 | [17-agent-access.md](17-agent-access.md) | Agent tokens: what they can reach, how requests are checked and logged |
 | [18-activity-log.md](18-activity-log.md) | Who changed what in collections and workspaces: what is recorded and who can see it |
+| [19-public-identifiers.md](19-public-identifiers.md) | Policy for the public `c` and `v` identifiers: what must never change |

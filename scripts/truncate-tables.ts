@@ -13,6 +13,9 @@
  * entries), plus Invite and Notification. One TRUNCATE statement, so either
  * every table is cleared or none is.
  *
+ * IDs carry on from where they were: a c<collectionId> or v<versionId> must
+ * never be given to something else (dev/mermaid/19-public-identifiers.md).
+ *
  * Workspace members are kept so `pnpm scripts:seed:demo` can seed straight
  * afterwards.
  */
@@ -50,7 +53,7 @@ const prisma = new PrismaClient({
 const main = async () => {
   console.log(`Truncating collection data on ${host}...`);
 
-  await prisma.$executeRaw`TRUNCATE TABLE "Collection", "Invite", "Notification" RESTART IDENTITY CASCADE`;
+  await prisma.$executeRaw`TRUNCATE TABLE "Collection", "Invite", "Notification" CASCADE`;
 
   console.log("Done.");
 };

@@ -1,6 +1,6 @@
 # Public pages and discovery
 
-Anyone can read published versions of collections that aren't `private`. Public identifiers are `c{collectionId}` (latest published version) and `v{versionId}` (a specific version).
+Anyone can read published versions of collections that aren't `private`. Public identifiers are `c{collectionId}` (latest published version) and `v{versionId}` (a specific version). The rules they follow are in [19-public-identifiers.md](19-public-identifiers.md).
 
 ```mermaid
 flowchart TD
