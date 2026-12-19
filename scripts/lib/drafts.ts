@@ -287,10 +287,12 @@ export const cloneNextDraft = async (tx: Tx, collectionId: number) => {
       collectionTitle: latest.collectionTitle,
       creators: latest.creators ?? [],
       endDate: latest.endDate,
+      endDatePrecision: latest.endDatePrecision,
       fundingReferences: latest.fundingReferences ?? [],
       keywords: latest.keywords,
       license: latest.license,
       startDate: latest.startDate,
+      startDatePrecision: latest.startDatePrecision,
       websiteUrl: latest.websiteUrl,
     },
   });

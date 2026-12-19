@@ -41,8 +41,9 @@ export interface DataciteInput {
   keywords: string[];
   license: string;
   websiteUrl: string;
-  startDate?: string | Date | null;
-  endDate?: string | Date | null;
+  /** Project dates: "2025", "2025-03" or "2025-03-01" */
+  startDate?: string | null;
+  endDate?: string | null;
   fundingReferences: DataciteFundingReference[];
   collectionDoi: string;
   resources: DataciteResource[];
@@ -156,8 +157,8 @@ const relatedResourceXml = (resource: DataciteResource) => {
 
 export const buildDataciteXml = (input: DataciteInput): string => {
   const issued = isoDate(input.publishedOn);
-  const start = isoDate(input.startDate);
-  const end = isoDate(input.endDate);
+  const start = input.startDate;
+  const end = input.endDate ?? "";
   const year = issued ? issued.slice(0, 4) : String(new Date().getFullYear());
 
   const dates = [

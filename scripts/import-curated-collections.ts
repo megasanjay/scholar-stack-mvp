@@ -58,6 +58,11 @@ import {
   MAX_DESCRIPTION_LENGTH,
   MAX_RESOURCE_DESCRIPTION_LENGTH,
 } from "../shared/utils/limits";
+import {
+  isPartialDate,
+  isPartialDateRange,
+  parsePartialDate,
+} from "../shared/utils/partialDate";
 import { isValidResourceSubType } from "../shared/utils/resourceType";
 
 const CURATED_DIR = path.join(import.meta.dirname, "data", "curated");
@@ -237,6 +242,12 @@ const fundingSchema = z
   })
   .strict();
 
+const partialDateSchema = z
+  .string()
+  .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/)
+  .refine(isPartialDate, "Not a real date")
+  .describe("YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source");
+
 const collectionSchema = z
   .object({
     collectionId: z
@@ -273,8 +284,8 @@ const collectionSchema = z
       .describe(
         "SPDX identifier for the collection's metadata, usually CC0-1.0 or CC-BY-4.0",
       ),
-    startDate: z.iso.date().nullable().optional(),
-    endDate: z.iso.date().nullable().optional(),
+    startDate: partialDateSchema.nullable().optional(),
+    endDate: partialDateSchema.nullable().optional(),
     fundingReferences: z.array(fundingSchema).max(25).optional(),
     creators: z.array(creatorSchema).optional(),
     changelog: z
@@ -387,7 +398,7 @@ const checkCollection = (c: BatchCollection) => {
     );
   }
 
-  if (c.startDate && c.endDate && c.endDate < c.startDate) {
+  if (!isPartialDateRange(c.startDate, c.endDate)) {
     errors.push("endDate is before startDate");
   }
 
@@ -545,9 +556,6 @@ const toCreators = (creators: NonNullable<BatchCollection["creators"]>) =>
     nameType: c.nameType,
   }));
 
-const toDate = (value: string | null | undefined) =>
-  value ? new Date(`${value}T00:00:00.000Z`) : null;
-
 /** JSON with object keys sorted, so key order never counts as a change */
 const stableJson = (value: unknown): string =>
   JSON.stringify(value, (_key, v: unknown) =>
@@ -571,8 +579,21 @@ const versionData = (c: BatchCollection) => {
   if (c.keywords) data.keywords = c.keywords;
   if (c.license !== undefined) data.license = c.license;
   if (c.websiteUrl !== undefined) data.websiteUrl = c.websiteUrl;
-  if (c.startDate !== undefined) data.startDate = toDate(c.startDate);
-  if (c.endDate !== undefined) data.endDate = toDate(c.endDate);
+
+  if (c.startDate !== undefined) {
+    const { date, precision } = parsePartialDate(c.startDate);
+
+    data.startDate = date;
+    data.startDatePrecision = precision;
+  }
+
+  if (c.endDate !== undefined) {
+    const { date, precision } = parsePartialDate(c.endDate);
+
+    data.endDate = date;
+    data.endDatePrecision = precision;
+  }
+
   if (c.fundingReferences) data.fundingReferences = c.fundingReferences;
 
   return data;
@@ -583,19 +604,27 @@ const METADATA_LABELS: Record<string, string> = {
   collectionTitle: "title",
   creators: "creators",
   endDate: "end date",
+  endDatePrecision: "end date",
   fundingReferences: "funding",
   keywords: "keywords",
   license: "license",
   startDate: "start date",
+  startDatePrecision: "start date",
   websiteUrl: "website",
 };
 
+/** The label of each field, once for fields that share one */
+const metadataLabels = (fields: string[]) => [
+  ...new Set(fields.map((field) => METADATA_LABELS[field])),
+];
+
 /**
  * Metadata fields the batch (or another version) sets to something other
- * than what the version holds. Fields left out of `data` don't count.
+ * than what the version holds. Fields left out of `data` don't count. Fields
+ * that share a label (a date and its precision) change together.
  */
-const changedMetadata = (data: object, version: object) =>
-  Object.keys(METADATA_LABELS).filter(
+const changedMetadata = (data: object, version: object) => {
+  const changed = Object.keys(METADATA_LABELS).filter(
     (field) =>
       field in data &&
       !sameJson(
@@ -603,6 +632,13 @@ const changedMetadata = (data: object, version: object) =>
         (version as Record<string, unknown>)[field],
       ),
   );
+
+  const labels = new Set(metadataLabels(changed));
+
+  return Object.keys(METADATA_LABELS).filter(
+    (field) => field in data && labels.has(METADATA_LABELS[field]),
+  );
+};
 
 /** The versioned metadata of a version, for comparing two versions */
 const metadataOf = (version: Prisma.VersionGetPayload<object>) =>
@@ -1025,9 +1061,9 @@ const importCollection = async (
       ),
   );
 
-  for (const field of kept) {
+  for (const label of metadataLabels(kept)) {
     changes.skipped.push(
-      `Kept the draft's unpublished ${METADATA_LABELS[field]} over the batch's`,
+      `Kept the draft's unpublished ${label} over the batch's`,
     );
   }
 
@@ -1044,7 +1080,7 @@ const importCollection = async (
 
     if (!isNew) {
       changes.changed.push(
-        `Updated the ${metadataChanges.map((f) => METADATA_LABELS[f]).join(", ")}`,
+        `Updated the ${metadataLabels(metadataChanges).join(", ")}`,
       );
     }
   }

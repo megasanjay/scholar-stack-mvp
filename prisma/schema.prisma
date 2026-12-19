@@ -280,6 +280,11 @@ model Version {
   startDate  DateTime? // project start
   endDate    DateTime? // project end; unset while the project is ongoing
 
+  // How much of each date was given: year, month or day. The rest of the
+  // stored date is the first day of that period (shared/utils/partialDate.ts)
+  startDatePrecision String @default("day")
+  endDatePrecision   String @default("day")
+
   // [{"funderName": "National Institutes of Health", "funderIdentifier": "https://ror.org/01cwqze88", "funderIdentifierType": "ROR", "awardNumber": "OT2OD032644", "awardTitle": "..."}]
   fundingReferences Json @default("[]")
 

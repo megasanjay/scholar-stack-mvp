@@ -76,6 +76,8 @@ export default defineEventHandler(async (event) => {
 
   return {
     ...version,
+    endDate: formatPartialDate(version.endDate, version.endDatePrecision),
+    startDate: formatPartialDate(version.startDate, version.startDatePrecision),
     isLatestVersion:
       allVersions.length > 1 ? allVersions[0]?.id === version.id : true,
     Resource: await withIdentifierMetadata(version.Resource),

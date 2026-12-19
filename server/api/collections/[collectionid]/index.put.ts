@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+const partialDateSchema = z
+  .string()
+  .refine(isPartialDate)
+  .nullable()
+  .default(null);
+
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);
   await collectionMinAdminPermission(event);
@@ -20,8 +26,8 @@ export default defineEventHandler(async (event) => {
           message: "Website must be an http(s) URL",
         })
         .default(""),
-      startDate: z.iso.date().nullable().default(null),
-      endDate: z.iso.date().nullable().default(null),
+      startDate: partialDateSchema,
+      endDate: partialDateSchema,
       fundingReferences: z
         .array(
           z
@@ -41,8 +47,7 @@ export default defineEventHandler(async (event) => {
     })
     .strict()
     .refine(
-      ({ endDate, startDate }) =>
-        !startDate || !endDate || endDate >= startDate,
+      ({ endDate, startDate }) => isPartialDateRange(startDate, endDate),
       { message: "End date must be on or after the start date" },
     );
 
@@ -138,6 +143,9 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  const start = parsePartialDate(startDate);
+  const end = parsePartialDate(endDate);
+
   // Update the version
   const updatedVersion = await prisma.version.update({
     data: {
@@ -152,8 +160,10 @@ export default defineEventHandler(async (event) => {
       ),
       license,
       websiteUrl,
-      startDate: startDate ? new Date(startDate) : null,
-      endDate: endDate ? new Date(endDate) : null,
+      startDate: start.date,
+      startDatePrecision: start.precision,
+      endDate: end.date,
+      endDatePrecision: end.precision,
       fundingReferences,
     },
     where: { id: latestVersion.id },

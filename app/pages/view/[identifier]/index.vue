@@ -397,44 +397,47 @@ const license = computed(() => {
   };
 });
 
-/** Dates are stored as calendar days at midnight UTC: read the day as written */
-const calendarDay = (value?: string | Date | null) =>
-  value
-    ? $dayjs((value instanceof Date ? value.toISOString() : value).slice(0, 10))
-    : undefined;
+/** A project date, worded with only the parts that were given */
+const projectDate = (value?: string | null) => {
+  if (!value) return undefined;
+
+  const date = $dayjs(value);
+  const precision = partialDatePrecision(value);
+
+  return {
+    end: date.endOf(precision),
+    long: date.format(
+      { day: "MMMM D, YYYY", month: "MMMM YYYY", year: "YYYY" }[precision],
+    ),
+    short: date.format(precision === "year" ? "YYYY" : "MMM YYYY"),
+  };
+};
 
 const projectPeriod = computed(() => {
   if (!layoutConfig.value.showDates) return undefined;
 
-  const start = calendarDay(data.value?.startDate);
-  const end = calendarDay(data.value?.endDate);
+  const start = projectDate(data.value?.startDate);
+  const end = projectDate(data.value?.endDate);
 
   if (!start && !end) return undefined;
 
-  const today = $dayjs().startOf("day");
+  const period = [start?.short, end?.short ?? "Present"];
 
-  const status = start?.isAfter(today)
-    ? { label: "Upcoming", color: "info" as const }
-    : end?.isBefore(today)
-      ? { label: "Completed", color: "neutral" as const }
-      : { label: "Active", color: "success" as const };
-
-  const format = (day: ReturnType<typeof $dayjs>) => day.format("MMM YYYY");
-
+  // A project within one year or month reads as just that
   const label = start
-    ? `${format(start)} – ${end ? format(end) : "Present"}`
-    : `Until ${format(end!)}`;
+    ? [...new Set(period)].join(" – ")
+    : `Until ${end!.short}`;
 
   const tooltip = [
-    start && `Started ${start.format("MMMM D, YYYY")}`,
+    start && `Started ${start.long}`,
     end
-      ? `${end.isBefore(today) ? "Ended" : "Ends"} ${end.format("MMMM D, YYYY")}`
+      ? `${end.end.isBefore($dayjs()) ? "Ended" : "Ends"} ${end.long}`
       : "No end date set",
   ]
     .filter(Boolean)
     .join(" · ");
 
-  return { label, status, tooltip };
+  return { label, tooltip };
 });
 
 const fundingReferences = computed(() =>
@@ -1831,17 +1834,6 @@ const citation = computed(() => {
                       class="size-4 shrink-0 text-(--ui-text-muted)"
                     />
                     {{ projectPeriod.label }}
-                    <span
-                      class="ml-1 flex items-center gap-1.5 text-(--ui-text-muted)"
-                    >
-                      <UChip
-                        standalone
-                        inset
-                        size="md"
-                        :color="projectPeriod.status.color"
-                      />
-                      {{ projectPeriod.status.label }}
-                    </span>
                   </span>
                 </UTooltip>
 

@@ -139,6 +139,13 @@ const fundingSchema = z.object({
   awardTitle: z.string().trim(),
 });
 
+/** A year, with an optional month and day; empty when not set */
+const partialDateSchema = z
+  .string()
+  .refine((value) => value === "" || isPartialDate(value), {
+    error: "Enter a valid date",
+  });
+
 const schema = z
   .object({
     title: z.string().trim().min(1, "Title is required"),
@@ -161,8 +168,8 @@ const schema = z
       .refine((value) => value === "" || isSafeHttpUrl(value), {
         message: "Enter a full http:// or https:// address",
       }),
-    startDate: z.string(),
-    endDate: z.string(),
+    startDate: partialDateSchema,
+    endDate: partialDateSchema,
     fundingReferences: z.array(fundingSchema),
   })
   .superRefine((value, ctx) => {
@@ -181,7 +188,7 @@ const schema = z
       });
     }
 
-    if (value.startDate && value.endDate && value.endDate < value.startDate) {
+    if (!isPartialDateRange(value.startDate, value.endDate)) {
       ctx.addIssue({
         code: "custom",
         message: "End date must be on or after the start date",
@@ -192,9 +199,6 @@ const schema = z
 
 type Schema = z.output<typeof schema>;
 
-/** "2025-03-01T00:00:00.000Z" -> "2025-03-01" for a date input */
-const toDateInput = (value?: string | null) => value?.slice(0, 10) ?? "";
-
 const savedState = (): Schema => ({
   title: collection.value?.title ?? "",
   description: collection.value?.description ?? "",
@@ -203,8 +207,8 @@ const savedState = (): Schema => ({
   keywords: [...(collection.value?.keywords ?? [])],
   license: collection.value?.license ?? "",
   websiteUrl: collection.value?.websiteUrl ?? "",
-  startDate: toDateInput(collection.value?.startDate),
-  endDate: toDateInput(collection.value?.endDate),
+  startDate: collection.value?.startDate ?? "",
+  endDate: collection.value?.endDate ?? "",
   fundingReferences: (collection.value?.fundingReferences ?? []).map(
     ({ awardNumber, awardTitle, funderIdentifier, funderName }) => ({
       awardNumber,
@@ -963,27 +967,20 @@ const deleteCollection = async () => {
         </UFormField>
 
         <div v-if="typeFields.dates" class="grid gap-5 sm:grid-cols-2">
-          <UFormField label="Start date" name="startDate">
-            <UInput
-              v-model="state.startDate"
-              type="date"
-              class="w-full"
-              size="lg"
-            />
+          <UFormField
+            label="Start date"
+            name="startDate"
+            help="Month and day are optional."
+          >
+            <DatePartialInput v-model="state.startDate" label="Start date" />
           </UFormField>
 
           <UFormField
             label="End date"
             name="endDate"
-            help="Leave empty while the project is ongoing."
+            help="Leave empty if the project is ongoing."
           >
-            <UInput
-              v-model="state.endDate"
-              type="date"
-              :min="state.startDate || undefined"
-              class="w-full"
-              size="lg"
-            />
+            <DatePartialInput v-model="state.endDate" label="End date" />
           </UFormField>
         </div>
 

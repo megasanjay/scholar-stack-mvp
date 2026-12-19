@@ -41,12 +41,6 @@ const joinList = (items: string[]) =>
     ? `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
     : (items[0] ?? "");
 
-/** "2025-03-01T00:00:00.000Z" -> "2025-03-01" */
-const day = (value?: string | Date | null) =>
-  value
-    ? (value instanceof Date ? value.toISOString() : value).slice(0, 10)
-    : "";
-
 /** One bullet for a changed detail, with the new value when it's short */
 const detailLine = (
   field: CollectionDetailField,
@@ -74,8 +68,8 @@ const detailLine = (
         : `Removed the ${label}`;
 
     case "dates": {
-      const start = day(collection.startDate);
-      const end = day(collection.endDate);
+      const start = collection.startDate;
+      const end = collection.endDate;
 
       if (!start && !end) return "Removed the project dates";
 

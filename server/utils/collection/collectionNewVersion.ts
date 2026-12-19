@@ -84,10 +84,12 @@ async function createDraft(
         collectionTitle: title,
         collectionDescription: description,
         endDate: latestVersion.endDate,
+        endDatePrecision: latestVersion.endDatePrecision,
         fundingReferences: latestVersion.fundingReferences || "[]",
         keywords: latestVersion.keywords,
         license: latestVersion.license,
         startDate: latestVersion.startDate,
+        startDatePrecision: latestVersion.startDatePrecision,
         websiteUrl: latestVersion.websiteUrl,
       },
     });

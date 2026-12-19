@@ -28,7 +28,12 @@
           },
           "type": {
             "type": "string",
-            "enum": ["person", "project", "organization", "other"]
+            "enum": [
+              "person",
+              "project",
+              "organization",
+              "other"
+            ]
           },
           "title": {
             "type": "string",
@@ -77,8 +82,8 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+                "description": "YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source"
               },
               {
                 "type": "null"
@@ -89,8 +94,8 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+                "description": "YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source"
               },
               {
                 "type": "null"
@@ -117,7 +122,12 @@
                 "funderIdentifierType": {
                   "default": "",
                   "type": "string",
-                  "enum": ["ROR", "Crossref Funder ID", "Other", ""]
+                  "enum": [
+                    "ROR",
+                    "Crossref Funder ID",
+                    "Other",
+                    ""
+                  ]
                 },
                 "awardNumber": {
                   "default": "",
@@ -130,7 +140,9 @@
                   "maxLength": 500
                 }
               },
-              "required": ["funderName"],
+              "required": [
+                "funderName"
+              ],
               "additionalProperties": false
             }
           },
@@ -141,7 +153,10 @@
               "properties": {
                 "nameType": {
                   "type": "string",
-                  "enum": ["Personal", "Organizational"]
+                  "enum": [
+                    "Personal",
+                    "Organizational"
+                  ]
                 },
                 "givenName": {
                   "type": "string",
@@ -172,7 +187,10 @@
                   ]
                 }
               },
-              "required": ["nameType", "givenName"],
+              "required": [
+                "nameType",
+                "givenName"
+              ],
               "additionalProperties": false
             }
           },
@@ -470,7 +488,11 @@
                   "description": "A resource of this collection: the ref of a resource in this batch, or the identifier of one already in the collection (see history.md). Write identifier@versionLabel when the identifier is listed with more than one version label"
                 }
               },
-              "required": ["source", "type", "target"],
+              "required": [
+                "source",
+                "type",
+                "target"
+              ],
               "additionalProperties": false
             }
           },
@@ -598,11 +620,18 @@
             }
           }
         },
-        "required": ["type", "title", "description"],
+        "required": [
+          "type",
+          "title",
+          "description"
+        ],
         "additionalProperties": false
       }
     }
   },
-  "required": ["batch", "collections"],
+  "required": [
+    "batch",
+    "collections"
+  ],
   "additionalProperties": false
 }

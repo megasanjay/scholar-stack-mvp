@@ -22,6 +22,7 @@ interface CollectionGETAPIResponse {
   /** SPDX license identifier */
   license: string;
   websiteUrl: string;
+  /** Project dates: "2025", "2025-03" or "2025-03-01" */
   startDate: string | null;
   endDate: string | null;
   fundingReferences: FundingReference[];

@@ -48,11 +48,14 @@ export default defineEventHandler(async (event) => {
       return true;
     });
 
-  // Exports carry dates as ISO datetimes; accept plain dates too
+  // Exports carry a year, month or day. Older ones have ISO datetimes, which
+  // always stood for a full day
   const dateSchema = z
-    .union([z.iso.datetime(), z.iso.date()])
-    .nullish()
-    .transform((value) => (value ? new Date(value) : null));
+    .union([
+      z.iso.datetime().transform((value) => value.slice(0, 10)),
+      z.string().refine(isPartialDate),
+    ])
+    .nullish();
 
   // Only JSON files from the collection page's "Download metadata" menu are
   // accepted: they carry the format marker and no other fields
@@ -141,8 +144,7 @@ export default defineEventHandler(async (event) => {
     })
     .strict()
     .refine(
-      ({ endDate, startDate }) =>
-        !startDate || !endDate || endDate >= startDate,
+      ({ endDate, startDate }) => isPartialDateRange(startDate, endDate),
       { message: "End date must be on or after the start date" },
     );
 
@@ -190,6 +192,9 @@ export default defineEventHandler(async (event) => {
     resources,
     relations,
   } = parsedImportData.data;
+
+  const start = parsePartialDate(startDate);
+  const end = parsePartialDate(endDate);
 
   // Re-derive the subject identifier from the collection type, as edits do
   const subject = normalizeSubjectIdentifier(type, subjectIdentifier ?? "");
@@ -339,8 +344,10 @@ export default defineEventHandler(async (event) => {
           ),
           license,
           websiteUrl,
-          startDate,
-          endDate,
+          startDate: start.date,
+          startDatePrecision: start.precision,
+          endDate: end.date,
+          endDatePrecision: end.precision,
           fundingReferences,
           published: false,
         },

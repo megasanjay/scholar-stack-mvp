@@ -41,10 +41,12 @@ export default defineEventHandler(async (event) => {
       collectionTitle: true,
       creators: true,
       endDate: true,
+      endDatePrecision: true,
       fundingReferences: true,
       keywords: true,
       license: true,
       startDate: true,
+      startDatePrecision: true,
       websiteUrl: true,
     },
     where: { collectionId, published: true },
@@ -110,7 +112,9 @@ export default defineEventHandler(async (event) => {
       websiteUrl: draft.websiteUrl !== publishedVersion.websiteUrl,
       dates:
         draft.startDate?.getTime() !== publishedVersion.startDate?.getTime() ||
-        draft.endDate?.getTime() !== publishedVersion.endDate?.getTime(),
+        draft.startDatePrecision !== publishedVersion.startDatePrecision ||
+        draft.endDate?.getTime() !== publishedVersion.endDate?.getTime() ||
+        draft.endDatePrecision !== publishedVersion.endDatePrecision,
       fundingReferences: !sameJson(
         draft.fundingReferences,
         publishedVersion.fundingReferences,
@@ -133,12 +137,19 @@ export default defineEventHandler(async (event) => {
     title: latestVersion?.collectionTitle ?? "",
     created: collection.created,
     description: latestVersion?.collectionDescription ?? "",
-    endDate: latestVersion?.endDate ?? null,
+    endDate: latestVersion
+      ? formatPartialDate(latestVersion.endDate, latestVersion.endDatePrecision)
+      : null,
     fundingReferences: (latestVersion?.fundingReferences ??
       []) as unknown as FundingReference[],
     keywords: latestVersion?.keywords ?? [],
     license: latestVersion?.license ?? "",
-    startDate: latestVersion?.startDate ?? null,
+    startDate: latestVersion
+      ? formatPartialDate(
+          latestVersion.startDate,
+          latestVersion.startDatePrecision,
+        )
+      : null,
     subjectIdentifier: collection.subjectIdentifier,
     subjectIdentifierType: collection.subjectIdentifierType,
     websiteUrl: latestVersion?.websiteUrl ?? "",
