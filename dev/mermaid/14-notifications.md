@@ -5,7 +5,8 @@ Notifications are rows in `Notification`, written in the same transaction as the
 ```mermaid
 flowchart LR
   subgraph Workspace
-    a1["Member added"] --> n1["→ added user"]
+    a1["Invited (has an account)"] --> n1["→ invited user"]
+    a5["Invitation accepted"] --> n5["→ WS owners/admins"]
     a2["Member removed by someone else"] --> n2["→ removed user"]
     a3["Promoted to WS admin"] --> n3["→ that user"]
     a4["WS admin removed"] --> n4["→ that user"]

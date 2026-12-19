@@ -55,9 +55,22 @@ export default defineNuxtConfig({
       // behind some proxies. The full URL of /api/auth/orcid.
       redirectUri: "", // NUXT_ORCID_REDIRECT_URI
     },
-    // Set NUXT_TRUST_PROXY=true only when running behind a reverse proxy that
-    // sets X-Forwarded-For, so rate limiting sees the real client IP
-    trustProxy: false,
+    // How many reverse proxies that set X-Forwarded-For are in front of the app
+    // (NUXT_TRUST_PROXY, where true means one), so rate limiting sees the real
+    // client IP
+    trustProxy: 0,
+  },
+
+  // The Content Security Policy needs a nonce per page, so it is set in
+  // server/plugins/securityHeaders.ts
+  routeRules: {
+    "/**": {
+      headers: {
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+      },
+    },
   },
 
   // JSON-LD structured data (WebSite, WebPage, Organization) on every page

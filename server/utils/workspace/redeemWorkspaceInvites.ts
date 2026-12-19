@@ -1,13 +1,15 @@
 import type { Prisma } from "#shared/generated/client";
 
 /**
- * Turn the pending invites for a new user's email address into workspace
- * memberships. Invites are made for people without an account, so this runs
- * once, when the account is created.
+ * Turn the pending invites for a user's email address into workspace
+ * memberships: all of them when the account is created, or one when someone who
+ * already has an account accepts it.
  *
- * The new member and each workspace's owners and admins are notified.
+ * Each workspace's owners and admins are notified, and so is a new user.
  *
- * @param tx - The transaction the user is being created in
+ * @param tx - The transaction to run in
+ * @param workspaceId - Only redeem the invite to this workspace
+ * @returns How many invites were redeemed
  */
 export default async function redeemWorkspaceInvites(
   tx: Prisma.TransactionClient,
@@ -17,7 +19,13 @@ export default async function redeemWorkspaceInvites(
     givenName: string;
     id: string;
   },
+  workspaceId?: string,
 ) {
+  const where = {
+    emailAddress: user.emailAddress,
+    ...(workspaceId ? { workspaceId } : {}),
+  };
+
   const invites = await tx.invite.findMany({
     select: {
       workspace: {
@@ -31,12 +39,23 @@ export default async function redeemWorkspaceInvites(
         },
       },
     },
-    where: { emailAddress: user.emailAddress },
+    where,
   });
 
   if (invites.length === 0) {
-    return;
+    return 0;
   }
+
+  // Start from no collection roles, even if rows were left over from an
+  // earlier membership
+  await tx.collectionAccess.deleteMany({
+    where: {
+      Collection: {
+        workspaceId: { in: invites.map(({ workspace }) => workspace.id) },
+      },
+      userId: user.id,
+    },
+  });
 
   await tx.workspaceMember.createMany({
     data: invites.map(({ workspace }) => ({
@@ -51,16 +70,21 @@ export default async function redeemWorkspaceInvites(
 
   await tx.notification.createMany({
     data: invites.flatMap(({ workspace }) => [
-      {
-        title: "Added to a workspace",
-        body: `You joined the ${workspace.title} workspace, which you were invited to.`,
-        type: "info",
-        url: `/workspaces/${workspace.id}`,
-        userId: user.id,
-      },
+      // Someone who accepted an invite themselves already knows
+      ...(workspaceId
+        ? []
+        : [
+            {
+              title: "Added to a workspace",
+              body: `You joined the ${workspace.title} workspace, which you were invited to.`,
+              type: "info",
+              url: `/workspaces/${workspace.id}`,
+              userId: user.id,
+            },
+          ]),
       ...workspace.WorkspaceMember.map((admin) => ({
         title: "Invitation accepted",
-        body: `${name} signed up and joined the ${workspace.title} workspace.`,
+        body: `${name} joined the ${workspace.title} workspace.`,
         type: "success",
         url: `/workspaces/${workspace.id}/team`,
         userId: admin.userId,
@@ -68,7 +92,7 @@ export default async function redeemWorkspaceInvites(
     ]),
   });
 
-  await tx.invite.deleteMany({
-    where: { emailAddress: user.emailAddress },
-  });
+  await tx.invite.deleteMany({ where });
+
+  return invites.length;
 }

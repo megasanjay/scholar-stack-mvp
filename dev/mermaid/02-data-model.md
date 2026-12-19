@@ -8,6 +8,7 @@ erDiagram
   User ||--o{ CollectionAccess : "has"
   User ||--o{ Starred : "stars"
   User ||--o{ Notification : "receives"
+  User ||--o{ Session : "signed in with"
   User ||--o{ CollectionMoveRequest : "requests"
   User |o--o{ CollectionMoveRequest : "responds to"
 

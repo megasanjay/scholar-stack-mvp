@@ -1,6 +1,6 @@
 # Authentication
 
-Sessions come from `nuxt-auth-utils`: a sealed, encrypted cookie that holds the user's id, email, name and `emailVerified`. There is no session table. Passwords are argon2 hashes (`server/utils/password.ts`). Login and signup are rate limited in memory, per process (`server/utils/rateLimit.ts`).
+Sessions come from `nuxt-auth-utils`: a sealed, encrypted cookie that holds the user's id, email, name and `emailVerified`. Its `Session` row must exist for the cookie to count: `server/middleware/userSession.ts` checks it on every request, and logging out deletes it, which also ends any copy of the cookie. Sessions last 30 days. Passwords are argon2 hashes (`server/utils/password.ts`). Login and signup are rate limited in memory, per process (`server/utils/rateLimit.ts`).
 
 ## Signup
 
@@ -44,18 +44,24 @@ sequenceDiagram
 
   U->>P: email + password
   P->>L: body
-  L->>RL: login:ip:{ip} (20 per 15 min)
-  L->>RL: login:email:{email} (5 per 15 min)
+  alt browser has signed in to this account before (sealed device cookie)
+    L->>RL: login:device:{id}:{email} (10 per 15 min)
+  else unknown browser
+    L->>RL: login:ip:{ip} (20 per 15 min)
+    L->>RL: login:email-ip:{email}:{ip} (5 per 15 min)
+    L->>RL: login:email:{email} (50 per 15 min)
+  end
   L->>DB: find user by email
   L->>L: verifyUserPassword (hashes even when no user)
   alt no user or wrong password
     L-->>P: 401 Invalid email address or password
   else valid
-    L->>RL: reset login:email key
+    L->>RL: reset the device or email-ip key
     opt argon2 parameters changed
       L->>DB: store re-hashed password
     end
-    L->>L: setUserSession (sealed cookie)
+    L->>DB: create Session
+    L->>L: createUserSession (sealed cookie),<br/>rememberDevice
     L-->>P: redirect /dashboard
   end
 ```
@@ -85,6 +91,6 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  A["Profile dropdown / dashboard header"] -->|"useUserSession().clear()"| B["Cookie dropped"] --> C["/login"]
+  A["Profile dropdown / dashboard header"] -->|"useUserSession().clear()"| B["Session row deleted,<br/>cookie dropped"] --> C["/login"]
   D["Profile page: delete account"] -->|"DELETE /api/user"| E["deleteUserAccount()<br/>see 11-account-deletion.md"] --> F["clearUserSession"] --> C
 ```

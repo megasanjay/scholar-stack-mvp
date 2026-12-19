@@ -11,7 +11,8 @@ declare module "#auth-utils" {
   }
 
   interface SecureSessionData {
-    secureSessionField: string;
+    // The Session row this cookie belongs to. Never sent to the browser
+    sessionId: string;
   }
 }
 

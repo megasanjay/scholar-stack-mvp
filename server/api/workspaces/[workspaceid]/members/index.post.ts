@@ -1,7 +1,8 @@
 import { z } from "zod";
 
-// Same response whether or not the email has an account, so this route can't
-// be used to check which emails are registered
+// Everyone gets an invite to accept, with the same response and the same pending
+// entry whether or not they have an account. So this can't be used to check
+// which emails are registered, and nobody joins a workspace without agreeing
 const INVITED_RESPONSE = {
   message: "Invitation sent",
   statusCode: 200,
@@ -60,46 +61,9 @@ export default defineEventHandler(async (event) => {
 
   const { user } = parsedBody.data;
 
-  // check if the user exists as username or email
-  const userExists = await prisma.user.findFirst({
-    where: {
-      emailAddress: user,
-    },
-  });
-
-  if (!userExists) {
-    // check if the user is already invited
-    const isInvited = await prisma.invite.findFirst({
-      where: {
-        emailAddress: user,
-        workspaceId: workspaceid,
-      },
-    });
-
-    if (isInvited) {
-      throw createError({
-        message: "The user is already invited",
-        statusCode: 400,
-      });
-    }
-
-    // Create an invite for the user
-    await prisma.invite.create({
-      data: {
-        emailAddress: user,
-        workspaceId: workspaceid,
-      },
-    });
-
-    return INVITED_RESPONSE;
-  }
-
-  // check if the user is already a member
+  // The workspace's admins can already see its members, so this reveals nothing
   const isMember = await prisma.workspaceMember.findFirst({
-    where: {
-      userId: userExists.id,
-      workspaceId: workspaceid,
-    },
+    where: { user: { emailAddress: user }, workspaceId: workspaceid },
   });
 
   if (isMember) {
@@ -109,40 +73,55 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const workspace = await prisma.workspace.findUniqueOrThrow({
-    select: { title: true },
-    where: { id: workspaceid },
-  });
-
-  // Create a new member and let them know
-  await prisma.$transaction(async (tx) => {
-    // Start from no collection roles, even if rows were left over from an
-    // earlier membership
-    await tx.collectionAccess.deleteMany({
-      where: {
-        Collection: { workspaceId: workspaceid },
-        userId: userExists.id,
-      },
-    });
-
-    await tx.workspaceMember.create({
+  try {
+    await prisma.invite.create({
       data: {
-        role: "member",
-        userId: userExists.id,
+        emailAddress: user,
         workspaceId: workspaceid,
       },
     });
+  } catch (error) {
+    if (isUniqueConstraintError(error)) {
+      throw createError({
+        message: "The user is already invited",
+        statusCode: 400,
+      });
+    }
 
-    await tx.notification.create({
-      data: {
-        title: "Added to a workspace",
-        body: `You have been added to the ${workspace.title} workspace.`,
-        type: "info",
-        url: `/workspaces/${workspaceid}`,
-        userId: userExists.id,
-      },
-    });
-  });
+    throw error;
+  }
+
+  // Not awaited: the extra time would show that the email has an account
+  event.waitUntil(
+    notifyInvitedUser(user, workspaceid).catch((error) =>
+      console.error("Could not notify an invited user:", error),
+    ),
+  );
 
   return INVITED_RESPONSE;
 });
+
+async function notifyInvitedUser(emailAddress: string, workspaceId: string) {
+  const [invitedUser, workspace] = await Promise.all([
+    prisma.user.findUnique({
+      select: { id: true },
+      where: { emailAddress },
+    }),
+    prisma.workspace.findUnique({
+      select: { title: true },
+      where: { id: workspaceId },
+    }),
+  ]);
+
+  if (!invitedUser || !workspace) return;
+
+  await prisma.notification.create({
+    data: {
+      title: "Workspace invitation",
+      body: `You have been invited to join the ${workspace.title} workspace. Accept or decline it on your dashboard.`,
+      type: "info",
+      url: "/dashboard",
+      userId: invitedUser.id,
+    },
+  });
+}

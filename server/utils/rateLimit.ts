@@ -74,13 +74,26 @@ export function resetRateLimit(key: string) {
 }
 
 /**
- * The client IP. Only trusts `X-Forwarded-For` when `NUXT_TRUST_PROXY=true`,
- * because otherwise any client could spoof it to dodge the limit.
+ * The client IP. `X-Forwarded-For` is only read when NUXT_TRUST_PROXY says how
+ * many proxies are in front of the app (`true` means one).
+ *
+ * Each proxy adds the address it saw to the end of the list, so only that many
+ * entries from the end can be trusted. Anything before them came from the
+ * client, who could put a new address there on every try to dodge the limit.
  */
 export function getClientIP(event: H3Event) {
   const { trustProxy } = useRuntimeConfig(event);
+  const proxies = Math.max(0, Math.floor(Number(trustProxy)) || 0);
 
-  return (
-    getRequestIP(event, { xForwardedFor: Boolean(trustProxy) }) ?? "unknown"
-  );
+  if (proxies > 0) {
+    const addresses = (getRequestHeader(event, "x-forwarded-for") ?? "")
+      .split(",")
+      .map((address) => address.trim())
+      .filter(Boolean);
+    const address = addresses.at(-proxies);
+
+    if (address) return address;
+  }
+
+  return getRequestIP(event) ?? "unknown";
 }

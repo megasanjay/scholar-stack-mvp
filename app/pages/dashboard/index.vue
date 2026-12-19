@@ -18,7 +18,11 @@ const workspaceStore = useWorkspaceStore();
 
 const filterText = ref("");
 
-const { data: workspaces, error } = await useFetch("/api/workspaces", {});
+const {
+  data: workspaces,
+  error,
+  refresh: refreshWorkspaces,
+} = await useFetch("/api/workspaces", {});
 
 if (error.value) {
   console.log(error.value);
@@ -85,6 +89,11 @@ const pluralize = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
 
 workspaceStore.setWorkspaces(workspaces.value || []);
+
+const onInviteAccepted = async () => {
+  await refreshWorkspaces();
+  workspaceStore.setWorkspaces(workspaces.value || []);
+};
 </script>
 
 <template>
@@ -107,6 +116,8 @@ workspaceStore.setWorkspaces(workspaces.value || []);
 
       <UPageBody>
         <div class="flex flex-col gap-12">
+          <WorkspaceInvites @accepted="onInviteAccepted" />
+
           <!-- Personal workspace -->
           <section v-if="personalWorkspace" class="flex flex-col gap-4">
             <h2

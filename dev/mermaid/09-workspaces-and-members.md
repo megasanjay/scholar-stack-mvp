@@ -35,27 +35,19 @@ sequenceDiagram
   alt personal
     API-->>A: 400 cannot invite to personal workspace
   end
-  API->>DB: user with this email?
-  alt no account
-    API->>DB: already invited?
-    alt yes
-      API-->>A: 400 already invited
-    else
-      API->>DB: create Invite(email, workspace)
-      API-->>A: "Invitation sent"
-    end
-  else account exists
-    API->>DB: already a member?
-    alt yes
-      API-->>A: 400 already a member
-    else
-      API->>DB: $transaction: WorkspaceMember(role member)<br/>+ Notification "Added to a workspace"
-      API-->>A: "Invitation sent" (same response either way)
+  API->>DB: already a member, or already invited?
+  alt yes
+    API-->>A: 400
+  else
+    API->>DB: create Invite(email, workspace)
+    API-->>A: "Invitation sent" (same whether or not they have an account)
+    opt account exists
+      API->>DB: Notification "Workspace invitation"
     end
   end
 ```
 
-> No code turns an `Invite` into a membership yet: signup doesn't read the `Invite` table. Pending invites are listed in `GET members` and can be cancelled with `DELETE members/invitation`.
+Someone with an account accepts or declines on their dashboard (`GET /api/user/invites`, `POST /api/user/invites/:workspaceid`). Someone without one joins when they sign up with the invited email. Both go through `redeemWorkspaceInvites`. Pending invites are listed in `GET members` and can be cancelled with `DELETE members/invitation`.
 
 ## Workspace roles
 

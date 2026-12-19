@@ -49,6 +49,22 @@ model User {
   Feedback Feedback[]
 
   LinkedAccount LinkedAccount[]
+
+  Session Session[]
+}
+
+// A signed-in browser. The cookie only counts while its row is here, so
+// deleting the row signs that browser out.
+model Session {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  expires DateTime
+  created DateTime @default(now())
+
+  @@index([userId])
 }
 
 // An external identity the user has proven they own by signing in with it.
