@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
 
   const bodySchema = z
     .object({
-      // Empty clears it: a changelog is recommended, not required
+      // Empty clears it: drafts can go without one, but publishing needs it
       changelog: z.string(),
     })
     .strict();

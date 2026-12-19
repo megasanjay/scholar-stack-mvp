@@ -127,11 +127,6 @@ const WEBSITE_LABEL: Record<string, string> = {
   project: "Project website",
 };
 
-const licenseOptions = [
-  { label: "None", value: "", description: "No license given" },
-  ...LICENSE_JSON,
-];
-
 const fundingSchema = z.object({
   funderName: z.string().trim().min(1, "Funder name is required"),
   funderIdentifier: z.string().trim(),
@@ -417,6 +412,15 @@ const funderIdentifierType = (identifier: string) => {
 
 const saveLoading = ref(false);
 
+/** Saving only touches the draft, so say what it takes to go public */
+const publishReminder = () => {
+  if (!hasUnpublishedChanges.value) return "Your changes have been saved.";
+
+  return hasPublishedVersion.value
+    ? "Your changes are saved to the draft. Publish a new version to update the public one."
+    : "Your changes are saved to the draft. Publish it when you're ready to make it public.";
+};
+
 const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
   saveLoading.value = true;
 
@@ -447,8 +451,19 @@ const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
     toast.add({
       title: "Collection updated",
       color: "success",
-      description: "Your changes have been saved to the draft version.",
+      description: publishReminder(),
       icon: "i-lucide-circle-check",
+      actions: hasUnpublishedChanges.value
+        ? [
+            {
+              label: "Review and publish",
+              icon: "i-lucide-rocket",
+              color: "neutral",
+              variant: "outline",
+              to: `/collections/${collectionid}/publish`,
+            },
+          ]
+        : [],
     });
   } catch (err) {
     console.error(err);
@@ -991,12 +1006,16 @@ const deleteCollection = async () => {
           help="The default license for this collection's contents."
         >
           <USelectMenu
-            v-model="state.license"
-            :items="licenseOptions"
+            :model-value="state.license || null"
+            :items="LICENSE_JSON"
             value-key="value"
             :search-input="{ placeholder: 'Search licenses' }"
+            :clear="{ 'aria-label': 'Clear license' }"
+            placeholder="No license given"
             class="w-full"
             size="lg"
+            @update:model-value="(value) => (state.license = value ?? '')"
+            @keydown.delete="state.license = ''"
           />
         </UFormField>
 

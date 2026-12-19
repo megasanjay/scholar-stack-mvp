@@ -42,6 +42,10 @@ sequenceDiagram
   end
   API->>DB: BEGIN
   API->>DB: find draft with resources + relations
+  alt changelog empty or still sample text
+    API->>DB: ROLLBACK
+    API-->>UI: 422 write a changelog
+  end
   API->>DB: collectionNextVersionName (calver inc from last published)
   API->>DB: updateMany draft SET published, name, publishedOn<br/>WHERE id AND published = false
   alt count ≠ 1 (someone else published first)

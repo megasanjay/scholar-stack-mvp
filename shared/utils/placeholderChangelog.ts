@@ -1,7 +1,7 @@
 /**
  * Drafts used to be seeded with a sample changelog built from these lines.
  * Some open drafts still carry one, so it is detected here: the publish and
- * changelog pages warn about it, and publishing leaves it out.
+ * changelog pages warn about it, and it doesn't count as a changelog.
  * Kept apart from mockData so the server can use it without loading faker.
  */
 
@@ -54,3 +54,7 @@ export const isMockChangelog = (changelog: string) => {
     lines.every((line) => PLACEHOLDER_CHANGELOG_LINES.has(line))
   );
 };
+
+/** Whether a draft has a real changelog, which publishing requires */
+export const isChangelogWritten = (changelog?: string | null) =>
+  !!changelog?.trim() && !isMockChangelog(changelog);

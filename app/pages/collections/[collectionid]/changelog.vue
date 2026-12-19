@@ -397,7 +397,7 @@ const insertContent = (markdown: string) => {
     <UPage>
       <UPageHeader
         title="Changelog"
-        description="Summarize what changed in this version. The changelog is shown with the version on the public catalog page once it's published."
+        description="Summarize what changed in this version. The changelog is required to publish, and is shown with the version on the public catalog page."
       >
         <template #links>
           <div class="flex items-center gap-3">
@@ -473,7 +473,7 @@ const insertContent = (markdown: string) => {
           variant="subtle"
           icon="i-lucide-triangle-alert"
           title="The changelog is still sample text"
-          description="Sample text won't be published. Describe what changed in this version, or the version will go out without a changelog."
+          description="Replace it with what changed in this version. You need a changelog to publish."
           :actions="
             canEdit && canAutogenerate
               ? [

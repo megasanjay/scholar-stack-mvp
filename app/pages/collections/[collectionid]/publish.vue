@@ -16,8 +16,13 @@ const { $dayjs } = useNuxtApp();
 /*                                    Data                                    */
 /* -------------------------------------------------------------------------- */
 
-const { data: collection, error: collectionError } =
-  await useFetch<CollectionGETAPIResponse>(`/api/collections/${collectionid}`);
+const {
+  data: collection,
+  error: collectionError,
+  refresh: refreshCollection,
+} = await useFetch<CollectionGETAPIResponse>(
+  `/api/collections/${collectionid}`,
+);
 
 if (collectionError.value) {
   console.log(collectionError.value);
@@ -213,14 +218,57 @@ const releaseBadge = computed(() => {
 const hasChangelog = computed(() => !!version.value?.changelog?.trim());
 
 // Older drafts were seeded with sample text. If it's still there the
-// changelog hasn't been written, and publishing will leave it out
+// changelog hasn't been written, and the draft can't be published
 const isChangelogUnchanged = computed(
   () => hasChangelog.value && isMockChangelog(version.value?.changelog ?? ""),
 );
 
-const isChangelogUpdated = computed(
-  () => hasChangelog.value && !isChangelogUnchanged.value,
+const hasWrittenChangelog = computed(() =>
+  isChangelogWritten(version.value?.changelog),
 );
+
+const canAutogenerate = computed(
+  () =>
+    canPublish.value &&
+    !!collection.value &&
+    hasDetectedChanges(collection.value),
+);
+
+const autogenerateLoading = ref(false);
+
+/** Write and save a changelog from the detected changes, without leaving */
+const autogenerateChangelog = async () => {
+  if (!collection.value || autogenerateLoading.value) return;
+
+  autogenerateLoading.value = true;
+
+  try {
+    await $fetch(`/api/collections/${collectionid}/version/changelog`, {
+      body: { changelog: generateChangelog(collection.value) },
+      method: "PUT",
+    });
+
+    await refreshCollection();
+
+    toast.add({
+      title: "Changelog generated",
+      color: "success",
+      description: "Check it over before you publish. You can still edit it.",
+      icon: "i-lucide-circle-check",
+    });
+  } catch (error) {
+    console.log(error);
+
+    toast.add({
+      title: "Something went wrong",
+      color: "error",
+      description: "We couldn't generate your changelog",
+      icon: "i-lucide-circle-alert",
+    });
+  } finally {
+    autogenerateLoading.value = false;
+  }
+};
 
 /* -------------------------------------------------------------------------- */
 /*                                   Publish                                  */
@@ -234,6 +282,10 @@ const publishBlockedReason = computed(() => {
   if (validationPending.value) return "Running pre-publish checks…";
 
   if (!isValid.value) return "Resolve the issues below before publishing.";
+
+  if (!hasWrittenChangelog.value) {
+    return "Write or autogenerate a changelog before publishing.";
+  }
 
   return "";
 });
@@ -433,7 +485,12 @@ const publishCollection = async () => {
 
                   <p class="text-sm text-(--ui-text-muted)">
                     All resources have the required details and relations are
-                    valid. This draft is ready to publish.
+                    valid.
+                    {{
+                      hasWrittenChangelog
+                        ? "This draft is ready to publish."
+                        : "Add a changelog to publish this draft."
+                    }}
                   </p>
                 </div>
               </div>
@@ -533,7 +590,21 @@ const publishCollection = async () => {
                 variant="subtle"
                 icon="i-lucide-triangle-alert"
                 title="The changelog is still sample text"
-                description="This is sample text and won't be published. Write what changed in this version, or the version will go out without a changelog."
+                description="Replace it with what changed in this version before you publish."
+                :actions="
+                  canAutogenerate
+                    ? [
+                        {
+                          label: 'Autogenerate from changes',
+                          icon: 'i-lucide-wand-sparkles',
+                          color: 'warning',
+                          variant: 'solid',
+                          loading: autogenerateLoading,
+                          onClick: autogenerateChangelog,
+                        },
+                      ]
+                    : undefined
+                "
                 class="mb-4"
               />
 
@@ -547,9 +618,19 @@ const publishCollection = async () => {
                 v-else
                 icon="i-lucide-file-pen-line"
                 title="No changelog yet"
-                description="A short summary of what changed helps people understand this version. It's shown alongside the version on the public catalog page."
+                description="You need a changelog to publish. It tells people what changed, and is shown alongside the version on the public catalog page."
                 variant="naked"
                 :actions="[
+                  ...(canAutogenerate
+                    ? [
+                        {
+                          icon: 'i-lucide-wand-sparkles',
+                          label: 'Autogenerate',
+                          loading: autogenerateLoading,
+                          onClick: autogenerateChangelog,
+                        },
+                      ]
+                    : []),
                   {
                     icon: 'i-lucide-pencil',
                     label: 'Write changelog',
@@ -583,13 +664,13 @@ const publishCollection = async () => {
                 <div class="flex justify-between gap-4">
                   <dt class="shrink-0 text-(--ui-text-muted)">Collection</dt>
 
-                  <dd class="truncate text-right font-medium">
+                  <dd class="min-w-0 text-right font-medium wrap-break-word">
                     {{ collection?.title || "Untitled collection" }}
                   </dd>
                 </div>
 
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-(--ui-text-muted)">New version</dt>
+                  <dt class="text-(--ui-text-muted)">Will be released as</dt>
 
                   <dd>
                     <UBadge
@@ -613,7 +694,7 @@ const publishCollection = async () => {
                 <div class="flex justify-between gap-4">
                   <dt class="text-(--ui-text-muted)">Resources</dt>
 
-                  <dd class="font-medium tabular-nums">{{ resourceCount }}</dd>
+                  <dd class="font-medium">{{ resourceCount }}</dd>
                 </div>
 
                 <div v-if="version?.created" class="flex justify-between gap-4">
@@ -728,29 +809,25 @@ const publishCollection = async () => {
                 <li class="flex items-start gap-2.5">
                   <UIcon
                     :name="
-                      isChangelogUpdated
+                      hasWrittenChangelog
                         ? 'i-lucide-circle-check'
-                        : isChangelogUnchanged
-                          ? 'i-lucide-triangle-alert'
-                          : 'i-lucide-circle-dashed'
+                        : 'i-lucide-circle-x'
                     "
                     class="mt-0.5 size-4 shrink-0"
                     :class="
-                      isChangelogUpdated
+                      hasWrittenChangelog
                         ? 'text-(--ui-success)'
-                        : isChangelogUnchanged
-                          ? 'text-(--ui-warning)'
-                          : 'text-(--ui-text-dimmed)'
+                        : 'text-(--ui-error)'
                     "
                   />
 
                   <span>
-                    Changelog updated
+                    Changelog written
                     <span class="block text-xs text-(--ui-text-dimmed)">
                       {{
                         isChangelogUnchanged
-                          ? "Recommended · still sample text"
-                          : "Recommended"
+                          ? "Required · still sample text"
+                          : "Required"
                       }}
                     </span>
                   </span>

@@ -267,8 +267,9 @@ Identifier:  doi:10.9898/zenodo.1234567</code></pre>
 
           <p class="text-muted mb-4">
             Publishing turns the current draft into a numbered, read-only
-            version that appears in the catalog. Check the changelog first to
-            confirm what will be included.
+            version that appears in the catalog. Every version needs a
+            changelog: write your own, or autogenerate one from the changes in
+            the draft. Collection settings can do this for you on every publish.
           </p>
 
           <UAlert

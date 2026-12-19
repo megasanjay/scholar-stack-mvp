@@ -53,14 +53,19 @@ export default defineEventHandler(async (event) => {
         });
       }
 
+      if (!isChangelogWritten(draftVersion.changelog)) {
+        throw createError({
+          message: "Write a changelog before publishing",
+          statusCode: 422,
+        });
+      }
+
       /**
        * Claim the draft first. A concurrent publish of the same draft waits on
        * this row lock, then matches no rows and rolls back.
        */
       const claimed = await tx.version.updateMany({
         data: {
-          // Never publish the sample text older drafts were seeded with
-          ...(isMockChangelog(draftVersion.changelog) ? { changelog: "" } : {}),
           name: await collectionNextVersionName(collectionId, tx),
           published: true,
           publishedOn: new Date(), // todo: update this as a utc datetime
