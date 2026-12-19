@@ -85,6 +85,29 @@ const steps = [
   },
 ];
 
+// Agents are the user's own: SciConnect has no AI built in. Only list what they
+// can do through the API (see dev/mermaid/17-agent-access.md)
+const agentFeatures = [
+  {
+    title: "Gather outputs",
+    description:
+      "Ask your agent to find a project's papers, datasets and code, and add them to a draft.",
+    icon: "i-lucide-search",
+  },
+  {
+    title: "Suggest connections",
+    description:
+      "It can add relations between outputs, such as which paper cites or supplements which dataset.",
+    icon: "i-lucide-git-fork",
+  },
+  {
+    title: "You review and publish",
+    description:
+      "An agent's changes are labeled in the draft, and only people can publish.",
+    icon: "i-lucide-user-check",
+  },
+];
+
 const previewResources = [
   {
     seed: "preview-paper",
@@ -353,6 +376,24 @@ const logos = [
         </li>
       </ol>
     </UPageSection>
+
+    <!-- Agents -->
+    <UPageSection
+      headline="Agents"
+      title="Get help keeping collections up to date"
+      description="Already use an AI agent or a script? Give it access to the collections you choose, and let it do some of the legwork."
+      :features="agentFeatures"
+      :links="[
+        {
+          label: 'How agents work',
+          to: '/docs#agents',
+          color: 'neutral',
+          variant: 'subtle',
+          trailingIcon: 'i-lucide-arrow-right',
+        },
+      ]"
+      :ui="{ title: 'text-balance' }"
+    />
 
     <!-- Call to action -->
     <UPageSection>
