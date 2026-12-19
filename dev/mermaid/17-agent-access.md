@@ -48,7 +48,9 @@ flowchart TD
   One -- yes --> E400["400"]
   One -- no --> RL{"Within 120 requests<br/>a minute?"}
   RL -- no --> E429["429"]
-  RL -- yes --> M{"Owner still in the workspace?"}
+  RL -- yes --> D{"A change, and 2,000 already<br/>made in 24 hours?"}
+  D -- yes --> E429
+  D -- no --> M{"Owner still in the workspace?"}
   M -- no --> E401b["401"]
   M -- yes --> C{"Collection in the token's workspace<br/>and covered by the token?"}
   C -- no --> E403["403"]
@@ -96,10 +98,10 @@ A draft's resources and relations are labeled when an agent was the last to chan
 | A token leaks                                                               | Limited reach, an expiry date, revocable, only its hash is stored, and a recognisable `sciconnect_agent_` prefix |
 | Made-up or wrong resources                                                  | Identifier format checks, labels in the draft, review. **The app doesn't check that an identifier exists**       |
 | The same resource added twice                                               | 409 from `requireUniqueResource`, with the draft locked so retries can't race                                    |
-| A looping agent                                                             | 120 requests a minute per token, 5 review requests an hour per collection                                        |
+| A looping agent                                                             | 120 requests a minute and 2,000 changes in 24 hours per token, 5 review requests an hour per collection          |
 
 Known limits:
 
 - Agents and people share the one draft. Discarding it loses both sets of changes.
-- Rate limits are in memory, per server process, like the login limits (`server/utils/rateLimit.ts`).
+- The per-minute and review request limits are in memory, per server process, like the login limits (`server/utils/rateLimit.ts`). The daily limit ([limitAgentChanges](../../server/utils/agent/limitAgentChanges.ts)) counts the activity log, so it holds across restarts and servers. It is per token: a new token starts at zero.
 - Agents need to be able to make HTTP requests. Chat apps that only connect through MCP can't use this yet; an MCP server could be a thin layer over the same routes.

@@ -79,4 +79,8 @@ Personal workspaces have this log too. With one person in them, it is mostly age
 - **A collection's log belongs to it.** It moves with it to another workspace, whose members can then see the earlier history, and is deleted with it.
 - **A workspace's log stays with the workspace**, including entries about collections and people that have left.
 
-Entries are kept for as long as their collection or workspace exists.
+## Retention
+
+[scripts/prune-activity.ts](../../scripts/prune-activity.ts) (`pnpm scripts:prune:activity`) deletes collection entries older than a year. A [GitHub Actions workflow](../../.github/workflows/prune-activity.yml) runs it every Sunday, using the `DATABASE_URL` repository secret. It can also be started by hand, where it only counts entries unless `dry-run` is unchecked.
+
+Entries of a draft that is still open are kept, because they label what agents changed. Workspace entries are kept for as long as the workspace exists.

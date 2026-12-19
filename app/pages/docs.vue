@@ -239,7 +239,8 @@ const faq = [
 
           <p class="text-muted mt-4">
             The Activity tab shows who changed what, including any agents. Only
-            members of the collection's workspace can see it.
+            members of the collection's workspace can see it. Entries older than
+            a year may be removed.
           </p>
         </section>
 

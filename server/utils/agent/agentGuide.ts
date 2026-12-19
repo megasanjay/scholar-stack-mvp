@@ -166,9 +166,9 @@ Up to ${MAX_REVIEW_SUMMARY_LENGTH} characters of plain text. Say what you change
 | 403 | The token doesn't cover this collection, or its owner left the workspace. Don't try other ids |
 | 404 | It doesn't exist. Read the draft again |
 | 409 | It already exists, or the draft was just published. \`data\` may have the existing \`resourceId\` or \`relationId\`. Read the draft again; don't send the same request in a loop |
-| 429 | Too many requests. Wait for the number of seconds in \`Retry-After\` |
+| 429 | Too many requests or changes. Wait for the number of seconds in \`Retry-After\`. If that is more than a few minutes, you have reached the daily limit: request a review of what you changed, then stop |
 
-You can make 120 requests a minute, and 5 review requests an hour for each collection.
+You can make 120 requests a minute, ${MAX_AGENT_CHANGES_PER_DAY} changes in any 24 hours, and 5 review requests an hour for each collection.
 
 ## Resource types
 

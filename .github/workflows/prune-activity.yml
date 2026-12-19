@@ -1,0 +1,46 @@
+# Deletes collection activity older than a year. What is kept, and why, is in
+# scripts/prune-activity.ts. Needs a DATABASE_URL repository secret.
+name: Prune activity
+
+on:
+  schedule:
+    # Sundays at 08:23 UTC. Off the hour, when GitHub is less likely to delay it
+    - cron: "23 8 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only count what would be deleted
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prune-activity
+
+jobs:
+  prune:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.6.0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+          cache: pnpm
+
+      # Also generates the Prisma client
+      - run: pnpm install --frozen-lockfile
+
+      # inputs is empty on a scheduled run, which deletes
+      - run: pnpm scripts:prune:activity ${{ inputs.dry-run && '--dry-run' || '' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

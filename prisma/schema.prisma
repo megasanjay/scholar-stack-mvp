@@ -17,7 +17,7 @@ datasource db {
 }
 
 model User {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   givenName  String @default("")
   familyName String @default("")
@@ -63,7 +63,7 @@ model User {
 // A signed-in browser. The cookie only counts while its row is here, so
 // deleting the row signs that browser out.
 model Session {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -78,7 +78,7 @@ model Session {
 // One row per provider per user, and a given identity (an ORCID iD, say) can
 // belong to only one account.
 model LinkedAccount {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -94,7 +94,7 @@ model LinkedAccount {
 }
 
 model Notification {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   title String  @default("")
   body  String  @default("")
@@ -112,7 +112,7 @@ model Notification {
 }
 
 model Workspace {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   title       String @default("")
   description String @default("")
@@ -260,7 +260,7 @@ enum CollectionMoveRequestStatus {
 // decision as a record. A collection has at most one pending request (enforced
 // in server/api/collections/[collectionid]/move-request/index.post.ts).
 model CollectionMoveRequest {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   collectionId Int
   Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
@@ -344,7 +344,7 @@ model Version {
 }
 
 model Resource {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   canonicalId String // stays the same for this resource across collection versions (clones keep it)
   lineageId   String? // canonicalId of the resource this one is a new version of (e.g. a new dataset release)
@@ -444,7 +444,7 @@ model IdentifierMetric {
 }
 
 model InternalRelation {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   originalRelation   InternalRelation? @relation("OriginalInternalRelation", fields: [originalRelationId], references: [id])
   originalRelationId String?
@@ -478,7 +478,7 @@ model InternalRelation {
 }
 
 model ExternalRelation {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   // Keyed on (id, versionId) so the source must belong to the relation's version
   sourceId String
@@ -531,7 +531,7 @@ enum FeedbackCategory {
 // records who was signed in and is kept as null if that account is deleted.
 // Validated by feedbackSchema in shared/utils/feedback.ts.
 model Feedback {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   category FeedbackCategory @default(general)
   rating   Int?
@@ -560,7 +560,7 @@ model Feedback {
 // the request, and never more than an editor. Revoking it deletes the row.
 // See dev/mermaid/17-agent-access.md.
 model AgentToken {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   name      String
   tokenHash String @unique // SHA-256 of the token, which is shown only once
@@ -605,9 +605,10 @@ model AgentTokenCollection {
 // either a collection or a workspace (its people, access and which collections
 // it holds), and is deleted with it. Written in the same transaction as the
 // change, and kept after a draft is discarded or a token revoked.
+// Old collection entries are removed by scripts/prune-activity.ts.
 // See dev/mermaid/18-activity-log.md.
 model Activity {
-  id String @id @default(cuid())
+  id String @id @default(cuid(2))
 
   action  String // an ActivityAction (shared/utils/activity.ts)
   summary String @default("") // what was changed, e.g. the resource's title. Never a person's name
@@ -647,5 +648,6 @@ model Activity {
   @@index([versionId, created])
   @@index([userId])
   @@index([subjectId])
-  @@index([tokenId])
+  // Counts a token's changes for its daily limit
+  @@index([tokenId, created])
 }

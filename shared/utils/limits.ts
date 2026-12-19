@@ -4,6 +4,9 @@ export const MAX_DESCRIPTION_LENGTH = 350;
 /** Longest description a resource can have */
 export const MAX_RESOURCE_DESCRIPTION_LENGTH = 1000;
 
+/** Most changes one agent token can make in any 24 hours */
+export const MAX_AGENT_CHANGES_PER_DAY = 2000;
+
 /** Longest name a workspace can have */
 export const MAX_WORKSPACE_TITLE_LENGTH = 100;
 

@@ -67,6 +67,8 @@ const resolve = async (event: H3Event): Promise<UserOrAgent> => {
     windowMs: 60 * 1000,
   });
 
+  await limitAgentChanges(event, agentToken.id);
+
   if (
     !agentToken.lastUsed ||
     now.getTime() - agentToken.lastUsed.getTime() > LAST_USED_PRECISION_MS
