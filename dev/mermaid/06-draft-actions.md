@@ -35,7 +35,9 @@ stateDiagram-v2
 
 A published resource's identifier and version label can't change in a draft. To point at a new DOI or release, create a new version of the resource instead (see [08-resource-new-version.md](08-resource-new-version.md)).
 
-Adding a resource whose identifier and version label are already in the draft is refused with a 409 (`requireUniqueResource`), including when the existing one is marked `delete`: restore it instead. The same goes for a relation with the same source, target and type.
+Adding a resource whose identifier and version label are already in the draft is refused with a 409 (`requireUniqueResource`), including when the existing one is marked `delete`: restore it instead. For agents, another version label doesn't make it a different resource. The same goes for a relation with the same source, target and type.
+
+Every change to a draft first locks its version (`lockDraftVersion`), so it can't land in a version that is being published. It gets a 409 if the draft was published or discarded.
 
 ## Relations (internal and external)
 

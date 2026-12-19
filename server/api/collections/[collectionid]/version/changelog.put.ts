@@ -70,6 +70,8 @@ export default defineEventHandler(async (event) => {
 
   if (changelog !== latestVersion.changelog) {
     await prisma.$transaction(async (tx) => {
+      await lockDraftVersion(tx, latestVersion.id);
+
       await tx.version.update({
         data: {
           changelog,

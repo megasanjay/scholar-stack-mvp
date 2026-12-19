@@ -177,6 +177,7 @@ erDiagram
     string workspaceId FK
     bool allCollections
     datetime expires
+    datetime expiryReminded "when its owner was last told"
     datetime lastUsed
   }
   AgentTokenCollection {

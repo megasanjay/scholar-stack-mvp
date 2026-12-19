@@ -2,6 +2,10 @@ interface ResourceType {
   id: string;
   // Set when an agent was the last to change it in this draft
   agentName?: string | null;
+  // What the draft changed since the last published version
+  changes?: DraftFieldChange[];
+  // Null unless the draft added or edited it
+  identifierCheck?: IdentifierCheck | null;
   title: string;
   versionLabel: string | null;
   description: string;

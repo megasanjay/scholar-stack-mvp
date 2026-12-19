@@ -102,6 +102,7 @@ The schema is in [prisma/schema.prisma](prisma/schema.prisma), and the generated
 | `pnpm scripts:sync:identifiers [--dry-run]`                          | Sync `app/assets/json/prefix.json` with the identifiers.org registry                                                     |
 | `pnpm scrapers:run`                                                  | Look up metadata and metrics for identifiers that are due ([how](scrapers/README.md))                                    |
 | `pnpm scripts:prune:activity [--dry-run]`                            | Delete collection activity older than a year. Runs weekly in GitHub Actions                                              |
+| `pnpm scripts:remind:agent-expiry [--dry-run]`                       | Notify people 7, 3, 2 and 1 days before their agent's token expires, and once it has. Runs daily in GitHub Actions       |
 | `pnpm scripts:assign:workspace:slug <workspaceId> <slug \| --clear>` | Set, change or clear an organization workspace's public slug                                                             |
 | `pnpm scripts:seed:everything [--dry-run]`                           | Add The Everything Collection, a large made-up test project, to the ghost workspace                                      |
 | `pnpm scripts:truncate:tables`                                       | Empty all tables in the database (destructive)                                                                           |

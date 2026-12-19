@@ -77,6 +77,10 @@ flowchart LR
 - **Never add up sources of one metric.** They overlap, so `withIdentifierMetadata` takes the highest.
 - **Count an identifier once per collection.** The Impact tab removes duplicates before it adds up a metric.
 
+## Reading: the draft
+
+`checkIdentifiers` uses the same rows to flag a draft's added and edited resources: `notFound`, or `titleDiffers` when `details.title` (DOIs, arXiv, PubMed and PMC) doesn't match the resource's title ([titlesMatch](../../shared/utils/titlesMatch.ts)). Europe PMC only counts mentions, so its types stay `unchecked`. Rows stored before `details.title` was added have none until their next lookup.
+
 ## Applying the change
 
 There are no migrations, so run `pnpm prisma:db:push`, then `pnpm prisma:generate`. Both tables are new and start empty; `pnpm scrapers:run` fills them.

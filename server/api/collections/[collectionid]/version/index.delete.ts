@@ -36,6 +36,9 @@ export default defineEventHandler(async (event) => {
         });
       }
 
+      // It may have just been published, and must not be deleted then
+      await lockDraftVersion(tx, draftVersion.id);
+
       // delete the draft version (its resources and relations cascade)
       await tx.version.delete({
         where: { id: draftVersion.id },

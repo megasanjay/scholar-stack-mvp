@@ -47,6 +47,11 @@ const canCreate = computed(
 
 const isExpired = (expires: string) => new Date(expires) <= new Date();
 
+const expiresSoon = (expires: string) =>
+  !isExpired(expires) &&
+  new Date(expires).getTime() - Date.now() <=
+    AGENT_EXPIRY_REMINDER_DAYS * 24 * 60 * 60 * 1000;
+
 const scopeLabel = (token: (typeof tokens.value)[number]) => {
   if (token.allCollections) return "All collections";
 
@@ -258,6 +263,15 @@ const revokeToken = async () => {
                 size="sm"
               >
                 Expired
+              </UBadge>
+
+              <UBadge
+                v-else-if="expiresSoon(token.expires)"
+                color="warning"
+                variant="subtle"
+                size="sm"
+              >
+                Expires soon
               </UBadge>
             </div>
 

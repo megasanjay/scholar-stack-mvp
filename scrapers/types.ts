@@ -10,7 +10,8 @@ export type ScrapedMetric = {
 
 /**
  * What every identifier type has in common; "" for what doesn't apply. No title
- * or description: people write their own on the resource.
+ * or description: people write their own on the resource. A title to check
+ * theirs against goes in `details.title`.
  */
 export type ScrapeResult<Details> = {
   /** Everything specific to this identifier type */

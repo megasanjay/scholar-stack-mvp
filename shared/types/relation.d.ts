@@ -80,6 +80,8 @@ interface AllRelationsItem {
   id: string;
   // Set when an agent was the last to change it in this draft
   agentName?: string | null;
+  // What the draft changed since the last published version
+  changes?: DraftFieldChange[];
   action: string | null;
   external: boolean;
   originalRelationId: string | null;
@@ -94,6 +96,7 @@ interface AllRelationsItem {
   targetType?: string | null;
   targetVersionLabel?: string | null;
   type: string;
+  updated: string;
 }
 
 type GR = {

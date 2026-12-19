@@ -45,10 +45,14 @@ export default defineEventHandler(async (event) => {
     ...version.ExternalRelation.map(formatExternalRelation),
   ];
 
-  const agentNames = await draftAgentNames(version.id);
+  const [agentNames, changes] = await Promise.all([
+    draftAgentNames(version.id),
+    relationChanges(relations),
+  ]);
 
   return relations.map((relation) => ({
     ...relation,
     agentName: agentNames.get(relation.id) ?? null,
+    changes: changes.get(relation.id) ?? [],
   }));
 });

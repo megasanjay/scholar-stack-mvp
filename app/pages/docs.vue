@@ -96,7 +96,7 @@ const agentSteps = [
   {
     title: "Review and publish",
     description:
-      "Collection admins get a notification when the agent is done. Changes it made are labeled in the draft. Fix or remove anything wrong, then publish.",
+      "Collection admins get a notification when the agent is done. Changes it made are labeled in the draft, where you can compare edits with the published version and see warnings for identifiers that couldn't be found. Fix or remove anything wrong, then publish.",
   },
 ];
 

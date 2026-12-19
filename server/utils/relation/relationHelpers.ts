@@ -15,37 +15,54 @@ const resourceTypeSchema = z
   .string()
   .refine((value) => RESOURCE_TYPES.has(value), "Unknown resource type");
 
+const EXTERNAL_ERROR = "Must be true or false";
+
 /**
  * The target of a relation. `external: false` points at another resource in
  * this collection, `external: true` points at an identifier outside of it.
  * Internal relations take their resource type from the target resource.
  */
-const relationTargetSchema = z.discriminatedUnion("external", [
-  z
-    .object({
-      external: z.literal(false),
-      target: z.string().min(1),
-      type: relationTypeSchema,
-    })
-    .strict(),
-  z
-    .object({
-      external: z.literal(true),
-      resourceType: resourceTypeSchema,
-      target: z.string().trim().min(1),
-      targetType: z.string().min(1),
-      type: relationTypeSchema,
-    })
-    .strict(),
-]);
+const relationTargetSchema = z.discriminatedUnion(
+  "external",
+  [
+    z
+      .object({
+        external: z.literal(false),
+        target: z.string().min(1),
+        type: relationTypeSchema,
+      })
+      .strict(),
+    z
+      .object({
+        external: z.literal(true),
+        resourceType: resourceTypeSchema,
+        target: z.string().trim().min(1),
+        targetType: z.string().min(1),
+        type: relationTypeSchema,
+      })
+      .strict(),
+  ],
+  EXTERNAL_ERROR,
+);
 
-export const relationCreateBodySchema = z.discriminatedUnion("external", [
-  relationTargetSchema.options[0].extend({ source: z.string().min(1) }),
-  relationTargetSchema.options[1].extend({ source: z.string().min(1) }),
-]);
+export const relationCreateBodySchema = z.discriminatedUnion(
+  "external",
+  [
+    relationTargetSchema.options[0].extend({ source: z.string().min(1) }),
+    relationTargetSchema.options[1].extend({ source: z.string().min(1) }),
+  ],
+  EXTERNAL_ERROR,
+);
 
 // The source of a relation can't change once it is created
-export const relationUpdateBodySchema = relationTargetSchema;
+export const relationUpdateBodySchema = z.discriminatedUnion(
+  "external",
+  [
+    relationTargetSchema.options[0].extend({ updated: lastReadSchema }),
+    relationTargetSchema.options[1].extend({ updated: lastReadSchema }),
+  ],
+  EXTERNAL_ERROR,
+);
 
 export type RelationTargetInput = z.infer<typeof relationTargetSchema>;
 
@@ -56,25 +73,9 @@ export const parseRelationBody = async <T extends z.ZodType>(
   event: H3Event,
   schema: T,
 ): Promise<z.infer<T>> => {
-  const body = await readBody(event);
+  const body = await parseBody(event, schema);
 
-  if (!body) {
-    throw createError({
-      message: "Missing required fields",
-      statusCode: 400,
-    });
-  }
-
-  const parsedBody = schema.safeParse(body);
-
-  if (!parsedBody.success) {
-    throw createError({
-      message: "The provided parameters are invalid",
-      statusCode: 400,
-    });
-  }
-
-  const data = parsedBody.data as RelationTargetInput;
+  const data = body as RelationTargetInput;
 
   if (data.external) {
     const targetError = validateIdentifier(data.targetType, data.target);
@@ -87,7 +88,7 @@ export const parseRelationBody = async <T extends z.ZodType>(
     }
   }
 
-  return parsedBody.data;
+  return body;
 };
 
 /**
@@ -135,23 +136,23 @@ export type DraftRelation =
 /**
  * Find a relation of either kind in the draft version.
  * Throws a 404 if it isn't part of the draft.
+ *
+ * Pass the transaction client when changing it, after lockDraftVersion.
  */
 export const findDraftRelation = async (
   versionId: number,
   relationid: string,
+  db: Prisma.TransactionClient = prisma,
 ): Promise<DraftRelation> => {
-  const [internalRelation, externalRelation] = await Promise.all([
-    prisma.internalRelation.findFirst({
-      where: { id: relationid, versionId },
-    }),
-    prisma.externalRelation.findFirst({
-      where: { id: relationid, versionId },
-    }),
-  ]);
+  const where = { id: relationid, versionId };
+
+  const internalRelation = await db.internalRelation.findFirst({ where });
 
   if (internalRelation) {
     return { external: false, relation: internalRelation };
   }
+
+  const externalRelation = await db.externalRelation.findFirst({ where });
 
   if (externalRelation) {
     return { external: true, relation: externalRelation };
@@ -169,8 +170,9 @@ export const findDraftRelation = async (
 export const getRelationSourceResource = async (
   versionId: number,
   source: string,
+  db: Prisma.TransactionClient = prisma,
 ) => {
-  const sourceResource = await prisma.resource.findFirst({
+  const sourceResource = await db.resource.findFirst({
     where: { id: source, versionId },
   });
 
@@ -200,6 +202,7 @@ export const getRelationTargetResource = async (
   versionId: number,
   sourceId: string,
   target: string,
+  db: Prisma.TransactionClient = prisma,
 ) => {
   if (target === sourceId) {
     throw createError({
@@ -208,7 +211,7 @@ export const getRelationTargetResource = async (
     });
   }
 
-  const targetResource = await prisma.resource.findFirst({
+  const targetResource = await db.resource.findFirst({
     where: { id: target, versionId },
   });
 
@@ -284,6 +287,7 @@ export const createDraftRelation = async (
     versionId,
     sourceId,
     input.target,
+    tx,
   );
 
   const sourceResource = await tx.resource.findUnique({
@@ -328,6 +332,11 @@ export const createDraftRelation = async (
   return internalRelation.id;
 };
 
+const withOriginal = async (relation: AllRelationsItem) => ({
+  ...relation,
+  changes: (await relationChanges([relation])).get(relation.id) ?? [],
+});
+
 /**
  * Load a relation of either kind and shape it like the relations list.
  */
@@ -340,7 +349,7 @@ export const getRelationsItem = async (
   });
 
   if (internalRelation) {
-    return formatInternalRelation(internalRelation);
+    return withOriginal(formatInternalRelation(internalRelation));
   }
 
   const externalRelation = await prisma.externalRelation.findUnique({
@@ -349,7 +358,7 @@ export const getRelationsItem = async (
   });
 
   if (externalRelation) {
-    return formatExternalRelation(externalRelation);
+    return withOriginal(formatExternalRelation(externalRelation));
   }
 
   throw createError({
@@ -378,6 +387,7 @@ export const formatInternalRelation = (
   targetType: null,
   targetVersionLabel: relation.target.versionLabel || null,
   type: relation.type,
+  updated: relation.updated.toISOString(),
 });
 
 export const formatExternalRelation = (
@@ -395,6 +405,7 @@ export const formatExternalRelation = (
   target: relation.target,
   targetType: relation.targetType,
   type: relation.type,
+  updated: relation.updated.toISOString(),
 });
 
 /**
@@ -402,13 +413,16 @@ export const formatExternalRelation = (
  * Draft resources are copies, so an internal target is unchanged only if it
  * is the copy of the original relation's target.
  */
-export const draftRelationChanged = async (draft: DraftRelation) => {
+export const draftRelationChanged = async (
+  draft: DraftRelation,
+  db: Prisma.TransactionClient = prisma,
+) => {
   if (!draft.relation.originalRelationId) {
     return true;
   }
 
   if (draft.external) {
-    const original = await prisma.externalRelation.findUnique({
+    const original = await db.externalRelation.findUnique({
       where: { id: draft.relation.originalRelationId },
     });
 
@@ -427,7 +441,7 @@ export const draftRelationChanged = async (draft: DraftRelation) => {
     );
   }
 
-  const original = await prisma.internalRelation.findUnique({
+  const original = await db.internalRelation.findUnique({
     where: { id: draft.relation.originalRelationId },
   });
 
@@ -438,7 +452,7 @@ export const draftRelationChanged = async (draft: DraftRelation) => {
     });
   }
 
-  const target = await prisma.resource.findUnique({
+  const target = await db.resource.findUnique({
     where: { id: draft.relation.targetId },
   });
 

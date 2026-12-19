@@ -34,6 +34,17 @@ export default defineEventHandler(async (event) => {
   // published version without a new draft after it
   await prisma.$transaction(
     async (tx) => {
+      // Wait for edits that are being saved, and hold back new ones, so the
+      // draft read below is exactly what gets published
+      const openDraft = await tx.version.findFirst({
+        select: { id: true },
+        where: { collectionId, published: false },
+      });
+
+      if (openDraft) {
+        await lockDraftVersion(tx, openDraft.id);
+      }
+
       const draftVersion = await tx.version.findFirst({
         include: {
           ExternalRelation: true,
@@ -74,10 +85,6 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      /**
-       * Claim the draft first. A concurrent publish of the same draft waits on
-       * this row lock, then matches no rows and rolls back.
-       */
       const name = await collectionNextVersionName(collectionId, tx);
 
       const claimed = await tx.version.updateMany({

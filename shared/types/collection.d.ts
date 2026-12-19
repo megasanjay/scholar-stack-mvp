@@ -28,6 +28,7 @@ interface CollectionGETAPIResponse {
   startDate: string | null;
   endDate: string | null;
   fundingReferences: FundingReference[];
+  resourceCount: number;
   resources: ResourceType[];
   version: Version | null;
 }

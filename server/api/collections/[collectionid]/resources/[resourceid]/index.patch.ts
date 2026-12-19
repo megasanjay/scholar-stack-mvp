@@ -23,43 +23,46 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const resource = await prisma.resource.findUnique({
-    include: { originalResource: true },
-    where: { id: resourceid, versionId: draftVersion.id },
-  });
+  const { action, updated } = await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, draftVersion.id);
 
-  if (!resource) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "Resource not found",
+    const resource = await tx.resource.findUnique({
+      include: { originalResource: true },
+      where: { id: resourceid, versionId: draftVersion.id },
     });
-  }
 
-  if (resource.action !== "delete") {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "Resource is not marked for deletion",
-    });
-  }
+    if (!resource) {
+      throw createError({
+        statusCode: 404,
+        statusMessage: "Resource not found",
+      });
+    }
 
-  // Back to "clone" if it still matches the published resource, so restoring
-  // doesn't count as a change
-  const original = resource.originalResource;
+    if (resource.action !== "delete") {
+      throw createError({
+        statusCode: 400,
+        statusMessage: "Resource is not marked for deletion",
+      });
+    }
 
-  const unchanged =
-    !!original &&
-    original.title === resource.title &&
-    original.description === resource.description &&
-    original.identifier === resource.identifier &&
-    original.identifierType === resource.identifierType &&
-    original.resourceType === resource.resourceType &&
-    (original.resourceSubType || null) === (resource.resourceSubType || null) &&
-    (original.versionLabel || null) === (resource.versionLabel || null);
+    // Back to "clone" if it still matches the published resource, so restoring
+    // doesn't count as a change
+    const original = resource.originalResource;
 
-  const action = unchanged ? "clone" : "update";
+    const unchanged =
+      !!original &&
+      original.title === resource.title &&
+      original.description === resource.description &&
+      original.identifier === resource.identifier &&
+      original.identifierType === resource.identifierType &&
+      original.resourceType === resource.resourceType &&
+      (original.resourceSubType || null) ===
+        (resource.resourceSubType || null) &&
+      (original.versionLabel || null) === (resource.versionLabel || null);
 
-  await prisma.$transaction(async (tx) => {
-    await tx.resource.update({
+    const action = unchanged ? "clone" : "update";
+
+    const saved = await tx.resource.update({
       data: { action },
       where: { id: resource.id },
     });
@@ -71,6 +74,8 @@ export default defineEventHandler(async (event) => {
       targetId: resource.id,
       versionId: draftVersion.id,
     });
+
+    return { action, updated: saved.updated };
   });
 
   await touchCollection(collectionId);
@@ -79,5 +84,6 @@ export default defineEventHandler(async (event) => {
     action,
     statusCode: 200,
     statusMessage: "Resource restored",
+    updated,
   };
 });

@@ -12,6 +12,8 @@ const workDetailsSchema = z.object({
   language: z.string(),
   /** OpenAlex's own type, e.g. article */
   resourceType: z.string(),
+  /** Compared with the resource's own title */
+  title: z.string(),
 });
 
 type OpenAlexWork = {
@@ -26,6 +28,7 @@ type OpenAlexWork = {
     } | null;
   } | null;
   publication_date: string | null;
+  title: string | null;
   type: string | null;
 };
 
@@ -40,7 +43,7 @@ export const openAlexWorkScraper = (
   detailsSchema: workDetailsSchema,
   scrape: async (identifier) => {
     const work = await getJson<OpenAlexWork>(
-      `${API_URL}/works/${idType}:${encodeURIComponent(identifier)}?select=awards,cited_by_count,language,primary_location,publication_date,type`,
+      `${API_URL}/works/${idType}:${encodeURIComponent(identifier)}?select=awards,cited_by_count,language,primary_location,publication_date,title,type`,
     );
 
     if (!work) {
@@ -54,6 +57,7 @@ export const openAlexWorkScraper = (
         container: location?.source?.display_name ?? "",
         language: work.language ?? "",
         resourceType: work.type ?? "",
+        title: work.title ?? "",
       },
       licenseName: licenseName(location?.license),
       licenseUrl: "",

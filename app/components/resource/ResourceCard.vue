@@ -98,6 +98,36 @@ const status = computed(() => {
       return null;
   }
 });
+
+const identifierWarning = computed(() => {
+  const { agentName, action, identifierCheck } = props.resource;
+
+  switch (identifierCheck?.status) {
+    case "notFound":
+      return {
+        color: "warning" as const,
+        label: "Identifier not found",
+        text: "Nothing was found at its source. It may not be available yet. You can still publish.",
+      };
+    case "titleDiffers":
+      return {
+        color: "warning" as const,
+        label: "Title differs",
+        text: `Registered as "${identifierCheck.registeredTitle}"`,
+      };
+    case "unchecked":
+      // People know what they added; an agent may have made it up
+      return agentName && action === "create"
+        ? {
+            color: "neutral" as const,
+            label: "Identifier not checked",
+            text: "It hasn't been looked up at its source. Open the link to check it.",
+          }
+        : null;
+    default:
+      return null;
+  }
+});
 </script>
 
 <template>
@@ -158,6 +188,18 @@ const status = computed(() => {
           </UBadge>
         </UTooltip>
 
+        <UTooltip v-if="identifierWarning" :text="identifierWarning.text">
+          <UBadge
+            :color="identifierWarning.color"
+            variant="subtle"
+            size="sm"
+            icon="i-lucide-fingerprint"
+            class="relative z-10"
+          >
+            {{ identifierWarning.label }}
+          </UBadge>
+        </UTooltip>
+
         <UBadge
           v-if="resource.filledIn === false"
           color="warning"
@@ -199,6 +241,11 @@ const status = computed(() => {
           </span>
         </UTooltip>
       </div>
+
+      <DraftChanges
+        v-if="resource.action === 'update' && resource.changes?.length"
+        :changes="resource.changes"
+      />
     </div>
 
     <div class="relative z-10 flex shrink-0 items-center gap-1 self-center">

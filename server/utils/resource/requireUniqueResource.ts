@@ -6,16 +6,21 @@ interface ResourceIdentity {
   versionLabel?: string | null;
 }
 
-const keyOf = ({
-  identifier,
-  identifierType,
-  versionLabel,
-}: ResourceIdentity) =>
-  [
-    identifierType,
-    normalizeIdentifier(identifierType, identifier).toLowerCase(),
-    (versionLabel ?? "").trim().toLowerCase(),
-  ].join(" ");
+const identifierOf = ({ identifier, identifierType }: ResourceIdentity) =>
+  normalizeIdentifier(identifierType, identifier).toLowerCase();
+
+const labelOf = ({ versionLabel }: ResourceIdentity) =>
+  (versionLabel ?? "").trim().toLowerCase();
+
+interface Options {
+  /**
+   * Also refuse the same identifier with another version label. For agents:
+   * theirs is more likely a duplicate than a second version
+   */
+  anyVersionLabel?: boolean;
+  /** The resource being edited, which may keep its identifier */
+  exceptId?: string;
+}
 
 /**
  * Throw a 409 if the draft already has a resource with this identifier and
@@ -23,14 +28,12 @@ const keyOf = ({
  * and agents that retry a request would otherwise add it twice.
  *
  * Call it after lockDraftVersion, in the same transaction as the change.
- *
- * @param exceptId - The resource being edited, which may keep its identifier
  */
 export default async function requireUniqueResource(
   tx: Prisma.TransactionClient,
   versionId: number,
   resource: ResourceIdentity,
-  exceptId?: string,
+  { anyVersionLabel = false, exceptId }: Options = {},
 ) {
   const candidates = await tx.resource.findMany({
     select: {
@@ -43,19 +46,40 @@ export default async function requireUniqueResource(
     where: { identifierType: resource.identifierType, versionId },
   });
 
-  const duplicate = candidates.find(
+  const matches = candidates.filter(
     (candidate) =>
-      candidate.id !== exceptId && keyOf(candidate) === keyOf(resource),
+      candidate.id !== exceptId &&
+      identifierOf(candidate) === identifierOf(resource),
   );
 
-  if (duplicate) {
-    throw createError({
-      data: { resourceId: duplicate.id },
-      statusCode: 409,
-      statusMessage:
-        duplicate.action === "delete"
-          ? "A resource with this identifier and version label is marked for deletion. Restore it instead."
-          : "This collection already has a resource with this identifier and version label",
-    });
+  const sameLabel = matches.find(
+    (candidate) => labelOf(candidate) === labelOf(resource),
+  );
+
+  // Prefer one that is still in the draft over one marked for deletion
+  const duplicate =
+    sameLabel ??
+    (anyVersionLabel
+      ? (matches.find(({ action }) => action !== "delete") ?? matches[0])
+      : undefined);
+
+  if (!duplicate) return;
+
+  let statusMessage =
+    "This collection already has a resource with this identifier and version label";
+
+  if (duplicate.action === "delete") {
+    statusMessage = sameLabel
+      ? "A resource with this identifier and version label is marked for deletion. Restore it instead."
+      : "A resource with this identifier is marked for deletion. Restore it instead.";
+  } else if (!sameLabel) {
+    statusMessage =
+      "This collection already has a resource with this identifier, under another version label. Update it, or use new-version with the new release's own identifier.";
   }
+
+  throw createError({
+    data: { resourceId: duplicate.id },
+    statusCode: 409,
+    statusMessage,
+  });
 }

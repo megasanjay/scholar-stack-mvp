@@ -1,8 +1,7 @@
-import { z } from "zod";
 import { createId } from "@paralleldrive/cuid2";
 
 export default defineEventHandler(async (event) => {
-  await requireUserOrAgent(event);
+  const { agent } = await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
   const { collectionid } = event.context.params as { collectionid: string };
@@ -10,56 +9,9 @@ export default defineEventHandler(async (event) => {
 
   const collectionId = parseInt(collectionid);
 
-  const bodySchema = z
-    .object({
-      title: z.string().min(1).max(MAX_RESOURCE_TITLE_LENGTH),
-      description: z.string().max(MAX_RESOURCE_DESCRIPTION_LENGTH),
-      identifier: z.string().min(1),
-      identifierType: z.string().min(1),
-      resourceSubType: z.string().optional(),
-      resourceType: z.string().refine(isValidResourceType),
-      versionLabel: z.string().max(MAX_VERSION_LABEL_LENGTH).optional(),
-    })
-    .strict()
-    // A sub type is optional, but when given it must sit under the type
-    .refine(
-      (b) =>
-        !b.resourceSubType ||
-        isValidResourceSubType(b.resourceType, b.resourceSubType),
-      { message: "Sub type does not belong to the resource type" },
-    );
+  const body = await parseBody(event, resourceCreateBodySchema);
 
-  const body = await readBody(event);
-
-  // Check if the body is present
-  if (!body) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "Missing required fields",
-    });
-  }
-
-  // Check if the body is valid
-  const parsedBody = bodySchema.safeParse(body);
-
-  if (!parsedBody.success) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "The provided parameters are invalid",
-    });
-  }
-
-  const identifierError = validateIdentifier(
-    parsedBody.data.identifierType,
-    parsedBody.data.identifier,
-  );
-
-  if (identifierError) {
-    throw createError({
-      statusMessage: identifierError,
-      statusCode: 400,
-    });
-  }
+  requireValidIdentifier(body.identifierType, body.identifier);
 
   const collection = await prisma.collection.findUnique({
     where: { id: collectionId, workspaceId: workspaceid },
@@ -93,17 +45,19 @@ export default defineEventHandler(async (event) => {
     resourceSubType,
     resourceType,
     versionLabel,
-  } = parsedBody.data;
+  } = body;
 
   // A new resource starts its own canonical lineage: canonicalId = its own id
   const resourceId = createId();
 
   // Add the resource to the collection version
-  await prisma.$transaction(async (tx) => {
+  const { updated } = await prisma.$transaction(async (tx) => {
     await lockDraftVersion(tx, version.id);
-    await requireUniqueResource(tx, version.id, parsedBody.data);
+    await requireUniqueResource(tx, version.id, body, {
+      anyVersionLabel: !!agent,
+    });
 
-    await tx.resource.create({
+    const created = await tx.resource.create({
       data: {
         id: resourceId,
         title,
@@ -126,6 +80,8 @@ export default defineEventHandler(async (event) => {
       targetId: resourceId,
       versionId: version.id,
     });
+
+    return created;
   });
 
   await touchCollection(collectionId);
@@ -133,5 +89,6 @@ export default defineEventHandler(async (event) => {
   return {
     resourceId,
     statusCode: 201,
+    updated,
   };
 });

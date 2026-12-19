@@ -134,6 +134,8 @@ export default defineEventHandler(async (event) => {
   const end = parsePartialDate(endDate);
 
   await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, latestVersion.id);
+
     const updatedCollection = await tx.collection.update({
       data: {
         type,

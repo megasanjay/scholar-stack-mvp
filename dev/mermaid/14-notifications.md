@@ -20,6 +20,7 @@ flowchart LR
   end
   subgraph Agents
     d1["Agent requests a review"] --> q1["→ coll. admins + WS owners/admins<br/>+ the user it acts as"]
+    d2["Agent's token expires in 7, 3, 2 or 1 days,<br/>or has expired (daily script)"] --> q2["→ the user it acts as"]
   end
   subgraph Move requests
     c1["Request created (pending)"] --> o1["→ destination owners/admins"]

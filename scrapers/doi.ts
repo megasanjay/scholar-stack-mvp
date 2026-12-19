@@ -18,6 +18,8 @@ const detailsSchema = z.object({
   /** The registry's own type, e.g. Dataset or journal-article */
   resourceType: z.string(),
   subjects: z.array(z.string()),
+  /** Compared with the resource's own title */
+  title: z.string(),
   version: z.string(),
 });
 
@@ -45,6 +47,7 @@ type DataCiteAttributes = {
       }[]
     | null;
   subjects?: { subject?: string | null }[] | null;
+  titles?: { title?: string | null }[] | null;
   types?: {
     resourceType?: string | null;
     resourceTypeGeneral?: string | null;
@@ -67,6 +70,7 @@ type CrossrefWork = {
   license?: { "content-version"?: string; URL?: string }[];
   publisher?: string;
   subject?: string[];
+  title?: string[];
   type?: string;
 };
 
@@ -140,6 +144,7 @@ const fromDataCite = (
       subjects: unique(
         (attributes.subjects ?? []).map((s) => text(s.subject)),
       ).slice(0, MAX_SUBJECTS),
+      title: text(attributes.titles?.[0]?.title),
       version: text(attributes.version),
     },
     licenseName: text(rights?.rights) || text(rights?.rightsIdentifier),
@@ -184,6 +189,7 @@ const fromCrossref = (work: CrossrefWork): ScrapeResult<DoiDetails> => {
       language: text(work.language),
       resourceType: text(work.type),
       subjects: unique((work.subject ?? []).map(text)).slice(0, MAX_SUBJECTS),
+      title: text(work.title?.[0]),
       version: "",
     },
     licenseName: creativeCommonsName(licenseUrl),

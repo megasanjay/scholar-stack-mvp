@@ -170,10 +170,24 @@ const refreshRelations = async () => {
   );
 };
 
+const isAgentChange = ({ action, agentName }: AllRelationsItem) =>
+  !!agentName && !!action && action !== "clone";
+
+const agentChangeCount = computed(
+  () => allRelations.value.filter(isAgentChange).length,
+);
+
+// Set by the link in a review request's notification
+const showAgentOnly = ref(route.query.changes === "agents");
+
 const groupedResources = computed(() => {
   const grouped: GGR = {};
 
   for (const relation of allRelations.value) {
+    if (showAgentOnly.value && !isAgentChange(relation)) {
+      continue;
+    }
+
     if (!relation.source) {
       continue;
     }
@@ -717,6 +731,20 @@ const duplicationRelationExists = computed(() => {
       >
         <template #links>
           <UButton
+            v-if="agentChangeCount || showAgentOnly"
+            color="neutral"
+            :variant="showAgentOnly ? 'subtle' : 'outline'"
+            icon="i-lucide-bot"
+            size="lg"
+            :aria-pressed="showAgentOnly"
+            @click="showAgentOnly = !showAgentOnly"
+          >
+            Agent changes
+
+            <span class="tabular-nums opacity-60">{{ agentChangeCount }}</span>
+          </UButton>
+
+          <UButton
             v-if="!currentCollection?.version?.published"
             color="primary"
             icon="mdi:plus"
@@ -730,7 +758,24 @@ const duplicationRelationExists = computed(() => {
       <UPageBody>
         <div>
           <UEmpty
-            v-if="Object.keys(groupedResources).length === 0"
+            v-if="showAgentOnly && Object.keys(groupedResources).length === 0"
+            icon="i-lucide-bot"
+            title="No agent changes"
+            description="No relation in this draft was last changed by an agent."
+            variant="naked"
+            class="rounded-xl border border-dashed border-(--ui-border) py-12"
+            :actions="[
+              {
+                label: 'Show all relations',
+                onClick: () => {
+                  showAgentOnly = false;
+                },
+              },
+            ]"
+          />
+
+          <UEmpty
+            v-else-if="Object.keys(groupedResources).length === 0"
             icon="material-symbols-light:rebase-edit-rounded"
             title="No relations yet"
             description="For example: a dataset in this collection is cited by a paper, or a script is supplemented by a dataset in this collection."
@@ -962,6 +1007,14 @@ const duplicationRelationExists = computed(() => {
                           {{ relation.targetVersionLabel }}
                         </span>
                       </div>
+
+                      <DraftChanges
+                        v-if="
+                          relation.action === 'update' &&
+                          relation.changes?.length
+                        "
+                        :changes="relation.changes"
+                      />
                     </div>
 
                     <div

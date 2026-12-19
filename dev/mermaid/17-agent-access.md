@@ -67,18 +67,32 @@ flowchart TD
 
 ## What agents can reach
 
-| Route                                                                                              | Check              |
-| -------------------------------------------------------------------------------------------------- | ------------------ |
-| `GET /api/agent`                                                                                   | Token only         |
-| `GET /api/collections/:id`, `.../resources`, `.../resources/:rid`, `.../relations`, `.../validate` | Viewer             |
-| `POST`, `PUT`, `PATCH`, `DELETE` on resources and relations, `POST .../new-version`                | Editor             |
-| `POST /api/collections/:id/review-request`                                                         | Editor, token only |
+| Route                                                                                                                   | Check              |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `GET /api/agent`                                                                                                        | Token only         |
+| `GET /api/collections/:id`, `.../resources`, `.../resources/:rid`, `.../relations`, `.../validate`, `.../resource-list` | Viewer             |
+| `POST`, `PUT`, `PATCH`, `DELETE` on resources and relations, `POST .../new-version`                                     | Editor             |
+| `POST /api/collections/:id/review-request`                                                                              | Editor, token only |
 
 To open another route, replace `requireUserSession` with `requireUserOrAgent`, keep the collection permission check, call `logActivity` in the transaction that makes the change, and add the route to `agentGuide.ts` and this table. Don't open publishing, discarding drafts, collection settings, members or anything that creates tokens.
+
+## Reading and editing safely
+
+- **Compact reads.** `GET .../resource-list` lists a draft's resources without descriptions, in pages, and finds one by `?identifier=`. `GET /api/collections/:id?resources=false` leaves the resources out.
+- **No blind overwrites.** An agent's `PUT` must include the `updated` value it last read. If the item changed since, `requireLastRead` answers 409. People's forms don't send it.
+- **No edits to a published version.** Every route that changes a draft calls `lockDraftVersion` first in its transaction, and reads what it changes after that. Publishing and discarding take the same lock.
+- **Errors that can be acted on.** `parseBody` names the wrong fields in `message` and lists them in `data.issues`.
+
+## Reviewing
+
+The review request's notification opens the draft filtered to what agents changed (`?changes=agents`), with counts taken from the draft rather than the agent's summary. Edited resources and relations can be compared with the published version (`resourceChanges`, `relationChanges`).
+
+`checkIdentifiers` compares each added or edited resource with what the [scrapers](../../scrapers/README.md) stored: not found, registered under a different title, or not checked yet. It is only as fresh as the last `pnpm scrapers:run`. Types without a scraper, such as `url`, stay unchecked. These are warnings and never block publishing: people may add something that isn't available yet.
 
 ## Tokens
 
 - Tied to **one user and one workspace**, and to chosen collections or all of them. Only workspace owners and admins can choose all, which includes collections added later.
+- The owner gets a notification when a token has 7, 3, 2 and 1 days left and once it has expired, from [scripts/remind-agent-expiry.ts](../../scripts/remind-agent-expiry.ts), which a [GitHub Actions workflow](../../.github/workflows/remind-agent-expiry.yml) runs daily. `expiryReminded` records when the last one was sent, and after missed runs only the latest is sent.
 - A collection that moves to another workspace is out of reach, even if it was chosen.
 - They last at most a year. Revoking deletes the row, and the token stops working at once.
 - Owners and admins see and can revoke every token in the workspace; members only their own.
@@ -92,13 +106,13 @@ A draft's resources and relations are labeled when an agent was the last to chan
 
 ## Risks and limits
 
-| Risk                                                                        | What limits it                                                                                                   |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| A web page or paper tells the agent to do something else (prompt injection) | It can only edit drafts it was given. A person reviews before publishing                                         |
-| A token leaks                                                               | Limited reach, an expiry date, revocable, only its hash is stored, and a recognisable `sciconnect_agent_` prefix |
-| Made-up or wrong resources                                                  | Identifier format checks, labels in the draft, review. **The app doesn't check that an identifier exists**       |
-| The same resource added twice                                               | 409 from `requireUniqueResource`, with the draft locked so retries can't race                                    |
-| A looping agent                                                             | 120 requests a minute and 2,000 changes in 24 hours per token, 5 review requests an hour per collection          |
+| Risk                                                                        | What limits it                                                                                                                 |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| A web page or paper tells the agent to do something else (prompt injection) | It can only edit drafts it was given. A person reviews before publishing                                                       |
+| A token leaks                                                               | Limited reach, an expiry date, revocable, only its hash is stored, and a recognisable `sciconnect_agent_` prefix               |
+| Made-up or wrong resources                                                  | Identifier format checks, lookups by the scrapers, labels in the draft, review. **Nothing is refused because a lookup failed** |
+| The same resource added twice                                               | 409 from `requireUniqueResource`, for agents even with another version label. The draft is locked, so retries can't race       |
+| A looping agent                                                             | 120 requests a minute and 2,000 changes in 24 hours per token, 5 review requests an hour per collection                        |
 
 Known limits:
 

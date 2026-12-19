@@ -11,11 +11,13 @@ export default defineEventHandler(async (event) => {
 
   const { collectionId, version } = await getRelationDraftVersion(event);
 
-  const draft = await findDraftRelation(version.id, relationid);
-
   const where = { id: relationid };
 
   await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, version.id);
+
+    const draft = await findDraftRelation(version.id, relationid, tx);
+
     if (draft.relation.originalRelationId) {
       const data = { action: "delete" };
 

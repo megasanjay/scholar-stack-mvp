@@ -1,52 +1,24 @@
 import { z } from "zod";
 import { createId } from "@paralleldrive/cuid2";
 
+const bodySchema = z
+  .object({
+    cloneRelations: z.boolean(),
+    identifier: z.string().trim().min(1),
+    identifierType: z.string().min(1),
+    // Mark the current version for removal from the collection
+    replaceCurrent: z.boolean(),
+    versionLabel: z.string().trim().min(1).max(MAX_VERSION_LABEL_LENGTH),
+  })
+  .strict();
+
 export default defineEventHandler(async (event) => {
-  await requireUserOrAgent(event);
+  const { agent } = await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
-  const bodySchema = z
-    .object({
-      cloneRelations: z.boolean(),
-      identifier: z.string().trim().min(1),
-      identifierType: z.string().min(1),
-      // Mark the current version for removal from the collection
-      replaceCurrent: z.boolean(),
-      versionLabel: z.string().trim().min(1).max(MAX_VERSION_LABEL_LENGTH),
-    })
-    .strict();
+  const body = await parseBody(event, bodySchema);
 
-  const body = await readBody(event);
-
-  // Check if the body is present
-  if (!body) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "Missing required fields",
-    });
-  }
-
-  // Check if the body is valid
-  const parsedBody = bodySchema.safeParse(body);
-
-  if (!parsedBody.success) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "The provided parameters are invalid",
-    });
-  }
-
-  const identifierError = validateIdentifier(
-    parsedBody.data.identifierType,
-    parsedBody.data.identifier,
-  );
-
-  if (identifierError) {
-    throw createError({
-      statusMessage: identifierError,
-      statusCode: 400,
-    });
-  }
+  requireValidIdentifier(body.identifierType, body.identifier);
 
   const { collectionid, resourceid } = event.context.params as {
     collectionid: string;
@@ -120,7 +92,7 @@ export default defineEventHandler(async (event) => {
     identifierType,
     replaceCurrent,
     versionLabel,
-  } = parsedBody.data;
+  } = body;
 
   if (
     identifierType === resource.identifierType &&
@@ -161,7 +133,21 @@ export default defineEventHandler(async (event) => {
   // Create the resource and its relations together so a failure leaves nothing half made
   const newResource = await prisma.$transaction(async (tx) => {
     await lockDraftVersion(tx, version.id);
-    await requireUniqueResource(tx, version.id, parsedBody.data);
+    await requireUniqueResource(tx, version.id, body, {
+      anyVersionLabel: !!agent,
+    });
+
+    // Read before the lock, so it may have been removed since
+    if (
+      (await tx.resource.count({
+        where: { id: resource.id, action: { not: "delete" } },
+      })) === 0
+    ) {
+      throw createError({
+        statusCode: 409,
+        statusMessage: "This resource was just removed from the draft",
+      });
+    }
 
     const created = await tx.resource.create({
       data: {
@@ -246,5 +232,6 @@ export default defineEventHandler(async (event) => {
   return {
     resourceId: newResource.id,
     statusCode: 201,
+    updated: newResource.updated,
   };
 });

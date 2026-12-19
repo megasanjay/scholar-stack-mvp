@@ -10,30 +10,31 @@ export default defineEventHandler(async (event) => {
 
   const { collectionId, version } = await getRelationDraftVersion(event);
 
-  const draft = await findDraftRelation(version.id, relationid);
-
-  if (draft.relation.action !== "delete") {
-    throw createError({
-      message: "Relation is not deleted",
-      statusCode: 400,
-    });
-  }
-
-  if (!draft.relation.originalRelationId) {
-    throw createError({
-      message: "Relation is not a clone",
-      statusCode: 404,
-    });
-  }
-
-  const updatedAction = (await draftRelationChanged(draft))
-    ? "update"
-    : "clone";
-
-  const data = { action: updatedAction };
   const where = { id: relationid };
 
-  await prisma.$transaction(async (tx) => {
+  const updatedAction = await prisma.$transaction(async (tx) => {
+    await lockDraftVersion(tx, version.id);
+
+    const draft = await findDraftRelation(version.id, relationid, tx);
+
+    if (draft.relation.action !== "delete") {
+      throw createError({
+        message: "Relation is not deleted",
+        statusCode: 400,
+      });
+    }
+
+    if (!draft.relation.originalRelationId) {
+      throw createError({
+        message: "Relation is not a clone",
+        statusCode: 404,
+      });
+    }
+
+    const action = (await draftRelationChanged(draft, tx)) ? "update" : "clone";
+
+    const data = { action };
+
     if (draft.external) {
       await tx.externalRelation.update({ data, where });
     } else {
@@ -47,6 +48,8 @@ export default defineEventHandler(async (event) => {
       targetId: relationid,
       versionId: version.id,
     });
+
+    return action;
   });
 
   await touchCollection(collectionId);

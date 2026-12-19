@@ -79,6 +79,8 @@ const selectedType = ref("all");
 const selectedSort = ref<"activity" | "name">("activity");
 const selectedView = ref<"list" | "grouped">("list");
 const showIncompleteOnly = ref(false);
+// Set by the link in a review request's notification
+const showAgentOnly = ref(route.query.changes === "agents");
 
 const sortOptions = [
   { label: "Recently updated", value: "activity", icon: "i-lucide-clock" },
@@ -86,6 +88,13 @@ const sortOptions = [
 ];
 
 const resources = computed(() => collection.value?.resources ?? []);
+
+const isAgentChange = ({ action, agentName }: ResourceType) =>
+  !!agentName && !!action && action !== "clone";
+
+const agentChangeCount = computed(
+  () => resources.value.filter(isAgentChange).length,
+);
 
 const activeResources = computed(() =>
   resources.value.filter((resource) => resource.action !== "delete"),
@@ -186,6 +195,10 @@ const filteredResources = computed(() => {
       return false;
     }
 
+    if (showAgentOnly.value && !isAgentChange(resource)) {
+      return false;
+    }
+
     if (!query) {
       return true;
     }
@@ -223,13 +236,15 @@ const hasFilters = computed(
   () =>
     searchQuery.value.trim() !== "" ||
     selectedType.value !== "all" ||
-    showIncompleteOnly.value,
+    showIncompleteOnly.value ||
+    showAgentOnly.value,
 );
 
 const clearFilters = () => {
   searchQuery.value = "";
   selectedType.value = "all";
   showIncompleteOnly.value = false;
+  showAgentOnly.value = false;
 };
 
 const STAT_ICON_CLASSES: Record<string, string> = {
@@ -396,6 +411,21 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                   "
                   class="w-52"
                 />
+
+                <UButton
+                  v-if="agentChangeCount || showAgentOnly"
+                  color="neutral"
+                  :variant="showAgentOnly ? 'subtle' : 'outline'"
+                  icon="i-lucide-bot"
+                  :aria-pressed="showAgentOnly"
+                  @click="showAgentOnly = !showAgentOnly"
+                >
+                  Agent changes
+
+                  <span class="tabular-nums opacity-60">
+                    {{ agentChangeCount }}
+                  </span>
+                </UButton>
 
                 <UFieldGroup>
                   <UTooltip text="List view">

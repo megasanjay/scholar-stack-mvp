@@ -1,3 +1,7 @@
+/**
+ * A collection with its draft, or its latest version when there is none.
+ * `?resources=false` leaves the list of resources empty.
+ */
 export default defineEventHandler(async (event) => {
   await requireUserOrAgent(event);
 
@@ -30,17 +34,33 @@ export default defineEventHandler(async (event) => {
     where: { collectionId },
   });
 
-  const agentNames = latestVersion
-    ? await draftAgentNames(latestVersion.id)
-    : new Map<string, string>();
-
-  const resources = (latestVersion?.Resource ?? []).map((resource) => ({
-    ...resource,
-    agentName: agentNames.get(resource.id) ?? null,
-  }));
-
   const draft =
     latestVersion && !latestVersion.published ? latestVersion : null;
+
+  const listed =
+    getQuery(event).resources === "false"
+      ? []
+      : (latestVersion?.Resource ?? []);
+
+  // Only a draft's own changes are up for review
+  const changed = draft
+    ? listed.filter(({ action }) => action === "create" || action === "update")
+    : [];
+
+  const [agentNames, fieldChanges, identifierChecks] = await Promise.all([
+    latestVersion && listed.length
+      ? draftAgentNames(latestVersion.id)
+      : new Map<string, string>(),
+    resourceChanges(changed),
+    checkIdentifiers(changed),
+  ]);
+
+  const resources = listed.map((resource) => ({
+    ...resource,
+    agentName: agentNames.get(resource.id) ?? null,
+    changes: fieldChanges.get(resource.id) ?? [],
+    identifierCheck: identifierChecks.get(resource.id) ?? null,
+  }));
 
   // Settings needs hasPublishedVersion to know whether delete and reset are
   // possible
@@ -85,6 +105,7 @@ export default defineEventHandler(async (event) => {
     changedRelations,
     imageUrl: collection.imageUrl,
     private: collection.private,
+    resourceCount: latestVersion?.Resource.length ?? 0,
     resources,
     type: collection.type,
     updated: collection.updated,

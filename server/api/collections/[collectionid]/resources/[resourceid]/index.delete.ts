@@ -1,31 +1,18 @@
+/**
+ * Remove a resource from the draft version. A new resource is deleted; one
+ * carried over from a published version is marked for deletion so it can be
+ * restored.
+ */
 export default defineEventHandler(async (event) => {
   await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
 
-  const { collectionid, resourceid } = event.context.params as {
-    collectionid: string;
-    resourceid: string;
-  };
-  const { workspaceId: workspaceid } = await collectionContext(event);
-
-  const collectionId = parseInt(collectionid);
-
-  const collection = await prisma.collection.findUnique({
-    where: { id: collectionId, workspaceId: workspaceid },
-  });
-
-  if (!collection) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "Collection not found",
-    });
-  }
+  const { resourceid } = event.context.params as { resourceid: string };
+  const { collectionId } = await collectionContext(event);
 
   const draftVersion = await prisma.version.findFirst({
-    where: {
-      collectionId,
-      published: false,
-    },
+    select: { id: true },
+    where: { collectionId, published: false },
   });
 
   if (!draftVersion) {
@@ -35,56 +22,34 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Check if the resource exists in the draft version
-  const resource = await prisma.resource.findUnique({
-    where: { id: resourceid, versionId: draftVersion.id },
-  });
-
-  if (!resource) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "Resource not found",
-    });
-  }
-
-  // If the resource is new, we can delete it
-  if (resource.action === "create") {
-    await prisma.$transaction(async (tx) => {
-      await tx.resource.delete({
-        where: { id: resourceid },
-      });
-
-      await logActivity(tx, event, {
-        action: "resource.delete",
-        collectionId,
-        summary: resource.title,
-        targetId: resourceid,
-        versionId: draftVersion.id,
-      });
-    });
-
-    await touchCollection(collectionId);
-
-    return {
-      statusCode: 200,
-      statusMessage: "Resource removed",
-    };
-  }
-
-  // Mark the resource as deleted
   await prisma.$transaction(async (tx) => {
-    await tx.resource.update({
-      data: {
-        action: "delete",
-      },
-      where: { id: resourceid },
+    await lockDraftVersion(tx, draftVersion.id);
+
+    // Check if the resource exists in the draft version
+    const resource = await tx.resource.findUnique({
+      where: { id: resourceid, versionId: draftVersion.id },
     });
+
+    if (!resource) {
+      throw createError({
+        statusCode: 404,
+        statusMessage: "Resource not found",
+      });
+    }
+
+    const where = { id: resource.id };
+
+    if (resource.action === "create") {
+      await tx.resource.delete({ where });
+    } else {
+      await tx.resource.update({ data: { action: "delete" }, where });
+    }
 
     await logActivity(tx, event, {
       action: "resource.delete",
       collectionId,
       summary: resource.title,
-      targetId: resourceid,
+      targetId: resource.id,
       versionId: draftVersion.id,
     });
   });

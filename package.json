@@ -19,6 +19,7 @@
     "prisma:db:pull": "prisma db pull",
     "scripts:truncate:tables": "tsx ./scripts/truncate-tables.ts",
     "scripts:prune:activity": "tsx ./scripts/prune-activity.ts",
+    "scripts:remind:agent-expiry": "tsx ./scripts/remind-agent-expiry.ts",
     "scripts:sync:identifiers": "tsx ./scripts/sync-identifiers.ts",
     "scrapers:run": "tsx ./scrapers/run.ts",
     "scripts:assign:workspace:slug": "tsx ./scripts/assign-workspace-slug.ts",

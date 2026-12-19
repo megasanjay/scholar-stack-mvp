@@ -14,10 +14,10 @@ export default defineEventHandler(async (event) => {
 
   const { source, ...target } = body;
 
-  await getRelationSourceResource(version.id, source);
-
   const relationId = await prisma.$transaction(async (tx) => {
     await lockDraftVersion(tx, version.id);
+
+    await getRelationSourceResource(version.id, source, tx);
 
     const id = await createDraftRelation(tx, version.id, source, target);
 

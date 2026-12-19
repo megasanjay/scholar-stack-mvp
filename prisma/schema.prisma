@@ -578,8 +578,9 @@ model AgentToken {
   // only those in AgentTokenCollection
   allCollections Boolean @default(false)
 
-  expires  DateTime
-  lastUsed DateTime?
+  expires        DateTime
+  expiryReminded DateTime? // when its owner was last told that it expires
+  lastUsed       DateTime?
 
   created DateTime @default(now())
 

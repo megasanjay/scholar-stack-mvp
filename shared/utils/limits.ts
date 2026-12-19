@@ -49,5 +49,8 @@ export const MAX_AGENT_TOKEN_NAME_LENGTH = 60;
 /** Longest summary an agent can send with a review request */
 export const MAX_REVIEW_SUMMARY_LENGTH = 1000;
 
+/** Days before an agent token expires that its owner is first reminded */
+export const AGENT_EXPIRY_REMINDER_DAYS = 7;
+
 /** How many days an agent token can last. There is no option without an end */
 export const AGENT_TOKEN_LIFETIMES = [30, 90, 180, 365] as const;
