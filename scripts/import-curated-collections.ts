@@ -568,6 +568,19 @@ const stableJson = (value: unknown): string =>
 
 const sameJson = (a: unknown, b: unknown) => stableJson(a) === stableJson(b);
 
+/** What the collection is, and who it is about */
+const identityData = (c: BatchCollection) => {
+  const subject = c.subjectIdentifier
+    ? normalizeSubjectIdentifier(c.type, c.subjectIdentifier) || null
+    : null;
+
+  return {
+    subjectIdentifier: subject?.identifier ?? null,
+    subjectIdentifierType: subject?.identifierType ?? null,
+    type: c.type,
+  };
+};
+
 /** The metadata a batch sets on the draft, leaving out what it doesn't mention */
 const versionData = (c: BatchCollection) => {
   const data: Prisma.VersionUpdateInput = {
@@ -575,6 +588,7 @@ const versionData = (c: BatchCollection) => {
     collectionTitle: c.title,
   };
 
+  if (c.subjectIdentifier !== undefined) Object.assign(data, identityData(c));
   if (c.creators) data.creators = toCreators(c.creators);
   if (c.keywords) data.keywords = c.keywords;
   if (c.license !== undefined) data.license = c.license;
@@ -610,6 +624,9 @@ const METADATA_LABELS: Record<string, string> = {
   license: "license",
   startDate: "start date",
   startDatePrecision: "start date",
+  subjectIdentifier: "subject",
+  subjectIdentifierType: "subject",
+  type: "type",
   websiteUrl: "website",
 };
 
@@ -970,10 +987,6 @@ const importCollection = async (
   options: ImportOptions,
   changes: Changes,
 ): Promise<ImportResult> => {
-  const subject = c.subjectIdentifier
-    ? normalizeSubjectIdentifier(c.type, c.subjectIdentifier) || null
-    : null;
-
   // Inside the transaction, so a dry run leaves no workspace behind either
   await ensureGhostWorkspace(tx);
 
@@ -988,15 +1001,13 @@ const importCollection = async (
     const collection = await tx.collection.create({
       data: {
         CollectionAccess: { create: { role: "admin", userId: GHOST_USER_ID } },
-        subjectIdentifier: subject?.identifier ?? null,
-        subjectIdentifierType: subject?.identifierType ?? null,
-        type: c.type,
         workspaceId: GHOST_WORKSPACE_ID,
       },
     });
 
     await tx.version.create({
       data: {
+        ...identityData(c),
         name: "Draft",
         changelog: "",
         collectionDescription: c.description,
@@ -1081,28 +1092,6 @@ const importCollection = async (
       changes.changed.push(
         `Updated the ${metadataLabels(metadataChanges).join(", ")}`,
       );
-    }
-  }
-
-  if (!isNew && c.subjectIdentifier !== undefined) {
-    const collection = await tx.collection.findUniqueOrThrow({
-      where: { id: collectionId },
-    });
-
-    if (
-      collection.subjectIdentifier !== (subject?.identifier ?? null) ||
-      collection.type !== c.type
-    ) {
-      await tx.collection.update({
-        data: {
-          subjectIdentifier: subject?.identifier ?? null,
-          subjectIdentifierType: subject?.identifierType ?? null,
-          type: c.type,
-        },
-        where: { id: collectionId },
-      });
-
-      changes.changed.push("Updated who the collection is about");
     }
   }
 
@@ -1221,15 +1210,15 @@ const writeHistory = async (
         a.title.localeCompare(b.title),
     );
 
-    const subject = collection.subjectIdentifier
-      ? `, about ${collection.subjectIdentifierType} ${collection.subjectIdentifier}`
+    const subject = latest.subjectIdentifier
+      ? `, about ${latest.subjectIdentifierType} ${latest.subjectIdentifier}`
       : "";
 
     lines.push(
       `## ${latest.collectionTitle}`,
       "",
       `- collectionId: ${collection.id}`,
-      `- type: ${collection.type}${subject}`,
+      `- type: ${latest.type}${subject}`,
       `- page: /view/c${collection.id}`,
       `- latest published version: ${published ? `${published.name} (${published.publishedOn?.toISOString().slice(0, 10)})` : "none"}`,
       ...(latest.websiteUrl ? [`- website: ${latest.websiteUrl}`] : []),

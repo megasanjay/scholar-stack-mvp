@@ -102,7 +102,7 @@ const catalog = () =>
         "Version.keywords",
         "Version.license",
         "Version.publishedOn",
-        "Collection.type",
+        "Version.type",
         "Collection.imageUrl",
       ])
       .select((eb) => [

@@ -96,8 +96,8 @@ export default defineEventHandler(async (event) => {
           latestVersion.startDatePrecision,
         )
       : null,
-    subjectIdentifier: collection.subjectIdentifier,
-    subjectIdentifierType: collection.subjectIdentifierType,
+    subjectIdentifier: latestVersion?.subjectIdentifier ?? null,
+    subjectIdentifierType: latestVersion?.subjectIdentifierType ?? null,
     websiteUrl: latestVersion?.websiteUrl ?? "",
     hasPublishedVersion,
     hasUnpublishedChanges,
@@ -107,7 +107,7 @@ export default defineEventHandler(async (event) => {
     private: collection.private,
     resourceCount: latestVersion?.Resource.length ?? 0,
     resources,
-    type: collection.type,
+    type: latestVersion?.type ?? "other",
     updated: collection.updated,
     workspaceId: collection.workspaceId,
     version: latestVersion

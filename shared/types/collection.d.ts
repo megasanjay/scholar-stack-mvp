@@ -37,6 +37,8 @@ interface CollectionGETAPIResponse {
 type CollectionDetailField =
   | "title"
   | "description"
+  | "type"
+  | "subject"
   | "creators"
   | "keywords"
   | "license"

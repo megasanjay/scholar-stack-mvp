@@ -293,6 +293,9 @@ export const cloneNextDraft = async (tx: Tx, collectionId: number) => {
       license: latest.license,
       startDate: latest.startDate,
       startDatePrecision: latest.startDatePrecision,
+      subjectIdentifier: latest.subjectIdentifier,
+      subjectIdentifierType: latest.subjectIdentifierType,
+      type: latest.type,
       websiteUrl: latest.websiteUrl,
     },
   });

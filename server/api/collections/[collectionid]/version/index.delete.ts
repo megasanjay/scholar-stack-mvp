@@ -49,6 +49,12 @@ export default defineEventHandler(async (event) => {
         draftVersion.collectionTitle,
         draftVersion.collectionDescription,
         tx,
+        // Only used when nothing has been published to copy them from
+        {
+          subjectIdentifier: draftVersion.subjectIdentifier,
+          subjectIdentifierType: draftVersion.subjectIdentifierType,
+          type: draftVersion.type,
+        },
       );
 
       if (statusCode !== 201) {

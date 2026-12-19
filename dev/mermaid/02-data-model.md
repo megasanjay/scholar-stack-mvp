@@ -75,9 +75,6 @@ erDiagram
   }
   Collection {
     int id PK
-    string type "project | person | ... | other"
-    string subjectIdentifierType "orcid | ror"
-    string subjectIdentifier
     bool private
     bool autoChangelog "generate a missing changelog"
     int views
@@ -104,6 +101,9 @@ erDiagram
     string name "Draft, then calver yyyy.ww.minor"
     string collectionTitle
     string collectionDescription
+    string type "project | person | ... | other"
+    string subjectIdentifierType "orcid | ror"
+    string subjectIdentifier
     json creators
     stringArray keywords
     string license "SPDX"

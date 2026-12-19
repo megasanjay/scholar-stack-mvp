@@ -87,13 +87,13 @@ export const getPublishedCollection = async (event: H3Event) => {
   });
 
   const { collection } = version;
-  const details = TYPE_DETAILS[collection.type] ?? DEFAULT_DETAILS;
+  const details = TYPE_DETAILS[version.type] ?? DEFAULT_DETAILS;
   const license = details.license ? version.license : "";
 
   return {
     id: `v${version.id}`,
     collectionId: `c${collection.id}`,
-    type: collection.type,
+    type: version.type,
     title: version.collectionTitle || "Untitled collection",
     description: version.collectionDescription,
     version: version.name,
@@ -101,16 +101,15 @@ export const getPublishedCollection = async (event: H3Event) => {
     isLatestVersion: versions[0]?.id === version.id,
     changelog: version.changelog,
     subject:
-      collection.subjectIdentifier &&
-      collection.subjectIdentifierType &&
-      collection.subjectIdentifierType ===
-        SUBJECT_IDENTIFIER_TYPES[collection.type]
+      version.subjectIdentifier &&
+      version.subjectIdentifierType &&
+      version.subjectIdentifierType === SUBJECT_IDENTIFIER_TYPES[version.type]
         ? {
-            identifier: collection.subjectIdentifier,
-            identifierType: collection.subjectIdentifierType,
+            identifier: version.subjectIdentifier,
+            identifierType: version.subjectIdentifierType,
             url: identifierLink(
-              collection.subjectIdentifierType,
-              collection.subjectIdentifier,
+              version.subjectIdentifierType,
+              version.subjectIdentifier,
             ),
           }
         : null,

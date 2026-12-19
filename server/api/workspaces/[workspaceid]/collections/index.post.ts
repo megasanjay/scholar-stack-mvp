@@ -51,8 +51,6 @@ export default defineEventHandler(async (event) => {
             userId,
           },
         },
-
-        type,
         workspaceId: workspaceid,
       },
     });
@@ -62,6 +60,7 @@ export default defineEventHandler(async (event) => {
       title,
       description,
       tx,
+      { type },
     );
 
     if (statusCode !== 201) {

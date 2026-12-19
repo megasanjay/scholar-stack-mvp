@@ -295,9 +295,7 @@ const isLayoutKey = (value: unknown): value is LayoutKey =>
   typeof value === "string" && value in LAYOUTS;
 
 const collectionLayout = computed<LayoutKey>(() =>
-  isLayoutKey(data.value?.collection.type)
-    ? data.value.collection.type
-    : "other",
+  isLayoutKey(data.value?.type) ? data.value.type : "other",
 );
 
 // Preview switch: ?layout=person overrides the collection's own type
@@ -347,17 +345,14 @@ const orcidUrl = (creator?: CollectionCreator) =>
  */
 const subject = computed(() => {
   const kind = layoutConfig.value.subject;
-  const collection = data.value?.collection;
+  const version = data.value;
 
   if (!kind) return undefined;
 
-  if (
-    collection?.subjectIdentifier &&
-    collection.subjectIdentifierType === kind
-  ) {
+  if (version?.subjectIdentifier && version.subjectIdentifierType === kind) {
     return {
-      identifier: collection.subjectIdentifier,
-      url: `https://${kind === "orcid" ? "orcid.org" : "ror.org"}/${collection.subjectIdentifier}`,
+      identifier: version.subjectIdentifier,
+      url: `https://${kind === "orcid" ? "orcid.org" : "ror.org"}/${version.subjectIdentifier}`,
     };
   }
 
@@ -1178,7 +1173,7 @@ const exportJson = () => {
     keywords: data.value.keywords,
     license: data.value.license,
     startDate: data.value.startDate,
-    subjectIdentifier: data.value.collection.subjectIdentifier,
+    subjectIdentifier: data.value.subjectIdentifier,
     relations: {
       external: externalRelations.value.map((relation) => ({
         resourceType: relation.resourceType,
@@ -1204,7 +1199,7 @@ const exportJson = () => {
       resourceSubType: resource.resourceSubType,
       versionLabel: resource.versionLabel,
     })),
-    type: data.value.collection.type,
+    type: data.value.type,
     version: data.value.name,
     changelog: data.value.changelog,
     websiteUrl: data.value.websiteUrl,
@@ -1219,7 +1214,7 @@ const exportXml = () => {
 
   const xml = buildDataciteXml({
     collectionDoi: collectionDoi.value,
-    collectionTypeLabel: collectionType(data.value.collection.type).label,
+    collectionTypeLabel: collectionType(data.value.type).label,
     creators: creators.value,
     description: data.value.collectionDescription,
     doi: versionDoi.value,
@@ -1673,9 +1668,9 @@ const citation = computed(() => {
                   <UBadge
                     color="neutral"
                     variant="outline"
-                    :icon="collectionType(data.collection.type).icon"
+                    :icon="collectionType(data.type).icon"
                   >
-                    {{ collectionType(data.collection.type).label }}
+                    {{ collectionType(data.type).label }}
                   </UBadge>
 
                   <UBadge

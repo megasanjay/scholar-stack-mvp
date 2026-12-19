@@ -1,25 +1,35 @@
 import type { Prisma } from "#shared/generated/client";
 
+/** What a collection is, and who or what it is about */
+type Identity = Pick<
+  Prisma.VersionUncheckedCreateInput,
+  "subjectIdentifier" | "subjectIdentifierType" | "type"
+>;
+
 /**
  * Create a new unpublished draft version of a collection
  * @param collectionId - The id of the collection to create a new version for
  * @param tx - Pass the transaction client when called inside a transaction.
  * Without one, the draft is created in its own transaction.
+ * @param identity - Type and subject for a collection with no versions yet.
+ * Otherwise they are copied from the latest version.
  */
 export default async function (
   collectionId: number,
   title: string,
   description: string,
   tx?: Prisma.TransactionClient,
+  identity: Identity = {},
 ) {
   if (!tx) {
     return prisma.$transaction(
-      (client) => createDraft(collectionId, title, description, client),
+      (client) =>
+        createDraft(collectionId, title, description, client, identity),
       { timeout: 30_000 },
     );
   }
 
-  return createDraft(collectionId, title, description, tx);
+  return createDraft(collectionId, title, description, tx, identity);
 }
 
 async function createDraft(
@@ -27,6 +37,7 @@ async function createDraft(
   title: string,
   description: string,
   db: Prisma.TransactionClient,
+  identity: Identity,
 ) {
   // get the latest version of the collection
 
@@ -43,6 +54,7 @@ async function createDraft(
   if (!latestVersion) {
     const draftVersion = await db.version.create({
       data: {
+        ...identity,
         name: "Draft",
         changelog: "",
         collectionId,
@@ -90,6 +102,9 @@ async function createDraft(
         license: latestVersion.license,
         startDate: latestVersion.startDate,
         startDatePrecision: latestVersion.startDatePrecision,
+        subjectIdentifier: latestVersion.subjectIdentifier,
+        subjectIdentifierType: latestVersion.subjectIdentifierType,
+        type: latestVersion.type,
         websiteUrl: latestVersion.websiteUrl,
       },
     });

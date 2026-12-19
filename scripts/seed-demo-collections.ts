@@ -564,11 +564,6 @@ const seedCollection = async (
   const collection = await tx.collection.create({
     data: {
       CollectionAccess: { create: { role: "admin", userId: ownerId } },
-      subjectIdentifier: subjectIdentifierType
-        ? content.details.subjectIdentifier
-        : null,
-      subjectIdentifierType,
-      type: content.type,
       views: int(50, 2500),
       workspaceId: workspace.id,
     },
@@ -590,6 +585,11 @@ const seedCollection = async (
       keywords: content.details.keywords,
       license: content.details.license,
       startDate: new Date(content.details.startDate),
+      subjectIdentifier: subjectIdentifierType
+        ? content.details.subjectIdentifier
+        : null,
+      subjectIdentifierType,
+      type: content.type,
       websiteUrl: content.details.websiteUrl,
     },
   });

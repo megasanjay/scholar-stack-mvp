@@ -57,7 +57,7 @@ export default defineEventHandler(
 
         return {
           id: collection.id,
-          type: collection.type,
+          type: version.type,
           title: version.collectionTitle,
           description: version.collectionDescription,
           imageUrl: collection.imageUrl,

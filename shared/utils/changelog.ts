@@ -1,3 +1,4 @@
+import COLLECTION_TYPE_JSON from "../../app/assets/json/collection-type.json";
 import LICENSE_JSON from "../../app/assets/json/license.json";
 
 /** What a changelog is written from: the draft's details and its changes */
@@ -23,6 +24,8 @@ export type ChangelogSource = Pick<
 const DETAIL_LABELS: Record<CollectionDetailField, string> = {
   title: "Title",
   description: "Description",
+  type: "Type",
+  subject: "Subject identifier",
   creators: "Creators",
   keywords: "Keywords",
   license: "License",
@@ -71,6 +74,14 @@ const detailLine = (
   switch (field) {
     case "title":
       return `Renamed the collection to "${collection.title}"`;
+
+    case "type": {
+      const known = COLLECTION_TYPE_JSON.find(
+        (option) => option.value === collection.type,
+      );
+
+      return `Changed the collection type to ${known?.label ?? collection.type}`;
+    }
 
     case "license": {
       if (!collection.license) return "Removed the license";

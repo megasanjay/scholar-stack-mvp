@@ -29,6 +29,9 @@ export default async function collectionDraftChanges(
       license: true,
       startDate: true,
       startDatePrecision: true,
+      subjectIdentifier: true,
+      subjectIdentifierType: true,
+      type: true,
       websiteUrl: true,
     },
     where: { collectionId, published: true },
@@ -85,6 +88,10 @@ export default async function collectionDraftChanges(
       title: draft.collectionTitle !== publishedVersion.collectionTitle,
       description:
         draft.collectionDescription !== publishedVersion.collectionDescription,
+      type: draft.type !== publishedVersion.type,
+      subject:
+        draft.subjectIdentifier !== publishedVersion.subjectIdentifier ||
+        draft.subjectIdentifierType !== publishedVersion.subjectIdentifierType,
       creators: !sameJson(draft.creators, publishedVersion.creators),
       keywords: !sameJson(draft.keywords, publishedVersion.keywords),
       license: draft.license !== publishedVersion.license,

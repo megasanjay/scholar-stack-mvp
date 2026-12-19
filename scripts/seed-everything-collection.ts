@@ -830,6 +830,7 @@ const VERSION_METADATA = {
   ],
   license: "CC0-1.0",
   startDate: new Date("2023-07-01T00:00:00.000Z"),
+  type: "project",
   websiteUrl: "https://example.org/everything",
 } satisfies Partial<Prisma.VersionUncheckedCreateInput>;
 
@@ -856,7 +857,6 @@ const seed = async (tx: Tx, content: Content, draftOnly: boolean) => {
   const collection = await tx.collection.create({
     data: {
       CollectionAccess: { create: { role: "admin", userId: GHOST_USER_ID } },
-      type: "project",
       workspaceId: GHOST_WORKSPACE_ID,
     },
   });

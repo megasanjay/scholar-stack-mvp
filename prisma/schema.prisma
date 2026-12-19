@@ -215,13 +215,6 @@ model CollectionAccess {
 model Collection {
   id Int @id @default(autoincrement())
 
-  type String @default("other") // project | person | ... | other
-
-  // Who or what the collection is about: an ORCID for a person, a ROR ID for
-  // an organization. Identity, not description, so it isn't versioned
-  subjectIdentifierType String? // orcid | ror
-  subjectIdentifier     String?
-
   imageUrl String  @default("") // uploaded; "" shows a generated image
   private  Boolean @default(false) // used to hide the collection from public view
 
@@ -295,6 +288,15 @@ model Version {
 
   collectionTitle       String @default("")
   collectionDescription String @default("")
+
+  // Versioned because they decide what the public page shows: a published
+  // version must never change (dev/mermaid/19-public-identifiers.md)
+  type String @default("other") // project | person | ... | other
+
+  // Who or what the collection is about: an ORCID for a person, a ROR ID for
+  // an organization
+  subjectIdentifierType String? // orcid | ror
+  subjectIdentifier     String?
 
   collectionId Int
   collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)

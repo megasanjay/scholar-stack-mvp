@@ -68,7 +68,7 @@ export default defineEventHandler(async (event) => {
 
       // Read the option here, so it can't be out of date
       const options = await tx.collection.findUniqueOrThrow({
-        select: { autoChangelog: true, type: true },
+        select: { autoChangelog: true },
         where: { id: collectionId },
       });
 

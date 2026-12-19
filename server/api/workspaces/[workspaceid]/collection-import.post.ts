@@ -345,9 +345,6 @@ export default defineEventHandler(async (event) => {
               userId,
             },
           },
-          type: type || "other",
-          subjectIdentifier: subject?.identifier ?? null,
-          subjectIdentifierType: subject?.identifierType ?? null,
           workspaceId: workspaceid,
         },
       });
@@ -371,6 +368,9 @@ export default defineEventHandler(async (event) => {
           collectionId: created.id,
           collectionTitle: title,
           collectionDescription: description || "",
+          type: type || "other",
+          subjectIdentifier: subject?.identifier ?? null,
+          subjectIdentifierType: subject?.identifierType ?? null,
           // Imports always start as a fresh draft
           name: "Draft",
           changelog: "",

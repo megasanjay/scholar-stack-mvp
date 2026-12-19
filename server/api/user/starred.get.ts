@@ -12,13 +12,13 @@ export default defineEventHandler(async (event) => {
       collection: {
         select: {
           id: true,
-          type: true,
           imageUrl: true,
           Version: {
             orderBy: { created: "desc" },
             select: {
               id: true,
               name: true,
+              type: true,
               collectionTitle: true,
               collectionDescription: true,
               creators: true,
@@ -48,7 +48,7 @@ export default defineEventHandler(async (event) => {
     return [
       {
         id: collection.id,
-        type: collection.type,
+        type: version.type,
         creators: creatorNames(version.creators),
         description: version.collectionDescription,
         imageUrl: collection.imageUrl,

@@ -138,10 +138,7 @@ export default defineEventHandler(async (event) => {
 
     const updatedCollection = await tx.collection.update({
       data: {
-        type,
         ...(autoChangelog === undefined ? {} : { autoChangelog }),
-        subjectIdentifier: subject?.identifier ?? null,
-        subjectIdentifierType: subject?.identifierType ?? null,
       },
       where: { id: collectionId },
     });
@@ -151,6 +148,9 @@ export default defineEventHandler(async (event) => {
       data: {
         collectionTitle: title,
         collectionDescription: description,
+        type,
+        subjectIdentifier: subject?.identifier ?? null,
+        subjectIdentifierType: subject?.identifierType ?? null,
         // Dedupe case-insensitively, keeping the first spelling
         keywords: keywords.filter(
           (keyword, index) =>

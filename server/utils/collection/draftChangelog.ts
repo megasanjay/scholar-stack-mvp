@@ -7,7 +7,7 @@ import type { Version } from "#shared/generated/client";
  * follows the draft until someone edits it
  */
 export default function draftChangelog(
-  collection: { autoChangelog: boolean; type: string },
+  collection: { autoChangelog: boolean },
   draft: Version & { Resource: ChangelogSource["resources"] },
   changes: Pick<
     ChangelogSource,
@@ -26,7 +26,7 @@ export default function draftChangelog(
       license: draft.license,
       resources: draft.Resource,
       startDate: formatPartialDate(draft.startDate, draft.startDatePrecision),
-      type: collection.type,
+      type: draft.type,
       websiteUrl: draft.websiteUrl,
     }),
     generated: true,
