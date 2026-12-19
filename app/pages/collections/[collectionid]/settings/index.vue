@@ -144,6 +144,7 @@ const partialDateSchema = z
 const schema = z
   .object({
     title: z.string().trim().min(1, "Title is required"),
+    autoChangelog: z.boolean(),
     description: z
       .string()
       .trim()
@@ -196,6 +197,7 @@ type Schema = z.output<typeof schema>;
 
 const savedState = (): Schema => ({
   title: collection.value?.title ?? "",
+  autoChangelog: collection.value?.autoChangelog ?? false,
   description: collection.value?.description ?? "",
   type: collection.value?.type ?? "",
   subjectIdentifier: collection.value?.subjectIdentifier ?? "",
@@ -428,6 +430,7 @@ const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
     await $fetch(`/api/collections/${collectionid}`, {
       body: {
         title: event.data.title,
+        autoChangelog: event.data.autoChangelog,
         description: event.data.description,
         type: event.data.type,
         subjectIdentifier: event.data.subjectIdentifier,
@@ -1161,6 +1164,14 @@ const deleteCollection = async () => {
             </UButton>
           </div>
         </div>
+
+        <UFormField name="autoChangelog">
+          <USwitch
+            v-model="state.autoChangelog"
+            label="Always autogenerate the changelog"
+            description="Each version's changelog is written from its changes, ready to review and publish. If you edit it, your text is used instead."
+          />
+        </UFormField>
       </div>
 
       <div

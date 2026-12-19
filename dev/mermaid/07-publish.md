@@ -42,7 +42,9 @@ sequenceDiagram
   end
   API->>DB: BEGIN
   API->>DB: find draft with resources + relations
-  alt changelog empty or still sample text
+  alt no written changelog, autoChangelog on
+    API->>API: generate changelog from the draft's changes
+  else no written changelog, autoChangelog off
     API->>DB: ROLLBACK
     API-->>UI: 422 write a changelog
   end

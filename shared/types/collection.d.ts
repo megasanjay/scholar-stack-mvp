@@ -1,5 +1,7 @@
 interface CollectionGETAPIResponse {
   id: number;
+  /** The changelog is generated from the draft's changes when none is written */
+  autoChangelog: boolean;
   title: string;
   created: string;
   updated: string;

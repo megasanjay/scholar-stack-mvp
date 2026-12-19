@@ -66,6 +66,7 @@ erDiagram
     string subjectIdentifierType "orcid | ror"
     string subjectIdentifier
     bool private
+    bool autoChangelog "generate a missing changelog"
     int views
     string workspaceId FK
   }

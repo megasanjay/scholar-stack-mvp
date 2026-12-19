@@ -269,7 +269,7 @@ Identifier:  doi:10.9898/zenodo.1234567</code></pre>
             Publishing turns the current draft into a numbered, read-only
             version that appears in the catalog. Every version needs a
             changelog: write your own, or autogenerate one from the changes in
-            the draft. Collection settings can do this for you on every publish.
+            the draft. Collection settings can do this for you on every version.
           </p>
 
           <UAlert

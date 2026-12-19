@@ -13,6 +13,8 @@ export default defineEventHandler(async (event) => {
   const bodySchema = z
     .object({
       title: z.string().min(1),
+      // Left as it is when not sent
+      autoChangelog: z.boolean().optional(),
       description: z.string().max(MAX_DESCRIPTION_LENGTH),
       type: z.string().refine(isValidCollectionType),
       subjectIdentifier: z.string().trim().max(200).default(""),
@@ -102,6 +104,7 @@ export default defineEventHandler(async (event) => {
 
   const {
     title,
+    autoChangelog,
     description,
     type,
     subjectIdentifier,
@@ -130,6 +133,7 @@ export default defineEventHandler(async (event) => {
   const updatedCollection = await prisma.collection.update({
     data: {
       type,
+      ...(autoChangelog === undefined ? {} : { autoChangelog }),
       subjectIdentifier: subject?.identifier ?? null,
       subjectIdentifierType: subject?.identifierType ?? null,
     },

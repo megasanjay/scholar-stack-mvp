@@ -192,6 +192,16 @@ if (data.value) {
   creators.value = normalizeCreators(data.value);
 }
 
+// The rest of the citation preview. The page works without either of these
+const { data: collection } = await useFetch<CollectionGETAPIResponse>(
+  `/api/collections/${collectionid}`,
+);
+
+const { data: release } = await useFetch<{ nextVersion: string }>(
+  `/api/collections/${collectionid}/validate`,
+  { lazy: true, server: false },
+);
+
 const { collectionPermissionAbility, collectionPermissionGetLoading } =
   await useCollectionPermission(collectionid);
 
@@ -214,6 +224,20 @@ const citationPreview = computed(() => {
   if (names.length <= 2) return names.join(" & ");
 
   return `${names.slice(0, -1).join(", ")}, & ${names.at(-1)}`;
+});
+
+// The draft would be published this year, under the next version name
+const citationYear = new Date().getFullYear();
+
+const citationTitle = computed(
+  () => collection.value?.title || "Untitled collection",
+);
+
+/** What follows the title. The version is left out until it has loaded */
+const citationSuffix = computed(() => {
+  const nextVersion = release.value?.nextVersion;
+
+  return `${nextVersion ? `(Version ${nextVersion}) ` : ""}[Collection]. SciConnect.`;
 });
 
 type LookupStatus = "idle" | "loading" | "found" | "error";
@@ -736,16 +760,13 @@ function onError(event: FormErrorEvent) {
                 <h2 class="font-semibold">Citation preview</h2>
               </template>
 
-              <p class="text-sm leading-relaxed">
+              <p class="text-sm leading-relaxed wrap-break-word">
                 <span class="font-medium">{{ citationPreview }}</span>
 
                 <span class="text-(--ui-text-muted)">
-                  (Year). <em>Collection title</em> (Version). Publisher.
+                  ({{ citationYear }}). <em>{{ citationTitle }}</em>
+                  {{ citationSuffix }}
                 </span>
-              </p>
-
-              <p class="mt-3 text-xs text-(--ui-text-dimmed)">
-                The first creator is listed first in the citation.
               </p>
             </UCard>
 

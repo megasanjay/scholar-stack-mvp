@@ -53,7 +53,21 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      if (!isChangelogWritten(draftVersion.changelog)) {
+      // Read the option here, so it can't be out of date
+      const options = await tx.collection.findUniqueOrThrow({
+        select: { autoChangelog: true, type: true },
+        where: { id: collectionId },
+      });
+
+      // Before the draft is claimed, while it still differs from the last
+      // published version
+      const { changelog } = draftChangelog(
+        options,
+        draftVersion,
+        await collectionDraftChanges(collectionId, draftVersion, tx),
+      );
+
+      if (!isChangelogWritten(changelog)) {
         throw createError({
           message: "Write a changelog before publishing",
           statusCode: 422,
@@ -66,6 +80,7 @@ export default defineEventHandler(async (event) => {
        */
       const claimed = await tx.version.updateMany({
         data: {
+          changelog,
           name: await collectionNextVersionName(collectionId, tx),
           published: true,
           publishedOn: new Date(), // todo: update this as a utc datetime

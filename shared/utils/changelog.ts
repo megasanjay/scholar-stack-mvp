@@ -1,4 +1,24 @@
-import LICENSE_JSON from "@/assets/json/license.json";
+import LICENSE_JSON from "../../app/assets/json/license.json";
+
+/** What a changelog is written from: the draft's details and its changes */
+export type ChangelogSource = Pick<
+  CollectionGETAPIResponse,
+  | "changedDetails"
+  | "changedRelations"
+  | "endDate"
+  | "hasPublishedVersion"
+  | "license"
+  | "startDate"
+  | "title"
+  | "type"
+  | "websiteUrl"
+> & {
+  resources: {
+    action?: string | null;
+    title: string;
+    versionLabel?: string | null;
+  }[];
+};
 
 const DETAIL_LABELS: Record<CollectionDetailField, string> = {
   title: "Title",
@@ -44,7 +64,7 @@ const joinList = (items: string[]) =>
 /** One bullet for a changed detail, with the new value when it's short */
 const detailLine = (
   field: CollectionDetailField,
-  collection: CollectionGETAPIResponse,
+  collection: ChangelogSource,
 ) => {
   const label = collectionDetailLabel(field, collection.type).toLowerCase();
 
@@ -81,7 +101,7 @@ const detailLine = (
   }
 };
 
-const resourceLine = (resource: ResourceType) =>
+const resourceLine = (resource: ChangelogSource["resources"][number]) =>
   `- ${resource.title || "Untitled resource"}${
     resource.versionLabel ? ` (${resource.versionLabel})` : ""
   }`;
@@ -97,7 +117,7 @@ const RESOURCE_SECTIONS = [
  * published version: collection details, resources and relations. The same
  * changes always give the same text
  */
-export const generateChangelog = (collection: CollectionGETAPIResponse) => {
+export const generateChangelog = (collection: ChangelogSource) => {
   const isFirstRelease = !collection.hasPublishedVersion;
 
   const resourcesByAction = RESOURCE_SECTIONS.map((section) => ({
@@ -187,7 +207,7 @@ export const generateChangelog = (collection: CollectionGETAPIResponse) => {
 };
 
 /** Whether the draft has any change a generated changelog would describe */
-export const hasDetectedChanges = (collection: CollectionGETAPIResponse) =>
+export const hasDetectedChanges = (collection: ChangelogSource) =>
   collection.changedDetails.length > 0 ||
   collection.resources.some((resource) =>
     ["create", "update", "delete"].includes(resource.action ?? ""),

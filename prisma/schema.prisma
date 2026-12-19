@@ -197,6 +197,9 @@ model Collection {
   imageUrl String  @default("https://api.dicebear.com/9.x/shapes/svg")
   private  Boolean @default(false) // used to hide the collection from public view
 
+  // Generate the changelog from the draft's changes when none is written
+  autoChangelog Boolean @default(false)
+
   views Int @default(0)
 
   created DateTime @default(now())
