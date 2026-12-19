@@ -1,5 +1,5 @@
 /**
- * Builds a DataCite Metadata Schema 4.5 XML record for a published
+ * Builds a DataCite Metadata Schema 4.7 XML record for a published
  * collection version. Resource-to-resource relations have no place in a
  * DataCite record, so only the collection's own metadata and its resources
  * (as HasPart) are included; the JSON export keeps everything.
@@ -49,30 +49,14 @@ export interface DataciteInput {
   resources: DataciteResource[];
 }
 
-const NAME_IDENTIFIER_SCHEMES: Record<string, { scheme: string; uri: string }> =
-  {
-    ISNI: { scheme: "ISNI", uri: "https://isni.org/isni/" },
-    ORCID: { scheme: "ORCID", uri: "https://orcid.org/" },
-    ROR: { scheme: "ROR", uri: "https://ror.org/" },
-  };
-
-// identifiers.org prefixes that DataCite names as relatedIdentifierType.
-// Anything else is exported as an identifiers.org URL
-const RELATED_IDENTIFIER_TYPES: Record<string, string> = {
-  ark: "ARK",
-  arxiv: "arXiv",
-  cstr: "CSTR",
-  doi: "DOI",
-  igsn: "IGSN",
-  isbn: "ISBN",
-  issn: "ISSN",
-  pubmed: "PMID",
-  rrid: "RRID",
-  url: "URL",
-};
+// Not allowed in XML 1.0, even escaped. Pasted text sometimes has them
+const INVALID_XML_CHARACTERS =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
 
 const escapeXml = (value: string) =>
   value
+    .replace(INVALID_XML_CHARACTERS, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -112,7 +96,7 @@ const creatorXml = (creator: DataciteCreator) => {
   const nameType =
     creator.nameType === "Organizational" ? "Organizational" : "Personal";
   const scheme = creator.identifierType
-    ? NAME_IDENTIFIER_SCHEMES[creator.identifierType.toUpperCase()]
+    ? DATACITE_NAME_IDENTIFIER_SCHEMES[creator.identifierType.toUpperCase()]
     : undefined;
 
   const parts = [
@@ -139,31 +123,33 @@ const relatedResourceXml = (resource: DataciteResource) => {
   if (!resource.identifier || !resource.identifierType) return "";
 
   const prefix = resource.identifierType.toLowerCase();
-  const type = RELATED_IDENTIFIER_TYPES[prefix];
+  const type = DATACITE_RELATED_IDENTIFIER_TYPES[prefix];
+  const identifier = type
+    ? resource.identifier
+    : identifierLink(prefix, resource.identifier);
+
+  if (!identifier) return "";
+
   const attributes = {
     relatedIdentifierType: type ?? "URL",
     relationType: "HasPart",
-    resourceTypeGeneral: resource.resourceType || "Other",
+    resourceTypeGeneral: isValidResourceType(resource.resourceType)
+      ? resource.resourceType
+      : "Other",
   };
 
-  return element(
-    "relatedIdentifier",
-    type
-      ? resource.identifier
-      : `https://identifiers.org/${prefix}:${resource.identifier}`,
-    attributes,
-  );
+  return element("relatedIdentifier", identifier, attributes);
 };
 
 export const buildDataciteXml = (input: DataciteInput): string => {
   const issued = isoDate(input.publishedOn);
-  const start = input.startDate;
+  const start = input.startDate ?? "";
   const end = input.endDate ?? "";
   const year = issued ? issued.slice(0, 4) : String(new Date().getFullYear());
 
   const dates = [
     issued ? element("date", issued, { dateType: "Issued" }) : "",
-    start
+    start || end
       ? element("date", `${start}/${end}`, {
           dateInformation: "Project period",
           dateType: "Coverage",
@@ -206,7 +192,7 @@ export const buildDataciteXml = (input: DataciteInput): string => {
       xmlns: "http://datacite.org/schema/kernel-4",
       "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
       "xsi:schemaLocation":
-        "http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.5/metadata.xsd",
+        "http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.7/metadata.xsd",
     })}>`,
     `  ${element("identifier", input.doi, { identifierType: "DOI" })}`,
     // DataCite requires at least one creator; :unav marks it as unavailable

@@ -20,8 +20,6 @@ const emit = defineEmits<{
 
 const { $dayjs } = useNuxtApp();
 
-const SITE_URL = "https://sciconnect.io";
-
 const latestVersionId = computed(() => props.versions[0]?.id);
 </script>
 

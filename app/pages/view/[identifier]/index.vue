@@ -158,8 +158,6 @@ const targetUrl = (type: string, value: string) =>
   (type === "url" ? undefined : getProviderUrl(type, value)) ??
   resolveIdentifier(type, value);
 
-const SITE_URL = "https://sciconnect.io";
-
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
 const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
 const collectionDoi = computed(
@@ -690,6 +688,36 @@ const schemaNodes = computed(() => {
 
 useSchemaOrg(schemaNodes);
 
+/** This version's records in the public API */
+const apiUrl = computed(() => `/api/v1/collections/v${data.value?.id}`);
+
+// FAIR Signposting's link to metadata, which Unhead's types don't list
+const DESCRIBED_BY = "describedby" as "alternate";
+
+// Lets harvesters find the machine-readable records from the page
+useHead({
+  link: () =>
+    data.value
+      ? [
+          {
+            href: `${SITE_URL}${apiUrl.value}`,
+            rel: "alternate",
+            type: "application/json",
+          },
+          {
+            href: `${SITE_URL}${apiUrl.value}/datacite`,
+            rel: DESCRIBED_BY,
+            type: "application/vnd.datacite.datacite+json",
+          },
+          {
+            href: `${SITE_URL}${apiUrl.value}/ro-crate`,
+            rel: DESCRIBED_BY,
+            type: "application/ld+json",
+          },
+        ]
+      : [],
+});
+
 /* -------------------------------------------------------------------------- */
 /*                                    Tabs                                    */
 /* -------------------------------------------------------------------------- */
@@ -1179,7 +1207,7 @@ const exportJson = () => {
   downloadFile(JSON.stringify(exportData, null, 2), "application/json", "json");
 };
 
-/** DataCite 4.5 record, for repositories and DOI registration */
+/** DataCite 4.7 record, for repositories and DOI registration */
 const exportXml = () => {
   if (!data.value) return;
 
@@ -1207,7 +1235,7 @@ const exportXml = () => {
   downloadFile(xml, "application/xml", "xml");
 };
 
-const downloadMetadataItems = [
+const downloadMetadataItems = computed(() => [
   {
     label: "JSON",
     description: "Full collection; can be imported into a workspace",
@@ -1220,7 +1248,23 @@ const downloadMetadataItems = [
     icon: "i-lucide-file-code",
     onSelect: exportXml,
   },
-];
+  {
+    label: "DataCite JSON",
+    description: "The same kind of record, for scripts and APIs",
+    icon: "i-lucide-file-json",
+    to: `${apiUrl.value}/datacite`,
+    external: true,
+    target: "_blank",
+  },
+  {
+    label: "RO-Crate",
+    description: "Linked data, including relations between resources",
+    icon: "i-lucide-package",
+    to: `${apiUrl.value}/ro-crate`,
+    external: true,
+    target: "_blank",
+  },
+]);
 
 /* -------------------------------------------------------------------------- */
 /*                               Cite and share                               */

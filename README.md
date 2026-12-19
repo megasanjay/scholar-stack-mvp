@@ -117,6 +117,10 @@ The ghost account hosts a **Curated Collections** workspace of real research out
 
 People can give their own AI agents and scripts a token to edit drafts through the API. Agents read their instructions at `/agents.md`, people at `/docs#agents`. [dev/mermaid/17-agent-access.md](dev/mermaid/17-agent-access.md) covers the design and how to open another route to agents.
 
+## Public API
+
+Anyone can read published collections at `/api/v1`, without a token: as JSON, DataCite JSON or RO-Crate. It is described at `/api/v1/openapi.json` and `/docs#api`. The routes are in `server/api/v1` and the exports in `server/utils/publicApi`.
+
 ### Dependencies
 
 Dependencies are pinned to exact versions (no `^` or `~`). `pnpm-workspace.yaml` sets a minimum release age of 5 days, so pnpm will not install a release newer than that.

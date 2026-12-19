@@ -28,6 +28,20 @@ flowchart TD
   Redir -- no --> O404["404"]
 ```
 
+## Public API
+
+Reads the same published versions, for scripts and agents. No session or token, 120 requests a minute per IP, and reads don't count as views.
+
+```mermaid
+flowchart LR
+  Client(("Script or agent")) --> List["GET /api/v1/collections"] --> Search["searchCatalog<br/>(shared with /view)"]
+  Client --> One["GET /api/v1/collections/:identifier"] --> Load
+  Client --> DC["GET .../datacite"] --> Load["getPublishedCollection:<br/>published, not private,<br/>only fields its type shows"]
+  Client --> RO["GET .../ro-crate"] --> Load
+  Client --> Spec["GET /api/v1/openapi.json"]
+  Load --> Json["JSON"] & Datacite["DataCite JSON<br/>(no DOI until they are registered)"] & Crate["RO-Crate 1.3<br/>(keeps relations)"]
+```
+
 ## Signed-in search (command palette)
 
 ```mermaid

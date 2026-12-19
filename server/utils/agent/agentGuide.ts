@@ -30,6 +30,8 @@ You can keep collections on SciConnect up to date through its API. A collection 
 
 You edit a collection's **draft**. A person reviews it and publishes it. You can't publish, and you can't change a collection's details, creators, changelog, members or settings.
 
+To only read what is published, you don't need a token: use the public API described at \`/api/v1/openapi.json\`.
+
 Paths below are relative to the site you got this file from.
 
 ## Authentication

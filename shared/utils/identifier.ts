@@ -410,3 +410,32 @@ export const normalizeSubjectIdentifier = (
     ? { identifier, identifierType }
     : false;
 };
+
+// Types whose own resolver is better known than identifiers.org
+const RESOLVERS: Record<string, string> = {
+  doi: "https://doi.org/",
+  orcid: "https://orcid.org/",
+  ror: "https://ror.org/",
+};
+
+/**
+ * A resolvable web address for an identifier, safe to use as a URI in exported
+ * metadata: characters like spaces and "#" in a DOI are encoded.
+ * @returns undefined for a `url` that isn't http(s)
+ */
+export const identifierLink = (
+  identifierType: string,
+  identifier: string,
+): string | undefined => {
+  if (identifierType === "url") {
+    return isSafeHttpUrl(identifier) ? new URL(identifier).href : undefined;
+  }
+
+  const encoded = encodeURI(
+    identifierType === "doi" ? normalizeDoi(identifier) : identifier.trim(),
+  )
+    .replace(/#/g, "%23")
+    .replace(/\?/g, "%3F");
+
+  return `${RESOLVERS[identifierType] ?? `https://identifiers.org/${identifierType}/`}${encoded}`;
+};

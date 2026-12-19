@@ -19,6 +19,7 @@ const sections = [
   { id: "relations", label: "Relations", icon: "i-lucide-git-fork" },
   { id: "publishing", label: "Publishing", icon: "i-lucide-send" },
   { id: "agents", label: "Agents", icon: "i-lucide-bot" },
+  { id: "api", label: "API", icon: "i-lucide-braces" },
   { id: "faq", label: "FAQ", icon: "i-lucide-circle-help" },
 ];
 
@@ -97,6 +98,26 @@ const agentSteps = [
     title: "Review and publish",
     description:
       "Collection admins get a notification when the agent is done. Changes it made are labeled in the draft, where you can compare edits with the published version and see warnings for identifiers that couldn't be found. Fix or remove anything wrong, then publish.",
+  },
+];
+
+const apiEndpoints = [
+  {
+    path: "/api/v1/collections",
+    description:
+      "Search the catalog. Filter with q, type, keyword, license and org; page with page and pageSize.",
+  },
+  {
+    path: "/api/v1/collections/{id}",
+    description: "A published version, with its resources and relations.",
+  },
+  {
+    path: "/api/v1/collections/{id}/datacite",
+    description: "The same version as a DataCite JSON record.",
+  },
+  {
+    path: "/api/v1/collections/{id}/ro-crate",
+    description: "The same version as RO-Crate 1.3 linked data.",
   },
 ];
 
@@ -393,6 +414,70 @@ month that cite the datasets in my collection, and add them.</code></pre>
             title="Agents and people share one draft"
             description="Discarding a draft removes everyone's unpublished changes, not just the agent's. Agents can also make mistakes, so check new resources before you publish."
           />
+        </section>
+
+        <USeparator />
+
+        <section id="api" class="scroll-mt-24">
+          <h2 class="mb-2 text-2xl font-semibold">API</h2>
+
+          <p class="text-muted mb-4">
+            Scripts and agents can read every published collection, without an
+            account or a token. Drafts and private collections aren't included.
+          </p>
+
+          <div class="border-default mb-4 overflow-x-auto rounded-lg border">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-elevated">
+                <tr>
+                  <th class="px-4 py-2 font-medium">GET</th>
+
+                  <th class="px-4 py-2 font-medium">Returns</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr
+                  v-for="endpoint in apiEndpoints"
+                  :key="endpoint.path"
+                  class="border-default border-t"
+                >
+                  <td class="px-4 py-2 font-mono">{{ endpoint.path }}</td>
+
+                  <td class="text-muted px-4 py-2">
+                    {{ endpoint.description }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-muted mb-4">
+            An id is the last part of a collection's public link: one starting
+            with c is always the latest version, and one starting with v never
+            changes version. For example:
+          </p>
+
+          <pre
+            class="bg-elevated mb-4 overflow-x-auto rounded-lg p-4 text-sm"
+          ><code>curl "https://sciconnect.io/api/v1/collections?q=climate&amp;pageSize=10"</code></pre>
+
+          <p class="text-muted mb-6">
+            You can make 120 requests a minute. Past that, wait for the number
+            of seconds in the Retry-After header. Collection pages also carry
+            schema.org metadata and link to these records.
+          </p>
+
+          <UButton
+            to="/api/v1/openapi.json"
+            external
+            target="_blank"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-file-json"
+          >
+            OpenAPI description
+          </UButton>
         </section>
 
         <USeparator />

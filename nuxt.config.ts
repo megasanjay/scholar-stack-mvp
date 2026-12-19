@@ -71,6 +71,8 @@ export default defineNuxtConfig({
         "X-Frame-Options": "SAMEORIGIN",
       },
     },
+    // Public, read-only and without a session, so any website may read it
+    "/api/v1/**": { headers: { "Access-Control-Allow-Origin": "*" } },
   },
 
   // JSON-LD structured data (WebSite, WebPage, Organization) on every page
