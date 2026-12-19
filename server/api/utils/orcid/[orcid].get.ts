@@ -71,14 +71,20 @@ export default defineEventHandler(async (event): Promise<OrcidProfile> => {
         employment.organization;
       const key = affiliation.trim().toLowerCase();
 
-      if (!currentOrganizations.has(key)) {
-        currentOrganizations.set(key, {
-          affiliation,
-          identifier:
-            disambiguated?.["disambiguation-source"] === "ROR"
-              ? disambiguated["disambiguated-organization-identifier"]
-              : "",
-        });
+      // ORCID gives the ROR ID as a link
+      const identifier =
+        disambiguated?.["disambiguation-source"] === "ROR"
+          ? (normalizeNameIdentifier(
+              "ror",
+              disambiguated["disambiguated-organization-identifier"],
+            ) ?? "")
+          : "";
+      const known = currentOrganizations.get(key);
+
+      if (!known) {
+        currentOrganizations.set(key, { affiliation, identifier });
+      } else if (!known.identifier) {
+        known.identifier = identifier;
       }
     }
   }

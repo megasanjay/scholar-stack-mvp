@@ -100,7 +100,18 @@ const creatorJson = (creator: PublishedCollection["creators"][number]) => {
     nameType: creator.nameType,
     ...(isPerson && creator.givenName && { givenName: creator.givenName }),
     ...(isPerson && creator.familyName && { familyName: creator.familyName }),
-    affiliation: creator.affiliation ? [{ name: creator.affiliation }] : [],
+    affiliation: creator.affiliation
+      ? [
+          {
+            name: creator.affiliation,
+            ...(creator.affiliationIdentifier && {
+              affiliationIdentifier: rorUrl(creator.affiliationIdentifier),
+              affiliationIdentifierScheme: "ROR",
+              schemeUri: "https://ror.org",
+            }),
+          },
+        ]
+      : [],
     nameIdentifiers:
       scheme && creator.identifier
         ? [

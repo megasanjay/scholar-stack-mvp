@@ -1,4 +1,6 @@
 import PREFIX_JSON from "../../app/assets/json/prefix.json";
+import { isValidOrcid } from "./orcid";
+import { isValidRor } from "./ror";
 
 // Long enough for real URLs, short enough to keep the PREFIX_JSON regexes cheap
 export const MAX_IDENTIFIER_LENGTH = 2048;
@@ -378,8 +380,39 @@ export const normalizeIdentifier = (
   }
 };
 
+/**
+ * The bare ORCID iD of a person or ROR ID of an organization, from an ID or a
+ * pasted orcid.org or ror.org link. Stricter than validateIdentifier: the check
+ * digits must be right too, which catches most typing mistakes.
+ * @returns null when the value is not a valid ID of that type
+ */
+export const normalizeNameIdentifier = (
+  identifierType: "orcid" | "ror",
+  value: string,
+): string | null => {
+  const bare = value
+    .trim()
+    .replace(
+      identifierType === "orcid"
+        ? /^(?:https?:\/\/)?(?:www\.)?orcid\.org\//i
+        : /^(?:https?:\/\/)?(?:www\.)?ror\.org\//i,
+      "",
+    )
+    .replace(/\/$/, "");
+
+  const identifier =
+    identifierType === "orcid" ? bare.toUpperCase() : bare.toLowerCase();
+
+  const isValid =
+    identifierType === "orcid"
+      ? isValidOrcid(identifier)
+      : isValidRor(identifier);
+
+  return isValid ? identifier : null;
+};
+
 /** The identifier that names what a collection is about, by collection type */
-export const SUBJECT_IDENTIFIER_TYPES: Record<string, string> = {
+export const SUBJECT_IDENTIFIER_TYPES: Record<string, "orcid" | "ror"> = {
   organization: "ror",
   person: "orcid",
 };
@@ -395,20 +428,14 @@ export const normalizeSubjectIdentifier = (
   value: string,
 ): { identifier: string; identifierType: string } | null | false => {
   const identifierType = SUBJECT_IDENTIFIER_TYPES[collectionType];
-  const trimmed = value.trim();
 
-  if (!identifierType || !trimmed) {
+  if (!identifierType || !value.trim()) {
     return null;
   }
 
-  const detected = detectIdentifier(trimmed);
+  const identifier = normalizeNameIdentifier(identifierType, value);
 
-  const identifier =
-    detected?.identifierType === identifierType ? detected.identifier : trimmed;
-
-  return validateIdentifier(identifierType, identifier) === null
-    ? { identifier, identifierType }
-    : false;
+  return identifier ? { identifier, identifierType } : false;
 };
 
 // Types whose own resolver is better known than identifiers.org

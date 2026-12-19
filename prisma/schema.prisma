@@ -304,7 +304,7 @@ model Version {
   name      String @default("") // "Draft" until published, then calver: yyyy.ww.minor
   changelog String @default("")
 
-  // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affiliation": "University of California, Berkeley", "identifier": "0000-0002-1825-0097", "identifierType": "orcid"}]
+  // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affiliation": "University of California, Berkeley", "affiliationIdentifier": "01an7q238", "identifier": "0000-0002-1825-0097", "identifierType": "orcid"}]
   creators Json @default("[]")
 
   // Descriptive metadata, versioned with the title and description. Field

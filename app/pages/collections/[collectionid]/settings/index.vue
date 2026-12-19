@@ -198,8 +198,9 @@ const schema = z
       ctx.addIssue({
         code: "custom",
         message:
-          validateIdentifier(identifierType, value.subjectIdentifier.trim()) ??
-          "This identifier is not valid",
+          identifierType === "orcid"
+            ? "Enter a valid ORCID iD, like 0000-0002-1825-0097. Check it for typos"
+            : "Enter a valid ROR ID, like 03yrm5c26. Check it for typos",
         path: ["subjectIdentifier"],
       });
     }
@@ -270,6 +271,21 @@ const selectedTypeLabel = computed(
       ?.label ?? "collection",
 );
 const subjectField = computed(() => SUBJECT_FIELD[state.type]);
+
+const detailsForm = useTemplateRef("detailsForm");
+
+// An ORCID entered for a person isn't valid for an organization, and the other
+// way around, so check it as soon as the type is picked
+watch(
+  () => state.type,
+  async () => {
+    await nextTick();
+    await detailsForm.value?.validate({
+      name: "subjectIdentifier",
+      silent: true,
+    });
+  },
+);
 
 /** Trim text fields so stray spaces don't count as a change */
 const comparable = (value: Schema) =>
@@ -891,6 +907,7 @@ const deleteCollection = async () => {
 
     <!-- Details -->
     <UForm
+      ref="detailsForm"
       :schema="schema"
       :state="state"
       :disabled="!isAdmin"

@@ -25,29 +25,6 @@ export default defineEventHandler(async (event) => {
   const importData = body;
 
   // Validate import data structure
-  const creatorSchema = z
-    .object({
-      affiliation: z.string().max(MAX_CREATOR_FIELD_LENGTH),
-      // "family, given"
-      creatorName: z.string().max(MAX_CREATOR_FIELD_LENGTH * 2 + 2),
-      familyName: z.string().max(MAX_CREATOR_FIELD_LENGTH),
-      givenName: z.string().min(1).max(MAX_CREATOR_FIELD_LENGTH),
-      identifier: z.string().max(MAX_CREATOR_FIELD_LENGTH),
-      identifierType: z.string().max(MAX_CREATOR_FIELD_LENGTH),
-      nameType: z.union([z.literal("Personal"), z.literal("Organizational")]),
-    })
-    .refine((data) => {
-      if (data.identifierType && !data.identifier) {
-        return false;
-      }
-
-      if (data.identifier && !data.identifierType) {
-        return false;
-      }
-
-      return true;
-    });
-
   // A year, month or day
   const dateSchema = z.string().refine(isPartialDate).nullish();
 
@@ -214,7 +191,10 @@ export default defineEventHandler(async (event) => {
 
     throw createError({
       statusCode: 400,
-      statusMessage: tooBig?.message ?? "Invalid import file format",
+      statusMessage:
+        tooBig?.message ??
+        creatorIssueMessage(parsedImportData.error) ??
+        "Invalid import file format",
     });
   }
 

@@ -57,7 +57,19 @@ const creatorXml = (creator: PublishedCollection["creators"][number]) => {
           schemeURI: scheme.uri,
         })
       : "",
-    creator.affiliation ? element("affiliation", creator.affiliation) : "",
+    creator.affiliation
+      ? element(
+          "affiliation",
+          creator.affiliation,
+          creator.affiliationIdentifier
+            ? {
+                affiliationIdentifier: rorUrl(creator.affiliationIdentifier),
+                affiliationIdentifierScheme: "ROR",
+                schemeURI: "https://ror.org",
+              }
+            : {},
+        )
+      : "",
   ].filter(Boolean);
 
   return `<creator>${parts.join("")}</creator>`;

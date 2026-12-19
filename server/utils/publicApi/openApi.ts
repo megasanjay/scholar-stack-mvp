@@ -83,6 +83,10 @@ const COLLECTION = object({
     givenName: string,
     familyName: string,
     affiliation: string,
+    affiliationIdentifier: {
+      description: "The affiliation's bare ROR ID, or empty",
+      type: "string",
+    },
     identifier: string,
     identifierType: string,
   }),

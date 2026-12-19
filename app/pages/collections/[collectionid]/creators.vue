@@ -125,10 +125,34 @@ const validateForm = (): FormError[] => {
   const meta = formIdentifier.value;
   const identifier = cleanIdentifier(creator.identifier || "");
 
-  if (identifier && !meta.pattern.test(identifier)) {
+  if (
+    identifier &&
+    !normalizeNameIdentifier(
+      creator.nameType === "Organizational" ? "ror" : "orcid",
+      identifier,
+    )
+  ) {
     errors.push({
       name: "identifier",
-      message: `This doesn't look like a valid ${meta.label}, e.g. ${meta.placeholder}`,
+      message: meta.pattern.test(identifier)
+        ? `This ${meta.label} has a typo: its check digits don't match`
+        : `This doesn't look like a valid ${meta.label}, e.g. ${meta.placeholder}`,
+    });
+  }
+
+  const affiliationRor = creator.affiliationIdentifier?.trim();
+
+  if (affiliationRor && !normalizeNameIdentifier("ror", affiliationRor)) {
+    errors.push({
+      name: "affiliationIdentifier",
+      message: `Enter a valid ROR ID, like ${IDENTIFIERS.ROR!.placeholder}. Check it for typos`,
+    });
+  }
+
+  if (affiliationRor && !creator.affiliation.trim()) {
+    errors.push({
+      name: "affiliation",
+      message: "Enter the name of the affiliation, or remove its ROR ID",
     });
   }
 
@@ -159,6 +183,7 @@ const normalizeCreators = (data: CollectionCreators = []) => {
   return data.map((creator: CollectionCreator, index: number) => {
     return {
       affiliation: creator.affiliation || "",
+      affiliationIdentifier: creator.affiliationIdentifier || "",
       creatorIndex: index,
       creatorName: creator.creatorName || "",
       familyName: creator.familyName || "",
@@ -252,12 +277,89 @@ const lookup = reactive({
 let lookupRequest = 0;
 let lookupTimer: ReturnType<typeof setTimeout> | undefined;
 
+/** Lookup of a ROR ID typed for the affiliation */
+const affiliationLookup = reactive({
+  message: "",
+  status: "idle" as LookupStatus,
+});
+
+// A ROR ID that was filled in goes with the name it came with, so it's removed
+// when the name is edited. One the user typed is theirs to change
+const affiliationRorTyped = ref(false);
+
+let affiliationRequest = 0;
+let affiliationTimer: ReturnType<typeof setTimeout> | undefined;
+
+const resetAffiliationLookup = () => {
+  affiliationRequest += 1;
+  clearTimeout(affiliationTimer);
+  affiliationLookup.message = "";
+  affiliationLookup.status = "idle";
+};
+
 const resetLookup = () => {
+  resetAffiliationLookup();
   lookupRequest += 1;
   clearTimeout(lookupTimer);
   lookup.affiliations = [];
   lookup.message = "";
   lookup.status = "idle";
+};
+
+/** Set the affiliation together with its ROR ID, "" when it isn't known */
+const setAffiliation = (name: string, ror: string) => {
+  resetAffiliationLookup();
+  affiliationRorTyped.value = false;
+  selectedCreator.value.affiliation = name;
+  selectedCreator.value.affiliationIdentifier = ror;
+};
+
+const onAffiliationInput = () => {
+  if (!affiliationRorTyped.value) {
+    selectedCreator.value.affiliationIdentifier = "";
+  }
+};
+
+/** Say which organization a typed ROR ID is, and fill in its name if empty */
+const lookupAffiliation = async (ror: string) => {
+  const request = ++affiliationRequest;
+
+  affiliationLookup.status = "loading";
+
+  try {
+    const { name } = await $fetch<RorOrganization>(`/api/utils/ror/${ror}`);
+
+    if (request !== affiliationRequest) return;
+
+    selectedCreator.value.affiliationIdentifier = ror;
+
+    // A longer name, such as one with a department, is kept
+    if (!selectedCreator.value.affiliation.trim()) {
+      selectedCreator.value.affiliation = name;
+    }
+
+    affiliationLookup.status = "found";
+    affiliationLookup.message = `This is the ROR ID of ${name}`;
+  } catch (error) {
+    if (request !== affiliationRequest) return;
+
+    affiliationLookup.status = "error";
+    affiliationLookup.message =
+      (error as { statusCode?: number }).statusCode === 404
+        ? "No ROR record was found for this ID. Check it for typos."
+        : "We couldn't reach ROR to check this ID. You can still save it.";
+  }
+};
+
+const onAffiliationRorInput = () => {
+  resetAffiliationLookup();
+
+  const value = selectedCreator.value.affiliationIdentifier ?? "";
+  const ror = normalizeNameIdentifier("ror", value);
+
+  affiliationRorTyped.value = !!value.trim();
+
+  if (ror) affiliationTimer = setTimeout(() => lookupAffiliation(ror), 400);
 };
 
 /** Fetch the ORCID or ROR record and fill in the rest of the form */
@@ -293,8 +395,10 @@ const lookupIdentifier = async () => {
         profile.givenName || selectedCreator.value.givenName;
       selectedCreator.value.familyName =
         profile.familyName || selectedCreator.value.familyName;
-      selectedCreator.value.affiliation =
-        profile.affiliations[0]?.affiliation ?? "";
+      setAffiliation(
+        profile.affiliations[0]?.affiliation ?? "",
+        profile.affiliations[0]?.identifier ?? "",
+      );
 
       lookup.affiliations = profile.affiliations;
       lookup.message = `Filled in from ORCID: ${[profile.givenName, profile.familyName].filter(Boolean).join(" ")}`;
@@ -306,7 +410,7 @@ const lookupIdentifier = async () => {
       if (request !== lookupRequest) return;
 
       selectedCreator.value.givenName = organization.name;
-      selectedCreator.value.affiliation = organization.parent;
+      setAffiliation(organization.parent, organization.parentIdentifier);
 
       const place = [organization.city, organization.country]
         .filter(Boolean)
@@ -350,6 +454,7 @@ const fillFormWithSample = (nameType: string) => {
   const sample = sampleCreator(nameType);
 
   lastSample.value = sample;
+  affiliationRorTyped.value = false;
   resetLookup();
 
   selectedCreator.value = {
@@ -367,6 +472,7 @@ const formStillHoldsSample = () => {
     current.givenName === sample.givenName &&
     current.familyName === sample.familyName &&
     current.affiliation === sample.affiliation &&
+    !current.affiliationIdentifier &&
     current.identifier === sample.identifier
   );
 };
@@ -406,6 +512,7 @@ const openEditCreatorDrawer = (index: number) => {
   if (creator) {
     drawerAction.value = "Edit";
     lastSample.value = null;
+    affiliationRorTyped.value = false;
     resetLookup();
     selectedCreator.value = { ...creator };
     showCreatorDrawer.value = true;
@@ -469,6 +576,8 @@ const saveCreators = async (successMessage = "Creators updated") => {
       toast.add({
         title: "Something went wrong",
         color: "error",
+        // Names the creator when one has an invalid ID
+        description: error.data?.message,
         icon: "i-lucide-circle-alert",
       });
     })
@@ -483,6 +592,11 @@ async function onSubmit(_event: FormSubmitEvent<CollectionCreator>) {
 
   const creator: CollectionCreator = {
     affiliation: selectedCreator.value.affiliation.trim(),
+    affiliationIdentifier:
+      normalizeNameIdentifier(
+        "ror",
+        selectedCreator.value.affiliationIdentifier ?? "",
+      ) ?? "",
     creatorIndex: selectedCreator.value.creatorIndex,
     creatorName: selectedCreator.value.creatorName,
     familyName: isPersonal ? selectedCreator.value.familyName.trim() : "",
@@ -991,6 +1105,7 @@ function onError(event: FormErrorEvent) {
               placeholder="Department of Biomedical Informatics, Northbridge University"
               icon="i-lucide-landmark"
               class="w-full"
+              @update:model-value="onAffiliationInput"
             />
 
             <div
@@ -1013,11 +1128,42 @@ function onError(event: FormErrorEvent) {
                     ? 'soft'
                     : 'outline'
                 "
-                @click="selectedCreator.affiliation = option.affiliation"
+                @click="setAffiliation(option.affiliation, option.identifier)"
               >
                 {{ option.affiliation }}
               </UButton>
             </div>
+          </UFormField>
+
+          <UFormField
+            label="Affiliation ROR ID"
+            name="affiliationIdentifier"
+            hint="Optional"
+          >
+            <UInput
+              v-model="selectedCreator.affiliationIdentifier"
+              :maxlength="MAX_CREATOR_FIELD_LENGTH"
+              :placeholder="IDENTIFIERS.ROR!.placeholder"
+              :icon="IDENTIFIERS.ROR!.icon"
+              :ui="{ leadingIcon: IDENTIFIERS.ROR!.iconClass }"
+              :loading="affiliationLookup.status === 'loading'"
+              class="w-full font-mono"
+              @update:model-value="onAffiliationRorInput"
+            />
+
+            <template #help>
+              <span
+                :class="{
+                  'text-(--ui-success)': affiliationLookup.status === 'found',
+                  'text-(--ui-warning)': affiliationLookup.status === 'error',
+                }"
+              >
+                {{
+                  affiliationLookup.message ||
+                  "Identifies the institution. You can paste the full ror.org link."
+                }}
+              </span>
+            </template>
           </UFormField>
         </UForm>
       </template>

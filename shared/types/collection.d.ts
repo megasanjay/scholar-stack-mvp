@@ -80,6 +80,8 @@ type CollectionAccessTeam = Array<CollectionAccessUser>;
 
 interface CollectionCreator {
   affiliation: string;
+  /** Bare ROR ID of the affiliation. Not stored when there is none */
+  affiliationIdentifier?: string;
   creatorIndex: number;
   creatorName: string;
   familyName: string;

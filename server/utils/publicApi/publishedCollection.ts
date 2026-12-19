@@ -123,6 +123,7 @@ export const getPublishedCollection = async (event: H3Event) => {
       givenName: creator.givenName ?? "",
       familyName: creator.familyName ?? "",
       affiliation: creator.affiliation ?? "",
+      affiliationIdentifier: creator.affiliationIdentifier ?? "",
       identifier: creator.identifier ?? "",
       identifierType: creator.identifierType?.toLowerCase() ?? "",
     })),

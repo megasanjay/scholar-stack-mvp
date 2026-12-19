@@ -7,7 +7,7 @@ type RorRecord = {
     };
   }[];
   names: { types: string[]; value: string }[];
-  relationships?: { label: string; type: string }[];
+  relationships?: { id: string; label: string; type: string }[];
 };
 
 export default defineEventHandler(async (event): Promise<RorOrganization> => {
@@ -51,6 +51,7 @@ export default defineEventHandler(async (event): Promise<RorOrganization> => {
     country: location?.country_name ?? "",
     name: displayName.value,
     parent: parent?.label ?? "",
+    parentIdentifier: normalizeNameIdentifier("ror", parent?.id ?? "") ?? "",
     state: location?.country_subdivision_name ?? "",
   };
 });
