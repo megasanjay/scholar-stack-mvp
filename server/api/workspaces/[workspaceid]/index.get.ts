@@ -111,6 +111,7 @@ export default defineEventHandler(async (event) => {
         : null,
     })),
     description: workspace.description,
+    imageUrl: workspace.imageUrl,
     hiddenCollectionsCount: hiddenCollections.length || 0,
     pendingMoveRequestsCount,
     role: member?.role ?? "member",

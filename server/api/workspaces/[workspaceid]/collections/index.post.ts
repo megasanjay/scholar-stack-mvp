@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { nanoid } from "nanoid";
 
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);
@@ -53,7 +52,6 @@ export default defineEventHandler(async (event) => {
           },
         },
 
-        imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${nanoid()}&animation=true`,
         type,
         workspaceId: workspaceid,
       },

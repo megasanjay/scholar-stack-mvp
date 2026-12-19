@@ -37,6 +37,9 @@ export const MAX_IMPORT_RESOURCES = 5000;
 /** Most relations of each kind (internal, external) in one import */
 export const MAX_IMPORT_RELATIONS = 20_000;
 
+/** Largest image someone can upload for a profile, workspace or collection */
+export const MAX_IMAGE_UPLOAD_BYTES = 10 * 1024 * 1024;
+
 /** Longest name an agent token can have */
 export const MAX_AGENT_TOKEN_NAME_LENGTH = 60;
 

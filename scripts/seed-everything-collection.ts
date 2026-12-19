@@ -856,7 +856,6 @@ const seed = async (tx: Tx, content: Content, draftOnly: boolean) => {
   const collection = await tx.collection.create({
     data: {
       CollectionAccess: { create: { role: "admin", userId: GHOST_USER_ID } },
-      imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${encodeURIComponent(TITLE)}`,
       type: "project",
       workspaceId: GHOST_WORKSPACE_ID,
     },

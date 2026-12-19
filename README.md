@@ -65,7 +65,9 @@ SciConnect lets researchers group related outputs (datasets, software, papers an
 | `NUXT_ORCID_CLIENT_ID`, `NUXT_ORCID_CLIENT_SECRET`      | Credentials for Sign in with ORCID, from [ORCID developer tools](https://orcid.org/developer-tools). Register `<site>/api/auth/orcid` as the redirect URI. The ORCID buttons are hidden until both are set. |
 | `NUXT_ORCID_ENDPOINT`                                   | `https://orcid.org` (default), or `https://sandbox.orcid.org` with sandbox credentials for testing.                                                                                                         |
 | `NUXT_ORCID_REDIRECT_URI`                               | Optional. The full URL of `/api/auth/orcid`, when the app can't work out its own public URL (behind some proxies).                                                                                          |
-| `BUNNY_STORAGE_ACCESS_KEY`, `BUNNY_STORAGE_BUCKET_NAME` | Bunny storage credentials. Reserved for file storage                                                                                                                                                        |
+| `BUNNY_STORAGE_ACCESS_KEY`, `BUNNY_STORAGE_BUCKET_NAME` | Password and name of the Bunny storage zone that holds uploaded profile, workspace and collection images. Uploads are refused until these and `BUNNY_CDN_URL` are set.                                      |
+| `BUNNY_CDN_URL`                                         | Public URL of the pull zone in front of the storage zone.                                                                                                                                                   |
+| `BUNNY_STORAGE_ENDPOINT`                                | Storage API of the zone's region. Defaults to Los Angeles, `https://la.storage.bunnycdn.com`.                                                                                                               |
 
 ## Development
 

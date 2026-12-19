@@ -24,6 +24,7 @@ export default defineEventHandler(async (event) => {
       name: `${member.user.givenName} ${member.user.familyName}`,
       created: member.created.toISOString(),
       emailAddress: member.user.emailAddress,
+      imageUrl: member.user.imageUrl,
       role: member.role,
     })),
   };

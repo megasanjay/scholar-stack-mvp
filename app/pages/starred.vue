@@ -162,7 +162,7 @@ const creatorLine = (names: string[]) => {
           >
             <div class="flex gap-4">
               <UAvatar
-                :src="item.imageUrl"
+                :src="entityAvatarUrl(item.id, item.imageUrl)"
                 :alt="item.title"
                 size="xl"
                 class="hidden shrink-0 rounded-[25%] bg-transparent sm:flex"

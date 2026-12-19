@@ -23,4 +23,6 @@ flowchart TD
   Cascade --> Clear["clearUserSession → /login"]
 ```
 
+Once the transaction is saved, the user's uploaded image and those of the deleted workspaces are removed from storage.
+
 Agent tokens cascade too, so the person's agents stop working. Their entries in the [activity log](18-activity-log.md) stay, shown as "Deleted user". Workspaces with other members also record that someone left, and who became the owner if the only owner did.

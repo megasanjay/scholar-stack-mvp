@@ -126,6 +126,17 @@ const updateWorkspaceDetails = async (event: FormSubmitEvent<Schema>) => {
 };
 
 /**
+ * Workspace image
+ */
+const imageChanged = async (imageUrl: string) => {
+  const cached = workspaceStore.workspaces.find((w) => w.id === workspaceid);
+
+  if (cached) cached.imageUrl = imageUrl;
+
+  await refreshWorkspace();
+};
+
+/**
  * Workspace info
  */
 const { copy, copied } = useClipboard();
@@ -273,7 +284,7 @@ const deleteWorkspace = () => {
         <UAvatar
           size="xl"
           class="shrink-0 rounded-[25%] bg-transparent"
-          :src="entityAvatarUrl(workspace?.id)"
+          :src="entityAvatarUrl(workspace?.id, workspace?.imageUrl)"
         />
 
         <div class="flex min-w-0 flex-col gap-1">
@@ -341,6 +352,18 @@ const deleteWorkspace = () => {
         <span class="truncate">{{ workspaceid }}</span>
       </UButton>
     </section>
+
+    <!-- Image -->
+    <ImageUpload
+      v-if="isOwner"
+      :url="`/api/workspaces/${workspaceid}/image`"
+      title="Workspace image"
+      description="Shown wherever the workspace is listed, and on its public page if it has one."
+      square
+      :image-url="workspace?.imageUrl"
+      :fallback="entityAvatarUrl(workspaceid)"
+      :on-changed="imageChanged"
+    />
 
     <!-- Details -->
     <UForm

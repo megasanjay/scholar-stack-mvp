@@ -988,7 +988,6 @@ const importCollection = async (
     const collection = await tx.collection.create({
       data: {
         CollectionAccess: { create: { role: "admin", userId: GHOST_USER_ID } },
-        imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${encodeURIComponent(c.title)}`,
         subjectIdentifier: subject?.identifier ?? null,
         subjectIdentifierType: subject?.identifierType ?? null,
         type: c.type,

@@ -590,7 +590,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                     <UAvatar
                       size="lg"
                       class="shrink-0"
-                      :src="personAvatarUrl(member.id)"
+                      :src="personAvatarUrl(member.id, member.imageUrl)"
                     />
 
                     <div class="flex min-w-0 flex-col">

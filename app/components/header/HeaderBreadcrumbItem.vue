@@ -5,6 +5,7 @@ const props = withDefaults(
   defineProps<{
     to: string;
     avatarSeed?: string | number;
+    imageUrl?: string;
     title?: string;
     items?: DropdownMenuItem[][];
     currentId?: string | number;
@@ -14,6 +15,7 @@ const props = withDefaults(
   }>(),
   {
     avatarSeed: undefined,
+    imageUrl: "",
     title: "",
     items: () => [],
     currentId: undefined,
@@ -59,7 +61,7 @@ const hasMenu = computed(() => props.items.some((group) => group.length));
           class="focus-visible:ring-primary flex min-w-0 items-center gap-2 rounded-lg py-1 pr-1 pl-1.5 outline-none focus-visible:ring-2"
         >
           <UAvatar
-            :src="entityAvatarUrl(avatarSeed)"
+            :src="entityAvatarUrl(avatarSeed, imageUrl)"
             size="2xs"
             class="shrink-0 rounded-[25%] bg-transparent"
           />

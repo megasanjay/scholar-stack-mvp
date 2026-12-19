@@ -123,7 +123,7 @@ const clearFilters = () => {
             <UAvatar
               size="3xl"
               class="rounded-[25%] bg-transparent"
-              :src="entityAvatarUrl(workspace?.id)"
+              :src="entityAvatarUrl(workspace?.id, workspace?.imageUrl)"
             />
 
             <div class="flex flex-col gap-1">

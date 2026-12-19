@@ -50,7 +50,7 @@ const collectionType = (type: string) =>
         <UAvatar
           size="3xl"
           class="shrink-0 rounded-[25%] bg-transparent"
-          :src="entityAvatarUrl(org.id)"
+          :src="entityAvatarUrl(org.id, org.imageUrl)"
         />
 
         <div class="flex min-w-0 flex-col gap-1">
@@ -97,7 +97,7 @@ const collectionType = (type: string) =>
               <UAvatar
                 size="lg"
                 class="shrink-0 rounded-[25%] bg-transparent"
-                :src="collection.imageUrl"
+                :src="entityAvatarUrl(collection.id, collection.imageUrl)"
               />
 
               <span class="line-clamp-2 font-semibold">

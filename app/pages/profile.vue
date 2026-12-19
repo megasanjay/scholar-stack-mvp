@@ -138,6 +138,11 @@ const updateProfile = async (event: FormSubmitEvent<Schema>) => {
 };
 
 /**
+ * Profile image
+ */
+const imageChanged = () => Promise.all([refresh(), refreshSession()]);
+
+/**
  * ORCID
  */
 const route = useRoute();
@@ -264,7 +269,7 @@ const deleteAccount = async () => {
           <div class="flex items-center gap-4">
             <UAvatar
               size="3xl"
-              :src="personAvatarUrl(profile?.id)"
+              :src="personAvatarUrl(profile?.id, profile?.imageUrl)"
               :alt="fullName"
             />
 
@@ -313,6 +318,16 @@ const deleteAccount = async () => {
 
       <UPageBody>
         <div class="flex flex-col gap-8">
+          <!-- Image -->
+          <ImageUpload
+            url="/api/user/image"
+            title="Profile picture"
+            description="Shown next to your name in shared workspaces. Anyone with its link can open it."
+            :image-url="profile?.imageUrl"
+            :fallback="personAvatarUrl(profile?.id)"
+            :on-changed="imageChanged"
+          />
+
           <!-- Details -->
           <UForm
             :schema="schema"

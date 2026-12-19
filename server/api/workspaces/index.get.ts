@@ -14,6 +14,7 @@ export default defineEventHandler(async (event) => {
       "Workspace.id",
       "Workspace.title",
       "Workspace.description",
+      "Workspace.imageUrl",
       "Workspace.type",
       "Workspace.created",
       "Workspace.updated",

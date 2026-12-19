@@ -36,6 +36,7 @@ flowchart LR
     ORCID["ORCID API"]
     ROR["ROR API"]
     Dicebear["DiceBear avatars"]
+    Bunny["Bunny storage + CDN<br/>uploaded images"]
   end
 
   Pages -- "$fetch / useFetch /api/*" --> MW
@@ -46,7 +47,13 @@ flowchart LR
   API -- "/api/utils/orcid/:orcid" --> ORCID
   API -- "/api/utils/ror/:ror" --> ROR
   UI -. "image URLs" .-> Dicebear
+  API -- "PUT / DELETE .../image" --> Bunny
+  UI -. "image URLs" .-> Bunny
 ```
+
+## Uploaded images
+
+Users, workspaces and collections each have an `imageUrl`, changed with `PUT` and `DELETE` on their `/image` route by the user, the workspace's owner or a collection admin. The server turns every upload into a 512px square WebP, which also drops metadata such as a photo's location, and stores it under a new random name. The image it replaces is then deleted from storage. Without an upload, a generated DiceBear image is shown.
 
 ## Request pipeline
 

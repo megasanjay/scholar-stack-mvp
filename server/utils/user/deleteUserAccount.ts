@@ -10,7 +10,8 @@
  *   personal workspace with collections): the ghost account takes it over.
  *
  * Everything else that belongs to the user (memberships, collection access,
- * stars, notifications) cascades with the user row.
+ * stars, notifications) cascades with the user row. Uploaded images that nothing
+ * uses any more are deleted from storage.
  *
  * @param userId - The id of the user to delete
  */
@@ -22,7 +23,9 @@ export default async function deleteUserAccount(userId: string) {
     });
   }
 
-  await prisma.$transaction(async (tx) => {
+  const unusedImages = await prisma.$transaction(async (tx) => {
+    const images: string[] = [];
+
     const memberships = await tx.workspaceMember.findMany({
       select: {
         role: true,
@@ -31,6 +34,7 @@ export default async function deleteUserAccount(userId: string) {
             _count: { select: { Collection: true } },
             id: true,
             title: true,
+            imageUrl: true,
             WorkspaceMember: {
               orderBy: { created: "asc" },
               select: { role: true, userId: true },
@@ -48,6 +52,7 @@ export default async function deleteUserAccount(userId: string) {
       if (others.length === 0) {
         if (workspace._count.Collection === 0) {
           await tx.workspace.delete({ where: { id: workspace.id } });
+          images.push(workspace.imageUrl);
         } else {
           await ensureGhostUser(tx);
           await tx.workspaceMember.create({
@@ -103,6 +108,13 @@ export default async function deleteUserAccount(userId: string) {
       });
     }
 
-    await tx.user.delete({ where: { id: userId } });
+    const user = await tx.user.delete({
+      select: { imageUrl: true },
+      where: { id: userId },
+    });
+
+    return [...images, user.imageUrl];
   });
+
+  await Promise.all(unusedImages.map(deleteStoredImage));
 }

@@ -83,7 +83,7 @@ const userName = (entry: (typeof entries.value)[number]) =>
 
         <UAvatar
           v-else-if="entry.user"
-          :src="personAvatarUrl(entry.user.id)"
+          :src="personAvatarUrl(entry.user.id, entry.user.imageUrl)"
           :alt="userName(entry)"
           size="sm"
           class="mt-0.5 shrink-0"

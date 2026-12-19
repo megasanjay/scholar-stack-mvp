@@ -8,6 +8,9 @@ declare module "#auth-utils" {
     emailAddress: string;
 
     emailVerified: boolean;
+
+    // Only on the session the browser gets (server/plugins/userSession.ts)
+    imageUrl?: string;
   }
 
   interface SecureSessionData {

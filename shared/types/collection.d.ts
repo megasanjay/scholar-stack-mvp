@@ -69,6 +69,7 @@ interface CollectionAccessUser {
   name: string;
   created: string;
   emailAddress: string;
+  imageUrl: string;
   role: string;
 }
 

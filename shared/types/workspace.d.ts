@@ -20,6 +20,9 @@ interface APIResponseWorkspace {
   title: string;
   description: string;
 
+  /** "" when none was uploaded */
+  imageUrl: string;
+
   type: "personal" | "organization";
 
   /** Public org page handle (/org/<slug>), assigned by a platform admin */
@@ -42,6 +45,7 @@ interface Workspace {
   id: string;
   title: string;
   description: string;
+  imageUrl: string;
   type: "personal" | "organization";
   created: string;
 }
@@ -70,6 +74,9 @@ type APIResponseOrgProfile =
 
       title: string;
       description: string;
+
+      /** "" when none was uploaded */
+      imageUrl: string;
 
       /** Public collections with at least one published version */
       collections: APIResponseOrgProfileCollection[];

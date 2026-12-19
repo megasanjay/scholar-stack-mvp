@@ -564,7 +564,6 @@ const seedCollection = async (
   const collection = await tx.collection.create({
     data: {
       CollectionAccess: { create: { role: "admin", userId: ownerId } },
-      imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${faker.string.alphanumeric(21)}&animation=true`,
       subjectIdentifier: subjectIdentifierType
         ? content.details.subjectIdentifier
         : null,

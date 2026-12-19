@@ -28,6 +28,7 @@ export default defineEventHandler(async (event) => {
       name: `${collectionAdmin.user.givenName} ${collectionAdmin.user.familyName}`,
       created: collectionAdmin.created.toISOString(),
       emailAddress: collectionAdmin.user.emailAddress,
+      imageUrl: collectionAdmin.user.imageUrl,
       role: "collection-admin",
     });
   }
@@ -48,6 +49,7 @@ export default defineEventHandler(async (event) => {
         name: `${workspaceAdmin.user.givenName} ${workspaceAdmin.user.familyName}`,
         created: workspaceAdmin.created.toISOString(),
         emailAddress: workspaceAdmin.user.emailAddress,
+        imageUrl: workspaceAdmin.user.imageUrl,
         role: "workspace-admin",
       });
     } else {
@@ -75,6 +77,7 @@ export default defineEventHandler(async (event) => {
       name: `${workspaceOwner?.user.givenName} ${workspaceOwner?.user.familyName}`,
       created: workspaceOwner?.created.toISOString(),
       emailAddress: workspaceOwner?.user.emailAddress,
+      imageUrl: workspaceOwner?.user.imageUrl,
       role: "workspace-owner",
     });
   } else {
@@ -107,6 +110,7 @@ export default defineEventHandler(async (event) => {
         name: `${collectionEditor.user.givenName} ${collectionEditor.user.familyName}`,
         created: collectionEditor.created.toISOString(),
         emailAddress: collectionEditor.user.emailAddress,
+        imageUrl: collectionEditor.user.imageUrl,
         role: "collection-editor",
       });
     }

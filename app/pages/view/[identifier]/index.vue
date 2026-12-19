@@ -547,6 +547,16 @@ const outputSummary = computed(() => {
 /*                            Structured data (JSON-LD)                       */
 /* -------------------------------------------------------------------------- */
 
+const collectionImage = computed(() =>
+  entityAvatarUrl(
+    data.value?.collection.id,
+    withCacheBuster(
+      data.value?.collection.imageUrl,
+      data.value?.collection.updated,
+    ),
+  ),
+);
+
 /**
  * Describes the page for search engines, following the layout: a person or
  * organization page is a profile of them, and any other collection is a
@@ -1469,14 +1479,7 @@ const citation = computed(() => {
             >
               <div class="flex items-center gap-5 lg:flex-col lg:items-start">
                 <UAvatar
-                  :src="
-                    data.collection.imageUrl
-                      ? withCacheBuster(
-                          data.collection.imageUrl,
-                          data.collection.updated,
-                        )
-                      : undefined
-                  "
+                  :src="collectionImage"
                   :alt="data.collectionTitle || person?.creatorName"
                   class="size-24 shrink-0 text-3xl ring-1 ring-(--ui-border) sm:size-28 lg:size-44 lg:text-5xl"
                 />
@@ -1566,21 +1569,9 @@ const citation = computed(() => {
                 class="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-(--ui-bg-elevated) ring-1 ring-(--ui-border) sm:size-28"
               >
                 <NuxtImg
-                  v-if="data.collection.imageUrl"
-                  :src="
-                    withCacheBuster(
-                      data.collection.imageUrl,
-                      data.collection.updated,
-                    )
-                  "
+                  :src="collectionImage"
                   :alt="data.collectionTitle"
                   class="size-full object-cover"
-                />
-
-                <UIcon
-                  v-else
-                  name="i-lucide-building-2"
-                  class="size-10 text-(--ui-text-muted)"
                 />
               </div>
 
@@ -1620,13 +1611,7 @@ const citation = computed(() => {
               class="flex flex-col gap-6 lg:flex-row lg:items-start"
             >
               <NuxtImg
-                v-if="data.collection.imageUrl"
-                :src="
-                  withCacheBuster(
-                    data.collection.imageUrl,
-                    data.collection.updated,
-                  )
-                "
+                :src="collectionImage"
                 :alt="data.collectionTitle"
                 class="size-24 shrink-0 rounded-xl object-cover ring-1 ring-(--ui-border) sm:size-28"
               />

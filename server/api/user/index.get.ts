@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
       affiliation: true,
       contactEmailAddress: true,
       website: true,
+      imageUrl: true,
       emailAddress: true,
       emailVerified: true,
       created: true,

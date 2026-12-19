@@ -249,8 +249,8 @@ const navigateToResource = (resourceid: string) => {
   );
 };
 
-const avatarFor = (seed: string | number | undefined) => ({
-  src: entityAvatarUrl(seed),
+const avatarFor = (seed: string | number | undefined, imageUrl?: string) => ({
+  src: entityAvatarUrl(seed, imageUrl),
   size: "xs" as const,
 });
 
@@ -260,7 +260,10 @@ const workspaceItems = computed<DropdownMenuItem[][]>(() => [
     {
       label: "My Personal Workspace",
       id: personalWorkspace.value?.id || "",
-      avatar: avatarFor(personalWorkspace.value?.id),
+      avatar: avatarFor(
+        personalWorkspace.value?.id,
+        personalWorkspace.value?.imageUrl,
+      ),
       onSelect: () => {
         navigateToWorkspace(personalWorkspace.value?.id || "");
       },
@@ -268,7 +271,7 @@ const workspaceItems = computed<DropdownMenuItem[][]>(() => [
     ...allOtherWorkspaces.value.map((workspace: Workspace) => ({
       id: workspace.id,
       label: workspace.title,
-      avatar: avatarFor(workspace.id),
+      avatar: avatarFor(workspace.id, workspace.imageUrl),
       onSelect: () => {
         navigateToWorkspace(workspace.id);
       },
@@ -291,7 +294,7 @@ const collectionItems = computed<DropdownMenuItem[][]>(() => [
           ...allCollections.value.map((collection: Collection) => ({
             id: collection.id,
             label: collection.title,
-            avatar: avatarFor(collection.id),
+            avatar: avatarFor(collection.id, collection.imageUrl),
             onSelect: () => {
               navigateToCollection(collection.id);
             },
@@ -350,6 +353,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
         v-if="route.params.workspaceid || route.params.collectionid"
         :to="`/workspaces/${currentWorkspace?.id}`"
         :avatar-seed="currentWorkspace?.id"
+        :image-url="currentWorkspace?.imageUrl"
         :title="currentWorkspace?.title"
         :items="workspaceItems"
         :current-id="currentWorkspace?.id"
@@ -368,6 +372,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
         v-if="route.params.collectionid"
         :to="`/collections/${selectedCollection}`"
         :avatar-seed="selectedCollection"
+        :image-url="currentCollection?.imageUrl"
         :title="currentCollection?.title"
         :items="collectionItems"
         :current-id="currentCollection?.id"

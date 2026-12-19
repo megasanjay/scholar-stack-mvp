@@ -86,6 +86,8 @@ export default defineEventHandler(async (event) => {
     });
   });
 
+  await deleteStoredImage(collection.imageUrl);
+
   return {
     message: "Collection deleted",
     statusCode: 200,

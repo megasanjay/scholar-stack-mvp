@@ -41,7 +41,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "workspaces",
       items: workspaces.map((workspace) => ({
         avatar: {
-          src: entityAvatarUrl(workspace.id),
+          src: entityAvatarUrl(workspace.id, workspace.imageUrl),
           class: "rounded-md bg-transparent",
         },
         label: workspace.title,
@@ -53,7 +53,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "collections",
       items: collections.map((collection) => ({
         avatar: {
-          src: entityAvatarUrl(collection.id),
+          src: entityAvatarUrl(collection.id, collection.imageUrl),
           class: "rounded-md bg-transparent",
         },
         label: collection.title,

@@ -23,7 +23,11 @@ const COLLECTION_TYPE_DESCRIPTIONS: Record<string, string> = {
 
 const collectionTypeOptions = COLLECTION_TYPE_JSON;
 
-const { data: collection, error } = await useFetch<CollectionGETAPIResponse>(
+const {
+  data: collection,
+  error,
+  refresh: refreshCollection,
+} = await useFetch<CollectionGETAPIResponse>(
   `/api/collections/${collectionid}`,
   { key: `collection-${collectionid}` },
 );
@@ -82,6 +86,22 @@ const typeMeta = computed(() =>
     (option) => option.value === collection.value?.type,
   ),
 );
+
+/**
+ * Collection image
+ */
+const collectionStore = useCollectionStore();
+
+const imageChanged = async (imageUrl: string) => {
+  // Keep the header's collection switcher in sync without a full reload
+  const cached = collectionStore.collections.find(
+    (c) => c.id === Number(collectionid),
+  );
+
+  if (cached) cached.imageUrl = imageUrl;
+
+  await refreshCollection();
+};
 
 /**
  * Details form
@@ -856,6 +876,18 @@ const deleteCollection = async () => {
         </UTooltip>
       </div>
     </section>
+
+    <!-- Image -->
+    <ImageUpload
+      v-if="isAdmin"
+      :url="`/api/collections/${collectionid}/image`"
+      title="Collection image"
+      description="Shown wherever the collection is listed. Changes to it show on the public page straight away, without publishing."
+      square
+      :image-url="collection?.imageUrl"
+      :fallback="entityAvatarUrl(collection?.id)"
+      :on-changed="imageChanged"
+    />
 
     <!-- Details -->
     <UForm

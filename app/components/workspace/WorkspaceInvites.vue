@@ -70,7 +70,7 @@ const answer = async (
           <UAvatar
             size="xl"
             class="shrink-0 rounded-[25%] bg-transparent"
-            :src="entityAvatarUrl(invite.id)"
+            :src="entityAvatarUrl(invite.id, invite.imageUrl)"
           />
 
           <div class="flex min-w-0 flex-col">

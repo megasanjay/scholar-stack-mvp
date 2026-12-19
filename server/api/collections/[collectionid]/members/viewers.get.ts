@@ -12,7 +12,12 @@ export default defineEventHandler(async (event) => {
   const workspaceMembers = await prisma.workspaceMember.findMany({
     select: {
       user: {
-        select: { emailAddress: true, familyName: true, givenName: true },
+        select: {
+          emailAddress: true,
+          familyName: true,
+          givenName: true,
+          imageUrl: true,
+        },
       },
       userId: true,
     },
@@ -37,6 +42,7 @@ export default defineEventHandler(async (event) => {
 
   return viewers.map((viewer) => ({
     email_address: viewer.user.emailAddress,
+    imageUrl: viewer.user.imageUrl,
     label: `${viewer.user.givenName} ${viewer.user.familyName}`,
     value: viewer.userId,
   }));

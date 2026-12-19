@@ -67,6 +67,7 @@ export default defineEventHandler(
         };
       }),
       description: workspace.description,
+      imageUrl: workspace.imageUrl,
     };
   },
 );

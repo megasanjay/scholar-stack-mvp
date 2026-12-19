@@ -320,7 +320,7 @@ const inviteLoading = ref(false);
 
 const viewerOptions = computed(() =>
   (viewers.value ?? []).map((viewer) => ({
-    avatar: { src: personAvatarUrl(viewer.value) },
+    avatar: { src: personAvatarUrl(viewer.value, viewer.imageUrl) },
     description: viewer.email_address,
     email: viewer.email_address,
     label: viewer.label?.trim() || viewer.email_address,
@@ -519,7 +519,7 @@ const addEditor = async () => {
             <UAvatar
               size="lg"
               class="shrink-0"
-              :src="personAvatarUrl(member.id)"
+              :src="personAvatarUrl(member.id, member.imageUrl)"
             />
 
             <div class="flex min-w-0 flex-col">

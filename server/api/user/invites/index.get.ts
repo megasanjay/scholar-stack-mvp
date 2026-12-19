@@ -11,7 +11,9 @@ export default defineEventHandler(async (event) => {
     orderBy: { created: "desc" },
     select: {
       created: true,
-      workspace: { select: { id: true, title: true, description: true } },
+      workspace: {
+        select: { id: true, title: true, description: true, imageUrl: true },
+      },
     },
     where: { emailAddress: user.emailAddress },
   });

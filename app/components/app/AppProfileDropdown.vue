@@ -103,7 +103,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
         <template #account>
           <div class="flex min-w-0 items-center gap-3 py-1 text-left">
             <UAvatar
-              :src="personAvatarUrl(user?.id)"
+              :src="personAvatarUrl(user?.id, user?.imageUrl)"
               :alt="fullName"
               size="md"
               class="shrink-0"
@@ -123,7 +123,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
 
         <UButton
           :avatar="{
-            src: personAvatarUrl(user?.id),
+            src: personAvatarUrl(user?.id, user?.imageUrl),
           }"
           color="neutral"
           variant="ghost"

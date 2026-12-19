@@ -134,7 +134,12 @@ const onInviteAccepted = async () => {
                 <UAvatar
                   size="3xl"
                   class="rounded-[25%] bg-transparent"
-                  :src="entityAvatarUrl(personalWorkspace.id)"
+                  :src="
+                    entityAvatarUrl(
+                      personalWorkspace.id,
+                      personalWorkspace.imageUrl,
+                    )
+                  "
                 />
 
                 <div class="flex flex-col gap-1">
@@ -221,7 +226,7 @@ const onInviteAccepted = async () => {
                   <UAvatar
                     size="xl"
                     class="rounded-[25%] bg-transparent"
-                    :src="entityAvatarUrl(workspace.id)"
+                    :src="entityAvatarUrl(workspace.id, workspace.imageUrl)"
                   />
 
                   <UBadge

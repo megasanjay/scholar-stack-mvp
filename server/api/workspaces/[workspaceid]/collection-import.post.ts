@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { nanoid } from "nanoid";
 import { createId } from "@paralleldrive/cuid2";
 import type { Prisma } from "#shared/generated/client";
 
@@ -346,7 +345,6 @@ export default defineEventHandler(async (event) => {
               userId,
             },
           },
-          imageUrl: `https://api.dicebear.com/11.x/squircles/svg?seed=${nanoid()}&animation=true`,
           type: type || "other",
           subjectIdentifier: subject?.identifier ?? null,
           subjectIdentifierType: subject?.identifierType ?? null,

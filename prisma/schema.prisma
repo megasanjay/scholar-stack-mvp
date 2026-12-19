@@ -26,6 +26,8 @@ model User {
   contactEmailAddress String @default("")
   website             String @default("")
 
+  imageUrl String @default("") // uploaded; "" shows a generated image
+
   emailAddress String  @unique
   // Null for accounts created through ORCID, which sign in only through ORCID
   password     String?
@@ -114,6 +116,8 @@ model Workspace {
 
   title       String @default("")
   description String @default("")
+
+  imageUrl String @default("") // uploaded; "" shows a generated image
 
   type WorkspaceType @default(organization)
 
@@ -218,7 +222,7 @@ model Collection {
   subjectIdentifierType String? // orcid | ror
   subjectIdentifier     String?
 
-  imageUrl String  @default("https://api.dicebear.com/9.x/shapes/svg")
+  imageUrl String  @default("") // uploaded; "" shows a generated image
   private  Boolean @default(false) // used to hide the collection from public view
 
   // Generate the changelog from the draft's changes when none is written

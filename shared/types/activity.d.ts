@@ -7,7 +7,7 @@ interface ActivityPage {
     created: string;
     subjectName: string | null;
     summary: string;
-    user: { id: string; name: string } | null;
+    user: { id: string; name: string; imageUrl: string } | null;
   }[];
   nextCursor: string | null;
 }

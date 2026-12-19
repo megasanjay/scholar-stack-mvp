@@ -23,7 +23,9 @@ export default async function activityPage(
 
   const { cursor } = query.data;
 
-  const person = { select: { id: true, familyName: true, givenName: true } };
+  const person = {
+    select: { id: true, familyName: true, givenName: true, imageUrl: true },
+  };
 
   const activity = await prisma.activity.findMany({
     orderBy: [{ created: "desc" }, { id: "desc" }],
@@ -47,7 +49,11 @@ export default async function activityPage(
     .map(({ subject, user, ...entry }) => ({
       ...entry,
       subjectName: activityPersonName(subject),
-      user: user && { id: user.id, name: activityPersonName(user) },
+      user: user && {
+        id: user.id,
+        name: activityPersonName(user) ?? DELETED_USER_NAME,
+        imageUrl: user.imageUrl,
+      },
     }));
 
   return {

@@ -10,7 +10,9 @@ export default defineEventHandler(async (event) => {
 
   const memberships = await prisma.workspaceMember.findMany({
     select: {
-      workspace: { select: { id: true, title: true, type: true } },
+      workspace: {
+        select: { id: true, title: true, imageUrl: true, type: true },
+      },
     },
     where: { userId },
   });
@@ -23,6 +25,7 @@ export default defineEventHandler(async (event) => {
     orderBy: { updated: "desc" },
     select: {
       id: true,
+      imageUrl: true,
       CollectionAccess: {
         select: { hidden: true },
         where: { userId },
@@ -59,6 +62,7 @@ export default defineEventHandler(async (event) => {
         workspace.type === "personal"
           ? "My Personal Workspace"
           : workspace.title,
+      imageUrl: workspace.imageUrl,
       type: workspace.type,
     }))
     .sort((a, b) => {
@@ -71,6 +75,7 @@ export default defineEventHandler(async (event) => {
     collections: visibleCollections.map((collection) => ({
       id: collection.id,
       title: collection.Version[0]?.collectionTitle || "Untitled collection",
+      imageUrl: collection.imageUrl,
       workspaceId: collection.workspaceId,
     })),
     resources: visibleCollections.flatMap((collection) =>
