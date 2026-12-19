@@ -48,14 +48,8 @@ export default defineEventHandler(async (event) => {
       return true;
     });
 
-  // Exports carry a year, month or day. Older ones have ISO datetimes, which
-  // always stood for a full day
-  const dateSchema = z
-    .union([
-      z.iso.datetime().transform((value) => value.slice(0, 10)),
-      z.string().refine(isPartialDate),
-    ])
-    .nullish();
+  // A year, month or day
+  const dateSchema = z.string().refine(isPartialDate).nullish();
 
   // Only JSON files from the collection page's "Download metadata" menu are
   // accepted: they carry the format marker and no other fields
@@ -63,6 +57,10 @@ export default defineEventHandler(async (event) => {
     .object({
       format: z.literal(COLLECTION_EXPORT_FORMAT),
       formatVersion: z.literal(COLLECTION_EXPORT_FORMAT_VERSION),
+      // The exported collection and version; ignored, since imports always
+      // create a new collection
+      collectionId: z.unknown().optional(),
+      versionId: z.unknown().optional(),
       title: z
         .string()
         .min(1)
@@ -70,9 +68,10 @@ export default defineEventHandler(async (event) => {
           MAX_COLLECTION_TITLE_LENGTH,
           `The collection title is longer than ${MAX_COLLECTION_TITLE_LENGTH} characters`,
         ),
-      // The exported version's name and notes; ignored, since imports always
-      // start a new draft with an empty changelog
+      // The exported version's name, publish date and notes; ignored, since
+      // imports always start a new draft with an empty changelog
       version: z.string().optional(),
+      publishedOn: z.unknown().optional(),
       changelog: z.string().optional(),
       description: z.string(),
       type: z.string(),
@@ -111,8 +110,9 @@ export default defineEventHandler(async (event) => {
         )
         .max(25)
         .default([]),
-      // The identifier type is derived from the collection type on import
       subjectIdentifier: z.string().trim().max(200).nullish(),
+      // Ignored: the identifier type is derived from the collection type
+      subjectIdentifierType: z.unknown().optional(),
       resources: z
         .array(
           z.object({
@@ -135,6 +135,9 @@ export default defineEventHandler(async (event) => {
                 `A version label is longer than ${MAX_VERSION_LABEL_LENGTH} characters`,
               )
               .nullish(),
+            // ID of the resource in this file that this one is a newer
+            // version of
+            newVersionOf: z.string().nullish(),
           }),
         )
         .max(
@@ -150,9 +153,6 @@ export default defineEventHandler(async (event) => {
                 targetId: z.string(),
                 type: z.string(),
                 resourceType: z.string().nullish(),
-                // Exports made when each relation was stored twice mark the
-                // reverse copy with mirror: true. Those rows are skipped
-                mirror: z.boolean().optional(),
               }),
             )
             .max(
@@ -400,13 +400,24 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      // Create resources and map old IDs to new IDs
-      const resourceIdMap: Record<string, string> = {};
+      // Map old IDs to new IDs before creating anything: a resource can come
+      // before the one it's a new version of
+      const newResources = resources.map((resourceData) => ({
+        newResourceId: createId(),
+        resourceData,
+      }));
 
-      for (const resourceData of resources) {
-        const newResourceId = createId();
+      const resourceIdMap = Object.fromEntries(
+        newResources.map(({ newResourceId, resourceData }) => [
+          resourceData.id,
+          newResourceId,
+        ]),
+      );
 
-        const resource = await tx.resource.create({
+      for (const { newResourceId, resourceData } of newResources) {
+        const { newVersionOf } = resourceData;
+
+        await tx.resource.create({
           data: {
             id: newResourceId,
             title: resourceData.title,
@@ -424,19 +435,19 @@ export default defineEventHandler(async (event) => {
             versionLabel: resourceData.versionLabel || null,
             action: "create",
             canonicalId: newResourceId,
+            // An imported resource's canonicalId is its own new ID
+            lineageId:
+              newVersionOf && newVersionOf !== resourceData.id
+                ? (resourceIdMap[newVersionOf] ?? null)
+                : null,
             versionId: version.id,
           },
         });
-
-        // Map old ID to new ID
-        resourceIdMap[resourceData.id] = resource.id;
       }
 
       // Create internal relations
       if (relations?.internal) {
         for (const relationData of relations.internal) {
-          if (relationData.mirror) continue;
-
           const newSourceId = resourceIdMap[relationData.sourceId];
           const newTargetId = resourceIdMap[relationData.targetId];
 

@@ -1196,22 +1196,43 @@ const downloadRecord = async (url: string, type: string, ending: string) => {
 const buildExportJson = () => {
   if (!data.value) return "";
 
+  // Leave out details the collection's own type doesn't use (not the previewed
+  // layout's): the database keeps them, but they aren't public
+  const details = LAYOUTS[collectionLayout.value];
+
+  // lineageId holds a canonicalId, which the file doesn't have; point at the
+  // older resource's ID instead, if it's in this version too
+  const idsByCanonicalId = new Map(
+    resources.value.map(({ id, canonicalId }) => [canonicalId, id]),
+  );
+
   const exportData = {
     // Marks the file as a collection export; the importer rejects anything else
     format: COLLECTION_EXPORT_FORMAT,
     formatVersion: COLLECTION_EXPORT_FORMAT_VERSION,
+    // Where the file came from, as in the public API; the importer ignores both
+    collectionId: `c${data.value.collection.id}`,
+    versionId: `v${data.value.id}`,
     title: data.value.collectionTitle,
     // Order in the list is the creator order; the stored index is redundant
     creators: creators.value.map(
       ({ creatorIndex: _creatorIndex, ...creator }) => creator,
     ),
     description: data.value.collectionDescription,
-    endDate: data.value.endDate,
-    fundingReferences: data.value.fundingReferences,
+    ...(details.showDates && {
+      endDate: data.value.endDate,
+      startDate: data.value.startDate,
+    }),
+    ...(details.showFunding && {
+      fundingReferences: data.value.fundingReferences,
+    }),
     keywords: data.value.keywords,
-    license: data.value.license,
-    startDate: data.value.startDate,
-    subjectIdentifier: data.value.subjectIdentifier,
+    ...(details.showLicense && { license: data.value.license }),
+    ...(details.subject &&
+      details.subject === data.value.subjectIdentifierType && {
+        subjectIdentifier: data.value.subjectIdentifier,
+        subjectIdentifierType: data.value.subjectIdentifierType,
+      }),
     relations: {
       external: externalRelations.value.map((relation) => ({
         resourceType: relation.resourceType,
@@ -1236,9 +1257,13 @@ const buildExportJson = () => {
       resourceType: resource.resourceType,
       resourceSubType: resource.resourceSubType,
       versionLabel: resource.versionLabel,
+      newVersionOf: resource.lineageId
+        ? idsByCanonicalId.get(resource.lineageId)
+        : undefined,
     })),
     type: data.value.type,
     version: data.value.name,
+    publishedOn: data.value.publishedOn,
     changelog: data.value.changelog,
     websiteUrl: data.value.websiteUrl,
   };
