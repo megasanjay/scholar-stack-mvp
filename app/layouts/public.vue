@@ -22,6 +22,7 @@ const headerItems = computed<NavigationMenuItem[]>(() => [
     label: "Docs",
     icon: "i-lucide-book-open",
     to: "/docs",
+    active: route.path.startsWith("/docs"),
   },
   {
     label: "Feedback",

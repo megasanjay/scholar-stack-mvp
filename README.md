@@ -124,7 +124,7 @@ People can give their own AI agents and scripts a token to edit drafts through t
 
 ## Public API
 
-Anyone can read published collections at `/api/v1`, without a token: as JSON, DataCite JSON or RO-Crate. It is described at `/api/v1/openapi.json` and `/docs#api`. The routes are in `server/api/v1` and the exports in `server/utils/publicApi`.
+Anyone can read published collections at `/api/v1`, without a token: as JSON, DataCite JSON or RO-Crate. It is described at `/api/v1/openapi.json` and `/docs/api`. The routes are in `server/api/v1` and the exports in `server/utils/publicApi`.
 
 ### Dependencies
 

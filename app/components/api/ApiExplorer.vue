@@ -143,14 +143,7 @@ const send = async () => {
 </script>
 
 <template>
-  <div class="border-default rounded-lg border p-4">
-    <h3 class="mb-1 font-semibold">Try it</h3>
-
-    <p class="text-muted mb-4 text-sm">
-      Send a request and see the answer. These requests only read published
-      collections, so they can't change anything.
-    </p>
-
+  <div class="border-default rounded-xl border p-4 sm:p-6">
     <UAlert
       v-if="specError"
       color="error"

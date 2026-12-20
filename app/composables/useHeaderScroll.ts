@@ -8,7 +8,8 @@ const MIN_MOVE = 8;
  * soon as the reader scrolls up.
  */
 export default function useHeaderScroll() {
-  const isHidden = ref(false);
+  // Shared, so that sticky content can sit below the header while it shows
+  const isHidden = useState("header-hidden", () => false);
   const isAtTop = ref(true);
 
   const { y } = useWindowScroll();

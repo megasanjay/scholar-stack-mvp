@@ -7,6 +7,7 @@ flowchart LR
   subgraph Public["layout: public"]
     home["/"]
     docs["/docs"]
+    docsApi["/docs/api"]
     identifiers["/identifiers"]
     feedback["/feedback"]
     view["/view"]
