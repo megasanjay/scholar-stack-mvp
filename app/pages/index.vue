@@ -290,18 +290,21 @@ const steps = [
 // can do through the API (see dev/mermaid/17-agent-access.md)
 const agentFeatures = [
   {
+    task: "gather" as const,
     title: "Gather outputs",
     description:
       "Ask your agent to find a project's papers, datasets and code, and add them to a draft.",
     icon: "i-lucide-search",
   },
   {
+    task: "connect" as const,
     title: "Suggest connections",
     description:
       "It can add relations between outputs, such as which paper cites or supplements which dataset.",
     icon: "i-lucide-git-fork",
   },
   {
+    task: "review" as const,
     title: "You review and publish",
     description:
       "An agent's changes are labeled in the draft, and only people can publish.",
@@ -655,30 +658,13 @@ const logos = [
       :ui="{ title: 'text-balance' }"
     >
       <ul class="grid gap-x-8 gap-y-12 lg:grid-cols-3">
-        <li
-          v-for="audience in audiences"
-          :key="audience.type"
-          class="mx-auto flex w-full max-w-md flex-col gap-5"
+        <PictureFeature
+          v-for="{ type, ...audience } in audiences"
+          :key="type"
+          v-bind="audience"
         >
-          <PicturePageLayout :type="audience.type" />
-
-          <div class="flex items-start gap-3">
-            <UIcon
-              :name="audience.icon"
-              class="text-primary mt-0.5 size-5 shrink-0"
-            />
-
-            <div>
-              <h3 class="text-highlighted font-semibold">
-                {{ audience.title }}
-              </h3>
-
-              <p class="text-muted mt-1 text-sm">
-                {{ audience.description }}
-              </p>
-            </div>
-          </div>
-        </li>
+          <PicturePageLayout :type="type" />
+        </PictureFeature>
       </ul>
     </UPageSection>
 
@@ -688,18 +674,31 @@ const logos = [
       title="Get help keeping collections up to date"
       class="bg-elevated/40 border-default border-y"
       description="Already use an AI agent or a script? Give it access to the collections you choose, and let it do some of the legwork."
-      :features="agentFeatures"
-      :links="[
-        {
-          label: 'How agents work',
-          to: '/docs#agents',
-          color: 'neutral',
-          variant: 'subtle',
-          trailingIcon: 'i-lucide-arrow-right',
-        },
-      ]"
       :ui="{ title: 'text-balance' }"
-    />
+    >
+      <ul class="grid gap-x-8 gap-y-12 lg:grid-cols-3">
+        <PictureFeature
+          v-for="{ task, ...feature } in agentFeatures"
+          :key="task"
+          v-bind="feature"
+          text-first
+        >
+          <PictureAgent :task="task" />
+        </PictureFeature>
+      </ul>
+
+      <!-- Not in the section's links, which would come above the pictures -->
+      <div class="text-center">
+        <UButton
+          label="How agents work"
+          to="/docs#agents"
+          size="lg"
+          color="neutral"
+          variant="subtle"
+          trailing-icon="i-lucide-arrow-right"
+        />
+      </div>
+    </UPageSection>
 
     <!-- Call to action -->
     <UPageSection>

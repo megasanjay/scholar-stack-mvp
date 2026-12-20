@@ -275,7 +275,7 @@ const agentSteps = [
   {
     title: "Create a token",
     description:
-      "In your workspace's settings, open Agents and add one. Choose the collections it can edit and when its access ends. The token is shown only once.",
+      "In your workspace's settings, open Agents and add one. Choose the collections it can edit and when its access ends.",
   },
   {
     title: "Set up your agent",
