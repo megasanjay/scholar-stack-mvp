@@ -63,7 +63,7 @@ const apiLinks = (identifier: string) => {
 export const loadPublishedCollection = async (
   identifier: string,
   { includePendingDois = false } = {},
-) => {
+): Promise<PublishedCollection> => {
   const { id, isCollection } = parseIdentifier(identifier);
 
   const version = await prisma.version.findFirst({
@@ -197,10 +197,6 @@ export const loadPublishedCollection = async (
     links: apiLinks(`v${version.id}`),
   };
 };
-
-export type PublishedCollection = Awaited<
-  ReturnType<typeof loadPublishedCollection>
->;
 
 /** The published version a public API route was asked for */
 export const getPublishedCollection = (event: H3Event) =>

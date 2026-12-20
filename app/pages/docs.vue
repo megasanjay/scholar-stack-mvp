@@ -689,6 +689,8 @@ month that cite the datasets in my collection, and add them.</code></pre>
             schema.org metadata and link to these records.
           </p>
 
+          <ApiExplorer class="mb-6" />
+
           <UButton
             to="/api/v1/openapi.json"
             external

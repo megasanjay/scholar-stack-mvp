@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 const queryParameter = (
   name: string,
   description: string,
@@ -20,19 +22,22 @@ const identifierParameter = {
   schema: { example: "c1", pattern: "^[cv][1-9][0-9]*$", type: "string" },
 };
 
-const string = { type: "string" };
-const nullableString = { type: ["string", "null"] };
-const strings = { items: string, type: "array" };
+/** A zod schema as the JSON Schema that OpenAPI 3.1 uses */
+const responseSchema = (schema: z.ZodType) => {
+  const { $schema: _, ...jsonSchema } = z.toJSONSchema(schema, {
+    // "output" would forbid extra fields, so adding one later would break
+    // clients that validate
+    io: "input",
+    // Zod limits integers to what JavaScript can hold, which says nothing
+    // about the API
+    override: ({ jsonSchema: part }) => {
+      if (part.minimum === Number.MIN_SAFE_INTEGER) delete part.minimum;
+      if (part.maximum === Number.MAX_SAFE_INTEGER) delete part.maximum;
+    },
+  });
 
-const object = (properties: Record<string, unknown>) => ({
-  properties,
-  type: "object",
-});
-
-const list = (properties: Record<string, unknown>) => ({
-  items: object(properties),
-  type: "array",
-});
+  return jsonSchema;
+};
 
 const ok = (description: string, type: string, schema: unknown) => ({
   content: { [type]: { schema } },
@@ -62,108 +67,9 @@ const versionRoute = (
   },
 });
 
-const COLLECTION = object({
-  id: { description: "The version, e.g. `v4`", type: "string" },
-  collectionId: { description: "The collection, e.g. `c1`", type: "string" },
-  doi: {
-    description: "This version's DOI, or null while it has none",
-    type: ["string", "null"],
-  },
-  collectionDoi: {
-    description: "The DOI of the collection across all its versions, or null",
-    type: ["string", "null"],
-  },
-  type: string,
-  title: string,
-  description: { description: "Markdown", type: "string" },
-  version: string,
-  publishedOn: nullableString,
-  isLatestVersion: { type: "boolean" },
-  changelog: { description: "Markdown", type: "string" },
-  subject: {
-    description: "The person or organization the collection is about",
-    properties: { identifier: string, identifierType: string, url: string },
-    type: ["object", "null"],
-  },
-  creators: list({
-    name: string,
-    nameType: { enum: ["Personal", "Organizational"], type: "string" },
-    givenName: string,
-    familyName: string,
-    affiliation: string,
-    affiliationIdentifier: {
-      description: "The affiliation's bare ROR ID, or empty",
-      type: "string",
-    },
-    identifier: string,
-    identifierType: string,
-  }),
-  keywords: strings,
-  license: {
-    description: "An SPDX license",
-    properties: { id: string, url: string },
-    type: ["object", "null"],
-  },
-  websiteUrl: nullableString,
-  startDate: {
-    description: "`2025`, `2025-03` or `2025-03-01`",
-    type: ["string", "null"],
-  },
-  endDate: nullableString,
-  fundingReferences: list({
-    funderName: string,
-    funderIdentifier: string,
-    funderIdentifierType: string,
-    awardNumber: string,
-    awardTitle: string,
-  }),
-  resources: list({
-    id: string,
-    title: string,
-    description: string,
-    identifier: string,
-    identifierType: {
-      description: "`url`, or an identifiers.org prefix such as `doi`",
-      type: "string",
-    },
-    resourceType: {
-      description: "A DataCite resourceTypeGeneral",
-      type: "string",
-    },
-    resourceSubType: nullableString,
-    url: nullableString,
-    versionLabel: nullableString,
-  }),
-  relations: object({
-    external: list({
-      resourceType: nullableString,
-      sourceId: string,
-      target: string,
-      targetType: string,
-      targetUrl: nullableString,
-      type: { description: "A DataCite relationType", type: "string" },
-    }),
-    internal: list({ sourceId: string, targetId: string, type: string }),
-  }),
-  versions: list({
-    id: string,
-    doi: nullableString,
-    publishedOn: nullableString,
-    url: string,
-    version: string,
-  }),
-  links: object({
-    datacite: string,
-    dataciteXml: string,
-    html: string,
-    roCrate: string,
-    self: string,
-  }),
-});
-
 /**
- * Describes /api/v1. Written by hand: update it with the routes and with
- * getPublishedCollection.
+ * Describes /api/v1. The JSON responses come from publicApiSchemas.ts. The paths
+ * and parameters are written by hand: update them with the routes.
  */
 export const openApiDocument = () => ({
   info: {
@@ -214,29 +120,7 @@ export const openApiDocument = () => ({
           200: ok(
             "One page of collections, each in its latest published version",
             "application/json",
-            object({
-              collections: list({
-                id: string,
-                collectionId: string,
-                type: string,
-                title: string,
-                creators: strings,
-                description: string,
-                keywords: strings,
-                organization: {
-                  properties: { slug: string, title: string },
-                  type: ["object", "null"],
-                },
-                publishedOn: nullableString,
-                resourceCount: { type: "integer" },
-                url: string,
-                version: string,
-              }),
-              count: { type: "integer" },
-              page: { type: "integer" },
-              pageSize: { type: "integer" },
-              totalPages: { type: "integer" },
-            }),
+            responseSchema(collectionSearchSchema),
           ),
           400: { description: "Invalid query" },
           429: tooManyRequests,
@@ -248,7 +132,7 @@ export const openApiDocument = () => ({
       "getCollection",
       "A published version, with its resources and relations",
       "application/json",
-      COLLECTION,
+      responseSchema(publishedCollectionSchema),
     ),
     "/api/v1/collections/{identifier}/datacite": versionRoute(
       "getCollectionDatacite",
@@ -260,7 +144,7 @@ export const openApiDocument = () => ({
       "getCollectionDataciteXml",
       "A published version as a DataCite XML record",
       "application/xml",
-      string,
+      { type: "string" },
     ),
     "/api/v1/collections/{identifier}/ro-crate": versionRoute(
       "getCollectionRoCrate",

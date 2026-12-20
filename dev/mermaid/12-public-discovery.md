@@ -32,6 +32,8 @@ flowchart TD
 
 Reads the same published versions, for scripts and agents. No session or token, 120 requests a minute per IP, and reads don't count as views.
 
+The JSON responses are defined once, as zod schemas in `server/utils/publicApi/publicApiSchemas.ts`. The routes take their types from them and `openapi.json` is built from them. `/docs#api` reads `openapi.json` to let people try each GET endpoint.
+
 ```mermaid
 flowchart LR
   Client(("Script or agent")) --> List["GET /api/v1/collections"] --> Search["searchCatalog<br/>(shared with /view)"]
@@ -40,6 +42,7 @@ flowchart LR
   Client --> DX["GET .../datacite.xml"] --> Load
   Client --> RO["GET .../ro-crate"] --> Load
   Client --> Spec["GET /api/v1/openapi.json"]
+  Docs["/docs#api<br/>ApiExplorer"] --> Spec
   Load --> Json["JSON"] & Datacite["DataCite JSON<br/>(with its DOI once registered)"] & Crate["RO-Crate 1.3<br/>(keeps relations)"]
 ```
 

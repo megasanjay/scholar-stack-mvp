@@ -3,7 +3,7 @@ import { z } from "zod";
 const pageSizeSchema = z.coerce.number().int().min(1).max(100).catch(50);
 
 /** Public API: search the catalog. No account needed */
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (event): Promise<CollectionSearch> => {
   limitPublicApi(event);
 
   const query = getQuery(event);
@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
       description: collection.description,
       keywords: collection.keywords,
       organization: collection.org,
-      publishedOn: collection.publishedOn,
+      publishedOn: collection.publishedOn?.toISOString() ?? null,
       resourceCount: collection.resourceCount,
       url: `${SITE_URL}/api/v1/collections/v${collection.versionId}`,
       version: collection.versionName,
