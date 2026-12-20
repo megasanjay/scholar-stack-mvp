@@ -32,19 +32,17 @@ const { data, error } = await useFetch(
 );
 
 if (error.value) {
-  console.log(error.value);
+  const status = error.value.statusCode ?? 500;
+  // The API answers 400 when the identifier isn't a valid one. For a visitor
+  // that is also a collection that doesn't exist
+  const isMissing = status === 400 || status === 404;
 
-  // The page explains the problem itself, but crawlers and link checkers need
-  // the status too, not a 200
-  const event = useRequestEvent();
-
-  if (event) setResponseStatus(event, error.value.status ?? 500);
-
-  toast.add({
-    title: "Something went wrong",
-    color: "error",
-    description: "We couldn't load the collection",
-    icon: "i-lucide-circle-alert",
+  throw createError({
+    fatal: true,
+    statusCode: isMissing ? 404 : status,
+    statusMessage: isMissing
+      ? "Collection not found"
+      : "Collection could not be loaded",
   });
 }
 
@@ -1388,24 +1386,7 @@ const citation = computed(() => {
   <UContainer>
     <UPage>
       <UPageBody>
-        <UAlert
-          v-if="error"
-          color="error"
-          variant="subtle"
-          icon="i-lucide-circle-alert"
-          title="We couldn't load this collection"
-          description="It may be private, unpublished, or the link may be wrong."
-          :actions="[
-            {
-              label: 'Browse the catalog',
-              to: '/view',
-              color: 'neutral',
-              variant: 'outline',
-            },
-          ]"
-        />
-
-        <template v-else-if="data">
+        <template v-if="data">
           <UAlert
             v-if="!data.isLatestVersion"
             color="warning"

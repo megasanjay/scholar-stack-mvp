@@ -5,6 +5,8 @@ const route = useRoute();
 const { loggedIn: isLoggedIn } = useUserSession();
 const { isHidden } = useHeaderScroll();
 const marqueesPaused = useMarqueesPaused();
+// The error page fits the window, with the footer at the bottom
+const error = useError();
 
 const animationLabel = computed(() =>
   marqueesPaused.value ? "Play animations" : "Pause animations",
@@ -57,7 +59,7 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
 </script>
 
 <template>
-  <div>
+  <div :class="{ 'flex min-h-dvh flex-col': error }">
     <UHeader :class="{ '-translate-y-full': isHidden }">
       <template #left>
         <NuxtLink
@@ -127,7 +129,12 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
       </template>
     </UHeader>
 
-    <UMain id="main-content" tabindex="-1" class="outline-none">
+    <UMain
+      id="main-content"
+      tabindex="-1"
+      class="outline-none"
+      :class="{ 'flex min-h-0 flex-1 flex-col': error }"
+    >
       <slot />
     </UMain>
 
@@ -145,8 +152,8 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
       </p>
 
       <template #right>
-        <!-- Only the home page has moving rows -->
-        <UTooltip v-if="route.path === '/'" :text="animationLabel">
+        <!-- Only the home and error pages have animations that keep moving -->
+        <UTooltip v-if="route.path === '/' || error" :text="animationLabel">
           <UButton
             :icon="marqueesPaused ? 'i-lucide-play' : 'i-lucide-pause'"
             color="neutral"
