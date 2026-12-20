@@ -129,8 +129,9 @@ const basePath = computed(() => `/collections/${collectionid}`);
 
         <template #links>
           <UButton
+            v-if="collection?.hasPublishedVersion"
             icon="i-lucide-external-link"
-            :to="`/view/c${collection?.id}`"
+            :to="`/view/c${collection.id}`"
             target="_blank"
           >
             <span class="w-max">View in catalog</span>
