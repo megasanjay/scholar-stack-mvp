@@ -28,7 +28,9 @@ export default defineAppConfig({
     },
     header: {
       slots: {
-        root: "bg-default/75 backdrop-blur border-b border-default h-(--ui-header-height) static",
+        // useHeaderScroll slides it away. It stays while a keyboard user is on
+        // one of its links
+        root: "bg-default/75 backdrop-blur border-b border-default h-(--ui-header-height) sticky top-0 transition-transform duration-200 has-[:focus-visible]:translate-y-0 motion-reduce:transition-none",
       },
     },
     input: {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useHeaderRoute();
+const { isAtTop, isHidden } = useHeaderScroll();
 
 const currentLayout = computed(() => {
   if (route.value.params.resourceid) {
@@ -24,8 +25,10 @@ const currentLayout = computed(() => {
       title=""
       to="/"
       :toggle="false"
-      :ui="{
-        root: currentLayout === 'default-layout' ? '' : 'border-b-0',
+      :class="{
+        '-translate-y-full': isHidden,
+        // At the top, the tabs below have the border
+        'border-b-0': isAtTop && currentLayout !== 'default-layout',
       }"
     >
       <template #left>

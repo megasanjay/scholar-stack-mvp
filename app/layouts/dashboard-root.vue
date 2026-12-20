@@ -1,8 +1,10 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const { isHidden } = useHeaderScroll();
+</script>
 
 <template>
   <div>
-    <UHeader>
+    <UHeader :class="{ '-translate-y-full': isHidden }">
       <template #left>
         <NuxtLink
           to="/"

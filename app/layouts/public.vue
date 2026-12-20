@@ -3,6 +3,7 @@ import type { NavigationMenuItem } from "@nuxt/ui";
 
 const route = useRoute();
 const { loggedIn: isLoggedIn } = useUserSession();
+const { isHidden } = useHeaderScroll();
 
 const footerItems: NavigationMenuItem[] = [
   {
@@ -57,7 +58,7 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
 
 <template>
   <div>
-    <UHeader>
+    <UHeader :class="{ '-translate-y-full': isHidden }">
       <template #left>
         <NuxtLink
           to="/"
