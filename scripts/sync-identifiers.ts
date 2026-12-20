@@ -15,6 +15,7 @@ import {
   findResourceSubType,
   findResourceType,
 } from "../shared/utils/resourceType";
+import { EXAMPLE_OVERRIDES } from "./lib/identifier-examples";
 import { LABEL_OVERRIDES } from "./lib/identifier-labels";
 import { RESOURCE_TYPE_BY_PREFIX } from "./lib/identifier-resource-types";
 
@@ -128,7 +129,7 @@ const buildPrefixes = (
       deprecated: ns.deprecated,
       label: LABEL_OVERRIDES[ns.prefix] ?? ns.name,
       pattern: ns.pattern,
-      placeholder: ns.sampleId,
+      placeholder: EXAMPLE_OVERRIDES[ns.prefix] ?? ns.sampleId,
       resources: (ns.resources ?? [])
         .map((r) => ({
           name: r.name,
@@ -174,6 +175,25 @@ const checkResourceTypes = (prefixes: Prefix[]) => {
       "\nWarning: add these to scripts/lib/identifier-resource-types.ts. Their type is blank until then.",
     );
     printList("No resource type", unassigned);
+  }
+};
+
+/** Stop on an example override that its type would not accept. */
+const checkExampleOverrides = (prefixes: Prefix[]) => {
+  const byValue = new Map(prefixes.map((p) => [p.value, p]));
+
+  for (const [value, example] of Object.entries(EXAMPLE_OVERRIDES)) {
+    const prefix = byValue.get(value);
+
+    if (!prefix || !new RegExp(prefix.pattern).test(example)) {
+      throw new Error(
+        `identifier-examples.ts: ${
+          prefix
+            ? `"${example}" does not match the pattern of ${value}`
+            : `${value} is not in the registry`
+        }`,
+      );
+    }
   }
 };
 
@@ -299,6 +319,7 @@ const main = async () => {
   const next = buildPrefixes(namespaces);
 
   checkResourceTypes(next);
+  checkExampleOverrides(next);
 
   const { added, changed, removed } = diffPrefixes(current, next);
 

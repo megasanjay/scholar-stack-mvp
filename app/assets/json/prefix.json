@@ -2021,7 +2021,7 @@
     "deprecated": false,
     "label": "BYKdb",
     "pattern": "^[A-Z0-9]+$",
-    "placeholder": "A0A009HB13",
+    "placeholder": "P38134",
     "resources": [
       {
         "name": "BYKdb at CNRS",
@@ -3450,7 +3450,7 @@
     "deprecated": false,
     "label": "CropMRepository",
     "pattern": "^[0-9]{9}$",
-    "placeholder": "000000001",
+    "placeholder": "000000002",
     "resources": [
       {
         "name": "Crop2ML model repository",
@@ -4284,7 +4284,7 @@
     "deprecated": false,
     "label": "DPV",
     "pattern": "^\\d+$",
-    "placeholder": "100",
+    "placeholder": "400",
     "resources": [
       {
         "name": "DPV at Rothamsted",
@@ -7959,7 +7959,7 @@
     "deprecated": false,
     "label": "InfoFlora Objects and properties",
     "pattern": "^[A-Za-z0-9]+$",
-    "placeholder": "code0001",
+    "placeholder": "code0500",
     "resources": [
       {
         "name": "InfoFlora",
@@ -8536,7 +8536,7 @@
     "deprecated": false,
     "label": "JCOIN Portal",
     "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
-    "placeholder": "005bf193-fa93-44c0-9b2b-9b039f94d692",
+    "placeholder": "2afacf00-9a1d-4d80-8c32-69d3923d3913",
     "resources": [
       {
         "name": "JCOIN Portal",
@@ -10359,7 +10359,7 @@
     "deprecated": false,
     "label": "MGnify Sample",
     "pattern": "^[A-Z]+[0-9]+$",
-    "placeholder": "SRS086444",
+    "placeholder": "SAMEA3313249",
     "resources": [
       {
         "name": "MGnify Sample",
@@ -10463,7 +10463,7 @@
     "deprecated": false,
     "label": "MIDRC Data Commons",
     "pattern": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
-    "placeholder": "000007c3-356a-4d59-a6c0-0ee920b60305",
+    "placeholder": "00001e99-cdd5-43d1-871a-09b6f9df5dad",
     "resources": [
       {
         "name": "MIDRC Data Commons",
@@ -12419,7 +12419,7 @@
     "deprecated": false,
     "label": "Open Citation Identifier (OCI)",
     "pattern": "^0[1-9]+0[0-9]+-0[1-9]+0[0-9]+$",
-    "placeholder": "01027931310-01022252312",
+    "placeholder": "06101801781-06180334099",
     "resources": [
       {
         "name": "OpenCitations",

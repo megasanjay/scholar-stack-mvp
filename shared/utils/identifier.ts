@@ -65,7 +65,8 @@ const typeLabel = (identifierType: string) =>
  * A valid example identifier for a type, from the registry's sample ID.
  * For types whose identifiers carry their prefix (pattern ^CHEBI:\\d+$) the
  * registry lists the sample without it (36927), so put it back when that makes
- * the sample match. prefix.json itself stays exactly as identifiers.org has it.
+ * the sample match. Samples whose record is gone are replaced when prefix.json is
+ * synced: see scripts/lib/identifier-examples.ts.
  * @returns the example, or undefined if the sample cannot be made to match
  */
 export const exampleIdentifier = (
