@@ -17,42 +17,62 @@ export default defineEventHandler(async (event) => {
     where: { userId },
   });
 
-  const workspaceIds = memberships.map((m) => m.workspace.id);
-
   // Same rule as collectionMinViewerPermission: only members of a workspace
   // can see its collections. A collection role alone grants nothing.
-  const collections = await prisma.collection.findMany({
-    orderBy: { updated: "desc" },
-    select: {
-      id: true,
-      imageUrl: true,
-      CollectionAccess: {
-        select: { hidden: true },
-        where: { userId },
-      },
-      Version: {
-        orderBy: { created: "desc" },
-        select: {
-          collectionTitle: true,
-          Resource: {
-            select: {
-              id: true,
-              action: true,
-              identifier: true,
-              title: true,
-            },
-          },
-        },
-        take: 1,
-      },
-      workspaceId: true,
+  const collections = await kysely()
+    .selectFrom("Collection")
+    .innerJoin("WorkspaceMember", (join) =>
+      join
+        .onRef("WorkspaceMember.workspaceId", "=", "Collection.workspaceId")
+        .on("WorkspaceMember.userId", "=", userId),
+    )
+    // Latest version of each collection
+    .leftJoinLateral(
+      (eb) =>
+        eb
+          .selectFrom("Version")
+          .whereRef("Version.collectionId", "=", "Collection.id")
+          .orderBy("Version.created", "desc")
+          .limit(1)
+          .select(["Version.id", "Version.collectionTitle"])
+          .as("latest"),
+      (join) => join.onTrue(),
+    )
+    // Collections the user hid from their dashboard stay out of search too
+    .where(({ exists, not, selectFrom }) =>
+      not(
+        exists(
+          selectFrom("CollectionAccess")
+            .select("CollectionAccess.collectionId")
+            .whereRef("CollectionAccess.collectionId", "=", "Collection.id")
+            .where("CollectionAccess.userId", "=", userId)
+            .where("CollectionAccess.hidden", "=", true),
+        ),
+      ),
+    )
+    .orderBy("Collection.updated", "desc")
+    .select([
+      "Collection.id",
+      "Collection.imageUrl",
+      "Collection.workspaceId",
+      "latest.id as versionId",
+      "latest.collectionTitle",
+    ])
+    .execute();
+
+  const resources = await prisma.resource.findMany({
+    select: { id: true, title: true, identifier: true, versionId: true },
+    where: {
+      // Resources staged for deletion in the draft are on their way out.
+      // `not` alone would also drop those without an action
+      OR: [{ action: null }, { action: { not: "delete" } }],
+      versionId: { in: collections.flatMap((c) => c.versionId ?? []) },
     },
-    where: { workspaceId: { in: workspaceIds } },
   });
 
-  // Collections the user hid from their dashboard stay out of search too
-  const visibleCollections = collections.filter(
-    (collection) => !collection.CollectionAccess[0]?.hidden,
+  const resourcesByVersion = Map.groupBy(
+    resources,
+    ({ versionId }) => versionId,
   );
 
   const workspaces = memberships
@@ -72,24 +92,22 @@ export default defineEventHandler(async (event) => {
     });
 
   return {
-    collections: visibleCollections.map((collection) => ({
+    collections: collections.map((collection) => ({
       id: collection.id,
-      title: collection.Version[0]?.collectionTitle || "Untitled collection",
+      title: collection.collectionTitle || "Untitled collection",
       imageUrl: collection.imageUrl,
       workspaceId: collection.workspaceId,
     })),
-    resources: visibleCollections.flatMap((collection) =>
-      (collection.Version[0]?.Resource ?? [])
-        // Resources staged for deletion in the draft are on their way out
-        .filter((resource) => resource.action !== "delete")
-        .map((resource) => ({
+    resources: collections.flatMap((collection) =>
+      (resourcesByVersion.get(collection.versionId ?? 0) ?? []).map(
+        (resource) => ({
           id: resource.id,
-          collectionId: collection.id,
-          collectionTitle:
-            collection.Version[0]?.collectionTitle || "Untitled collection",
-          identifier: resource.identifier,
           title: resource.title || "Untitled resource",
-        })),
+          collectionId: collection.id,
+          collectionTitle: collection.collectionTitle || "Untitled collection",
+          identifier: resource.identifier,
+        }),
+      ),
     ),
     workspaces,
   };

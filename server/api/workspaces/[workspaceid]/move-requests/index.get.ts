@@ -9,43 +9,55 @@ export default defineEventHandler(async (event) => {
 
   const { workspaceid } = event.context.params as { workspaceid: string };
 
-  const moveRequests = await prisma.collectionMoveRequest.findMany({
-    orderBy: { created: "desc" },
-    select: {
-      id: true,
-      Collection: {
-        select: {
-          id: true,
-          imageUrl: true,
-          updated: true,
-          Version: {
-            orderBy: { created: "desc" },
-            select: { collectionDescription: true, collectionTitle: true },
-            take: 1,
-          },
-        },
-      },
-      created: true,
-      fromWorkspace: { select: { id: true, title: true } },
-      requester: {
-        select: { emailAddress: true, familyName: true, givenName: true },
-      },
-    },
-    where: { status: "pending", toWorkspaceId: workspaceid },
-  });
+  const moveRequests = await kysely()
+    .selectFrom("CollectionMoveRequest as Request")
+    .innerJoin("Collection", "Collection.id", "Request.collectionId")
+    .innerJoin("Workspace as From", "From.id", "Request.fromWorkspaceId")
+    .innerJoin("User as Requester", "Requester.id", "Request.requesterId")
+    .leftJoinLateral(
+      (eb) =>
+        eb
+          .selectFrom("Version")
+          .whereRef("Version.collectionId", "=", "Collection.id")
+          .orderBy("Version.created", "desc")
+          .limit(1)
+          .select([
+            "Version.collectionDescription as description",
+            "Version.collectionTitle as title",
+          ])
+          .as("latest"),
+      (join) => join.onTrue(),
+    )
+    .where("Request.status", "=", "pending")
+    .where("Request.toWorkspaceId", "=", workspaceid)
+    .orderBy("Request.created", "desc")
+    .select([
+      "Request.id",
+      "Request.created",
+      "Collection.id as collectionId",
+      "Collection.imageUrl",
+      "Collection.updated",
+      "latest.description",
+      "latest.title",
+      "From.id as fromId",
+      "From.title as fromTitle",
+      "Requester.emailAddress",
+      "Requester.familyName",
+      "Requester.givenName",
+    ])
+    .execute();
 
   return moveRequests.map((moveRequest) => ({
     id: moveRequest.id,
     collection: {
-      id: moveRequest.Collection.id,
-      description:
-        moveRequest.Collection.Version[0]?.collectionDescription ?? "",
-      imageUrl: moveRequest.Collection.imageUrl,
-      title: moveRequest.Collection.Version[0]?.collectionTitle ?? "",
-      updated: moveRequest.Collection.updated.toISOString(),
+      id: moveRequest.collectionId,
+      title: moveRequest.title ?? "",
+      description: moveRequest.description ?? "",
+      imageUrl: moveRequest.imageUrl,
+      updated: moveRequest.updated.toISOString(),
     },
     created: moveRequest.created.toISOString(),
-    fromWorkspace: moveRequest.fromWorkspace,
-    requesterName: userDisplayName(moveRequest.requester),
+    fromWorkspace: { id: moveRequest.fromId, title: moveRequest.fromTitle },
+    requesterName: userDisplayName(moveRequest),
   }));
 });

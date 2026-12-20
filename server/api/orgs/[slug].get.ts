@@ -32,39 +32,55 @@ export default defineEventHandler(
       throw createError({ statusCode: 404, statusMessage: "Org not found" });
     }
 
-    const collections = await prisma.collection.findMany({
-      include: {
-        Version: {
-          orderBy: { created: "desc" },
-          take: 1,
-          where: { published: true },
-        },
-      },
-      orderBy: { updated: "desc" },
-      where: {
-        Version: { some: { published: true } },
-        workspaceId: workspace.id,
-      },
-    });
+    // Each collection with its latest published version. Those without one
+    // are left out by the join
+    const collections = await kysely()
+      .selectFrom("Collection")
+      .innerJoinLateral(
+        (eb) =>
+          eb
+            .selectFrom("Version")
+            .whereRef("Version.collectionId", "=", "Collection.id")
+            .where("Version.published", "=", true)
+            .orderBy("Version.created", "desc")
+            .limit(1)
+            .select([
+              "Version.name",
+              "Version.type",
+              "Version.collectionDescription",
+              "Version.collectionTitle",
+              "Version.publishedOn",
+            ])
+            .as("latest"),
+        (join) => join.onTrue(),
+      )
+      .where("Collection.workspaceId", "=", workspace.id)
+      .orderBy("Collection.updated", "desc")
+      .select([
+        "Collection.id",
+        "Collection.imageUrl",
+        "latest.name",
+        "latest.type",
+        "latest.collectionDescription",
+        "latest.collectionTitle",
+        "latest.publishedOn",
+      ])
+      .execute();
 
     return {
       id: workspace.id,
       slug,
       title: workspace.title,
-      collections: collections.map((collection) => {
-        const version = collection.Version[0]!;
-
-        return {
-          id: collection.id,
-          type: version.type,
-          title: version.collectionTitle,
-          description: version.collectionDescription,
-          imageUrl: collection.imageUrl,
-          publishedOn: version.publishedOn?.toISOString() ?? "",
-          versionName: version.name,
-          views: fakeViewCount(collection.id),
-        };
-      }),
+      collections: collections.map((collection) => ({
+        id: collection.id,
+        type: collection.type,
+        title: collection.collectionTitle,
+        description: collection.collectionDescription,
+        imageUrl: collection.imageUrl,
+        publishedOn: collection.publishedOn?.toISOString() ?? "",
+        versionName: collection.name,
+        views: fakeViewCount(collection.id),
+      })),
       description: workspace.description,
       imageUrl: workspace.imageUrl,
     };

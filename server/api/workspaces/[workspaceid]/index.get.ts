@@ -33,86 +33,98 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const collections = await prisma.collection.findMany({
-    include: {
-      CollectionAccess: true,
-      Version: {
-        orderBy: { created: "desc" },
-        take: 1,
-      },
-    },
-    orderBy: {
-      updated: "desc",
-    },
-    where: {
-      workspaceId: workspaceid,
-    },
-  });
+  // Each collection with its latest version. The latest published one is there
+  // so the UI can tell a never-published draft apart from a published
+  // collection with new edits
+  const collections = await kysely()
+    .selectFrom("Collection")
+    .leftJoin("CollectionAccess", (join) =>
+      join
+        .onRef("CollectionAccess.collectionId", "=", "Collection.id")
+        .on("CollectionAccess.userId", "=", userId),
+    )
+    .leftJoinLateral(
+      (eb) =>
+        eb
+          .selectFrom("Version")
+          .whereRef("Version.collectionId", "=", "Collection.id")
+          .orderBy("Version.created", "desc")
+          .limit(1)
+          .select([
+            "Version.id",
+            "Version.name",
+            "Version.changelog",
+            "Version.collectionDescription",
+            "Version.collectionTitle",
+            "Version.created",
+            "Version.published",
+            "Version.publishedOn",
+            "Version.updated",
+          ])
+          .as("latest"),
+      (join) => join.onTrue(),
+    )
+    .where("Collection.workspaceId", "=", workspaceid)
+    .orderBy("Collection.updated", "desc")
+    .select([
+      "Collection.id",
+      "Collection.created",
+      "Collection.imageUrl",
+      "Collection.updated",
+      "CollectionAccess.hidden",
+      "latest.id as versionId",
+      "latest.name as versionName",
+      "latest.changelog",
+      "latest.collectionDescription",
+      "latest.collectionTitle",
+      "latest.created as versionCreated",
+      "latest.published",
+      "latest.publishedOn",
+      "latest.updated as versionUpdated",
+    ])
+    .select((eb) =>
+      eb
+        .selectFrom("Version")
+        .whereRef("Version.collectionId", "=", "Collection.id")
+        .where("Version.published", "=", true)
+        .orderBy("Version.created", "desc")
+        .limit(1)
+        .select("Version.name")
+        .as("publishedVersionName"),
+    )
+    .execute();
 
-  // Remove collections that the user has hidden
-  const visibleCollections = collections.filter((collection) => {
-    const collectionAccess = collection.CollectionAccess.find(
-      (access) => access.userId === userId,
-    );
-
-    return !collectionAccess?.hidden;
-  });
-
-  const hiddenCollections = collections.filter((collection) => {
-    const collectionAccess = collection.CollectionAccess.find(
-      (access) => access.userId === userId,
-    );
-
-    return collectionAccess?.hidden;
-  });
-
-  // Latest published version of each visible collection, so the UI can tell
-  // a never-published draft apart from a published collection with new edits
-  const publishedVersions = await prisma.version.findMany({
-    distinct: ["collectionId"],
-    orderBy: { created: "desc" },
-    select: { collectionId: true, name: true },
-    where: {
-      collectionId: { in: visibleCollections.map((c) => c.id) },
-      published: true,
-    },
-  });
-
-  const publishedVersionNames = new Map(
-    publishedVersions.map((version) => [version.collectionId, version.name]),
-  );
+  // Leave out collections that the user has hidden
+  const visibleCollections = collections.filter(({ hidden }) => !hidden);
 
   const responseWorkspace: APIResponseWorkspace = {
     id: workspace.id,
     title: workspace.title,
     collections: visibleCollections.map((collection) => ({
       id: collection.id,
-      title: collection.Version[0] ? collection.Version[0].collectionTitle : "",
+      title: collection.collectionTitle ?? "",
       created: collection.created.toISOString(),
-      description: collection.Version[0]
-        ? collection.Version[0].collectionDescription
-        : "",
+      description: collection.collectionDescription ?? "",
       imageUrl: collection.imageUrl,
-      publishedVersionName: publishedVersionNames.get(collection.id) ?? null,
+      publishedVersionName: collection.publishedVersionName,
       updated: collection.updated.toISOString(),
-      version: collection.Version[0]
-        ? {
-            id: collection.Version[0].id,
-            name: collection.Version[0].name,
-            changelog: collection.Version[0].changelog,
-            collectionId: collection.Version[0].collectionId,
-            created: collection.Version[0].created.toISOString(),
-            published: collection.Version[0].published,
-            publishedOn: collection.Version[0].publishedOn
-              ? collection.Version[0].publishedOn.toISOString()
-              : "",
-            updated: collection.Version[0].updated.toISOString(),
-          }
-        : null,
+      version:
+        collection.versionId === null
+          ? null
+          : {
+              id: collection.versionId,
+              name: collection.versionName ?? "",
+              changelog: collection.changelog ?? "",
+              collectionId: collection.id,
+              created: collection.versionCreated?.toISOString() ?? "",
+              published: collection.published ?? false,
+              publishedOn: collection.publishedOn?.toISOString() ?? "",
+              updated: collection.versionUpdated?.toISOString() ?? "",
+            },
     })),
     description: workspace.description,
     imageUrl: workspace.imageUrl,
-    hiddenCollectionsCount: hiddenCollections.length || 0,
+    hiddenCollectionsCount: collections.length - visibleCollections.length,
     pendingMoveRequestsCount,
     role: member?.role ?? "member",
     slug: workspace.slug,

@@ -8,31 +8,44 @@ export default defineEventHandler(async (event) => {
 
   const { workspaceid } = event.context.params as { workspaceid: string };
 
-  const collections = await prisma.collection.findMany({
-    include: {
-      // get the latest version of the collection
-      Version: {
-        select: {
-          collectionTitle: true,
-          collectionDescription: true,
-        },
-        orderBy: { created: "desc" },
-        take: 1,
-      },
-    },
-    orderBy: {
-      updated: "desc",
-    },
-    where: {
-      CollectionAccess: {
-        some: {
-          hidden: true,
-          userId,
-        },
-      },
-      workspaceId: workspaceid,
-    },
-  });
+  const collections = await kysely()
+    .selectFrom("Collection")
+    .innerJoin(
+      "CollectionAccess",
+      "CollectionAccess.collectionId",
+      "Collection.id",
+    )
+    // Latest version of each collection
+    .leftJoinLateral(
+      (eb) =>
+        eb
+          .selectFrom("Version")
+          .whereRef("Version.collectionId", "=", "Collection.id")
+          .orderBy("Version.created", "desc")
+          .limit(1)
+          .select([
+            "Version.collectionDescription as description",
+            "Version.collectionTitle as title",
+          ])
+          .as("latest"),
+      (join) => join.onTrue(),
+    )
+    .where("Collection.workspaceId", "=", workspaceid)
+    .where("CollectionAccess.userId", "=", userId)
+    .where("CollectionAccess.hidden", "=", true)
+    .orderBy("Collection.updated", "desc")
+    .select([
+      "Collection.id",
+      "Collection.imageUrl",
+      "Collection.updated",
+      "latest.description",
+      "latest.title",
+    ])
+    .execute();
 
-  return collections || [];
+  return collections.map((collection) => ({
+    ...collection,
+    title: collection.title ?? "",
+    description: collection.description ?? "",
+  }));
 });

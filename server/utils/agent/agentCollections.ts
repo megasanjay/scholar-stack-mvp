@@ -9,31 +9,38 @@ export default async function agentCollections(
   userId: string,
   role: WorkspaceRole,
 ) {
-  const collections = await prisma.collection.findMany({
-    orderBy: { updated: "desc" },
-    select: {
-      id: true,
-      updated: true,
-      Version: {
-        orderBy: { created: "desc" },
-        select: { collectionTitle: true },
-        take: 1,
-      },
-    },
-    where: {
-      workspaceId,
-      ...(role === "member"
-        ? {
-            CollectionAccess: {
-              some: { role: { in: ["admin", "editor"] }, userId },
-            },
-          }
-        : {}),
-    },
-  });
+  let query = kysely()
+    .selectFrom("Collection")
+    .where("Collection.workspaceId", "=", workspaceId)
+    .orderBy("Collection.updated", "desc")
+    .select(["Collection.id", "Collection.updated"])
+    // The title of its latest version
+    .select((eb) =>
+      eb
+        .selectFrom("Version")
+        .whereRef("Version.collectionId", "=", "Collection.id")
+        .orderBy("Version.created", "desc")
+        .limit(1)
+        .select("Version.collectionTitle")
+        .as("title"),
+    );
 
-  return collections.map(({ Version, ...collection }) => ({
+  if (role === "member") {
+    query = query.where(({ exists, selectFrom }) =>
+      exists(
+        selectFrom("CollectionAccess")
+          .select("CollectionAccess.collectionId")
+          .whereRef("CollectionAccess.collectionId", "=", "Collection.id")
+          .where("CollectionAccess.userId", "=", userId)
+          .where("CollectionAccess.role", "in", ["admin", "editor"]),
+      ),
+    );
+  }
+
+  const collections = await query.execute();
+
+  return collections.map((collection) => ({
     ...collection,
-    title: Version[0]?.collectionTitle || "Untitled collection",
+    title: collection.title || "Untitled collection",
   }));
 }

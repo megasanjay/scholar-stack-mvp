@@ -111,27 +111,24 @@ const unhideCollection = async (collectionId: number) => {
             withCacheBuster(collection.imageUrl, collection.updated) ||
             entityAvatarUrl(collection.id)
           "
-          :alt="collection.Version[0]?.collectionTitle"
+          :alt="collection.title"
         />
 
         <div class="flex min-w-0 flex-1 flex-col gap-0.5">
           <span
             class="truncate font-medium"
             :class="{
-              'text-(--ui-text-muted) italic':
-                !collection.Version[0]?.collectionTitle,
+              'text-(--ui-text-muted) italic': !collection.title,
             }"
           >
-            {{
-              collection.Version[0]?.collectionTitle || "Untitled collection"
-            }}
+            {{ collection.title || "Untitled collection" }}
           </span>
 
           <span
-            v-if="collection.Version[0]?.collectionDescription"
+            v-if="collection.description"
             class="line-clamp-1 text-sm text-(--ui-text-muted)"
           >
-            {{ collection.Version[0]?.collectionDescription }}
+            {{ collection.description }}
           </span>
 
           <span class="text-xs text-(--ui-text-dimmed)">
