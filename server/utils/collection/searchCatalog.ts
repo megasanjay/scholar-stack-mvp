@@ -87,7 +87,6 @@ const catalog = () =>
       .innerJoin("Collection", "Collection.id", "Version.collectionId")
       .innerJoin("Workspace", "Workspace.id", "Collection.workspaceId")
       .where("Version.published", "=", true)
-      .where("Collection.private", "=", false)
       // Latest published version of each collection
       .distinctOn("Version.collectionId")
       .orderBy("Version.collectionId")

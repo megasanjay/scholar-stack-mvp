@@ -116,7 +116,7 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      if (datacite && !collection.private) {
+      if (datacite) {
         await queueDois(tx, datacite.prefix, collectionId, [draftVersion.id]);
       }
 

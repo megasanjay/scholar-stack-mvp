@@ -80,7 +80,7 @@ Read the token from an environment variable or secret store. Never print it, wri
 3. **Never guess a relation.** Add one only when a source supports it, such as a paper's reference list or a repository's README. Use the most specific type that is true. If you can't tell how two resources connect, say so in your summary.
 4. **Only add what belongs.** Use the collection's type, title, description, keywords and existing resources to judge. Work that only cites or is cited by a resource may fit better as a relation to something outside the collection, unless you were asked to add it. When unsure, leave it out and mention it in your summary.
 5. **Don't undo people's work.** Others edit the same draft. Read it again before you change it, and don't change or remove a resource unless you were asked to or it is clearly wrong.
-6. **Don't put private information into outside searches.** When a collection has \`private: true\`, ask the person you work for before searching the web with its contents.
+6. **Don't put private information into outside searches.** Drafts aren't public. Search for titles, names and identifiers, and ask the person you work for before using anything that looks confidential.
 
 ## A typical run
 

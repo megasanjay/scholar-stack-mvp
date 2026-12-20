@@ -64,7 +64,7 @@ const versionRoute = (
     parameters: [identifierParameter],
     responses: {
       200: ok(summary, type, schema),
-      404: { description: "Not found, not published, or private" },
+      404: { description: "Not found, or not published" },
       429: tooManyRequests,
     },
     summary,

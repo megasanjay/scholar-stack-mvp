@@ -104,7 +104,6 @@ export default defineEventHandler(async (event) => {
     changedDetails,
     changedRelations,
     imageUrl: collection.imageUrl,
-    private: collection.private,
     resourceCount: latestVersion?.Resource.length ?? 0,
     resources,
     type: latestVersion?.type ?? "other",

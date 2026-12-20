@@ -1,6 +1,6 @@
 /**
  * Public profile of an organization workspace, looked up by its slug.
- * No session needed: only public, published collections are returned.
+ * No session needed: only published collections are returned.
  * A former slug answers with `redirect` set to the current one.
  */
 export default defineEventHandler(
@@ -42,7 +42,6 @@ export default defineEventHandler(
       },
       orderBy: { updated: "desc" },
       where: {
-        private: false,
         Version: { some: { published: true } },
         workspaceId: workspace.id,
       },

@@ -14,7 +14,6 @@ interface CollectionGETAPIResponse {
   /** Relations the draft changed since the last published version, by action (create, update, delete) */
   changedRelations: Record<string, number>;
   imageUrl: string;
-  private: boolean;
   workspaceId: string;
   type: string;
   /** ORCID (person) or ROR ID (organization) of who the collection is about */

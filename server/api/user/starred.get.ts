@@ -1,7 +1,6 @@
 /**
  * Collections the signed-in user has starred, most recently starred first.
- * Each shows its latest published version. Collections made private since
- * they were starred are left out: the user can no longer view them.
+ * Each shows its latest published version.
  */
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);
@@ -34,7 +33,6 @@ export default defineEventHandler(async (event) => {
       created: true,
     },
     where: {
-      collection: { private: false },
       userId: session.user.id,
     },
   });

@@ -12,7 +12,7 @@ export const limitPublicApi = (event: H3Event) =>
 
 /**
  * Let clients and proxies reuse a successful answer for a few minutes. Short,
- * because a collection can be made private. Call once the data is loaded, so
+ * because a new version can be published. Call once the data is loaded, so
  * errors aren't cached.
  */
 export const cachePublicApi = (event: H3Event) =>

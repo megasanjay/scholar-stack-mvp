@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
 
   const version = await prisma.version.findUnique({
     include: { Resource: true },
-    where: { id: versionId, collection: { private: false }, published: true },
+    where: { id: versionId, published: true },
   });
 
   if (!version) {

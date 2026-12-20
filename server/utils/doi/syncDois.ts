@@ -109,7 +109,6 @@ export const syncCollectionDois = async (collectionId: number) => {
   const pending = await prisma.doi.findMany({
     orderBy: { versionId: "asc" },
     where: {
-      collection: { private: false },
       collectionId,
       doi: { startsWith: `${config.prefix}/` },
       pendingSince: { not: null },
@@ -139,7 +138,6 @@ export const syncDueDois = async () => {
     distinct: ["collectionId"],
     select: { collectionId: true },
     where: {
-      collection: { private: false },
       doi: { startsWith: `${config.prefix}/` },
       nextAttemptAt: { lte: now },
       OR: [{ lockedUntil: null }, { lockedUntil: { lt: now } }],

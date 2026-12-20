@@ -1,10 +1,10 @@
 # Public pages and discovery
 
-Anyone can read published versions of collections that aren't `private`. Public identifiers are `c{collectionId}` (latest published version) and `v{versionId}` (a specific version). The rules they follow are in [19-public-identifiers.md](19-public-identifiers.md).
+Anyone can read published versions. Drafts are only visible to people with access to the collection. Public identifiers are `c{collectionId}` (latest published version) and `v{versionId}` (a specific version). The rules they follow are in [19-public-identifiers.md](19-public-identifiers.md).
 
 ```mermaid
 flowchart TD
-  Visitor(("Visitor")) --> ViewIdx["/view<br/>GET /api/discover/collections<br/>(published, not private, newest first)"]
+  Visitor(("Visitor")) --> ViewIdx["/view<br/>GET /api/discover/collections<br/>(published, newest first)"]
   Visitor --> ViewOne["/view/:identifier"]
   Visitor --> Org["/org/:slug<br/>GET /api/orgs/:slug"]
   Visitor --> Home["/ (landing)<br/>GET /api/discover"]
@@ -12,8 +12,8 @@ flowchart TD
   ViewOne --> Mid{"validateIds:<br/>c or v + positive int?"}
   Mid -- no --> N404["404"]
   Mid -- yes --> Kind{"c or v?"}
-  Kind -- c --> Latest["latest published version<br/>of a non-private collection"]
-  Kind -- v --> Ver["that version, if published<br/>and collection not private"]
+  Kind -- c --> Latest["latest published version<br/>of the collection"]
+  Kind -- v --> Ver["that version, if published"]
   Latest & Ver --> Load["Load version + resources + relations<br/>+ all published versions + star count"]
   Load --> Count["views +1 on Collection and Version"]
   Count --> Page["Collection page:<br/>resources, relations graph (Vue Flow + dagre),<br/>version selector, metrics charts,<br/>DataCite XML / JSON download"]
@@ -22,7 +22,7 @@ flowchart TD
   Page --> Star["Star / unstar (signed in)<br/>POST / DELETE .../star"]
 
   Org --> Slug{"Workspace with this slug<br/>and type organization?"}
-  Slug -- yes --> OrgPage["Its public, published collections"]
+  Slug -- yes --> OrgPage["Its published collections"]
   Slug -- no --> Redir{"In WorkspaceSlugRedirect?"}
   Redir -- yes --> Re["{ redirect: currentSlug }<br/>page navigates"]
   Redir -- no --> O404["404"]
@@ -38,7 +38,7 @@ The JSON responses are defined once, as zod schemas in `server/utils/publicApi/p
 flowchart LR
   Client(("Script or agent")) --> List["GET /api/v1/collections"] --> Search["searchCatalog<br/>(shared with /view)"]
   Client --> One["GET /api/v1/collections/:identifier"] --> Load
-  Client --> DC["GET .../datacite"] --> Load["getPublishedCollection:<br/>published, not private,<br/>only fields its type shows"]
+  Client --> DC["GET .../datacite"] --> Load["getPublishedCollection:<br/>published,<br/>only fields its type shows"]
   Client --> DX["GET .../datacite.xml"] --> Load
   Client --> RO["GET .../ro-crate"] --> Load
   Client --> Spec["GET /api/v1/openapi.json"]

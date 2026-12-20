@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   const collectionId = parseInt(identifier);
 
   const collection = await prisma.collection.findUnique({
-    where: { id: collectionId, private: false },
+    where: { id: collectionId },
   });
 
   if (!collection) {

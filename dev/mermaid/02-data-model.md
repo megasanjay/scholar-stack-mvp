@@ -75,7 +75,6 @@ erDiagram
   }
   Collection {
     int id PK
-    bool private
     bool autoChangelog "generate a missing changelog"
     int views
     string workspaceId FK

@@ -52,7 +52,7 @@ const apiLinks = (identifier: string) => {
 };
 
 /**
- * A published version of a public collection, in the shape the public API
+ * A published version of a collection, in the shape the public API
  * returns and the metadata exports are built from. Fields are listed one by
  * one so that new columns don't become public by accident. Unlike the public
  * page's own endpoint, reading this doesn't count as a view.
@@ -76,7 +76,6 @@ export const loadPublishedCollection = async (
     orderBy: { created: "desc" },
     where: {
       ...(isCollection ? { collectionId: id } : { id }),
-      collection: { private: false },
       published: true,
     },
   });

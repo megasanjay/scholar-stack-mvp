@@ -60,7 +60,6 @@ const main = async () => {
       },
     },
     where: {
-      private: false,
       Version: { some: { published: true } },
       ...(!values.all && { id: { in: collectionIds } }),
     },

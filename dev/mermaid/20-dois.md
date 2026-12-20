@@ -36,7 +36,7 @@ sequenceDiagram
 - **Publishing never waits for DataCite.** If it is down, the version is still published and its DOI follows.
 - **The public page, API and exports only show registered DOIs.** While one is being registered, the page and its citation use the URL.
 - **`PUT` replaces the metadata**, so sending a record twice is harmless.
-- **Private collections get no DOIs.**
+- **Drafts get no DOIs.** They are only queued when a version is published.
 
 ## What the records say
 

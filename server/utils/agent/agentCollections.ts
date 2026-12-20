@@ -13,7 +13,6 @@ export default async function agentCollections(
     orderBy: { updated: "desc" },
     select: {
       id: true,
-      private: true,
       updated: true,
       Version: {
         orderBy: { created: "desc" },

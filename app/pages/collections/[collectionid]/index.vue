@@ -64,24 +64,6 @@ const selectResourceType = (type: string) =>
     value: "unknown",
   };
 
-const status = computed(() => {
-  const version = collection.value?.version;
-
-  if (version?.published) {
-    return {
-      label: version.name ? `Published · ${version.name}` : "Published",
-      color: "success" as const,
-      icon: "i-lucide-circle-check",
-    };
-  }
-
-  return {
-    label: "Draft",
-    color: "neutral" as const,
-    icon: "i-lucide-file-pen-line",
-  };
-});
-
 // Resources marked for deletion in the draft are still returned; hide them
 const activeResources = computed(
   () =>
@@ -133,32 +115,12 @@ const basePath = computed(() => `/collections/${collectionid}`);
 
               <div class="flex flex-wrap items-center gap-2">
                 <UBadge
-                  :color="status.color"
-                  :icon="status.icon"
-                  variant="subtle"
-                  size="sm"
-                >
-                  {{ status.label }}
-                </UBadge>
-
-                <UBadge
                   color="neutral"
                   variant="outline"
                   size="sm"
                   :icon="collectionType.icon"
                 >
                   {{ collectionType.label }}
-                </UBadge>
-
-                <UBadge
-                  :color="collection?.private ? 'warning' : 'neutral'"
-                  variant="outline"
-                  size="sm"
-                  :icon="
-                    collection?.private ? 'i-lucide-lock' : 'i-lucide-globe'
-                  "
-                >
-                  {{ collection?.private ? "Private" : "Public" }}
                 </UBadge>
               </div>
             </div>
@@ -397,14 +359,6 @@ const basePath = computed(() => `/collections/${collectionid}`);
                       :class="collectionTypeColor(collectionType.value).text"
                     />
                     {{ collectionType.label }}
-                  </dd>
-                </div>
-
-                <div class="flex items-center justify-between gap-3">
-                  <dt class="text-(--ui-text-muted)">Visibility</dt>
-
-                  <dd class="font-medium">
-                    {{ collection?.private ? "Private" : "Public" }}
                   </dd>
                 </div>
 

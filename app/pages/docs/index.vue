@@ -1019,8 +1019,7 @@ const faq = [
             <DocsText>
               Scripts and agents can read every published collection, without an
               account or a token. Search the catalog, or get a version as JSON,
-              DataCite or RO-Crate. Drafts and private collections aren't
-              included.
+              DataCite or RO-Crate. Drafts aren't included.
             </DocsText>
 
             <DocsText>

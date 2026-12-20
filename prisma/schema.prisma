@@ -215,8 +215,7 @@ model CollectionAccess {
 model Collection {
   id Int @id @default(autoincrement())
 
-  imageUrl String  @default("") // uploaded; "" shows a generated image
-  private  Boolean @default(false) // used to hide the collection from public view
+  imageUrl String @default("") // uploaded; "" shows a generated image
 
   // Generate the changelog from the draft's changes when none is written
   autoChangelog Boolean @default(false)

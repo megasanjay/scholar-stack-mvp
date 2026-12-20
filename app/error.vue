@@ -22,7 +22,7 @@ const content = computed(() => {
     return {
       title: "We can't find that collection",
       description:
-        "It may be private or not published yet, or the link may be mistyped. Try searching the catalog instead.",
+        "It may not be published yet, or the link may be mistyped. Try searching the catalog instead.",
       pageTitle: "Collection not found",
     };
   }

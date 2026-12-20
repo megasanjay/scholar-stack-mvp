@@ -24,12 +24,12 @@ export default defineEventHandler(async (event) => {
           where: { published: true },
         },
       },
-      where: { id: collectionId, private: false },
+      where: { id: collectionId },
     });
 
     const latestPublishedVersion = collection?.Version[0];
 
-    // Private collections and collections with nothing published are not public
+    // Collections with nothing published are not public
     if (!latestPublishedVersion) {
       throw createError({ message: "Collection not found", statusCode: 404 });
     }
@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
       InternalRelation: true,
       Resource: true,
     },
-    where: { id: versionId, collection: { private: false }, published: true },
+    where: { id: versionId, published: true },
   });
 
   if (!version) {
@@ -54,7 +54,6 @@ export default defineEventHandler(async (event) => {
   const allVersions = await prisma.version.findMany({
     orderBy: { created: "desc" },
     where: {
-      collection: { private: false },
       collectionId: version.collectionId,
       published: true,
     },

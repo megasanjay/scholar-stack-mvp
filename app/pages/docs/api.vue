@@ -71,7 +71,7 @@ const apiExample = `curl "${apiExampleUrl}"`;
 
     <p class="text-muted mt-4 text-lg">
       Scripts and agents can read every published collection, without an account
-      or a token. Drafts and private collections aren't included.
+      or a token. Drafts aren't included.
     </p>
 
     <div class="mt-14 space-y-14">
