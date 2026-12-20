@@ -108,7 +108,8 @@ const apiExample = `curl "${apiExampleUrl}"`;
         <DocsText
           >An id is the last part of a collection's public link: one starting
           with c is always the latest version, and one starting with v never
-          changes version. For example:</DocsText
+          changes version. It isn't the version's name, such as 2026.38.0. For
+          example:</DocsText
         >
 
         <DocsCode

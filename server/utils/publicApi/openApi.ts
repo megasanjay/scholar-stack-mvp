@@ -7,16 +7,20 @@ const queryParameter = (
 ) => ({ name, description, in: "query", schema });
 
 // Can be given more than once: ?type=project&type=person
-const listParameter = (name: string, description: string) =>
-  queryParameter(name, `${description} Can be repeated.`, {
-    items: { type: "string" },
+const listParameter = (
+  name: string,
+  description: string,
+  items: Record<string, unknown>,
+) =>
+  queryParameter(name, description, {
+    items: { type: "string", ...items },
     type: "array",
   });
 
 const identifierParameter = {
   name: "identifier",
   description:
-    "`c` and a collection number for its latest published version, or `v` and a version number for that exact version",
+    "The last part of a collection's public link. One starting with `c`, such as `c7`, gives the collection's latest published version. One starting with `v`, such as `v42`, always gives that same version. This isn't the version's name, such as `2026.38.0`.",
   in: "path",
   required: true,
   schema: { example: "c1", pattern: "^[cv][1-9][0-9]*$", type: "string" },
@@ -82,39 +86,64 @@ export const openApiDocument = () => ({
   paths: {
     "/api/v1/collections": {
       get: {
+        description:
+          "Every parameter is optional. A collection must match all the filters you give.",
         operationId: "searchCollections",
         parameters: [
           queryParameter(
             "q",
-            "Words that must all appear in the title, description, keywords, creators or organization.",
+            "Words to search for, in any order and any case. Each one must appear somewhere in the title, description, keywords, creators or organization. Parts of words count, so `gen` finds `genomics`. Only the first 10 words are used.",
+            { example: "retina atlas", maxLength: 200, type: "string" },
           ),
           listParameter(
             "type",
-            "Collection type: person, project, organization or other.",
+            "What the collection is about. Give more than one to get collections of any of these types.",
+            { enum: ["project", "person", "organization", "other"] },
           ),
-          listParameter("keyword", "Must have all of these, in any case."),
-          listParameter("license", "SPDX license identifier."),
+          listParameter(
+            "keyword",
+            "A whole keyword, in any case. Give more than one to get only collections that have all of them.",
+            { example: "genomics" },
+          ),
+          listParameter(
+            "license",
+            "The license's SPDX identifier, with the same capital letters. Give more than one to get collections with any of them.",
+            { example: "CC-BY-4.0" },
+          ),
           listParameter(
             "org",
-            "An organization's handle, as in /org/{handle}.",
+            "An organization's handle: the last part of its page's link, after `/org/`. Give more than one to get collections from any of them.",
+            { example: "my-lab" },
           ),
-          queryParameter("sort", "Order of the results.", {
-            default: "recent",
-            enum: ["recent", "oldest", "title", "stars"],
-            type: "string",
-          }),
-          queryParameter("page", "Page number.", {
-            default: 1,
-            maximum: 10_000,
-            minimum: 1,
-            type: "integer",
-          }),
-          queryParameter("pageSize", "Collections per page.", {
-            default: 50,
-            maximum: 100,
-            minimum: 1,
-            type: "integer",
-          }),
+          queryParameter(
+            "sort",
+            "The order of the results: `recent` or `oldest` by publication date, `title` from A to Z, or `stars` for the most starred first.",
+            {
+              default: "recent",
+              enum: ["recent", "oldest", "title", "stars"],
+              type: "string",
+            },
+          ),
+          queryParameter(
+            "page",
+            "Which page of results to get. The response's `totalPages` says how many there are.",
+            {
+              default: 1,
+              maximum: 10_000,
+              minimum: 1,
+              type: "integer",
+            },
+          ),
+          queryParameter(
+            "pageSize",
+            "How many collections to put on each page, up to 100. Anything outside the range gives 50.",
+            {
+              default: 50,
+              maximum: 100,
+              minimum: 1,
+              type: "integer",
+            },
+          ),
         ],
         responses: {
           200: ok(

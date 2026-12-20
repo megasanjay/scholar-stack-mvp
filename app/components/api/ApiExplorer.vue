@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useClipboard } from "@vueuse/core";
+
 interface Parameter {
   name: string;
   description: string;
@@ -8,6 +10,7 @@ interface Parameter {
     default?: number | string;
     enum?: string[];
     example?: string;
+    items?: { enum?: string[]; example?: string };
     maximum?: number;
     minimum?: number;
     type?: string;
@@ -15,6 +18,7 @@ interface Parameter {
 }
 
 interface Operation {
+  description?: string;
   operationId: string;
   parameters: Parameter[];
   summary: string;
@@ -92,8 +96,33 @@ const canSend = computed(
     ),
 );
 
-// Descriptions are Markdown, but only ever use it for code
-const plainText = (markdown: string) => markdown.replaceAll("`", "");
+// Descriptions are Markdown, but only ever use it for code: every second part
+const textParts = (markdown: string) =>
+  markdown.split("`").map((text, index) => ({ isCode: index % 2 === 1, text }));
+
+const typeHint = ({ items, maximum, minimum, type }: Parameter["schema"]) => {
+  if (type === "array") {
+    return items?.enum ? "One or more" : "Press Enter after each";
+  }
+
+  if (type !== "integer") return undefined;
+
+  return `${minimum?.toLocaleString("en")} to ${maximum?.toLocaleString("en")}`;
+};
+
+const placeholder = ({ default: value, example, items }: Parameter["schema"]) =>
+  String(value ?? example ?? items?.example ?? "");
+
+// The full address, so it works when pasted elsewhere. Only known in the
+// browser: behind a proxy, the server can get it wrong
+const origin = ref("");
+const fullUrl = computed(() => `${origin.value}${requestUrl.value}`);
+
+onMounted(() => {
+  origin.value = window.location.origin;
+});
+
+const { copied, copy } = useClipboard({ legacy: true });
 
 const clearResult = () => {
   failed.value = false;
@@ -162,19 +191,45 @@ const send = async () => {
         />
       </UFormField>
 
-      <div v-if="endpoint" class="grid gap-4 sm:grid-cols-2">
+      <p v-if="endpoint?.description" class="text-muted text-sm">
+        {{ endpoint.description }}
+      </p>
+
+      <div v-if="endpoint" class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
         <UFormField
           v-for="parameter in endpoint.parameters"
           :key="parameter.name"
           :label="parameter.name"
-          :help="plainText(parameter.description)"
+          :hint="typeHint(parameter.schema)"
           :required="parameter.required"
         >
+          <template #help>
+            <template
+              v-for="(part, index) in textParts(parameter.description)"
+              :key="index"
+            >
+              <code v-if="part.isCode" class="text-highlighted text-xs">{{
+                part.text
+              }}</code>
+
+              <template v-else>{{ part.text }}</template>
+            </template>
+          </template>
+
+          <USelect
+            v-if="parameter.schema.items?.enum"
+            v-model="listValues[parameter.name]"
+            :items="parameter.schema.items.enum"
+            multiple
+            placeholder="Any"
+            class="w-full"
+          />
+
           <UInputTags
-            v-if="parameter.schema.type === 'array'"
+            v-else-if="parameter.schema.type === 'array'"
             v-model="listValues[parameter.name]"
             add-on-blur
-            placeholder="Press Enter after each"
+            :placeholder="placeholder(parameter.schema)"
             class="w-full"
           />
 
@@ -182,7 +237,7 @@ const send = async () => {
             v-else-if="parameter.schema.enum"
             :model-value="textValue(parameter.name) || undefined"
             :items="parameter.schema.enum"
-            :placeholder="String(parameter.schema.default ?? '')"
+            :placeholder="placeholder(parameter.schema)"
             class="w-full"
             @update:model-value="textValues[parameter.name] = $event"
           />
@@ -193,28 +248,47 @@ const send = async () => {
             :type="parameter.schema.type === 'integer' ? 'number' : 'text'"
             :min="parameter.schema.minimum"
             :max="parameter.schema.maximum"
-            :placeholder="
-              String(parameter.schema.default ?? parameter.schema.example ?? '')
-            "
+            :placeholder="placeholder(parameter.schema)"
             class="w-full"
           />
         </UFormField>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <UButton
-          type="submit"
-          icon="i-lucide-play"
-          :disabled="!canSend"
-          :loading="sending"
-        >
-          Send
-        </UButton>
+      <div
+        class="border-default flex items-center gap-3 rounded-lg border py-1.5 pr-1.5 pl-3"
+      >
+        <UBadge
+          label="GET"
+          color="success"
+          variant="subtle"
+          class="font-mono"
+        />
 
-        <code class="text-muted min-w-0 text-sm break-all">
-          GET {{ requestUrl }}
-        </code>
+        <code class="text-highlighted min-w-0 flex-1 text-sm break-all">{{
+          fullUrl
+        }}</code>
+
+        <UButton
+          :label="copied ? 'Copied' : 'Copy URL'"
+          :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+          color="neutral"
+          variant="ghost"
+          size="sm"
+          class="shrink-0"
+          :disabled="!canSend"
+          @click="copy(fullUrl)"
+        />
       </div>
+
+      <UButton
+        type="submit"
+        icon="i-lucide-play"
+        class="self-start"
+        :disabled="!canSend"
+        :loading="sending"
+      >
+        Send
+      </UButton>
     </form>
 
     <div aria-live="polite">

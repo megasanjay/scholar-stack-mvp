@@ -124,21 +124,25 @@ const collectionTypes = [
     type: "Project",
     description: "The data, code and papers from a single study.",
     icon: "i-lucide-flask-conical",
+    color: docsColors.indigo,
   },
   {
     type: "Person",
     description: "One researcher's work across projects.",
     icon: "i-lucide-user",
+    color: docsColors.emerald,
   },
   {
     type: "Organization",
     description: "The outputs and people of a lab, group or institution.",
     icon: "i-lucide-building-2",
+    color: docsColors.teal,
   },
   {
     type: "Other",
     description: "Anything that doesn't fit the other types.",
     icon: "i-lucide-shapes",
+    color: docsColors.neutral,
   },
 ];
 
@@ -158,12 +162,6 @@ const roles = [
   },
 ];
 
-const resourceExample = [
-  { label: "Title", value: "Survey responses, wave 1" },
-  { label: "Type", value: "Dataset" },
-  { label: "Identifier", value: "doi:10.9898/zenodo.1234567" },
-];
-
 const versionLinks = [
   {
     title: "This version",
@@ -176,6 +174,45 @@ const versionLinks = [
     url: "sciconnect.io/view/c7",
     description: "Always the newest. Use it to point people to the collection.",
     icon: "i-lucide-refresh-cw",
+  },
+];
+
+const versionNumbers = [
+  {
+    example: "2026.38.0",
+    title: "The version's name",
+    description:
+      "Says when it was published, and is what people see on the collection's page.",
+  },
+  {
+    example: "v58",
+    title: "The version's ID",
+    description:
+      "Used in its link. Versions from every collection on SciConnect share one sequence, so the number doesn't say how many versions yours has.",
+  },
+  {
+    example: "c7",
+    title: "The collection's ID",
+    description:
+      "Used in the link to the latest version. It stays the same each time you publish.",
+  },
+];
+
+const versionNameExamples = [
+  {
+    when: "March 11, 2026",
+    name: "2026.11.0",
+    description: "Your first version, published in week 11.",
+  },
+  {
+    when: "March 12, 2026",
+    name: "2026.11.1",
+    description: "Still week 11, so only the counter goes up.",
+  },
+  {
+    when: "September 16, 2026",
+    name: "2026.38.0",
+    description: "A new week, so the counter starts at 0 again.",
   },
 ];
 
@@ -260,83 +297,74 @@ const agentSteps = [
 // Labels and examples from app/assets/json/prefix.json
 const identifierExamples = [
   {
+    ...docsOutputs.paper,
     kind: "Papers and books",
     types: "DOI, arXiv, PubMed, ISBN",
     example: "arxiv:0807.4956v1",
   },
   {
+    ...docsOutputs.dataset,
     kind: "Datasets",
     types: "DOI, Gene Expression Omnibus, BioProject",
     example: "geo:GDS1234",
   },
   {
+    color: docsColors.teal,
+    icon: "i-lucide-table-2",
     kind: "Database records",
     types: "UniProt, Protein Data Bank, NCBI Gene, ChEBI",
     example: "uniprot:P0DP23",
   },
   {
+    ...docsOutputs.software,
     kind: "Software",
     types: "GitHub, PyPI, Software Heritage",
     example: "pypi:numpy",
   },
   {
+    color: docsColors.red,
+    icon: "i-lucide-stethoscope",
     kind: "Clinical trials",
     types: "ClinicalTrials.gov",
     example: "clinicaltrials:NCT00222573",
   },
   {
+    color: docsColors.lime,
+    icon: "i-lucide-test-tube",
     kind: "Materials and samples",
     types: "RRID, Addgene, IGSN",
     example: "addgene:50943",
   },
   {
+    color: docsColors.emerald,
+    icon: "i-lucide-users",
     kind: "People and organizations",
     types: "ORCID, ROR",
     example: "ror:03yrm5c26",
   },
 ];
 
-// The same colors as in DocsCollectionDiagram
-const outputs = {
-  dataset: {
-    color: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-    icon: "i-lucide-database",
-  },
-  model: {
-    color: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-    icon: "i-lucide-box",
-  },
-  paper: {
-    color: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
-    icon: "i-lucide-file-text",
-  },
-  software: {
-    color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    icon: "i-lucide-code",
-  },
-};
-
 // Types from app/assets/json/relation-type.json
 const relationTypes = [
   {
     type: "IsSupplementTo",
-    from: { ...outputs.dataset, label: "Dataset" },
-    to: { ...outputs.paper, label: "Paper" },
+    from: { ...docsOutputs.dataset, label: "Dataset" },
+    to: { ...docsOutputs.paper, label: "Paper" },
   },
   {
     type: "IsDerivedFrom",
-    from: { ...outputs.dataset, label: "Cleaned dataset" },
-    to: { ...outputs.dataset, label: "Raw data" },
+    from: { ...docsOutputs.dataset, label: "Cleaned dataset" },
+    to: { ...docsOutputs.dataset, label: "Raw data" },
   },
   {
     type: "References",
-    from: { ...outputs.paper, label: "Paper" },
-    to: { ...outputs.software, label: "Software package" },
+    from: { ...docsOutputs.paper, label: "Paper" },
+    to: { ...docsOutputs.software, label: "Software package" },
   },
   {
     type: "IsNewVersionOf",
-    from: { ...outputs.model, label: "Model, version 2" },
-    to: { ...outputs.model, label: "Model, version 1" },
+    from: { ...docsOutputs.model, label: "Model, version 2" },
+    to: { ...docsOutputs.model, label: "Model, version 1" },
   },
 ];
 
@@ -360,6 +388,11 @@ const faq = [
     label: "Can I edit a published version?",
     content:
       "No. Published versions are fixed so citations stay stable. Make your changes in the draft and publish a new version instead.",
+  },
+  {
+    label: "Why is my first version v42 and not v1?",
+    content:
+      "The number after v is an ID shared by every collection on SciConnect, not a count of your versions. The version's name, such as 2026.38.0, says when it was published.",
   },
   {
     label: "Can I move a collection to another workspace?",
@@ -581,14 +614,11 @@ const faq = [
 
             <ul class="grid gap-4 sm:grid-cols-2">
               <li
-                v-for="{ description, icon, type } in collectionTypes"
+                v-for="{ color, description, icon, type } in collectionTypes"
                 :key="type"
                 class="border-default flex gap-4 rounded-xl border p-5"
               >
-                <UIcon
-                  :name="icon"
-                  class="text-dimmed mt-0.5 size-5 shrink-0"
-                />
+                <DocsIcon :icon="icon" :color="color" size="md" />
 
                 <div>
                   <p class="text-highlighted font-semibold">{{ type }}</p>
@@ -625,21 +655,39 @@ const faq = [
               and the identifier it has where it is published:</DocsText
             >
 
-            <dl
-              class="border-default divide-default divide-y overflow-hidden rounded-xl border"
+            <div
+              class="border-default flex gap-4 rounded-xl border p-5 shadow-sm"
             >
-              <div
-                v-for="{ label, value } in resourceExample"
-                :key="label"
-                class="flex gap-4 px-5 py-3 text-sm"
-              >
-                <dt class="text-muted w-24 shrink-0">{{ label }}</dt>
+              <DocsIcon v-bind="docsOutputs.dataset" size="md" />
 
-                <dd class="text-highlighted min-w-0 font-medium wrap-anywhere">
-                  {{ value }}
-                </dd>
-              </div>
-            </dl>
+              <dl class="grid min-w-0 flex-1 gap-4 md:grid-cols-[2fr_1fr_2fr]">
+                <div>
+                  <dt class="text-muted text-xs">Title</dt>
+
+                  <dd class="text-highlighted mt-1 font-semibold">
+                    Survey responses, wave 1
+                  </dd>
+                </div>
+
+                <div>
+                  <dt class="text-muted text-xs">Type</dt>
+
+                  <dd class="mt-1">
+                    <UBadge label="Dataset" color="info" variant="subtle" />
+                  </dd>
+                </div>
+
+                <div>
+                  <dt class="text-muted text-xs">Identifier</dt>
+
+                  <dd class="mt-1">
+                    <code class="text-highlighted text-sm wrap-anywhere"
+                      >doi:10.9898/zenodo.1234567</code
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
             <h3 class="text-highlighted pt-2 text-lg font-semibold">
               Choosing an identifier
@@ -659,9 +707,12 @@ const faq = [
                 :key="row.kind"
                 class="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[1fr_1.5fr_1fr] sm:items-center sm:gap-4"
               >
-                <span class="text-highlighted font-semibold">{{
-                  row.kind
-                }}</span>
+                <span
+                  class="text-highlighted flex items-center gap-3 font-semibold"
+                >
+                  <DocsIcon :icon="row.icon" :color="row.color" />
+                  {{ row.kind }}
+                </span>
 
                 <span class="text-muted">{{ row.types }}</span>
 
@@ -715,48 +766,23 @@ const faq = [
                 class="grid gap-2 px-5 py-4 text-sm md:grid-cols-3 md:items-center md:gap-5"
               >
                 <div class="flex items-center gap-3">
-                  <span
-                    class="flex size-8 shrink-0 items-center justify-center rounded-[25%]"
-                    :class="relation.from.color"
-                  >
-                    <UIcon :name="relation.from.icon" class="size-4" />
-                  </span>
+                  <DocsIcon
+                    :icon="relation.from.icon"
+                    :color="relation.from.color"
+                  />
 
                   <span class="text-highlighted font-semibold">{{
                     relation.from.label
                   }}</span>
                 </div>
 
-                <div
-                  class="flex items-center gap-3 md:flex-col md:items-stretch md:gap-1"
-                >
-                  <UIcon
-                    name="i-lucide-arrow-down"
-                    class="text-dimmed mx-2 size-4 shrink-0 md:hidden"
-                  />
-
-                  <code
-                    class="text-highlighted text-xs font-medium md:text-center"
-                    >{{ relation.type }}</code
-                  >
-
-                  <span class="hidden items-center md:flex" aria-hidden="true">
-                    <span class="bg-inverted/40 h-px flex-1" />
-
-                    <UIcon
-                      name="i-lucide-chevron-right"
-                      class="text-dimmed -ml-2.5 size-4"
-                    />
-                  </span>
-                </div>
+                <DocsArrow :label="relation.type" />
 
                 <div class="flex items-center gap-3">
-                  <span
-                    class="flex size-8 shrink-0 items-center justify-center rounded-[25%]"
-                    :class="relation.to.color"
-                  >
-                    <UIcon :name="relation.to.icon" class="size-4" />
-                  </span>
+                  <DocsIcon
+                    :icon="relation.to.icon"
+                    :color="relation.to.color"
+                  />
 
                   <span class="text-highlighted font-semibold">{{
                     relation.to.label
@@ -770,10 +796,10 @@ const faq = [
 
           <DocsSection id="publishing" title="Publishing" icon="i-lucide-send">
             <DocsText
-              >Publishing turns the current draft into a numbered, read-only
-              version that appears in the catalog. Every version needs a
-              changelog: write your own, or autogenerate one from the changes in
-              the draft. Collection settings can do this for you on every
+              >Publishing turns the current draft into a read-only version that
+              appears in the catalog. Every version needs a changelog: write
+              your own, or autogenerate one from the changes in the draft.
+              Collection settings can do this for you on every
               version.</DocsText
             >
 
@@ -811,6 +837,106 @@ const faq = [
                 </p>
               </li>
             </ul>
+
+            <DocsVersionsDiagram />
+
+            <h3 class="text-highlighted pt-2 text-lg font-semibold">
+              Version names and links
+            </h3>
+
+            <DocsText
+              >The number in a link isn't the version's name. Your first version
+              might be named 2026.11.0 and have a link ending in v42, and the
+              next might be 2026.38.0 and v58:</DocsText
+            >
+
+            <dl
+              class="border-default divide-default divide-y overflow-hidden rounded-xl border"
+            >
+              <div
+                v-for="{ description, example, title } in versionNumbers"
+                :key="example"
+                class="gap-4 px-5 py-4 sm:flex"
+              >
+                <dt class="shrink-0 sm:w-44">
+                  <code class="text-highlighted font-medium">{{
+                    example
+                  }}</code>
+
+                  <span class="text-muted block text-xs">{{ title }}</span>
+                </dt>
+
+                <dd class="text-muted mt-2 text-sm leading-6 sm:mt-0">
+                  {{ description }}
+                </dd>
+              </div>
+            </dl>
+
+            <DocsText
+              >Collections published in the same week can have versions with the
+              same name, so include the link when you cite one.</DocsText
+            >
+
+            <h3 class="text-highlighted pt-2 text-lg font-semibold">
+              How to read a version's name
+            </h3>
+
+            <DocsText
+              >Names follow calendar versioning, or CalVer for short. That means
+              a version is named after the date it was published. SciConnect
+              uses the year, the week of that year, and a counter:</DocsText
+            >
+
+            <DocsVersionName />
+
+            <DocsText
+              >For example, if you published a collection three times in
+              2026:</DocsText
+            >
+
+            <ul
+              class="border-default divide-default divide-y overflow-hidden rounded-xl border"
+            >
+              <li
+                v-for="example in versionNameExamples"
+                :key="example.name"
+                class="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[1fr_1fr_2fr] sm:items-center sm:gap-4"
+              >
+                <span class="text-muted">{{ example.when }}</span>
+
+                <code class="text-highlighted font-medium">{{
+                  example.name
+                }}</code>
+
+                <span class="text-muted">{{ example.description }}</span>
+              </li>
+            </ul>
+
+            <h3 class="text-highlighted pt-2 text-lg font-semibold">
+              Why versions are named by date
+            </h3>
+
+            <DocsText
+              >Software often uses semantic versioning, with names like 2.1.0.
+              Each number tells people who build on it what to expect from an
+              update: whether it could break their code, adds something new or
+              only fixes bugs. A collection has no code to break, so those
+              numbers would be a matter of opinion. Is adding a dataset a major
+              change or a minor one? Each author would answer
+              differently.</DocsText
+            >
+
+            <DocsText
+              >A date needs no opinion. It tells readers how recent a version
+              is, means the same in every collection, and is filled in for you.
+              To see what changed, read the version's changelog.</DocsText
+            >
+
+            <DocsText
+              >This is only about the collection's own versions. Its resources
+              keep the version labels they were published with, such as v1.4.0
+              for a software release.</DocsText
+            >
           </DocsSection>
 
           <USeparator type="dashed" />
@@ -824,6 +950,8 @@ const faq = [
               limited access to your drafts, and a person always decides what is
               published.</DocsText
             >
+
+            <DocsAgentDiagram />
 
             <DocsSteps :steps="agentSteps" class="py-2" />
 
