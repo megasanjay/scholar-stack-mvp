@@ -217,20 +217,24 @@ export const buildRoCrate = (collection: PublishedCollection) => {
   }
 
   for (const relation of collection.relations.external) {
-    const { targetUrl } = relation;
+    const { target, targetType, targetUrl } = relation;
 
-    if (!targetUrl) continue;
+    if (!targetUrl && !isHijackedIdentifierType(targetType)) continue;
 
     relate(
       relation.sourceId,
       relation.type,
       describe({
-        "@id": targetUrl,
-        "@type": relatedType(relation.targetType, relation.resourceType),
-        name: relation.target,
+        // Without a safe link, only its identifier says what it is
+        "@id":
+          targetUrl ??
+          `#related-${encodeURIComponent(`${targetType}:${target}`)}`,
+        "@type": relatedType(targetType, relation.resourceType),
+        name: target,
+        ...(!targetUrl && { identifier: `${targetType}:${target}` }),
         // Keeps what @type can't say about data outside the crate
         ...(relation.resourceType && { additionalType: relation.resourceType }),
-        url: targetUrl,
+        ...(targetUrl && { url: targetUrl }),
       }),
     );
   }

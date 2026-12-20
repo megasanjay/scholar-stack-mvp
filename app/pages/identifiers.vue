@@ -292,7 +292,8 @@ watchDebounced(
           </div>
 
           <p class="text-muted pt-4 text-sm">
-            Types that identifiers.org has deprecated aren't shown. If a
+            Types that identifiers.org has deprecated aren't shown, nor are
+            types whose website has been taken over by someone else. If a
             repository is missing, you can
             <ULink
               to="https://registry.identifiers.org/prefixregistrationrequest"

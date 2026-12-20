@@ -22,7 +22,8 @@ const relationTypes = () =>
 
 /** Types that can be chosen, besides a plain URL */
 const identifierTypeCount = PREFIX_JSON.filter(
-  ({ deprecated, value }) => !deprecated && value !== "url",
+  ({ deprecated, value }) =>
+    !deprecated && value !== "url" && !isHijackedIdentifierType(value),
 ).length;
 
 /**

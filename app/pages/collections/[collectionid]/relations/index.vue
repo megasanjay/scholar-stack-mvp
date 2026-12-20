@@ -361,7 +361,11 @@ const selectedIdentifierType = computed(() =>
 const externalTargetPreviewUrl = computed(() => {
   const target = form.externalTarget.trim();
 
-  if (!form.targetType || !target) {
+  if (
+    !form.targetType ||
+    !target ||
+    isHijackedIdentifierType(form.targetType)
+  ) {
     return undefined;
   }
 
@@ -383,9 +387,11 @@ const externalTargetDisplayUrl = computed(() =>
 );
 
 const externalRelationUrl = (relation: AllRelationsItem) =>
-  relation.targetType !== "url"
-    ? `https://identifiers.org/${relation.targetType}:${relation.target}`
-    : safeHttpUrl(relation.target);
+  relation.targetType === "url"
+    ? safeHttpUrl(relation.target)
+    : isHijackedIdentifierType(relation.targetType)
+      ? undefined
+      : `https://identifiers.org/${relation.targetType}:${relation.target}`;
 
 /**
  * The relation as a sentence, so the direction of the relationship is clear.
@@ -913,7 +919,9 @@ const duplicationRelationExists = computed(() => {
                         class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"
                       >
                         <ULink
-                          v-if="relation.external && relation.target"
+                          v-if="
+                            relation.external && externalRelationUrl(relation)
+                          "
                           :to="externalRelationUrl(relation)"
                           target="_blank"
                           class="inline-flex min-w-0 items-center gap-1 font-medium hover:text-(--ui-primary) hover:underline"
@@ -940,7 +948,11 @@ const duplicationRelationExists = computed(() => {
                               relation.action === 'delete',
                           }"
                         >
-                          {{ relation.targetName || "Untitled resource" }}
+                          {{
+                            (relation.external
+                              ? relation.target
+                              : relation.targetName) || "Untitled resource"
+                          }}
                         </span>
 
                         <UBadge

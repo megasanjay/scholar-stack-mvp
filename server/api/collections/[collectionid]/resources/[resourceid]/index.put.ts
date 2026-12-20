@@ -62,6 +62,10 @@ export default defineEventHandler(async (event) => {
       identifier !== resource.identifier ||
       identifierType !== resource.identifierType;
 
+    if (identifierType !== resource.identifierType) {
+      requireUsableIdentifierType(identifierType);
+    }
+
     // A resource carried over from a published version keeps the identifier
     // and version label it was published with. Changing them means creating a
     // new version of the resource instead.

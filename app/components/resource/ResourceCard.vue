@@ -77,7 +77,11 @@ const detailPath = computed(
 const identifierUrl = computed(() => {
   const { identifier, identifierType } = props.resource;
 
-  if (!identifier || !identifierType) {
+  if (
+    !identifier ||
+    !identifierType ||
+    isHijackedIdentifierType(identifierType)
+  ) {
     return undefined;
   }
 
@@ -233,6 +237,10 @@ const identifierWarning = computed(() => {
           >
             {{ resource.identifier }}
           </ULink>
+        </span>
+
+        <span v-else-if="resource.identifier" class="min-w-0 truncate">
+          {{ resource.identifier }}
         </span>
 
         <UTooltip :text="displayLongDate(resource.updated)">

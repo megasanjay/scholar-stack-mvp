@@ -109,7 +109,7 @@ const identifierTypeDeprecated = computed(() =>
 );
 
 const buildIdentifierUrl = (type?: string | null, identifier?: string) => {
-  if (!type || !identifier) {
+  if (!type || !identifier || isHijackedIdentifierType(type)) {
     return undefined;
   }
 

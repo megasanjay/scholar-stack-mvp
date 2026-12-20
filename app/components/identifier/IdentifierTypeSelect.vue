@@ -4,6 +4,13 @@ defineOptions({ inheritAttrs: false });
 const model = defineModel<string | undefined>();
 
 const deprecated = computed(() => isIdentifierTypeDeprecated(model.value));
+
+// A hijacked type can't be chosen, but a record that has one still shows it
+const options = computed(() =>
+  identifierTypeOptions.filter(
+    ({ hijacked, value }) => !hijacked || value === model.value,
+  ),
+);
 </script>
 
 <template>
@@ -11,7 +18,7 @@ const deprecated = computed(() => isIdentifierTypeDeprecated(model.value));
     <USelectMenu
       v-model="model"
       value-key="value"
-      :items="identifierTypeOptions"
+      :items="options"
       :search-input="{ placeholder: 'Search 700+ types...' }"
       placeholder="Choose a type"
       class="w-full"

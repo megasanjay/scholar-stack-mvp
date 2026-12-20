@@ -40,11 +40,13 @@ const sortRank = (p: IdentifierType) =>
  * Options for the identifier type pickers. Deprecated types stay selectable
  * so older records can still be edited, but they sort after the active ones.
  * Array#sort is stable, so each group keeps the file's label order.
+ * Hijacked types are only for showing the type of a record that has one.
  */
 export const identifierTypeOptions = PREFIX_JSON.toSorted(
   (a, b) => sortRank(a) - sortRank(b),
 ).map((p) => ({
   deprecated: p.deprecated,
+  hijacked: isHijackedIdentifierType(p.value),
   label: p.label,
   placeholder: p.placeholder,
   type: "item" as const,
@@ -55,13 +57,18 @@ export const identifierTypeOptions = PREFIX_JSON.toSorted(
  * The provider page identifiers.org is expected to redirect this identifier
  * to: the official resource if there is one, else the first one that is not
  * deprecated. For showing and copying; links still go through identifiers.org.
- * @returns the provider URL, or undefined if the type has no usable resource
+ * @returns the provider URL, or undefined if the type has no usable resource or
+ * its site was hijacked
  */
 export const getProviderUrl = (
   identifierType?: string | null,
   identifier?: string | null,
 ) => {
-  if (!identifierType || !identifier) {
+  if (
+    !identifierType ||
+    !identifier ||
+    isHijackedIdentifierType(identifierType)
+  ) {
     return undefined;
   }
 

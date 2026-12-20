@@ -153,11 +153,13 @@ const toggleDetails = (id: string) => {
     : [...openDetails.value, id];
 };
 
-/** Where a resource identifier resolves to, or undefined for an unsafe URL */
+/** Where a resource identifier resolves to, or undefined if it isn't safe to open */
 const resolveIdentifier = (type: string, value: string) =>
   type === "url"
     ? safeHttpUrl(value)
-    : `https://identifiers.org/${type}/${value}`;
+    : isHijackedIdentifierType(type)
+      ? undefined
+      : `https://identifiers.org/${type}/${value}`;
 
 /** The page a resource lives at, skipping the identifiers.org redirect */
 const targetUrl = (type: string, value: string) =>

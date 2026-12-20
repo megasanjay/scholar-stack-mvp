@@ -19,6 +19,7 @@ export default defineEventHandler(async (event) => {
   const body = await parseBody(event, bodySchema);
 
   requireValidIdentifier(body.identifierType, body.identifier);
+  requireUsableIdentifierType(body.identifierType);
 
   const { collectionid, resourceid } = event.context.params as {
     collectionid: string;

@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
   const body = await parseBody(event, resourceCreateBodySchema);
 
   requireValidIdentifier(body.identifierType, body.identifier);
+  requireUsableIdentifierType(body.identifierType);
 
   const collection = await prisma.collection.findUnique({
     where: { id: collectionId, workspaceId: workspaceid },

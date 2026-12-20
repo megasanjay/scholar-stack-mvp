@@ -1,4 +1,5 @@
 import PREFIX_JSON from "../../app/assets/json/prefix.json";
+import { isHijackedIdentifierType } from "./hijackedIdentifierTypes";
 import { isValidOrcid } from "./orcid";
 import { isValidRor } from "./ror";
 
@@ -449,7 +450,8 @@ const RESOLVERS: Record<string, string> = {
 /**
  * A resolvable web address for an identifier, safe to use as a URI in exported
  * metadata: characters like spaces and "#" in a DOI are encoded.
- * @returns undefined for a `url` that isn't http(s)
+ * @returns undefined for a `url` that isn't http(s), or a type whose site was
+ * hijacked
  */
 export const identifierLink = (
   identifierType: string,
@@ -457,6 +459,10 @@ export const identifierLink = (
 ): string | undefined => {
   if (identifierType === "url") {
     return isSafeHttpUrl(identifier) ? new URL(identifier).href : undefined;
+  }
+
+  if (isHijackedIdentifierType(identifierType)) {
+    return undefined;
   }
 
   const encoded = encodeURI(

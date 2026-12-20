@@ -35,6 +35,13 @@ export default defineEventHandler(async (event) => {
       });
     }
 
+    if (
+      body.external &&
+      !(draft.external && draft.relation.targetType === body.targetType)
+    ) {
+      requireUsableIdentifierType(body.targetType);
+    }
+
     const { originalRelationId, sourceId } = draft.relation;
 
     if (draft.external !== body.external) {

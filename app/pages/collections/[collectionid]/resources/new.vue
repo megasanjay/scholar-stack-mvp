@@ -117,7 +117,11 @@ const {
 });
 
 const identifierPreviewUrl = computed(() => {
-  if (!state.identifierType || !state.identifier) {
+  if (
+    !state.identifierType ||
+    !state.identifier ||
+    isHijackedIdentifierType(state.identifierType)
+  ) {
     return undefined;
   }
 

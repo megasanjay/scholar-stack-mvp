@@ -45,6 +45,7 @@ import {
   GHOST_WORKSPACE_ID,
 } from "../server/utils/user/ghostUser";
 import { type Prisma, PrismaClient } from "../shared/generated/client";
+import { isHijackedIdentifierType } from "../shared/utils/hijackedIdentifierTypes";
 import { exampleIdentifier, isSafeHttpUrl } from "../shared/utils/identifier";
 import {
   findResourceSubType,
@@ -669,7 +670,12 @@ const buildContent = (sampleCount: number, linksPerResource: number) => {
   const groups = new Map<string, typeof PREFIX_JSON>();
 
   for (const prefix of PREFIX_JSON) {
-    if (prefix.deprecated || prefix.value === "url" || used.has(prefix.value)) {
+    if (
+      prefix.deprecated ||
+      prefix.value === "url" ||
+      used.has(prefix.value) ||
+      isHijackedIdentifierType(prefix.value)
+    ) {
       continue;
     }
 

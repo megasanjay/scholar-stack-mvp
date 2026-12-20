@@ -8,6 +8,10 @@ export default defineEventHandler(async (event) => {
 
   const body = await parseRelationBody(event, relationCreateBodySchema);
 
+  if (body.external) {
+    requireUsableIdentifierType(body.targetType);
+  }
+
   await collectionMinEditorPermission(event);
 
   const { collectionId, version } = await getRelationDraftVersion(event);

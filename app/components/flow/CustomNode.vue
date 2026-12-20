@@ -54,6 +54,10 @@ const navigateToResource = () => {
     const identifierType = i.split(":")[0] ?? "";
     const identifier = i.substring(identifierType.length + 1);
 
+    if (isHijackedIdentifierType(identifierType)) {
+      return;
+    }
+
     if (identifierType === "url") {
       if (!isSafeHttpUrl(identifier)) {
         return;
