@@ -202,18 +202,21 @@ const identifierExamples = [
 // The collection types in app/assets/json/collection-type.json
 const audiences = [
   {
+    type: "project" as const,
     title: "For a project",
     description:
       "Share everything behind a study in one link: its data, code, protocols and papers.",
     icon: "i-lucide-folder-kanban",
   },
   {
+    type: "person" as const,
     title: "For a researcher",
     description:
       "Show your work across projects, including the datasets and software a publication list leaves out.",
     icon: "i-lucide-user",
   },
   {
+    type: "organization" as const,
     title: "For a lab or institution",
     description:
       "Present what your group has produced, and the people behind it, in one place.",
@@ -262,18 +265,21 @@ const features = [
 
 const steps = [
   {
+    key: "gather" as const,
     title: "Gather",
     description:
       "Start a collection and add outputs by their identifiers, from a DOI to a database accession number. There are no files to upload.",
     icon: "i-lucide-plus",
   },
   {
+    key: "connect" as const,
     title: "Connect",
     description:
       "Say how outputs relate to each other and to outside work: this paper cites that dataset, this code is derived from that.",
     icon: "i-lucide-link",
   },
   {
+    key: "publish" as const,
     title: "Publish",
     description: "Release a versioned, citable snapshot to the public catalog.",
     icon: "i-lucide-rocket",
@@ -610,12 +616,14 @@ const logos = [
       title="From scattered links to a citable record"
       class="bg-elevated/40 border-default border-y"
     >
-      <ol class="grid gap-6 sm:grid-cols-3">
+      <ol class="grid gap-6 md:grid-cols-3">
         <li
           v-for="(step, index) in steps"
           :key="step.title"
           class="border-default bg-default relative rounded-2xl border p-6"
         >
+          <PictureStep :step="step.key" class="mb-6" />
+
           <div class="mb-4 flex items-center justify-between">
             <div
               class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-[25%]"
@@ -644,9 +652,35 @@ const logos = [
       headline="Who it's for"
       title="One study, one person or a whole institution"
       description="Choose what your collection is about, and its public page is laid out to match."
-      :features="audiences"
       :ui="{ title: 'text-balance' }"
-    />
+    >
+      <ul class="grid gap-x-8 gap-y-12 lg:grid-cols-3">
+        <li
+          v-for="audience in audiences"
+          :key="audience.type"
+          class="mx-auto flex w-full max-w-md flex-col gap-5"
+        >
+          <PicturePageLayout :type="audience.type" />
+
+          <div class="flex items-start gap-3">
+            <UIcon
+              :name="audience.icon"
+              class="text-primary mt-0.5 size-5 shrink-0"
+            />
+
+            <div>
+              <h3 class="text-highlighted font-semibold">
+                {{ audience.title }}
+              </h3>
+
+              <p class="text-muted mt-1 text-sm">
+                {{ audience.description }}
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </UPageSection>
 
     <!-- Agents -->
     <UPageSection
