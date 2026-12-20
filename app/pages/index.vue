@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useElementVisibility } from "@vueuse/core";
+
 definePageMeta({
   layout: "public",
 });
@@ -312,6 +314,9 @@ const agentFeatures = [
   },
 ];
 
+// The task shown in the agents picture
+const agentTask = ref<(typeof agentFeatures)[number]["task"]>("gather");
+
 const previewResources = [
   {
     seed: "preview-paper",
@@ -336,42 +341,71 @@ const previewResources = [
 // Paused with the button in the footer
 const marqueesPaused = useMarqueesPaused();
 
+// The agents picture moves through the tasks by itself until someone picks one.
+// The bar under the current task is the timer, so the two stay in step and
+// pausing its animation pauses both
+const agentPicked = ref(false);
+const agentHovered = ref(false);
+const agentFocused = ref(false);
+const agentsVisible = useElementVisibility(useTemplateRef("agents"));
+
+const agentsPaused = computed(
+  () =>
+    marqueesPaused.value ||
+    agentHovered.value ||
+    agentFocused.value ||
+    !agentsVisible.value,
+);
+
+const nextAgentTask = () => {
+  const index = agentFeatures.findIndex(({ task }) => task === agentTask.value);
+
+  agentTask.value = agentFeatures[(index + 1) % agentFeatures.length]!.task;
+};
+
+const pickAgentTask = (task: typeof agentTask.value) => {
+  agentPicked.value = true;
+  agentTask.value = task;
+};
+
 // Demo placeholders: replace the university logos with real users before launch
+// Copied into public, so a change on another site can't break or swap them. The
+// backgrounds must be transparent, or dark mode inverts them into black boxes
 const logos = [
   {
-    src: "https://raw.githubusercontent.com/fairdataihub/logo/refs/heads/main/SVG/05_Main_Logo_W_Stacked_Text/Main-Logo-Black-Stroke-Transparent.svg",
+    src: "/images/logos/fair-data-innovations-hub.svg",
     alt: "FAIR Data Innovations Hub",
   },
   {
-    src: "https://lirp.cdn-website.com/5209b07d/dms3rep/multi/opt/logo-356w.png",
+    src: "/images/logos/california-medical-innovations-institute.png",
     alt: "California Medical Innovations Institute",
   },
   {
-    src: "https://3dtholdings.com/wp-content/uploads/2018/03/acculab-logo.png",
+    src: "/images/logos/acculab.png",
     alt: "AccuLab",
   },
   {
-    src: "https://3dtholdings.com/wp-content/themes/3dt-holdings/assets/images/logo.png",
+    src: "/images/logos/3dt-holdings.png",
     alt: "3DT Holdings",
   },
   {
-    src: "https://upload.wikimedia.org/wikipedia/commons/c/cc/University_of_California%2C_San_Diego_logo.svg",
+    src: "/images/logos/uc-san-diego.svg",
     alt: "UC San Diego",
   },
   {
-    src: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Stanford_wordmark_%282012%29.svg",
+    src: "/images/logos/stanford.svg",
     alt: "Stanford University",
   },
   {
-    src: "https://upload.wikimedia.org/wikipedia/commons/6/62/University_of_California%2C_San_Francisco_logo.svg",
+    src: "/images/logos/uc-san-francisco.svg",
     alt: "UC San Francisco",
   },
   {
-    src: "https://upload.wikimedia.org/wikipedia/commons/5/5d/MIT_logo_2003-2023.svg",
+    src: "/images/logos/mit.svg",
     alt: "Massachusetts Institute of Technology",
   },
   {
-    src: "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg",
+    src: "/images/logos/harvard.svg",
     alt: "Harvard University",
   },
 ];
@@ -676,53 +710,149 @@ const logos = [
       description="Already use an AI agent or a script? Give it access to the collections you choose, and let it do some of the legwork."
       :ui="{ title: 'text-balance' }"
     >
-      <ul class="grid gap-x-8 gap-y-12 lg:grid-cols-3">
-        <PictureFeature
-          v-for="{ task, ...feature } in agentFeatures"
-          :key="task"
-          v-bind="feature"
-          text-first
-        >
-          <PictureAgent :task="task" />
-        </PictureFeature>
-      </ul>
+      <!-- One picture beside the tasks, so this section doesn't repeat the
+        three columns above it -->
+      <div
+        ref="agents"
+        class="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-16"
+        @pointerenter="agentHovered = true"
+        @pointerleave="agentHovered = false"
+        @focusin="agentFocused = true"
+        @focusout="agentFocused = false"
+      >
+        <div class="flex flex-col gap-2 lg:self-end">
+          <button
+            v-for="feature in agentFeatures"
+            :key="feature.task"
+            type="button"
+            :aria-pressed="agentTask === feature.task"
+            class="relative flex items-start gap-3 overflow-hidden rounded-xl border p-4 text-left transition"
+            :class="
+              agentTask === feature.task
+                ? 'border-default bg-default shadow-sm'
+                : 'hover:bg-elevated/60 border-transparent'
+            "
+            @click="pickAgentTask(feature.task)"
+          >
+            <span
+              v-if="!agentPicked && agentTask === feature.task"
+              aria-hidden="true"
+              class="agent-timer bg-primary absolute inset-x-0 bottom-0 h-0.5 origin-left"
+              :class="agentsPaused && 'paused'"
+              @animationend="nextAgentTask"
+            />
 
-      <!-- Not in the section's links, which would come above the pictures -->
-      <div class="text-center">
-        <UButton
-          label="How agents work"
-          to="/docs#agents"
-          size="lg"
-          color="neutral"
-          variant="subtle"
-          trailing-icon="i-lucide-arrow-right"
-        />
+            <UIcon
+              :name="feature.icon"
+              class="mt-0.5 size-5 shrink-0"
+              :class="
+                agentTask === feature.task ? 'text-primary' : 'text-dimmed'
+              "
+            />
+
+            <span>
+              <span class="text-highlighted block font-semibold">
+                {{ feature.title }}
+              </span>
+
+              <span class="text-muted mt-1 block text-sm">
+                {{ feature.description }}
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <Transition
+          mode="out-in"
+          enter-active-class="transition duration-200 ease-out motion-reduce:transition-none"
+          enter-from-class="translate-y-1 opacity-0"
+          leave-active-class="transition duration-100 ease-in motion-reduce:transition-none"
+          leave-to-class="opacity-0"
+        >
+          <PictureAgent
+            :key="agentTask"
+            :task="agentTask"
+            class="h-72 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-80"
+          />
+        </Transition>
+
+        <!-- Below the picture on a phone, so the picture stays near the tasks -->
+        <div class="text-center lg:self-start lg:px-4 lg:text-left">
+          <UButton
+            label="How agents work"
+            to="/docs#agents"
+            size="lg"
+            color="neutral"
+            variant="subtle"
+            trailing-icon="i-lucide-arrow-right"
+          />
+        </div>
       </div>
     </UPageSection>
 
     <!-- Call to action -->
     <UPageSection>
-      <UPageCTA
-        title="Start connecting your research"
-        description="Create an account, set up a workspace and publish your first collection in minutes."
-        variant="subtle"
-        :links="[
-          {
-            label: loggedIn ? 'Go to dashboard' : 'Get started',
-            to: loggedIn ? '/dashboard' : '/signup',
-            size: 'lg',
-            trailingIcon: 'i-lucide-arrow-right',
-          },
-          {
-            label: 'Read the docs',
-            to: '/docs',
-            size: 'lg',
-            color: 'neutral',
-            variant: 'ghost',
-          },
-        ]"
-        class="overflow-hidden"
-      />
+      <!-- The hero's dots and glow, so the page ends the way it starts -->
+      <div class="relative isolate overflow-hidden rounded-lg">
+        <div
+          class="absolute inset-0 -z-10 bg-[radial-gradient(var(--ui-border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)] [background-size:22px_22px]"
+          aria-hidden="true"
+        />
+
+        <div
+          class="absolute top-1/2 left-1/2 -z-10 h-64 w-[40rem] max-w-full -translate-1/2 rounded-full bg-gradient-to-r from-amber-400/35 to-pink-500/35 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <UPageCTA
+          title="Start connecting your research"
+          description="Create an account, set up a workspace and publish your first collection in minutes."
+          variant="subtle"
+          :links="[
+            {
+              label: loggedIn ? 'Go to dashboard' : 'Get started',
+              to: loggedIn ? '/dashboard' : '/signup',
+              size: 'lg',
+              trailingIcon: 'i-lucide-arrow-right',
+            },
+            {
+              label: 'Read the docs',
+              to: '/docs',
+              size: 'lg',
+              color: 'neutral',
+              variant: 'ghost',
+            },
+          ]"
+          class="overflow-hidden"
+        />
+
+        <!-- Only where there is room beside the text -->
+        <PictureConstellation class="absolute inset-0 hidden xl:block" />
+      </div>
     </UPageSection>
   </div>
 </template>
+
+<style scoped>
+/* Fills over the time each task is shown. With reduced motion it never runs,
+   so the tasks don't move on by themselves */
+.agent-timer {
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-timer {
+    animation: agent-timer 6s linear;
+  }
+}
+
+.agent-timer.paused {
+  animation-play-state: paused;
+}
+
+@keyframes agent-timer {
+  to {
+    transform: scaleX(1);
+  }
+}
+</style>

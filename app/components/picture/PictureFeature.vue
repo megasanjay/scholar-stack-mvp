@@ -3,8 +3,6 @@
 defineProps<{
   description: string;
   icon: string;
-  /** Put the text above the picture instead of below it */
-  textFirst?: boolean;
   title: string;
 }>();
 </script>
@@ -14,7 +12,7 @@ defineProps<{
   <li class="mx-auto flex w-full max-w-md flex-col justify-between gap-5">
     <slot />
 
-    <div class="flex items-start gap-3" :class="textFirst && 'order-first'">
+    <div class="flex items-start gap-3">
       <UIcon :name="icon" class="text-primary mt-0.5 size-5 shrink-0" />
 
       <div>

@@ -14,10 +14,11 @@ const found = [
   { ...software, name: "Image analysis code" },
 ];
 
+// Not the paper's relations from higher up the page, so this shows something new
 const relations = [
-  { from: paper, label: "References", to: dataset },
-  { from: paper, label: "Cites", to: software },
-  { from: paper, label: "Describes", to: model },
+  { from: dataset, label: "Is supplement to", to: paper },
+  { from: model, label: "Is derived from", to: dataset },
+  { from: software, label: "Is source of", to: model },
 ];
 
 const draft = [
@@ -29,7 +30,7 @@ const draft = [
 
 <template>
   <div
-    class="border-default bg-default flex h-64 flex-col overflow-hidden rounded-2xl border text-left shadow-sm select-none"
+    class="border-default bg-default flex flex-col overflow-hidden rounded-2xl border text-left shadow-sm select-none"
     :class="task !== 'gather' && 'justify-center p-5'"
     aria-hidden="true"
   >
