@@ -108,15 +108,8 @@ const identifierTypeDeprecated = computed(() =>
   isIdentifierTypeDeprecated(resource.value?.identifierType),
 );
 
-const buildIdentifierUrl = (type?: string | null, identifier?: string) => {
-  if (!type || !identifier || isHijackedIdentifierType(type)) {
-    return undefined;
-  }
-
-  return type === "url"
-    ? safeHttpUrl(identifier)
-    : `https://identifiers.org/${type}/${identifier}`;
-};
+const buildIdentifierUrl = (type?: string | null, identifier?: string) =>
+  type && identifier ? identifierLink(type, identifier) : undefined;
 
 const identifierUrl = computed(() =>
   buildIdentifierUrl(
@@ -362,7 +355,7 @@ const newIdentifierPreviewUrl = computed(() => {
   return buildIdentifierUrl(state.identifierType, savedIdentifier.value);
 });
 
-// Show where the link lands; the href still goes through identifiers.org
+// Show where the link lands; the href itself may go through a resolver
 const newIdentifierDisplayUrl = computed(() =>
   newIdentifierPreviewUrl.value
     ? (getProviderUrl(state.identifierType, savedIdentifier.value) ??

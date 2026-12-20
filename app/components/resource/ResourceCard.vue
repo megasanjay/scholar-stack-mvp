@@ -77,17 +77,9 @@ const detailPath = computed(
 const identifierUrl = computed(() => {
   const { identifier, identifierType } = props.resource;
 
-  if (
-    !identifier ||
-    !identifierType ||
-    isHijackedIdentifierType(identifierType)
-  ) {
-    return undefined;
-  }
-
-  return identifierType === "url"
-    ? safeHttpUrl(identifier)
-    : `https://identifiers.org/${identifierType}/${identifier}`;
+  return identifier && identifierType
+    ? identifierLink(identifierType, identifier)
+    : undefined;
 });
 
 const status = computed(() => {

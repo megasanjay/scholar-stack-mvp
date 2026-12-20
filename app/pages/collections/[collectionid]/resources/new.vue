@@ -117,11 +117,7 @@ const {
 });
 
 const identifierPreviewUrl = computed(() => {
-  if (
-    !state.identifierType ||
-    !state.identifier ||
-    isHijackedIdentifierType(state.identifierType)
-  ) {
+  if (!state.identifierType || !state.identifier) {
     return undefined;
   }
 
@@ -129,12 +125,10 @@ const identifierPreviewUrl = computed(() => {
     return undefined;
   }
 
-  return state.identifierType === "url"
-    ? safeHttpUrl(savedIdentifier.value)
-    : `https://identifiers.org/${state.identifierType}/${savedIdentifier.value}`;
+  return identifierLink(state.identifierType, savedIdentifier.value);
 });
 
-// Show where the link lands; the href still goes through identifiers.org
+// Show where the link lands; the href itself may go through a resolver
 const identifierDisplayUrl = computed(() =>
   identifierPreviewUrl.value
     ? (getProviderUrl(state.identifierType, savedIdentifier.value) ??

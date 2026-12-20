@@ -1,5 +1,6 @@
 import PREFIX_JSON from "../../app/assets/json/prefix.json";
 import { isHijackedIdentifierType } from "./hijackedIdentifierTypes";
+import { IDENTIFIER_LINK_OVERRIDES } from "./identifierLinkOverrides";
 import { isValidOrcid } from "./orcid";
 import { isValidRor } from "./ror";
 
@@ -448,8 +449,28 @@ const RESOLVERS: Record<string, string> = {
 };
 
 /**
+ * Put an identifier into a provider's URL pattern. The patterns already spell
+ * out an embedded prefix (…chebiId=CHEBI:{$id}), so {$id} takes the identifier
+ * without it.
+ */
+export const fillUrlPattern = (
+  urlPattern: string,
+  identifierType: string,
+  identifier: string,
+): string => {
+  const prefix = `${identifierType}:`;
+  const localId = identifier.toLowerCase().startsWith(prefix.toLowerCase())
+    ? identifier.slice(prefix.length)
+    : identifier;
+
+  // A function, so "$" in an identifier is not read as a replacement pattern
+  return urlPattern.replace("{$id}", () => localId);
+};
+
+/**
  * A resolvable web address for an identifier, safe to use as a URI in exported
- * metadata: characters like spaces and "#" in a DOI are encoded.
+ * metadata: characters like spaces and "#" in a DOI are encoded. Every link to an
+ * identifier should come from here, so that overrides and hijacked types apply.
  * @returns undefined for a `url` that isn't http(s), or a type whose site was
  * hijacked
  */
@@ -470,6 +491,12 @@ export const identifierLink = (
   )
     .replace(/#/g, "%23")
     .replace(/\?/g, "%3F");
+
+  const override = IDENTIFIER_LINK_OVERRIDES[identifierType];
+
+  if (override) {
+    return fillUrlPattern(override.urlPattern, identifierType, encoded);
+  }
 
   return `${RESOLVERS[identifierType] ?? `https://identifiers.org/${identifierType}/`}${encoded}`;
 };

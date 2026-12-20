@@ -361,11 +361,7 @@ const selectedIdentifierType = computed(() =>
 const externalTargetPreviewUrl = computed(() => {
   const target = form.externalTarget.trim();
 
-  if (
-    !form.targetType ||
-    !target ||
-    isHijackedIdentifierType(form.targetType)
-  ) {
+  if (!form.targetType || !target) {
     return undefined;
   }
 
@@ -373,12 +369,10 @@ const externalTargetPreviewUrl = computed(() => {
     return undefined;
   }
 
-  return form.targetType === "url"
-    ? safeHttpUrl(target)
-    : `https://identifiers.org/${form.targetType}/${target}`;
+  return identifierLink(form.targetType, target);
 });
 
-// Show where the link lands; the href still goes through identifiers.org
+// Show where the link lands; the href itself may go through a resolver
 const externalTargetDisplayUrl = computed(() =>
   externalTargetPreviewUrl.value
     ? (getProviderUrl(form.targetType, form.externalTarget.trim()) ??
@@ -387,11 +381,9 @@ const externalTargetDisplayUrl = computed(() =>
 );
 
 const externalRelationUrl = (relation: AllRelationsItem) =>
-  relation.targetType === "url"
-    ? safeHttpUrl(relation.target)
-    : isHijackedIdentifierType(relation.targetType)
-      ? undefined
-      : `https://identifiers.org/${relation.targetType}:${relation.target}`;
+  relation.targetType && relation.target
+    ? identifierLink(relation.targetType, relation.target)
+    : undefined;
 
 /**
  * The relation as a sentence, so the direction of the relationship is clear.

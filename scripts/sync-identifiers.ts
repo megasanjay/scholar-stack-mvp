@@ -6,11 +6,13 @@
  *
  * Both modes also write scripts/reports/identifiers-org-issues.md (gitignored):
  * registry entries that look wrong upstream, ready to report to identifiers.org.
+ * They also warn when the registry has changed a type whose link we override.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { z } from "zod";
+import { IDENTIFIER_LINK_OVERRIDES } from "../shared/utils/identifierLinkOverrides";
 import {
   findResourceSubType,
   findResourceType,
@@ -197,6 +199,54 @@ const checkExampleOverrides = (prefixes: Prefix[]) => {
   }
 };
 
+/**
+ * Point out link overrides whose registry entry is not what it was when the
+ * override was written: identifiers.org may have fixed the link. This compares
+ * with the override itself, not prefix.json, so it repeats until reviewed.
+ */
+const checkLinkOverrides = (prefixes: Prefix[]) => {
+  const byValue = new Map(prefixes.map((p) => [p.value, p]));
+
+  const notices = Object.entries(IDENTIFIER_LINK_OVERRIDES).flatMap(
+    ([value, { registryUrlPatterns, urlPattern }]) => {
+      const prefix = byValue.get(value);
+
+      if (!prefix) {
+        return [`  ${value}: no longer in the registry`];
+      }
+
+      const before = registryUrlPatterns.toSorted();
+      const now = prefix.resources
+        .filter((r) => !r.deprecated)
+        .map((r) => r.urlPattern)
+        .toSorted();
+
+      const lines = [
+        ...(prefix.deprecated ? ["    now deprecated"] : []),
+        ...(isDeepStrictEqual(before, now)
+          ? []
+          : [
+              `    registry was: ${before.join(", ") || "(none)"}`,
+              `    registry now: ${now.join(", ") || "(none)"}`,
+            ]),
+      ];
+
+      return lines.length > 0
+        ? [`  ${value}`, ...lines, `    our override: ${urlPattern}`]
+        : [];
+    },
+  );
+
+  if (notices.length > 0) {
+    console.warn(
+      "\nWarning: identifiers.org changed types we override. Check whether shared/utils/identifierLinkOverrides.ts still needs them.",
+    );
+    console.warn(notices.join("\n"));
+  } else {
+    console.log("No registry changes to the types with a link override");
+  }
+};
+
 const diffPrefixes = (current: Prefix[], next: Prefix[]) => {
   const currentByValue = new Map(current.map((p) => [p.value, p]));
   const nextValues = new Set(next.map((p) => p.value));
@@ -320,6 +370,7 @@ const main = async () => {
 
   checkResourceTypes(next);
   checkExampleOverrides(next);
+  checkLinkOverrides(next);
 
   const { added, changed, removed } = diffPrefixes(current, next);
 

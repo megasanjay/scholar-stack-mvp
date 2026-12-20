@@ -153,18 +153,10 @@ const toggleDetails = (id: string) => {
     : [...openDetails.value, id];
 };
 
-/** Where a resource identifier resolves to, or undefined if it isn't safe to open */
-const resolveIdentifier = (type: string, value: string) =>
-  type === "url"
-    ? safeHttpUrl(value)
-    : isHijackedIdentifierType(type)
-      ? undefined
-      : `https://identifiers.org/${type}/${value}`;
-
 /** The page a resource lives at, skipping the identifiers.org redirect */
 const targetUrl = (type: string, value: string) =>
   (type === "url" ? undefined : getProviderUrl(type, value)) ??
-  resolveIdentifier(type, value);
+  identifierLink(type, value);
 
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
 const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
@@ -689,7 +681,7 @@ const schemaNodes = computed(() => {
         "@type": "CreativeWork",
         name: resource.title || "Untitled resource",
         description: resource.description || undefined,
-        url: resolveIdentifier(resource.identifierType, resource.identifier),
+        url: identifierLink(resource.identifierType, resource.identifier),
         additionalType: resourceType(resource.resourceType).label,
       })),
       sameAs: website.value?.url,
@@ -2325,13 +2317,13 @@ const citation = computed(() => {
 
                                 <ULink
                                   v-if="
-                                    resolveIdentifier(
+                                    identifierLink(
                                       resource.identifierType,
                                       resource.identifier,
                                     )
                                   "
                                   :to="
-                                    resolveIdentifier(
+                                    identifierLink(
                                       resource.identifierType,
                                       resource.identifier,
                                     )
@@ -2363,7 +2355,7 @@ const citation = computed(() => {
                                   icon="i-lucide-copy"
                                   aria-label="Copy link"
                                   :disabled="
-                                    !resolveIdentifier(
+                                    !identifierLink(
                                       resource.identifierType,
                                       resource.identifier,
                                     )
@@ -2385,13 +2377,13 @@ const citation = computed(() => {
                                 size="sm"
                                 trailing-icon="i-lucide-arrow-up-right"
                                 :to="
-                                  resolveIdentifier(
+                                  identifierLink(
                                     resource.identifierType,
                                     resource.identifier,
                                   )
                                 "
                                 :disabled="
-                                  !resolveIdentifier(
+                                  !identifierLink(
                                     resource.identifierType,
                                     resource.identifier,
                                   )
@@ -2666,13 +2658,13 @@ const citation = computed(() => {
 
                             <ULink
                               v-if="
-                                resolveIdentifier(
+                                identifierLink(
                                   relation.targetType,
                                   relation.target,
                                 )
                               "
                               :to="
-                                resolveIdentifier(
+                                identifierLink(
                                   relation.targetType,
                                   relation.target,
                                 )

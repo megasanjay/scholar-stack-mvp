@@ -54,23 +54,10 @@ const navigateToResource = () => {
     const identifierType = i.split(":")[0] ?? "";
     const identifier = i.substring(identifierType.length + 1);
 
-    if (isHijackedIdentifierType(identifierType)) {
-      return;
-    }
+    const link = identifierLink(identifierType, identifier);
 
-    if (identifierType === "url") {
-      if (!isSafeHttpUrl(identifier)) {
-        return;
-      }
-
-      navigateTo(identifier, {
-        external: true,
-        open: {
-          target: "_blank",
-        },
-      });
-    } else {
-      navigateTo(`https://identifiers.org/${identifierType}:${identifier}`, {
+    if (link) {
+      navigateTo(link, {
         external: true,
         open: {
           target: "_blank",

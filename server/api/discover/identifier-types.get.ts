@@ -27,7 +27,10 @@ const identifierTypes = PREFIX_JSON.filter(
     kind: subType?.label ?? resourceType?.label ?? "Any kind",
     label,
     value,
-    websiteUrl: safeHttpUrl(provider?.resourceHomeUrl) ?? null,
+    websiteUrl:
+      safeHttpUrl(
+        IDENTIFIER_LINK_OVERRIDES[value]?.homeUrl ?? provider?.resourceHomeUrl,
+      ) ?? null,
   };
 });
 

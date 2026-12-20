@@ -56,7 +56,8 @@ export const identifierTypeOptions = PREFIX_JSON.toSorted(
 /**
  * The provider page identifiers.org is expected to redirect this identifier
  * to: the official resource if there is one, else the first one that is not
- * deprecated. For showing and copying; links still go through identifiers.org.
+ * deprecated. An override in identifierLinkOverrides.ts comes first. For showing
+ * and copying; links come from identifierLink.
  * @returns the provider URL, or undefined if the type has no usable resource or
  * its site was hijacked
  */
@@ -72,6 +73,14 @@ export const getProviderUrl = (
     return undefined;
   }
 
+  const override = IDENTIFIER_LINK_OVERRIDES[identifierType];
+
+  if (override) {
+    return safeHttpUrl(
+      fillUrlPattern(override.urlPattern, identifierType, identifier),
+    );
+  }
+
   const resources =
     findIdentifierType(identifierType)?.resources.filter(
       (r) => !r.deprecated,
@@ -82,12 +91,7 @@ export const getProviderUrl = (
     return undefined;
   }
 
-  // urlPatterns already spell out an embedded prefix (…chebiId=CHEBI:{$id}),
-  // so {$id} takes the identifier without it
-  const prefix = `${identifierType}:`;
-  const localId = identifier.toLowerCase().startsWith(prefix.toLowerCase())
-    ? identifier.slice(prefix.length)
-    : identifier;
-
-  return safeHttpUrl(resource.urlPattern.replace("{$id}", localId));
+  return safeHttpUrl(
+    fillUrlPattern(resource.urlPattern, identifierType, identifier),
+  );
 };
