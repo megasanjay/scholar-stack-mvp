@@ -45,6 +45,7 @@ const ACTIVITY_LABELS = {
   "member.leave": "left the workspace",
   "member.remove": "removed {person} from the workspace",
   "owner.promote": "left, which made {person} the owner",
+  "owner.transfer": "transferred ownership to {person}",
   "workspace.create": "created the workspace",
   "workspace.update": "edited the workspace's details",
   "workspaceAdmin.add": "made {person} a workspace admin",

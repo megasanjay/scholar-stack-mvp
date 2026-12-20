@@ -236,33 +236,6 @@ const importCollection = async () => {
     importLoading.value = false;
   }
 };
-
-/**
- * Delete workspace
- */
-const deleteModalOpen = ref(false);
-const deleteConfirmText = ref("");
-
-const deleteConfirmed = computed(
-  () =>
-    !!workspace.value?.title &&
-    deleteConfirmText.value.trim() === workspace.value.title,
-);
-
-watch(deleteModalOpen, (open) => {
-  if (!open) deleteConfirmText.value = "";
-});
-
-const deleteWorkspace = () => {
-  toast.add({
-    title: "Not implemented",
-    color: "error",
-    description: "Deleting workspaces isn't available yet",
-    icon: "i-lucide-circle-alert",
-  });
-
-  deleteModalOpen.value = false;
-};
 </script>
 
 <template>
@@ -273,7 +246,7 @@ const deleteWorkspace = () => {
       variant="subtle"
       icon="i-lucide-lock"
       title="View only"
-      description="Only workspace owners can change these settings."
+      description="Only the workspace owner can change its details."
     />
 
     <!-- Summary -->
@@ -505,89 +478,6 @@ const deleteWorkspace = () => {
         >
           Import collection
         </UButton>
-      </div>
-    </section>
-
-    <!-- Danger zone -->
-    <section class="flex flex-col gap-3">
-      <h2 class="text-lg font-semibold text-(--ui-error)">Danger zone</h2>
-
-      <div
-        class="flex flex-col gap-4 rounded-xl border border-(--ui-error)/30 bg-(--ui-bg) p-6 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div class="flex flex-col gap-1">
-          <span class="font-medium">Delete this workspace</span>
-
-          <p class="text-sm text-(--ui-text-muted)">
-            <template v-if="isPersonal">
-              Your personal workspace can't be deleted.
-            </template>
-
-            <template v-else>
-              Permanently remove this workspace. Collections and resources are
-              not deleted, but you will lose access to them.
-            </template>
-          </p>
-        </div>
-
-        <UModal
-          v-model:open="deleteModalOpen"
-          title="Delete workspace"
-          :ui="{ footer: 'justify-end' }"
-        >
-          <UButton
-            color="error"
-            variant="soft"
-            icon="i-lucide-trash-2"
-            class="shrink-0"
-            :disabled="isPersonal || !isOwner"
-          >
-            Delete workspace
-          </UButton>
-
-          <template #body>
-            <div class="flex flex-col gap-4">
-              <UAlert
-                color="error"
-                variant="subtle"
-                icon="i-lucide-triangle-alert"
-                title="This action cannot be undone"
-                description="Collections and resources in this workspace are not deleted, but you and your team will lose access to them."
-              />
-
-              <UFormField
-                :label="`Type “${workspace?.title}” to confirm`"
-                name="confirm"
-              >
-                <UInput
-                  v-model="deleteConfirmText"
-                  :placeholder="workspace?.title"
-                  autocomplete="off"
-                  class="w-full"
-                />
-              </UFormField>
-            </div>
-          </template>
-
-          <template #footer>
-            <UButton
-              color="neutral"
-              variant="ghost"
-              @click="deleteModalOpen = false"
-            >
-              Cancel
-            </UButton>
-
-            <UButton
-              color="error"
-              icon="i-lucide-trash-2"
-              :disabled="!deleteConfirmed"
-              @click="deleteWorkspace"
-            >
-              Delete workspace
-            </UButton>
-          </template>
-        </UModal>
       </div>
     </section>
   </div>

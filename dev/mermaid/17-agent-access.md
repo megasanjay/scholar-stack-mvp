@@ -96,7 +96,7 @@ The review request's notification opens the draft filtered to what agents change
 - A collection that moves to another workspace is out of reach, even if it was chosen.
 - They last at most a year. Revoking deletes the row, and the token stops working at once.
 - Owners and admins see and can revoke every token in the workspace; members only their own.
-- For an organization, an admin creates the token, and it stops working if they leave. There are no separate bot accounts yet.
+- For an organization, an admin creates the token, and it is deleted if they leave. There are no separate bot accounts yet.
 
 ## What is recorded
 

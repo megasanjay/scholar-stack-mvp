@@ -46,6 +46,9 @@ const inviteLoading = ref(false);
 
 const selectedMember = ref<string | null>(null);
 
+const transferTarget = ref<{ id: string; name: string } | null>(null);
+const transferLoading = ref(false);
+
 const activeTab = ref("members");
 const filterText = ref("");
 
@@ -74,6 +77,9 @@ const canManage = computed(
     workspacePermission.value === "owner" ||
     workspacePermission.value === "admin",
 );
+
+// Only the owner can change roles or hand the workspace over
+const isOwner = computed(() => workspacePermission.value === "owner");
 
 const canInvite = computed(() => !personalWorkspace.value && canManage.value);
 
@@ -122,13 +128,18 @@ const tabItems = computed(() => [
     label: "Members",
     value: "members",
   },
-  {
-    badge: invitationList.value.length,
-    disabled: personalWorkspace.value,
-    icon: "i-lucide-mail",
-    label: "Pending invitations",
-    value: "invitations",
-  },
+  // Only owners and admins can see who was invited
+  ...(canManage.value
+    ? [
+        {
+          badge: invitationList.value.length,
+          disabled: personalWorkspace.value,
+          icon: "i-lucide-mail",
+          label: "Pending invitations",
+          value: "invitations",
+        },
+      ]
+    : []),
 ]);
 
 const roleMeta: Record<
@@ -156,7 +167,24 @@ const generateManageOptions = (memberId: string) => {
   }
 
   const roleOptions = [
-    ...(canManage.value && targetMember.role === "member"
+    ...(isOwner.value &&
+    !personalWorkspace.value &&
+    targetMember.role === "admin"
+      ? [
+          {
+            icon: "i-lucide-crown",
+            key: "transferOwnership",
+            label: "Transfer ownership",
+            onSelect: () => {
+              transferTarget.value = {
+                id: targetMember.id,
+                name: targetMember.name?.trim() || "Anonymous user",
+              };
+            },
+          },
+        ]
+      : []),
+    ...(isOwner.value && targetMember.role === "member"
       ? [
           {
             disabled:
@@ -171,7 +199,9 @@ const generateManageOptions = (memberId: string) => {
           },
         ]
       : []),
-    ...(targetMember.role === "admin" && targetMember.id !== currentMember.id
+    ...(isOwner.value &&
+    targetMember.role === "admin" &&
+    targetMember.id !== currentMember.id
       ? [
           {
             icon: "i-lucide-shield-minus",
@@ -350,6 +380,51 @@ const manageMember = async (key: string) => {
   }
 };
 
+const transferOwnership = async () => {
+  if (!transferTarget.value) {
+    return;
+  }
+
+  const { id, name } = transferTarget.value;
+
+  transferLoading.value = true;
+
+  await $fetch(`/api/workspaces/${workspaceid}/members/owner`, {
+    body: { userid: id },
+    method: "POST",
+  })
+    .then(async () => {
+      toast.add({
+        title: "Ownership transferred",
+        color: "success",
+        description: `${name} now owns this workspace. You are an admin.`,
+        icon: "i-lucide-circle-check",
+      });
+
+      transferTarget.value = null;
+
+      // Your own role changed too
+      await Promise.all([
+        refreshMembers(),
+        refreshNuxtData(`workspace-permission-${workspaceid}`),
+      ]);
+    })
+    .catch((err) => {
+      console.log(err);
+
+      toast.add({
+        title: "Something went wrong",
+        color: "error",
+        description:
+          err.data?.statusMessage || "We couldn't transfer this workspace",
+        icon: "i-lucide-circle-alert",
+      });
+    })
+    .finally(() => {
+      transferLoading.value = false;
+    });
+};
+
 const cancelInvitation = async (memberId: string) => {
   permissionChangeLoading.value = memberId;
 
@@ -438,7 +513,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <UPageBody>
         <div class="flex flex-col gap-8">
           <!-- Stats -->
-          <div class="grid grid-cols-3 gap-4">
+          <div
+            class="grid gap-4"
+            :class="canManage ? 'grid-cols-3' : 'grid-cols-2'"
+          >
             <div
               class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
             >
@@ -468,6 +546,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             </div>
 
             <div
+              v-if="canManage"
               class="flex flex-col gap-1 rounded-xl border border-(--ui-border) p-4"
             >
               <span
@@ -744,5 +823,33 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </div>
       </UPageBody>
     </UPage>
+
+    <UModal
+      :open="!!transferTarget"
+      title="Transfer ownership?"
+      :description="`${transferTarget?.name ?? ''} will own this workspace, and you will become an admin. Only the new owner can transfer it back.`"
+      :dismissible="!transferLoading"
+      :ui="{ footer: 'justify-end' }"
+      @update:open="(open: boolean) => !open && (transferTarget = null)"
+    >
+      <template #footer>
+        <UButton
+          color="neutral"
+          variant="ghost"
+          :disabled="transferLoading"
+          @click="transferTarget = null"
+        >
+          Cancel
+        </UButton>
+
+        <UButton
+          color="error"
+          :loading="transferLoading"
+          @click="transferOwnership"
+        >
+          Transfer ownership
+        </UButton>
+      </template>
+    </UModal>
   </UContainer>
 </template>

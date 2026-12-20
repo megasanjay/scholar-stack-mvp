@@ -15,12 +15,10 @@ flowchart TD
   Ctx --> WM{"WorkspaceMember row<br/>for that workspace?"}
   WM -- "owner / admin" --> CAdmin["Collection ADMIN"]
   WM -- member --> CA{"CollectionAccess row?"}
-  WM -- "not a member" --> CA2{"CollectionAccess row?"}
+  WM -- "not a member" --> Deny["401 or 403"]
   CA -- admin --> CAdmin
   CA -- editor --> CEditor["Collection EDITOR"]
   CA -- "viewer / none" --> CViewer["Collection VIEWER<br/>(any workspace member can view)"]
-  CA2 -- "admin / editor / viewer" --> CViewer2["VIEWER only via<br/>collectionMinViewerPermission"]
-  CA2 -- none --> Deny["401"]
 ```
 
 ## Checks used by routes
@@ -33,14 +31,14 @@ flowchart LR
     WMo["workspaceMinOwnerPermission<br/>owner"]
   end
   subgraph Collection checks
-    CMv["collectionMinViewerPermission<br/>workspace member OR any CollectionAccess"]
+    CMv["collectionMinViewerPermission<br/>workspace member"]
     CMe["collectionMinEditorPermission<br/>ws owner/admin OR access admin/editor"]
     CMa["collectionMinAdminPermission<br/>ws owner/admin OR access admin"]
   end
 
-  WMm --> r1["GET workspace, members, hidden list<br/>POST create collection"]
-  WMa --> r2["invite / remove members, cancel invites<br/>import collection<br/>list + answer move requests<br/>create / cancel a collection move request"]
-  WMo --> r3["edit workspace<br/>promote / demote workspace admins<br/>delete never-published collection"]
+  WMm --> r1["GET workspace, members, hidden list<br/>POST create or import collection"]
+  WMa --> r2["invite / remove members, cancel invites<br/>list + answer move requests"]
+  WMo --> r3["edit workspace<br/>promote / demote workspace admins<br/>transfer ownership to an admin<br/>create / cancel a collection move request<br/>delete never-published collection"]
   CMv --> r4["GET collection, version, resources, relations,<br/>creators, members, validate<br/>hide / unhide on own dashboard"]
   CMe --> r5["add / edit / delete resources<br/>new resource version<br/>add / edit / delete relations<br/>edit creators, changelog"]
   CMa --> r6["publish, discard draft<br/>edit collection settings<br/>add / remove editors, promote to admin<br/>view move request"]
@@ -50,17 +48,17 @@ Agent tokens go through the same viewer and editor checks as the user they act a
 
 ## Role matrix
 
-| Action                                      | WS owner | WS admin | WS member + coll. admin | WS member + coll. editor | WS member (no access row) |
-| ------------------------------------------- | :------: | :------: | :---------------------: | :----------------------: | :-----------------------: |
-| View collection                             |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
-| Edit draft (resources, relations, creators) |    ✅    |    ✅    |           ✅            |            ✅            |            ❌             |
-| Publish / discard draft / settings          |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
-| Manage collection team                      |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
-| Create collection                           |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
-| Request a collection move                   |    ✅    |    ✅    |           ❌            |            ❌            |            ❌             |
-| Invite / remove workspace members           |    ✅    |    ✅    |           ❌            |            ❌            |            ❌             |
-| Delete never-published collection           |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
-| Edit workspace, manage WS admins            |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
+| Action                                               | WS owner | WS admin | WS member + coll. admin | WS member + coll. editor | WS member (no access row) |
+| ---------------------------------------------------- | :------: | :------: | :---------------------: | :----------------------: | :-----------------------: |
+| View collection                                      |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
+| Edit draft (resources, relations, creators)          |    ✅    |    ✅    |           ✅            |            ✅            |            ❌             |
+| Publish / discard draft / settings                   |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
+| Manage collection team                               |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
+| Create or import collection                          |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
+| Request a collection move                            |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
+| Invite / remove workspace members                    |    ✅    |    ✅    |           ❌            |            ❌            |            ❌             |
+| Delete never-published collection                    |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
+| Edit workspace, manage WS admins, transfer ownership |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
 
 ## Collection team changes
 

@@ -7,8 +7,8 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
-  // Check workspace admin permission
-  await workspaceMinAdminPermission(event);
+  // Anyone who can create a collection here can import one
+  await workspaceMinMemberPermission(event);
 
   const { workspaceid } = event.context.params as { workspaceid: string };
 

@@ -1,7 +1,7 @@
 export default defineEventHandler(async (event) => {
   await requireUserSession(event);
 
-  await workspaceMinMemberPermission(event);
+  const role = await workspaceMinMemberPermission(event);
 
   const { workspaceid } = event.context.params as { workspaceid: string };
 
@@ -10,9 +10,13 @@ export default defineEventHandler(async (event) => {
     where: { workspaceId: workspaceid },
   });
 
-  const invitedMembers = await prisma.invite.findMany({
-    where: { workspaceId: workspaceid },
-  });
+  // Only the people who manage invitations see who was invited
+  const invitedMembers =
+    role === "member"
+      ? []
+      : await prisma.invite.findMany({
+          where: { workspaceId: workspaceid },
+        });
 
   return {
     invitedMembers: invitedMembers.map((member) => ({

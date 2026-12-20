@@ -53,12 +53,6 @@ const {
 
 const isAdmin = computed(() => collectionPermission.value === "admin");
 
-const canManageWorkspace = computed(
-  () =>
-    workspacePermission.value === "owner" ||
-    workspacePermission.value === "admin",
-);
-
 const isWorkspaceOwner = computed(() => workspacePermission.value === "owner");
 
 const hasUnpublishedChanges = computed(
@@ -568,7 +562,7 @@ const resetDraftVersion = async () => {
 /**
  * Move collection
  *
- * Owners and admins of the current workspace can ask to move it into another
+ * The owner of the current workspace can ask to move it into another
  * workspace they belong to. That workspace's owners and admins approve it,
  * unless the requester is one of them, in which case it moves right away.
  */
@@ -1352,8 +1346,8 @@ const deleteCollection = async () => {
             <span class="font-medium">Move to another workspace</span>
 
             <p class="text-sm text-(--ui-text-muted)">
-              <template v-if="!canManageWorkspace && !pendingMove?.moveRequest">
-                Only workspace owners and administrators can move collections.
+              <template v-if="!isWorkspaceOwner && !pendingMove?.moveRequest">
+                Only the workspace owner can move collections.
               </template>
 
               <template v-else-if="pendingMove?.moveRequest">
@@ -1387,7 +1381,7 @@ const deleteCollection = async () => {
             icon="i-lucide-x"
             class="shrink-0"
             :loading="cancelMoveLoading"
-            :disabled="!canManageWorkspace"
+            :disabled="!isWorkspaceOwner"
             @click="cancelMoveRequest"
           >
             Cancel request
@@ -1404,7 +1398,7 @@ const deleteCollection = async () => {
               variant="soft"
               icon="i-lucide-folder-input"
               class="shrink-0"
-              :disabled="!canManageWorkspace || moveTargetOptions.length === 0"
+              :disabled="!isWorkspaceOwner || moveTargetOptions.length === 0"
             >
               Move collection
             </UButton>

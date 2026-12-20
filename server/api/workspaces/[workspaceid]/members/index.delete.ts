@@ -139,6 +139,12 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    // Their agents already stop working. Without this, the tokens would work
+    // again if the user is ever re-added.
+    await tx.agentToken.deleteMany({
+      where: { userId: userid, workspaceId: workspaceid },
+    });
+
     await logActivity(tx, event, {
       workspaceId: workspaceid,
       ...(userid === loggedInUserId

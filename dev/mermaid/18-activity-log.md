@@ -49,6 +49,7 @@ sequenceDiagram
 | `member.join`, `member.leave`, `member.remove` | Someone joins (accepting an invitation, or signing up with one), leaves or is removed | None                                                   |
 | `workspaceAdmin.add`, `workspaceAdmin.remove`  | An admin is added or removed                                                          | None                                                   |
 | `owner.promote`                                | The only owner deletes their account and an admin takes over                          | None                                                   |
+| `owner.transfer`                               | The owner hands the workspace to an admin                                             | None                                                   |
 | `agentToken.create`, `agentToken.revoke`       | An agent is given access, or loses it                                                 | Token name, and on create its collections and lifetime |
 | `collection.createIn`, `collection.importIn`   | A collection is created or imported                                                   | Title                                                  |
 | `collection.publishIn`                         | A collection in it is published                                                       | Title and the version's name                           |

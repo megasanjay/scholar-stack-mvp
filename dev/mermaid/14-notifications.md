@@ -9,6 +9,7 @@ flowchart LR
     a5["Invitation accepted"] --> n5["→ WS owners/admins"]
     a2["Member removed by someone else"] --> n2["→ removed user"]
     a3["Promoted to WS admin"] --> n3["→ that user"]
+    a6["Made WS owner by a transfer"] --> n6["→ that user"]
     a4["WS admin removed"] --> n4["→ that user"]
   end
   subgraph Collection team

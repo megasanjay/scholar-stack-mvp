@@ -1,18 +1,18 @@
 # Moving a collection to another workspace
 
-Owners and admins of the collection's current workspace can move it to another workspace they belong to. If they are also an owner or admin of the destination, the move happens at once; otherwise the destination's owners and admins approve it.
+Only the owner of the collection's current workspace can move it, to another workspace they belong to. Moving takes it away from everyone else, like deleting it, so admins can't. If they are also an owner or admin of the destination, the move happens at once; otherwise the destination's owners and admins approve it.
 
 ```mermaid
 sequenceDiagram
   autonumber
-  actor R as Requester<br/>(admin of source WS)
+  actor R as Requester<br/>(owner of source WS)
   participant API as POST collections/:id/move-request
   participant DB as Postgres
   actor D as Destination admins/owners
   participant DAPI as POST workspaces/:to/move-requests/:rid
 
   R->>API: { workspaceId: to }
-  API->>API: workspaceMinAdminPermission on source
+  API->>API: workspaceMinOwnerPermission on source
   alt to == current workspace
     API-->>R: 400
   else requester not a member of destination
@@ -54,7 +54,7 @@ stateDiagram-v2
   [*] --> accepted: requester is admin/owner<br/>of destination (instant move)
   pending --> accepted: destination admin accepts
   pending --> declined: destination admin declines
-  pending --> cancelled: source admin withdraws<br/>(DELETE move-request)
+  pending --> cancelled: source owner withdraws<br/>(DELETE move-request)
   pending --> cancelled: accept attempted after<br/>collection moved elsewhere
   accepted --> [*]
   declined --> [*]

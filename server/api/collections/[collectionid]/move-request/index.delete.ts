@@ -1,7 +1,7 @@
 /**
  * Withdraw the collection's pending move request.
- * Any owner or admin of the collection's current workspace can withdraw it,
- * not just the person who asked.
+ * Only the owner of the collection's current workspace can, even if someone
+ * else asked before the workspace changed hands.
  */
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);
@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
-  await workspaceMinAdminPermission(event);
+  await workspaceMinOwnerPermission(event);
 
   const { collectionId } = await collectionContext(event);
 
@@ -73,7 +73,7 @@ export default defineEventHandler(async (event) => {
     if (pendingRequest.requesterId !== userId) {
       notifications.push({
         title: "Move request withdrawn",
-        body: `Another admin of ${pendingRequest.fromWorkspace.title} withdrew your request to move "${collectionTitle}".`,
+        body: `The owner of ${pendingRequest.fromWorkspace.title} withdrew your request to move "${collectionTitle}".`,
         type: "warning",
         url: `/collections/${collectionId}/settings`,
         userId: pendingRequest.requesterId,

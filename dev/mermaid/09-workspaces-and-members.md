@@ -15,7 +15,7 @@ flowchart TD
   T1 --> C2["CollectionAccess: creator = admin"]
   T1 --> C3["collectionNewVersion → empty Draft<br/>with title + description"]
 
-  PW & OW --> Imp["POST /api/workspaces/:id/collection-import<br/>(workspace admin)"]
+  PW & OW --> Imp["POST /api/workspaces/:id/collection-import<br/>(any member)"]
   Imp --> V["zod: must be this app's JSON export<br/>(format + formatVersion markers)<br/>validate identifiers"]
   V --> T2["$transaction: Collection + admin access +<br/>Draft with metadata, resources, relations"]
 ```
@@ -47,7 +47,7 @@ sequenceDiagram
   end
 ```
 
-Someone with an account accepts or declines on their dashboard (`GET /api/user/invites`, `POST /api/user/invites/:workspaceid`). Someone without one joins when they sign up with the invited email. Both go through `redeemWorkspaceInvites`. Pending invites are listed in `GET members` and can be cancelled with `DELETE members/invitation`.
+Someone with an account accepts or declines on their dashboard (`GET /api/user/invites`, `POST /api/user/invites/:workspaceid`). Someone without one joins when they sign up with the invited email. Both go through `redeemWorkspaceInvites`. Pending invites are listed in `GET members`, for owners and admins only, and can be cancelled with `DELETE members/invitation`.
 
 ## Workspace roles
 
@@ -60,11 +60,15 @@ stateDiagram-v2
   admin --> member: DELETE members/admin<br/>(owner only)
   member --> [*]: DELETE members<br/>(admin, or self-leave)
   admin --> [*]: DELETE members
+  admin --> owner: POST members/owner<br/>(owner only, organization workspaces)
+  owner --> admin: transferred ownership<br/>to an admin
   owner --> [*]: account deletion only<br/>(cannot be removed)
   admin --> owner: owner deletes account,<br/>oldest admin promoted
 ```
 
-> Removing someone from a workspace deletes only the `WorkspaceMember` row. Their `CollectionAccess` rows in that workspace stay, and `collectionMinViewerPermission` still lets any access row view.
+> Removing someone from a workspace, or leaving it, also deletes their `CollectionAccess` rows and agent tokens there, so nothing comes back if they are re-added.
+
+`POST members/owner` swaps the two roles in one transaction, so a workspace always has an owner. The new owner must already be an admin, and is notified.
 
 ## Hiding collections from your dashboard
 

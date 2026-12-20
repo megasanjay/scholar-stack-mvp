@@ -3,13 +3,13 @@ import { z } from "zod";
 /**
  * Ask to move a collection into another workspace.
  *
- * Owners and admins of the collection's current workspace can ask, as long as
+ * Only the owner of the collection's current workspace can ask, as long as
  * they are a member (any role) of the destination workspace. Moving a
- * collection out is a workspace-level decision, so collection admins alone
- * can't. The destination's owners
- * and admins get a notification and accept or decline the request from the
- * workspace's settings. If the requester already is an owner or admin there,
- * there is nobody else to ask, so the collection moves right away.
+ * collection out takes it away from everyone else, like deleting it, so admins
+ * can't. The destination's owners and admins get a notification and accept or
+ * decline the request from the workspace's settings. If the requester already
+ * is an owner or admin there, there is nobody else to ask, so the collection
+ * moves right away.
  */
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);
@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   const { user } = session;
   const userId = user.id;
 
-  await workspaceMinAdminPermission(event);
+  await workspaceMinOwnerPermission(event);
 
   const { collectionId, workspaceId: fromWorkspaceId } =
     await collectionContext(event);

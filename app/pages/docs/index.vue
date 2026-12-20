@@ -150,7 +150,7 @@ const roles = [
   {
     role: "Owner",
     description:
-      "Everything an admin can do, plus change the workspace's details and choose its admins.",
+      "Everything an admin can do, plus change the workspace's details, move collections out of it, choose its admins and transfer ownership to one of them.",
   },
   {
     role: "Admin",
@@ -397,7 +397,7 @@ const faq = [
   {
     label: "Can I move a collection to another workspace?",
     content:
-      "Yes, if you are an owner or admin of its workspace and belong to the other one. Start from the collection's settings. If you aren't an owner or admin of the destination, one of them has to approve the move.",
+      "Yes, if you own its workspace and belong to the other one. Start from the collection's settings. If you aren't an owner or admin of the destination, one of them has to approve the move.",
   },
   {
     label: "What identifiers are supported?",
