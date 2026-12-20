@@ -105,12 +105,12 @@ const apiExample = `curl "${apiExampleUrl}"`;
           </li>
         </ul>
 
-        <DocsText
-          >An id is the last part of a collection's public link: one starting
+        <DocsText>
+          An id is the last part of a collection's public link: one starting
           with c is always the latest version, and one starting with v never
           changes version. It isn't the version's name, such as 2026.38.0. For
-          example:</DocsText
-        >
+          example:
+        </DocsText>
 
         <DocsCode
           label="Search the catalog"
@@ -118,20 +118,20 @@ const apiExample = `curl "${apiExampleUrl}"`;
           :code="apiExample"
         />
 
-        <DocsText
-          >You can make 120 requests a minute. Past that, wait for the number of
+        <DocsText>
+          You can make 120 requests a minute. Past that, wait for the number of
           seconds in the Retry-After header. Collection pages also carry
-          schema.org metadata and link to these records.</DocsText
-        >
+          schema.org metadata and link to these records.
+        </DocsText>
       </DocsSection>
 
       <USeparator type="dashed" />
 
       <DocsSection id="try-it" title="Try it" icon="i-lucide-play">
-        <DocsText
-          >Send a request and see the answer. These requests only read published
-          collections, so they can't change anything.</DocsText
-        >
+        <DocsText>
+          Send a request and see the answer. These requests only read published
+          collections, so they can't change anything.
+        </DocsText>
 
         <ApiExplorer />
       </DocsSection>

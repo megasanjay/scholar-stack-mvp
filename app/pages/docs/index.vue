@@ -505,19 +505,19 @@ const faq = [
             title="What is SciConnect?"
             icon="i-lucide-compass"
           >
-            <DocsText
-              >The outputs of one study usually end up in different places: the
+            <DocsText>
+              The outputs of one study usually end up in different places: the
               paper with a journal, the data in a repository, the code on
               GitHub. Each can be found on its own, but how they fit together is
-              easily lost.</DocsText
-            >
+              easily lost.
+            </DocsText>
 
-            <DocsText
-              >SciConnect records those connections. You group related outputs
+            <DocsText>
+              SciConnect records those connections. You group related outputs
               into a collection, describe how they relate, and publish it as a
               version others can find, explore and cite. The same record is
-              available to software in standard formats.</DocsText
-            >
+              available to software in standard formats.
+            </DocsText>
 
             <DocsCollectionDiagram />
 
@@ -545,10 +545,9 @@ const faq = [
             title="Getting started"
             icon="i-lucide-rocket"
           >
-            <DocsText
-              >Go from a new account to a published collection in five
-              steps.</DocsText
-            >
+            <DocsText>
+              Go from a new account to a published collection in five steps.
+            </DocsText>
 
             <DocsSteps :steps="steps" class="pt-2" />
           </DocsSection>
@@ -560,11 +559,11 @@ const faq = [
             title="Workspaces"
             icon="i-lucide-building-2"
           >
-            <DocsText
-              >A workspace holds collections and the people who manage them.
+            <DocsText>
+              A workspace holds collections and the people who manage them.
               Every account has a personal workspace; create an organization
-              workspace to share collections with your lab or team.</DocsText
-            >
+              workspace to share collections with your lab or team.
+            </DocsText>
 
             <h3 class="text-highlighted pt-2 text-lg font-semibold">Roles</h3>
 
@@ -584,18 +583,18 @@ const faq = [
               </div>
             </dl>
 
-            <DocsText
-              >To let a member work on someone else's collection, add them to
-              its team. Editors can change the draft; collection admins can also
+            <DocsText>
+              To let a member work on someone else's collection, add them to its
+              team. Editors can change the draft; collection admins can also
               publish it and change its settings. Whoever creates a collection
-              starts as its admin.</DocsText
-            >
+              starts as its admin.
+            </DocsText>
 
-            <DocsText
-              >Every workspace has an Activity page in its settings, where
-              owners and admins can see who gave an agent access, joined, left
-              or changed roles.</DocsText
-            >
+            <DocsText>
+              Every workspace has an Activity page in its settings, where owners
+              and admins can see who gave an agent access, joined, left or
+              changed roles.
+            </DocsText>
           </DocsSection>
 
           <USeparator type="dashed" />
@@ -605,12 +604,11 @@ const faq = [
             title="Collections"
             icon="i-lucide-library"
           >
-            <DocsText
-              >A collection groups outputs that belong together, such as a
-              paper, the data behind it and the code that analyzed it. Its type
-              says what it is about, and decides how its public page is laid
-              out:</DocsText
-            >
+            <DocsText>
+              A collection groups outputs that belong together, such as a paper,
+              the data behind it and the code that analyzed it. Its type says
+              what it is about, and decides how its public page is laid out:
+            </DocsText>
 
             <ul class="grid gap-4 sm:grid-cols-2">
               <li
@@ -630,17 +628,15 @@ const faq = [
               </li>
             </ul>
 
-            <DocsText
-              >Each collection keeps a draft you can edit freely and a history
-              of published versions, with a changelog of what changed between
-              them.</DocsText
-            >
+            <DocsText>
+              Each collection keeps a draft you can edit freely and a history of
+              published versions, with a changelog of what changed between them.
+            </DocsText>
 
-            <DocsText
-              >The Activity tab shows who changed what, including any agents.
-              Only members of the collection's workspace can see it. Entries
-              older than a year may be removed.</DocsText
-            >
+            <DocsText>
+              The Activity tab shows who changed what, including any agents.
+              Only members of the collection's workspace can see it.
+            </DocsText>
           </DocsSection>
 
           <USeparator type="dashed" />
@@ -650,10 +646,10 @@ const faq = [
             title="Resources"
             icon="i-lucide-file-text"
           >
-            <DocsText
-              >A resource is a single research output. Give it a title, a type
-              and the identifier it has where it is published:</DocsText
-            >
+            <DocsText>
+              A resource is a single research output. Give it a title, a type
+              and the identifier it has where it is published:
+            </DocsText>
 
             <div
               class="border-default flex gap-4 rounded-xl border p-5 shadow-sm"
@@ -693,11 +689,11 @@ const faq = [
               Choosing an identifier
             </h3>
 
-            <DocsText
-              >It doesn't have to be a DOI. You can choose from more than 700
+            <DocsText>
+              It doesn't have to be a DOI. You can choose from more than 700
               types of identifier, from data repositories, scientific databases,
-              archives and registries. Some examples:</DocsText
-            >
+              archives and registries. Some examples:
+            </DocsText>
 
             <ul
               class="border-default divide-default divide-y overflow-hidden rounded-xl border"
@@ -722,8 +718,8 @@ const faq = [
               </li>
             </ul>
 
-            <DocsText
-              >When you add a resource, search the type list for the repository
+            <DocsText>
+              When you add a resource, search the type list for the repository
               or database it is in, or
               <ULink
                 to="/identifiers"
@@ -732,8 +728,8 @@ const faq = [
               >
               first. If an output has several identifiers, use the one its
               publisher or repository asks people to cite. Use a URL only when
-              there is nothing else, because ordinary links can break.</DocsText
-            >
+              there is nothing else, because ordinary links can break.
+            </DocsText>
 
             <IdentifierCredit />
           </DocsSection>
@@ -745,17 +741,17 @@ const faq = [
             title="Relations"
             icon="i-lucide-git-fork"
           >
-            <DocsText
-              >Relations turn a list of outputs into a record of how the work
+            <DocsText>
+              Relations turn a list of outputs into a record of how the work
               fits together. They connect resources in the collection to each
-              other or to outside work.</DocsText
-            >
+              other or to outside work.
+            </DocsText>
 
-            <DocsText
-              >Each one reads like a sentence, such as "this dataset is a
+            <DocsText>
+              Each one reads like a sentence, such as "this dataset is a
               supplement to that paper". Add it in one direction only. Some
-              common types:</DocsText
-            >
+              common types:
+            </DocsText>
 
             <ul
               class="border-default divide-default divide-y overflow-hidden rounded-xl border"
@@ -795,13 +791,12 @@ const faq = [
           <USeparator type="dashed" />
 
           <DocsSection id="publishing" title="Publishing" icon="i-lucide-send">
-            <DocsText
-              >Publishing turns the current draft into a read-only version that
+            <DocsText>
+              Publishing turns the current draft into a read-only version that
               appears in the catalog. Every version needs a changelog: write
               your own, or autogenerate one from the changes in the draft.
-              Collection settings can do this for you on every
-              version.</DocsText
-            >
+              Collection settings can do this for you on every version.
+            </DocsText>
 
             <UAlert
               color="warning"
@@ -844,11 +839,11 @@ const faq = [
               Version names and links
             </h3>
 
-            <DocsText
-              >The number in a link isn't the version's name. Your first version
+            <DocsText>
+              The number in a link isn't the version's name. Your first version
               might be named 2026.11.0 and have a link ending in v42, and the
-              next might be 2026.38.0 and v58:</DocsText
-            >
+              next might be 2026.38.0 and v58:
+            </DocsText>
 
             <dl
               class="border-default divide-default divide-y overflow-hidden rounded-xl border"
@@ -872,27 +867,26 @@ const faq = [
               </div>
             </dl>
 
-            <DocsText
-              >Collections published in the same week can have versions with the
-              same name, so include the link when you cite one.</DocsText
-            >
+            <DocsText>
+              Collections published in the same week can have versions with the
+              same name, so include the link when you cite one.
+            </DocsText>
 
             <h3 class="text-highlighted pt-2 text-lg font-semibold">
               How to read a version's name
             </h3>
 
-            <DocsText
-              >Names follow calendar versioning, or CalVer for short. That means
+            <DocsText>
+              Names follow calendar versioning, or CalVer for short. That means
               a version is named after the date it was published. SciConnect
-              uses the year, the week of that year, and a counter:</DocsText
-            >
+              uses the year, the week of that year, and a counter:
+            </DocsText>
 
             <DocsVersionName />
 
-            <DocsText
-              >For example, if you published a collection three times in
-              2026:</DocsText
-            >
+            <DocsText>
+              For example, if you published a collection three times in 2026:
+            </DocsText>
 
             <ul
               class="border-default divide-default divide-y overflow-hidden rounded-xl border"
@@ -916,40 +910,39 @@ const faq = [
               Why versions are named by date
             </h3>
 
-            <DocsText
-              >Software often uses semantic versioning, with names like 2.1.0.
+            <DocsText>
+              Software often uses semantic versioning, with names like 2.1.0.
               Each number tells people who build on it what to expect from an
               update: whether it could break their code, adds something new or
               only fixes bugs. A collection has no code to break, so those
               numbers would be a matter of opinion. Is adding a dataset a major
-              change or a minor one? Each author would answer
-              differently.</DocsText
-            >
+              change or a minor one? Each author would answer differently.
+            </DocsText>
 
-            <DocsText
-              >A date needs no opinion. It tells readers how recent a version
-              is, means the same in every collection, and is filled in for you.
-              To see what changed, read the version's changelog.</DocsText
-            >
+            <DocsText>
+              A date needs no opinion. It tells readers how recent a version is,
+              means the same in every collection, and is filled in for you. To
+              see what changed, read the version's changelog.
+            </DocsText>
 
-            <DocsText
-              >This is only about the collection's own versions. Its resources
+            <DocsText>
+              This is only about the collection's own versions. Its resources
               keep the version labels they were published with, such as v1.4.0
-              for a software release.</DocsText
-            >
+              for a software release.
+            </DocsText>
           </DocsSection>
 
           <USeparator type="dashed" />
 
           <DocsSection id="agents" title="Agents" icon="i-lucide-bot">
-            <DocsText
-              >Research keeps moving after you publish: new papers cite your
+            <DocsText>
+              Research keeps moving after you publish: new papers cite your
               data, and software gets new releases. If you use an AI agent or
               have a script of your own, it can help your collections keep up.
               You run it and choose what it looks for; SciConnect gives it
               limited access to your drafts, and a person always decides what is
-              published.</DocsText
-            >
+              published.
+            </DocsText>
 
             <DocsAgentDiagram />
 
@@ -1003,10 +996,10 @@ const faq = [
               </div>
             </div>
 
-            <DocsText
-              >An agent acts as the person who created its token, and stops
-              working if that person loses access.</DocsText
-            >
+            <DocsText>
+              An agent acts as the person who created its token, and stops
+              working if that person loses access.
+            </DocsText>
 
             <UAlert
               color="warning"
@@ -1021,17 +1014,17 @@ const faq = [
           <USeparator type="dashed" />
 
           <DocsSection id="api" title="API" icon="i-lucide-braces">
-            <DocsText
-              >Scripts and agents can read every published collection, without
-              an account or a token. Search the catalog, or get a version as
-              JSON, DataCite or RO-Crate. Drafts and private collections aren't
-              included.</DocsText
-            >
+            <DocsText>
+              Scripts and agents can read every published collection, without an
+              account or a token. Search the catalog, or get a version as JSON,
+              DataCite or RO-Crate. Drafts and private collections aren't
+              included.
+            </DocsText>
 
-            <DocsText
-              >The API page lists every endpoint, and lets you send requests and
-              see the answers.</DocsText
-            >
+            <DocsText>
+              The API page lists every endpoint, and lets you send requests and
+              see the answers.
+            </DocsText>
 
             <UButton
               to="/docs/api"

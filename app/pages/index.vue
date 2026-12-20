@@ -387,38 +387,32 @@ const logos = [
 
       <UPageHero
         orientation="horizontal"
+        headline="For researchers, labs and institutions"
         :links="heroLinks"
-        :ui="{ container: 'lg:py-28', title: 'text-balance' }"
+        :ui="{
+          container: 'lg:py-28',
+          title: 'text-balance',
+          description: 'max-w-xl text-pretty',
+        }"
       >
-        <template #headline>
-          <UBadge
-            label="Research outputs, connected"
-            icon="i-lucide-sparkles"
-            color="primary"
-            variant="subtle"
-            class="rounded-full"
-          />
-        </template>
-
         <template #title>
           Creating the
           <span
-            class="bg-gradient-to-r from-amber-500 to-pink-500 bg-clip-text text-transparent"
+            class="bg-gradient-to-r from-amber-600 to-pink-600 bg-clip-text text-transparent dark:from-amber-400 dark:to-pink-400"
           >
             connections that matter
           </span>
         </template>
 
         <template #description>
-          Research is more than a paper. SciConnect brings the papers, datasets,
-          code and protocols behind your work into one collection, shows how
-          they relate, and lets you publish versions others can cite.
+          Every discovery is made of many parts. Keep yours together, so others
+          can see the whole picture and build on it.
         </template>
 
         <!-- Product preview -->
         <div class="relative">
           <div
-            class="from-primary/20 absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br to-amber-400/20 blur-2xl"
+            class="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-pink-500/15 to-amber-400/20 blur-2xl"
             aria-hidden="true"
           />
 
