@@ -264,9 +264,9 @@ const send = async () => {
           class="font-mono"
         />
 
-        <code class="text-highlighted min-w-0 flex-1 text-sm break-all">{{
-          fullUrl
-        }}</code>
+        <code class="text-highlighted min-w-0 flex-1 text-sm break-all">
+          {{ fullUrl }}
+        </code>
 
         <UButton
           :label="copied ? 'Copied' : 'Copy URL'"

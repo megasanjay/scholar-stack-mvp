@@ -336,9 +336,9 @@ const disableEditing = computed(() => {
                   are more than 700 types to choose from, covering data
                   repositories, scientific databases, archives and registries.
                   Use a URL if it has nothing more permanent.
-                  <ULink to="/identifiers" target="_blank" class="text-primary"
-                    >See all types</ULink
-                  >
+                  <ULink to="/identifiers" target="_blank" class="text-primary">
+                    See all types
+                  </ULink>
                 </p>
               </template>
 
@@ -376,9 +376,9 @@ const disableEditing = computed(() => {
 
                     <template v-if="fixedIdentifier" #help>
                       Will be saved as
-                      <span class="font-mono break-all text-(--ui-text)">{{
-                        fixedIdentifier
-                      }}</span>
+                      <span class="font-mono break-all text-(--ui-text)">
+                        {{ fixedIdentifier }}
+                      </span>
                     </template>
                   </UFormField>
                 </div>

@@ -1121,9 +1121,9 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
 
               <template v-if="fixedIdentifier" #help>
                 Will be saved as
-                <span class="font-mono break-all text-(--ui-text)">{{
-                  fixedIdentifier
-                }}</span>
+                <span class="font-mono break-all text-(--ui-text)">
+                  {{ fixedIdentifier }}
+                </span>
               </template>
             </UFormField>
           </div>

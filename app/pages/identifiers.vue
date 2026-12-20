@@ -248,9 +248,9 @@ watchDebounced(
                         :aria-label="`${type.label} website`"
                         class="text-primary inline-flex max-w-full items-center gap-1 hover:underline"
                       >
-                        <span class="truncate">{{
-                          hostname(type.websiteUrl)
-                        }}</span>
+                        <span class="truncate">
+                          {{ hostname(type.websiteUrl) }}
+                        </span>
 
                         <UIcon
                           name="i-lucide-external-link"

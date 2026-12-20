@@ -1353,9 +1353,9 @@ const deleteCollection = async () => {
               <template v-else-if="pendingMove?.moveRequest">
                 {{ pendingMove.moveRequest.requesterName }} asked to move this
                 collection to
-                <span class="font-medium">{{
-                  pendingMove.moveRequest.toWorkspace.title
-                }}</span>
+                <span class="font-medium">
+                  {{ pendingMove.moveRequest.toWorkspace.title }}
+                </span>
                 on
                 {{
                   $dayjs(pendingMove.moveRequest.created).format("MMM D, YYYY")

@@ -43,8 +43,9 @@ const parts = [
           <span
             v-if="index < parts.length - 1"
             class="text-dimmed absolute right-0 bottom-1 translate-x-1/2 font-mono text-2xl font-bold sm:text-4xl"
-            >.</span
           >
+            .
+          </span>
         </div>
 
         <p class="text-highlighted mt-3 text-sm font-semibold">

@@ -16,8 +16,9 @@ defineProps<{
     <code
       v-if="label"
       class="text-highlighted text-xs font-medium md:text-center"
-      >{{ label }}</code
     >
+      {{ label }}
+    </code>
 
     <span class="hidden items-center md:flex" aria-hidden="true">
       <span

@@ -427,8 +427,9 @@ const faq = [
           Learn to
           <span
             class="bg-gradient-to-r from-amber-500 to-pink-500 bg-clip-text text-transparent"
-            >connect your research</span
           >
+            connect your research
+          </span>
         </h1>
 
         <p class="text-muted mt-4 text-lg">
@@ -677,9 +678,9 @@ const faq = [
                   <dt class="text-muted text-xs">Identifier</dt>
 
                   <dd class="mt-1">
-                    <code class="text-highlighted text-sm wrap-anywhere"
-                      >doi:10.9898/zenodo.1234567</code
-                    >
+                    <code class="text-highlighted text-sm wrap-anywhere">
+                      doi:10.9898/zenodo.1234567
+                    </code>
                   </dd>
                 </div>
               </dl>
@@ -712,9 +713,9 @@ const faq = [
 
                 <span class="text-muted">{{ row.types }}</span>
 
-                <code class="text-muted text-xs wrap-anywhere sm:text-right">{{
-                  row.example
-                }}</code>
+                <code class="text-muted text-xs wrap-anywhere sm:text-right">
+                  {{ row.example }}
+                </code>
               </li>
             </ul>
 
@@ -767,9 +768,9 @@ const faq = [
                     :color="relation.from.color"
                   />
 
-                  <span class="text-highlighted font-semibold">{{
-                    relation.from.label
-                  }}</span>
+                  <span class="text-highlighted font-semibold">
+                    {{ relation.from.label }}
+                  </span>
                 </div>
 
                 <DocsArrow :label="relation.type" />
@@ -780,9 +781,9 @@ const faq = [
                     :color="relation.to.color"
                   />
 
-                  <span class="text-highlighted font-semibold">{{
-                    relation.to.label
-                  }}</span>
+                  <span class="text-highlighted font-semibold">
+                    {{ relation.to.label }}
+                  </span>
                 </div>
               </li>
             </ul>
@@ -824,8 +825,9 @@ const faq = [
 
                 <code
                   class="bg-elevated text-highlighted mt-3 block rounded-lg px-3 py-2 text-sm wrap-anywhere"
-                  >{{ link.url }}</code
                 >
+                  {{ link.url }}
+                </code>
 
                 <p class="text-muted mt-3 text-sm leading-6">
                   {{ link.description }}
@@ -854,9 +856,9 @@ const faq = [
                 class="gap-4 px-5 py-4 sm:flex"
               >
                 <dt class="shrink-0 sm:w-44">
-                  <code class="text-highlighted font-medium">{{
-                    example
-                  }}</code>
+                  <code class="text-highlighted font-medium">
+                    {{ example }}
+                  </code>
 
                   <span class="text-muted block text-xs">{{ title }}</span>
                 </dt>
@@ -898,9 +900,9 @@ const faq = [
               >
                 <span class="text-muted">{{ example.when }}</span>
 
-                <code class="text-highlighted font-medium">{{
-                  example.name
-                }}</code>
+                <code class="text-highlighted font-medium">
+                  {{ example.name }}
+                </code>
 
                 <span class="text-muted">{{ example.description }}</span>
               </li>

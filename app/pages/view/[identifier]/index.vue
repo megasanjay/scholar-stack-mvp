@@ -1961,8 +1961,9 @@ const citation = computed(() => {
 
                     <span
                       class="max-w-md truncate underline-offset-4 group-hover:underline"
-                      >{{ website.display }}</span
                     >
+                      {{ website.display }}
+                    </span>
                   </ULink>
                 </UTooltip>
 
@@ -1995,9 +1996,9 @@ const citation = computed(() => {
                       class="size-4 shrink-0 text-(--ui-text-muted)"
                     />
 
-                    <span class="underline-offset-4 group-hover:underline">{{
-                      license.label
-                    }}</span>
+                    <span class="underline-offset-4 group-hover:underline">
+                      {{ license.label }}
+                    </span>
                   </ULink>
                 </UTooltip>
               </div>

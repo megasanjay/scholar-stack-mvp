@@ -95,8 +95,9 @@ const apiExample = `curl "${apiExampleUrl}"`;
 
               <code
                 class="text-highlighted min-w-0 text-sm font-medium wrap-anywhere"
-                >{{ endpoint.path }}</code
               >
+                {{ endpoint.path }}
+              </code>
             </div>
 
             <p class="text-muted mt-2 text-sm leading-6">

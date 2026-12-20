@@ -147,9 +147,9 @@ const respond = async (requestId: string, action: "accept" | "decline") => {
 
             <span class="text-sm text-(--ui-text-muted)">
               {{ moveRequest.requesterName }} wants to move it from
-              <span class="font-medium">{{
-                moveRequest.fromWorkspace.title
-              }}</span>
+              <span class="font-medium">
+                {{ moveRequest.fromWorkspace.title }}
+              </span>
             </span>
 
             <span class="text-xs text-(--ui-text-dimmed)">
