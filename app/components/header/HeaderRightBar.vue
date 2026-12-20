@@ -29,7 +29,7 @@ const unreadCount = computed(
 </script>
 
 <template>
-  <div class="flex items-center gap-1.5">
+  <div class="flex shrink-0 items-center gap-1 sm:gap-1.5">
     <AppSearch />
 
     <UButton
@@ -41,7 +41,7 @@ const unreadCount = computed(
       class="hidden sm:inline-flex"
     />
 
-    <USeparator orientation="vertical" class="mx-1 h-5" />
+    <USeparator orientation="vertical" class="mx-1 hidden h-5 sm:block" />
 
     <UTooltip text="Inbox">
       <UChip

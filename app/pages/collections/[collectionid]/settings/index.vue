@@ -861,7 +861,7 @@ const deleteCollection = async () => {
               collectionIdCopied ? 'i-lucide-check' : 'i-lucide-copy'
             "
             class="font-mono"
-            :aria-label="collectionIdCopied ? 'Copied' : 'Copy collection ID'"
+            :aria-label="`${collectionIdCopied ? 'Copied' : 'Copy'} collection ID ${collectionid}`"
             @click="copyCollectionId(collectionid)"
           >
             {{ collectionid }}
@@ -878,7 +878,7 @@ const deleteCollection = async () => {
               versionIdCopied ? 'i-lucide-check' : 'i-lucide-copy'
             "
             class="font-mono"
-            :aria-label="versionIdCopied ? 'Copied' : 'Copy version ID'"
+            :aria-label="`${versionIdCopied ? 'Copied' : 'Copy'} version ID ${collection.version.id}`"
             @click="copyVersionId(String(collection.version.id))"
           >
             {{ collection.version.id }}

@@ -324,6 +324,9 @@ const previewResources = [
   },
 ];
 
+// Paused with the button in the footer
+const marqueesPaused = useMarqueesPaused();
+
 // Demo placeholders: replace the university logos with real users before launch
 const logos = [
   {
@@ -424,6 +427,7 @@ const logos = [
               class="border-default flex items-center gap-3 border-b px-5 py-4"
             >
               <UAvatar
+                alt=""
                 :src="entityAvatarUrl('preview-collection')"
                 size="lg"
                 class="shrink-0 rounded-[25%] bg-transparent"
@@ -496,7 +500,13 @@ const logos = [
         class="[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
       >
         <ClientOnly>
-          <Vue3Marquee clone pause-on-hover :duration="30">
+          <Vue3Marquee
+            clone
+            pause-on-hover
+            pause-on-reduced-motion
+            :pause="marqueesPaused"
+            :duration="30"
+          >
             <img
               v-for="logo in logos"
               :key="logo.alt"
@@ -563,6 +573,7 @@ const logos = [
             clone
             pause-on-hover
             pause-on-reduced-motion
+            :pause="marqueesPaused"
             :duration="160"
           >
             <IdentifierTypeCard
@@ -574,6 +585,7 @@ const logos = [
           </Vue3Marquee>
 
           <IdentifierTypeMarquee
+            :paused="marqueesPaused"
             :exclude="identifierExamples.map(({ label }) => label)"
           />
         </ClientOnly>

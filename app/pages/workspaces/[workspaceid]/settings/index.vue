@@ -255,6 +255,7 @@ const importCollection = async () => {
     >
       <div class="flex min-w-0 items-center gap-3">
         <UAvatar
+          alt=""
           size="xl"
           class="shrink-0 rounded-[25%] bg-transparent"
           :src="entityAvatarUrl(workspace?.id, workspace?.imageUrl)"
@@ -319,7 +320,7 @@ const importCollection = async () => {
         size="sm"
         :trailing-icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
         class="max-w-full shrink-0 self-start font-mono text-xs sm:self-auto"
-        :aria-label="copied ? 'Copied' : 'Copy workspace ID'"
+        :aria-label="`${copied ? 'Copied' : 'Copy'} workspace ID ${workspaceid}`"
         @click="copy(workspaceid)"
       >
         <span class="truncate">{{ workspaceid }}</span>

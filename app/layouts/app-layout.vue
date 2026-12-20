@@ -57,7 +57,7 @@ const currentLayout = computed(() => {
       </UContainer>
     </div>
 
-    <main>
+    <main id="main-content" tabindex="-1" class="outline-none">
       <SkeletonBoundary><slot /></SkeletonBoundary>
     </main>
   </div>

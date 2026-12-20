@@ -194,7 +194,12 @@ watch(selectedTab, () => {
       </template>
 
       <ClientOnly>
-        <USlideover v-if="isMobile" v-model:open="isPanelOpen">
+        <USlideover
+          v-if="isMobile"
+          v-model:open="isPanelOpen"
+          title="Notification"
+          description="The notification you selected"
+        >
           <template #content>
             <InboxNotificationDetail
               v-if="selectedNotification"

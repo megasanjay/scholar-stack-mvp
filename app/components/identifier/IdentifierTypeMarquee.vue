@@ -15,6 +15,7 @@ import {
 const props = defineProps<{
   /** Labels to leave out, because they are shown elsewhere */
   exclude?: string[];
+  paused?: boolean;
 }>();
 
 /** Enough to fill the page's widest container, plus one that is on its way in */
@@ -64,6 +65,7 @@ useRafFn(async ({ delta }) => {
 
   if (
     !last ||
+    props.paused ||
     hovered.value ||
     !visible.value ||
     reducedMotion.value === "reduce"

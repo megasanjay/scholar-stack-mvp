@@ -7,6 +7,8 @@ definePageMeta({
   skeleton: "columns",
 });
 
+useSeoMeta({ title: "Creators" });
+
 const { collectionid } = useRoute().params as {
   collectionid: string;
 };
@@ -545,6 +547,28 @@ const removeCreator = async () => {
   creatorToRemove.value = null;
 };
 
+// Dragging needs a pointer, so there are buttons to reorder with as well
+const moveCreator = async (from: number, to: number) => {
+  const reordered = [...creators.value];
+  const [moved] = reordered.splice(from, 1);
+
+  if (!moved || to < 0 || to > reordered.length) return;
+
+  reordered.splice(to, 0, moved);
+  creators.value = reordered;
+
+  await saveCreators(`${displayName(moved)} moved to position ${to + 1}`);
+
+  // The buttons are disabled while saving, which loses the keyboard focus. The
+  // one just used stays disabled at the end of the list
+  await nextTick();
+
+  const [used, other] = to < from ? ["up", "down"] : ["down", "up"];
+  const isAtEnd = to === 0 || to === creators.value.length - 1;
+
+  document.getElementById(`creator-${to}-${isAtEnd ? other : used}`)?.focus();
+};
+
 const saveCreators = async (successMessage = "Creators updated") => {
   const data = creators.value.map((creator, index) => {
     return {
@@ -630,7 +654,7 @@ function onError(event: FormErrorEvent) {
     const element = document.getElementById(event.errors[0].id);
 
     element?.focus();
-    element?.scrollIntoView({ behavior: "smooth", block: "center" });
+    element?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
   }
 }
 </script>
@@ -716,7 +740,7 @@ function onError(event: FormErrorEvent) {
                   class="flex items-center gap-1 text-xs text-(--ui-text-dimmed)"
                 >
                   <UIcon name="i-lucide-grip-vertical" class="size-3.5" />
-                  Drag to reorder
+                  Drag or use the arrows to reorder
                 </span>
               </div>
             </template>
@@ -748,9 +772,38 @@ function onError(event: FormErrorEvent) {
                         'handle cursor-grab active:cursor-grabbing': !loading,
                         'animate-pulse cursor-wait': loading,
                       }"
-                      aria-label="Drag to reorder"
+                      aria-hidden="true"
                     >
                       <UIcon name="i-lucide-grip-vertical" class="size-4" />
+                    </div>
+
+                    <div
+                      v-if="canEdit && creators.length > 1"
+                      class="flex shrink-0 flex-col"
+                    >
+                      <UButton
+                        :id="`creator-${index}-up`"
+                        color="neutral"
+                        variant="ghost"
+                        size="xs"
+                        icon="i-lucide-chevron-up"
+                        class="size-6 justify-center p-0"
+                        :aria-label="`Move ${displayName(element)} up`"
+                        :disabled="loading || index === 0"
+                        @click="moveCreator(index, index - 1)"
+                      />
+
+                      <UButton
+                        :id="`creator-${index}-down`"
+                        color="neutral"
+                        variant="ghost"
+                        size="xs"
+                        icon="i-lucide-chevron-down"
+                        class="size-6 justify-center p-0"
+                        :aria-label="`Move ${displayName(element)} down`"
+                        :disabled="loading || index === creators.length - 1"
+                        @click="moveCreator(index, index + 1)"
+                      />
                     </div>
 
                     <span
@@ -843,7 +896,7 @@ function onError(event: FormErrorEvent) {
                           variant="ghost"
                           size="sm"
                           icon="i-lucide-pencil"
-                          aria-label="Edit creator"
+                          :aria-label="`Edit ${displayName(element)}`"
                           :disabled="loading"
                           @click="openEditCreatorDrawer(element.creatorIndex)"
                         />
@@ -855,7 +908,7 @@ function onError(event: FormErrorEvent) {
                           variant="ghost"
                           size="sm"
                           icon="i-lucide-trash-2"
-                          aria-label="Remove creator"
+                          :aria-label="`Remove ${displayName(element)}`"
                           :disabled="loading"
                           @click="confirmRemoveCreator(element)"
                         />
@@ -1127,6 +1180,9 @@ function onError(event: FormErrorEvent) {
                   selectedCreator.affiliation === option.affiliation
                     ? 'soft'
                     : 'outline'
+                "
+                :aria-pressed="
+                  selectedCreator.affiliation === option.affiliation
                 "
                 @click="setAffiliation(option.affiliation, option.identifier)"
               >

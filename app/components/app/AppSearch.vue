@@ -41,6 +41,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "workspaces",
       items: workspaces.map((workspace) => ({
         avatar: {
+          alt: "",
           src: entityAvatarUrl(workspace.id, workspace.imageUrl),
           class: "rounded-md bg-transparent",
         },
@@ -53,6 +54,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "collections",
       items: collections.map((collection) => ({
         avatar: {
+          alt: "",
           src: entityAvatarUrl(collection.id, collection.imageUrl),
           class: "rounded-md bg-transparent",
         },
@@ -69,6 +71,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
       id: "resources",
       items: resources.map((resource) => ({
         avatar: {
+          alt: "",
           src: entityAvatarUrl(resource.id),
           class: "rounded-md bg-transparent",
         },
@@ -87,11 +90,10 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
     icon="i-lucide-search"
     color="neutral"
     variant="outline"
-    aria-label="Search"
     class="text-muted"
     @click="open = true"
   >
-    <span class="hidden lg:inline">Search...</span>
+    <span class="sr-only lg:not-sr-only">Search...</span>
 
     <template #trailing>
       <div class="hidden items-center gap-0.5 lg:flex">

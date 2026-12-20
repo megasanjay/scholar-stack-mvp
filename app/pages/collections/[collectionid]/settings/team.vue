@@ -318,9 +318,16 @@ const canManageMember = (member: CollectionAccessUser) =>
 const userToInvite = ref<string | undefined>(undefined);
 const inviteLoading = ref(false);
 
+// A label replaces the button's text for screen readers, so it has the choice too
+const inviteeLabel = computed(
+  () =>
+    viewerOptions.value.find(({ value }) => value === userToInvite.value)
+      ?.label,
+);
+
 const viewerOptions = computed(() =>
   (viewers.value ?? []).map((viewer) => ({
-    avatar: { src: personAvatarUrl(viewer.value, viewer.imageUrl) },
+    avatar: { alt: "", src: personAvatarUrl(viewer.value, viewer.imageUrl) },
     description: viewer.email_address,
     email: viewer.email_address,
     label: viewer.label?.trim() || viewer.email_address,
@@ -431,6 +438,7 @@ const addEditor = async () => {
           :disabled="!isAdmin || inviteLoading"
           icon="i-lucide-user-search"
           placeholder="Search workspace members"
+          :aria-label="`Search workspace members${inviteeLabel ? `: ${inviteeLabel}` : ''}`"
           :search-input="{ placeholder: 'Name or email...' }"
           size="lg"
           class="w-full flex-1"
@@ -500,6 +508,7 @@ const addEditor = async () => {
         <UInput
           v-model="filterText"
           placeholder="Search people..."
+          aria-label="Search people"
           icon="iconamoon:search-duotone"
           type="search"
           class="w-full sm:w-64"
@@ -517,6 +526,7 @@ const addEditor = async () => {
         >
           <div class="flex min-w-0 items-center gap-3">
             <UAvatar
+              alt=""
               size="lg"
               class="shrink-0"
               :src="personAvatarUrl(member.id, member.imageUrl)"

@@ -210,7 +210,7 @@ const creatorLine = (names: string[]) => {
                     :aria-label="
                       unstarred.has(item.id)
                         ? `Star ${item.title}`
-                        : `Unstar ${item.title}`
+                        : `Starred ${item.title}, remove star`
                     "
                     :label="unstarred.has(item.id) ? 'Star' : 'Starred'"
                     @click="toggleStar(item.id)"
@@ -280,6 +280,7 @@ const creatorLine = (names: string[]) => {
                           item.stars - (unstarred.has(item.id) ? 1 : 0),
                         )
                       }}
+                      <span class="sr-only">people starred this</span>
                     </span>
                   </UTooltip>
                 </div>

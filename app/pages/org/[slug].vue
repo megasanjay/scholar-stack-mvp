@@ -48,6 +48,7 @@ const collectionType = (type: string) =>
     <template v-if="org">
       <section class="flex items-start gap-4">
         <UAvatar
+          alt=""
           size="3xl"
           class="shrink-0 rounded-[25%] bg-transparent"
           :src="entityAvatarUrl(org.id, org.imageUrl)"
@@ -95,6 +96,7 @@ const collectionType = (type: string) =>
           >
             <div class="flex items-center gap-3">
               <UAvatar
+                alt=""
                 size="lg"
                 class="shrink-0 rounded-[25%] bg-transparent"
                 :src="entityAvatarUrl(collection.id, collection.imageUrl)"

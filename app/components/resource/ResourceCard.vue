@@ -158,7 +158,7 @@ const identifierWarning = computed(() => {
         <NuxtLink
           v-else
           :to="detailPath"
-          class="truncate font-medium transition-colors group-hover:text-(--ui-primary) after:absolute after:inset-0 focus:outline-none"
+          class="truncate font-medium transition-colors group-hover:text-(--ui-primary) after:absolute after:inset-0 focus:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-(--ui-primary)"
           :class="{ 'text-(--ui-text-muted) italic': !resource.title }"
         >
           {{ resource.title || "Untitled resource" }}
@@ -179,7 +179,10 @@ const identifierWarning = computed(() => {
             icon="i-lucide-bot"
             class="relative z-10 max-w-48"
           >
-            <span class="truncate">{{ resource.agentName }}</span>
+            <span class="truncate">
+              <span class="sr-only">Last changed by the agent </span
+              >{{ resource.agentName }}</span
+            >
           </UBadge>
         </UTooltip>
 
@@ -192,6 +195,7 @@ const identifierWarning = computed(() => {
             class="relative z-10"
           >
             {{ identifierWarning.label }}
+            <span class="sr-only">: {{ identifierWarning.text }}</span>
           </UBadge>
         </UTooltip>
 
@@ -254,7 +258,7 @@ const identifierWarning = computed(() => {
         color="neutral"
         variant="ghost"
         icon="i-lucide-pencil"
-        aria-label="Edit resource"
+        :aria-label="`Edit ${resource.title || 'untitled resource'}`"
         :to="`${detailPath}/edit`"
       />
 

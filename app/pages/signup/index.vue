@@ -101,7 +101,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 <template>
   <div class="flex flex-col gap-8">
     <div>
-      <h2 class="text-3xl font-bold tracking-tight">Create your account</h2>
+      <h1 class="text-3xl font-bold tracking-tight">Create your account</h1>
 
       <p class="text-muted mt-2">
         Already have an account?
@@ -199,7 +199,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             :key="check.id"
             class="flex items-center gap-1.5 transition-colors"
             :class="
-              check.met ? 'text-green-600 dark:text-green-400' : 'text-dimmed'
+              check.met ? 'text-green-700 dark:text-green-400' : 'text-dimmed'
             "
           >
             <UIcon

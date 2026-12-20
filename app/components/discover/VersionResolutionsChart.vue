@@ -24,7 +24,17 @@ const { options, series } = useHourlyBarChart(data, "Views");
     </div>
 
     <ClientOnly>
-      <apexchart type="bar" height="220" :options="options" :series="series" />
+      <div
+        role="img"
+        aria-label="Bar chart of hourly version views over the last 24 hours, using sample data"
+      >
+        <apexchart
+          type="bar"
+          height="220"
+          :options="options"
+          :series="series"
+        />
+      </div>
 
       <template #fallback>
         <div class="h-[220px]" />

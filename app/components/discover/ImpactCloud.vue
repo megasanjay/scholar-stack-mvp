@@ -129,44 +129,46 @@ const mockImpact = computed(() =>
         class="mb-2"
       />
 
-      <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <UCard v-for="item in outputs" :key="item.label">
-          <dt
-            class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
-          >
-            <UIcon :name="item.icon" class="size-4" :class="item.color" />
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <UCard v-for="item in outputs" :key="item.label"
+          ><dl>
+            <dt
+              class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
+            >
+              <UIcon :name="item.icon" class="size-4" :class="item.color" />
 
-            {{ item.label }}
-          </dt>
+              {{ item.label }}
+            </dt>
 
-          <dd
-            class="mt-2 text-3xl font-semibold text-(--ui-text-highlighted) tabular-nums"
-          >
-            {{ item.total.toLocaleString("en-US") }}
-          </dd>
+            <dd
+              class="mt-2 text-3xl font-semibold text-(--ui-text-highlighted) tabular-nums"
+            >
+              {{ item.total.toLocaleString("en-US") }}
+            </dd>
 
-          <dd
-            v-if="item.subTypes.length"
-            class="mt-3 border-t border-(--ui-border) pt-3"
-          >
-            <ul class="flex flex-col gap-1.5 text-xs text-(--ui-text-muted)">
-              <li
-                v-for="subType in item.subTypes"
-                :key="subType.label"
-                class="flex items-baseline justify-between gap-3"
-              >
-                <span class="min-w-0">{{ subType.label }}</span>
-
-                <span
-                  class="font-medium text-(--ui-text-highlighted) tabular-nums"
+            <dd
+              v-if="item.subTypes.length"
+              class="mt-3 border-t border-(--ui-border) pt-3"
+            >
+              <ul class="flex flex-col gap-1.5 text-xs text-(--ui-text-muted)">
+                <li
+                  v-for="subType in item.subTypes"
+                  :key="subType.label"
+                  class="flex items-baseline justify-between gap-3"
                 >
-                  {{ subType.count.toLocaleString("en-US") }}
-                </span>
-              </li>
-            </ul>
-          </dd>
-        </UCard>
-      </dl>
+                  <span class="min-w-0">{{ subType.label }}</span>
+
+                  <span
+                    class="font-medium text-(--ui-text-highlighted) tabular-nums"
+                  >
+                    {{ subType.count.toLocaleString("en-US") }}
+                  </span>
+                </li>
+              </ul>
+            </dd>
+          </dl></UCard
+        >
+      </div>
 
       <h3 class="mt-2 text-sm font-semibold text-(--ui-text-highlighted)">
         Use and reach
@@ -182,45 +184,49 @@ const mockImpact = computed(() =>
       description="Citations and other counts appear here once they are found for this collection's resources. Cards marked mock are sample data."
     />
 
-    <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <UCard v-for="item in impact" :key="item.metric">
-        <dt
-          class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
-        >
-          <UIcon :name="item.icon" class="size-4" />
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <UCard v-for="item in impact" :key="item.metric"
+        ><dl>
+          <dt
+            class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
+          >
+            <UIcon :name="item.icon" class="size-4" />
 
-          <span class="first-letter:uppercase">{{ item.label }}</span>
-        </dt>
+            <span class="first-letter:uppercase">{{ item.label }}</span>
+          </dt>
 
-        <dd
-          class="mt-2 text-3xl font-semibold text-(--ui-text-highlighted) tabular-nums"
-        >
-          {{ item.total.toLocaleString("en-US") }}
-        </dd>
+          <dd
+            class="mt-2 text-3xl font-semibold text-(--ui-text-highlighted) tabular-nums"
+          >
+            {{ item.total.toLocaleString("en-US") }}
+          </dd>
 
-        <dd class="mt-1 text-xs text-(--ui-text-muted)">
-          From {{ item.sources }}
-          {{ item.sources === 1 ? "identifier" : "identifiers" }}
-        </dd>
-      </UCard>
+          <dd class="mt-1 text-xs text-(--ui-text-muted)">
+            From {{ item.sources }}
+            {{ item.sources === 1 ? "identifier" : "identifiers" }}
+          </dd>
+        </dl></UCard
+      >
 
-      <UCard v-for="item in mockImpact" :key="`mock-${item.label}`">
-        <dt
-          class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
-        >
-          <UIcon :name="item.icon" class="size-4" />
+      <UCard v-for="item in mockImpact" :key="`mock-${item.label}`"
+        ><dl>
+          <dt
+            class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
+          >
+            <UIcon :name="item.icon" class="size-4" />
 
-          <span class="first-letter:uppercase">{{ item.label }}</span>
+            <span class="first-letter:uppercase">{{ item.label }}</span>
 
-          <UBadge color="warning" variant="subtle" size="xs">mock</UBadge>
-        </dt>
+            <UBadge color="warning" variant="subtle" size="xs">mock</UBadge>
+          </dt>
 
-        <dd
-          class="mt-2 text-3xl font-semibold text-(--ui-text-highlighted) tabular-nums"
-        >
-          {{ item.total.toLocaleString("en-US") }}
-        </dd>
-      </UCard>
-    </dl>
+          <dd
+            class="mt-2 text-3xl font-semibold text-(--ui-text-highlighted) tabular-nums"
+          >
+            {{ item.total.toLocaleString("en-US") }}
+          </dd>
+        </dl></UCard
+      >
+    </div>
   </div>
 </template>

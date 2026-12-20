@@ -643,6 +643,11 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
               <UInput
                 v-model="filterText"
+                :aria-label="
+                  activeTab === 'members'
+                    ? 'Search members'
+                    : 'Search invitations'
+                "
                 :placeholder="
                   activeTab === 'members'
                     ? 'Search members...'
@@ -667,6 +672,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                 >
                   <div class="flex min-w-0 items-center gap-3">
                     <UAvatar
+                      alt=""
                       size="lg"
                       class="shrink-0"
                       :src="personAvatarUrl(member.id, member.imageUrl)"

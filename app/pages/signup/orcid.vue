@@ -83,7 +83,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 <template>
   <div class="flex flex-col gap-8">
     <div>
-      <h2 class="text-3xl font-bold tracking-tight">Finish signing up</h2>
+      <h1 class="text-3xl font-bold tracking-tight">Finish signing up</h1>
 
       <p class="text-muted mt-2">
         We need an email address to finish creating your account. Workspace

@@ -47,23 +47,16 @@ const props = defineProps({
   },
 });
 
+const link = computed(() => {
+  const identifierType = props.identifier.split(":")[0] ?? "";
+  const identifier = props.identifier.substring(identifierType.length + 1);
+
+  return identifier ? identifierLink(identifierType, identifier) : undefined;
+});
+
 const navigateToResource = () => {
-  const i = props.identifier;
-
-  if (props.identifier) {
-    const identifierType = i.split(":")[0] ?? "";
-    const identifier = i.substring(identifierType.length + 1);
-
-    const link = identifierLink(identifierType, identifier);
-
-    if (link) {
-      navigateTo(link, {
-        external: true,
-        open: {
-          target: "_blank",
-        },
-      });
-    }
+  if (link.value) {
+    navigateTo(link.value, { external: true, open: { target: "_blank" } });
   }
 };
 </script>
@@ -81,7 +74,12 @@ const navigateToResource = () => {
     @dblclick="navigateToResource()"
   >
     <!-- v2 attaches edges to handles; without them edges have nothing to connect to -->
-    <Handle type="target" :position="targetPosition" class="flow-handle" />
+    <Handle
+      type="target"
+      :position="targetPosition"
+      class="flow-handle"
+      aria-hidden="true"
+    />
 
     <span
       class="flex size-7 shrink-0 items-center justify-center rounded"
@@ -112,15 +110,26 @@ const navigateToResource = () => {
           <span class="normal-case">{{ versionLabel }}</span>
         </template>
 
-        <UIcon
-          v-if="external"
-          name="lucide:external-link"
-          class="size-2.5 shrink-0"
-        />
+        <!-- Double-clicking the node needs a mouse, so this is a link too -->
+        <NuxtLink
+          v-if="external && link"
+          :to="link"
+          external
+          target="_blank"
+          :aria-label="`Open ${label} in a new tab`"
+          class="nodrag nopan -my-1.5 flex size-6 shrink-0 items-center justify-center"
+        >
+          <UIcon name="lucide:external-link" class="size-2.5" />
+        </NuxtLink>
       </span>
     </span>
 
-    <Handle type="source" :position="sourcePosition" class="flow-handle" />
+    <Handle
+      type="source"
+      :position="sourcePosition"
+      class="flow-handle"
+      aria-hidden="true"
+    />
   </div>
 </template>
 

@@ -638,7 +638,7 @@ function onError(event: FormErrorEvent) {
     const element = document.getElementById(event.errors[0].id);
 
     element?.focus();
-    element?.scrollIntoView({ behavior: "smooth", block: "center" });
+    element?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
   }
 }
 

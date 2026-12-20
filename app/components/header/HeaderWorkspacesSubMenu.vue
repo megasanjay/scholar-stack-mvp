@@ -38,11 +38,17 @@ const rightNavItems = computed<NavigationMenuItem[]>(() => [
   >
     <UNavigationMenu
       :items="leftNavItems"
+      aria-label="Workspace"
       highlight
       color="neutral"
       class="z-0"
     />
 
-    <UNavigationMenu :items="rightNavItems" highlight color="neutral" />
+    <UNavigationMenu
+      :items="rightNavItems"
+      aria-label="Workspace management"
+      highlight
+      color="neutral"
+    />
   </div>
 </template>

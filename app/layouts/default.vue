@@ -41,17 +41,28 @@ const emailVerified = computed(
           <div class="flex items-center gap-3 lg:order-2">
             <UColorModeButton />
 
-            <NuxtLink v-if="!loggedIn" :to="loginLink">
-              <UButton label="Log in" size="lg" />
-            </NuxtLink>
+            <UButton
+              v-if="!loggedIn"
+              :to="loginLink"
+              label="Log in"
+              size="lg"
+            />
 
-            <NuxtLink v-if="!loggedIn" to="/signup">
-              <UButton label="Get started" color="neutral" size="lg" />
-            </NuxtLink>
+            <UButton
+              v-if="!loggedIn"
+              to="/signup"
+              label="Get started"
+              color="neutral"
+              size="lg"
+            />
 
-            <NuxtLink v-if="loggedIn" to="/dashboard">
-              <UButton label="Dashboard" color="neutral" size="lg" />
-            </NuxtLink>
+            <UButton
+              v-if="loggedIn"
+              to="/dashboard"
+              label="Dashboard"
+              color="neutral"
+              size="lg"
+            />
 
             <UButton
               v-if="loggedIn"
@@ -130,6 +141,6 @@ const emailVerified = computed(
       default layout header
     </header>
 
-    <slot />
+    <main id="main-content" tabindex="-1" class="outline-none"><slot /></main>
   </div>
 </template>

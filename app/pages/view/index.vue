@@ -240,7 +240,8 @@ const activeChips = computed(() => [
 const requestNewPage = (newPage: number) => {
   updateQuery({ page: newPage }, { keepPage: true });
 
-  if (import.meta.client) window.scrollTo({ top: 0, behavior: "smooth" });
+  if (import.meta.client)
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
 };
 
 /* -------------------------------------------------------------------------- */
@@ -360,7 +361,7 @@ const creatorLine = (names: string[]) => {
             color="primary"
             variant="subtle"
             trailing-icon="i-lucide-x"
-            :aria-label="`Clear search ${state.q}`"
+            :aria-label="`Clear search “${state.q}”`"
             class="max-w-full"
             @click="clearSearch"
           >
@@ -593,6 +594,7 @@ const creatorLine = (names: string[]) => {
                       >
                         <UIcon name="i-lucide-layers" class="size-3.5" />
                         {{ displayAbbreviatedNumber(item.resourceCount) }}
+                        <span class="sr-only">resources</span>
                       </span>
                     </UTooltip>
 
@@ -602,6 +604,7 @@ const creatorLine = (names: string[]) => {
                       >
                         <UIcon name="i-lucide-eye" class="size-3.5" />
                         {{ displayAbbreviatedNumber(item.views) }}
+                        <span class="sr-only">views</span>
                       </span>
                     </UTooltip>
 
@@ -611,6 +614,7 @@ const creatorLine = (names: string[]) => {
                       >
                         <UIcon name="i-lucide-star" class="size-3.5" />
                         {{ displayAbbreviatedNumber(item.stars) }}
+                        <span class="sr-only">stars</span>
                       </span>
                     </UTooltip>
                   </span>
@@ -625,6 +629,7 @@ const creatorLine = (names: string[]) => {
           class="flex justify-center pt-4"
         >
           <UPagination
+            aria-label="Pages"
             :page="state.page"
             :total="data.count"
             :items-per-page="data.pageSize"

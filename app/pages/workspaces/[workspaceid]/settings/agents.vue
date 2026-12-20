@@ -213,7 +213,7 @@ const revokeToken = async () => {
           <p class="text-sm text-(--ui-text-muted)">
             Let your own AI agent or script keep collections up to date. Agents
             can only edit drafts; a person always publishes.
-            <ULink to="/docs#agents" class="text-(--ui-primary)">
+            <ULink to="/docs#agents" class="text-(--ui-primary) underline">
               How it works
             </ULink>
           </p>
@@ -339,7 +339,7 @@ const revokeToken = async () => {
             {{ activityLabel(entry.action) }} in
             <ULink
               :to="`/collections/${entry.collection.id}`"
-              class="text-(--ui-primary)"
+              class="text-(--ui-primary) underline"
             >
               {{ entry.collection.title }}
             </ULink>
@@ -396,7 +396,7 @@ const revokeToken = async () => {
               to="/agents.md"
               external
               target="_blank"
-              class="text-(--ui-primary)"
+              class="text-(--ui-primary) underline"
             >
               agents.md
             </ULink>

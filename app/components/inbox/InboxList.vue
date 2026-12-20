@@ -54,6 +54,7 @@ defineShortcuts({
           ? 'border-primary bg-primary/10'
           : 'hover:border-primary hover:bg-primary/5 border-transparent'
       "
+      :aria-current="selectedId === notification.id ? 'true' : undefined"
       @click="selectedId = notification.id"
     >
       <div
@@ -74,7 +75,11 @@ defineShortcuts({
             {{ notification.title || "Untitled notification" }}
           </span>
 
-          <UChip v-if="!notification.read" standalone size="sm" />
+          <template v-if="!notification.read"
+            ><UChip standalone size="sm" />
+
+            <span class="sr-only">Unread</span></template
+          >
         </div>
 
         <time

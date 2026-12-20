@@ -190,6 +190,7 @@ const latestVersionId = computed(() => props.versions[0]?.id);
     <UPagination
       v-if="versions.length > PAGE_SIZE"
       v-model:page="page"
+      aria-label="Pages"
       :items-per-page="PAGE_SIZE"
       :total="versions.length"
       class="self-center"

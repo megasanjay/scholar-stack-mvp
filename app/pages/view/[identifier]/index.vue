@@ -1435,7 +1435,7 @@ const citation = computed(() => {
               Preview layout
             </span>
 
-            <UFieldGroup size="sm">
+            <UFieldGroup size="sm" class="flex-wrap">
               <UButton
                 v-for="option in layoutOptions"
                 :key="option.value"
@@ -1443,6 +1443,7 @@ const citation = computed(() => {
                 :variant="layout === option.value ? 'solid' : 'outline'"
                 :icon="option.icon"
                 :label="option.label"
+                :aria-pressed="layout === option.value"
                 @click="layout = option.value as LayoutKey"
               />
             </UFieldGroup>
@@ -1523,7 +1524,6 @@ const citation = computed(() => {
                         color="neutral"
                         variant="ghost"
                         :icon="format.icon"
-                        :aria-label="`Download ${format.label}`"
                         class="min-w-0 flex-1 items-start text-left font-normal"
                         @click="
                           format.download();
@@ -1531,7 +1531,10 @@ const citation = computed(() => {
                         "
                       >
                         <span class="min-w-0">
-                          <span class="block">{{ format.label }}</span>
+                          <span class="block"
+                            ><span class="sr-only">Download </span
+                            >{{ format.label }}</span
+                          >
 
                           <span class="block text-(--ui-text-muted)">
                             {{ format.description }}
@@ -2162,6 +2165,7 @@ const citation = computed(() => {
                       v-model="resourceSearch"
                       icon="i-lucide-search"
                       placeholder="Filter resources by title, type, description or identifier…"
+                      aria-label="Filter resources"
                       class="w-full"
                     >
                       <template v-if="resourceSearch" #trailing>
@@ -2464,6 +2468,7 @@ const citation = computed(() => {
                       class="flex justify-center"
                     >
                       <UPagination
+                        aria-label="Pages"
                         :page="resourcePage"
                         :total="visibleResourceCount"
                         :items-per-page="RESOURCES_PER_PAGE"
@@ -2696,6 +2701,7 @@ const citation = computed(() => {
                       >
                         <UPagination
                           v-model:page="relationPage"
+                          aria-label="Pages"
                           :total="matchingRelationCount"
                           :items-per-page="RELATIONS_PER_PAGE"
                         />

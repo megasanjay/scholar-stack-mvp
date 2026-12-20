@@ -930,9 +930,9 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                   </dd>
                 </div>
 
-                <USeparator />
-
-                <div class="flex items-center justify-between gap-4">
+                <div
+                  class="flex items-center justify-between gap-4 border-t border-(--ui-border) pt-4"
+                >
                   <dt class="text-(--ui-text-muted)">Created</dt>
 
                   <dd>{{ displayLongDate(resource.created) }}</dd>

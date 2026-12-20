@@ -107,7 +107,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 <template>
   <div class="flex flex-col gap-8">
     <div>
-      <h2 class="text-3xl font-bold tracking-tight">Welcome back</h2>
+      <h1 class="text-3xl font-bold tracking-tight">Welcome back</h1>
 
       <p class="text-muted mt-2">
         Don't have an account?

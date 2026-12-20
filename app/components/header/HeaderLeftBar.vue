@@ -250,6 +250,7 @@ const navigateToResource = (resourceid: string) => {
 };
 
 const avatarFor = (seed: string | number | undefined, imageUrl?: string) => ({
+  alt: "",
   src: entityAvatarUrl(seed, imageUrl),
   size: "xs" as const,
 });
@@ -331,7 +332,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
 </script>
 
 <template>
-  <div class="flex min-w-0 items-center gap-0.5">
+  <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-0.5">
     <!-- Logo -->
     <NuxtLink
       to="/dashboard"
@@ -351,6 +352,7 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
     <TransitionFade>
       <HeaderBreadcrumbItem
         v-if="route.params.workspaceid || route.params.collectionid"
+        :class="{ 'max-sm:hidden': route.params.resourceid }"
         :to="`/workspaces/${currentWorkspace?.id}`"
         :avatar-seed="currentWorkspace?.id"
         :image-url="currentWorkspace?.imageUrl"
@@ -413,5 +415,5 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
         </UBadge>
       </HeaderBreadcrumbItem>
     </TransitionFade>
-  </div>
+  </nav>
 </template>

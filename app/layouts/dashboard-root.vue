@@ -13,7 +13,9 @@ const { isHidden } = useHeaderScroll();
         >
           <AppLogoIcon class="size-6" />
 
-          <span class="text-highlighted text-lg font-bold tracking-tight">
+          <span
+            class="text-highlighted hidden text-lg font-bold tracking-tight sm:inline"
+          >
             SciConnect
           </span>
         </NuxtLink>
@@ -24,7 +26,7 @@ const { isHidden } = useHeaderScroll();
       </template>
     </UHeader>
 
-    <UMain>
+    <UMain id="main-content" tabindex="-1" class="outline-none">
       <SkeletonBoundary><slot /></SkeletonBoundary>
     </UMain>
   </div>

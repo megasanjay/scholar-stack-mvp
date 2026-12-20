@@ -49,6 +49,7 @@ const toggleSidebar = () => {
           variant="ghost"
           color="neutral"
           size="lg"
+          aria-label="Toggle sidebar"
           @click="toggleSidebar"
         />
 

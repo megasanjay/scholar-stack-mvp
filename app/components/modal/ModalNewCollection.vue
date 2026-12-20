@@ -33,7 +33,7 @@ const {
 
 const workspaceOptions = computed(() =>
   (workspaces.value ?? []).map((workspace) => ({
-    avatar: { src: entityAvatarUrl(workspace.id, workspace.imageUrl) },
+    avatar: { alt: "", src: entityAvatarUrl(workspace.id, workspace.imageUrl) },
     label:
       workspace.type === "personal"
         ? `${workspace.title || "Personal"} (personal)`

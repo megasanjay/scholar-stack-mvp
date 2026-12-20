@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import notFoundAnimation from "@/assets/lottie/notFoundAnimation.json";
+
+// app.vue, which sets these elsewhere, isn't on this page
+useHead({
+  title: "Page not found - SciConnect",
+  htmlAttrs: { lang: "en" },
+});
 </script>
 
 <template>
@@ -7,6 +13,8 @@ import notFoundAnimation from "@/assets/lottie/notFoundAnimation.json";
     <div class="text-center">
       <ClientOnly>
         <Vue3Lottie
+          aria-hidden="true"
+          class="motion-reduce:hidden"
           :animation-data="notFoundAnimation"
           :height="200"
           :width="200"
@@ -24,13 +32,12 @@ import notFoundAnimation from "@/assets/lottie/notFoundAnimation.json";
       </p>
 
       <div class="mt-10 flex items-center justify-center gap-x-6">
-        <NuxtLink to="/">
-          <UButton
-            label="Go back home"
-            color="primary"
-            icon="heroicons-outline:home"
-          />
-        </NuxtLink>
+        <UButton
+          to="/"
+          label="Go back home"
+          color="primary"
+          icon="heroicons-outline:home"
+        />
       </div>
     </div>
   </main>

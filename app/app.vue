@@ -39,6 +39,17 @@ useSeoMeta({
 
 <template>
   <UApp>
+    <!-- Every layout gives its main content this ID -->
+    <a
+      href="#main-content"
+      class="bg-inverted text-inverted sr-only z-100 rounded-md px-4 py-2 font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Tells screen readers the new page's title after a navigation -->
+    <NuxtRouteAnnouncer />
+
     <NuxtLoadingIndicator />
 
     <NuxtLayout>

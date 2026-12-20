@@ -5,6 +5,8 @@ definePageMeta({
   skeleton: "columns",
 });
 
+useSeoMeta({ title: "Publish" });
+
 const { collectionid } = useRoute().params as {
   collectionid: string;
 };

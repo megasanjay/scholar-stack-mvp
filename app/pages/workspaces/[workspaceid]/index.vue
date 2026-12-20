@@ -123,6 +123,7 @@ const clearFilters = () => {
         <template #title>
           <div class="flex items-center gap-4">
             <UAvatar
+              alt=""
               size="3xl"
               class="rounded-[25%] bg-transparent"
               :src="entityAvatarUrl(workspace?.id, workspace?.imageUrl)"
@@ -195,6 +196,7 @@ const clearFilters = () => {
             <UInput
               v-model="filterText"
               placeholder="Search collections..."
+              aria-label="Search collections"
               icon="iconamoon:search-duotone"
               type="search"
               class="w-full sm:w-72"
@@ -224,6 +226,7 @@ const clearFilters = () => {
             >
               <div class="flex items-start justify-between gap-3">
                 <UAvatar
+                  alt=""
                   size="xl"
                   class="rounded-[25%] bg-transparent"
                   :src="

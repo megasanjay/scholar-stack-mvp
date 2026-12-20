@@ -29,7 +29,11 @@ const hasMenu = computed(() => props.items.some((group) => group.length));
 </script>
 
 <template>
-  <div class="flex min-w-0 items-center">
+  <!-- Phones have no room for the parents' names and menus, only their pictures -->
+  <div
+    class="flex min-w-0 items-center"
+    :class="{ 'max-sm:shrink-0': !current }"
+  >
     <!-- Separator -->
     <svg
       viewBox="0 0 24 24"
@@ -61,6 +65,7 @@ const hasMenu = computed(() => props.items.some((group) => group.length));
           class="focus-visible:ring-primary flex min-w-0 items-center gap-2 rounded-lg py-1 pr-1 pl-1.5 outline-none focus-visible:ring-2"
         >
           <UAvatar
+            alt=""
             :src="entityAvatarUrl(avatarSeed, imageUrl)"
             size="2xs"
             class="shrink-0 rounded-[25%] bg-transparent"
@@ -72,7 +77,7 @@ const hasMenu = computed(() => props.items.some((group) => group.length));
               :class="
                 current
                   ? 'text-highlighted font-semibold'
-                  : 'text-muted group-hover:text-default font-medium'
+                  : 'text-muted group-hover:text-default font-medium max-sm:sr-only'
               "
             >
               {{ title }}
@@ -103,8 +108,9 @@ const hasMenu = computed(() => props.items.some((group) => group.length));
           variant="ghost"
           size="xs"
           square
-          class="text-dimmed hover:text-default data-[state=open]:text-default data-[state=open]:bg-elevated mr-0.5 rounded-md hover:bg-transparent"
+          class="text-dimmed hover:text-default data-[state=open]:text-default data-[state=open]:bg-elevated mr-0.5 size-6 shrink-0 justify-center rounded-md p-0 hover:bg-transparent"
           :ui="{ leadingIcon: 'size-3.5' }"
+          :class="{ 'max-sm:hidden': !current }"
           :aria-label="switchLabel"
         />
 

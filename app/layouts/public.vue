@@ -4,12 +4,11 @@ import type { NavigationMenuItem } from "@nuxt/ui";
 const route = useRoute();
 const { loggedIn: isLoggedIn } = useUserSession();
 const { isHidden } = useHeaderScroll();
+const marqueesPaused = useMarqueesPaused();
 
-const footerItems: NavigationMenuItem[] = [
-  {
-    label: "Made with ♥ by the FAIR Data Innovations Hub",
-  },
-];
+const animationLabel = computed(() =>
+  marqueesPaused.value ? "Play animations" : "Pause animations",
+);
 
 const headerItems = computed<NavigationMenuItem[]>(() => [
   {
@@ -78,6 +77,7 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
         <div class="flex items-center gap-1.5">
           <UNavigationMenu
             :items="headerItems"
+            aria-label="Main"
             color="neutral"
             class="hidden lg:flex"
           />
@@ -120,13 +120,14 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
       <template #body>
         <UNavigationMenu
           :items="mobileItems"
+          aria-label="Main"
           orientation="vertical"
           class="-mx-2.5"
         />
       </template>
     </UHeader>
 
-    <UMain>
+    <UMain id="main-content" tabindex="-1" class="outline-none">
       <slot />
     </UMain>
 
@@ -137,9 +138,25 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
         </p>
       </template>
 
-      <UNavigationMenu :items="footerItems" variant="link" color="primary" />
+      <p class="text-muted text-center text-sm">
+        Made with <span aria-hidden="true">♥</span>
+
+        <span class="sr-only">love</span> by the FAIR Data Innovations Hub
+      </p>
 
       <template #right>
+        <!-- Only the home page has moving rows -->
+        <UTooltip v-if="route.path === '/'" :text="animationLabel">
+          <UButton
+            :icon="marqueesPaused ? 'i-lucide-play' : 'i-lucide-pause'"
+            color="neutral"
+            variant="ghost"
+            :aria-label="animationLabel"
+            class="motion-reduce:hidden"
+            @click="marqueesPaused = !marqueesPaused"
+          />
+        </UTooltip>
+
         <UColorModeButton />
 
         <UButton

@@ -427,7 +427,11 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                   are more than 700 types to choose from, covering data
                   repositories, scientific databases, archives and registries.
                   Use a URL if it has nothing more permanent.
-                  <ULink to="/identifiers" target="_blank" class="text-primary">
+                  <ULink
+                    to="/identifiers"
+                    target="_blank"
+                    class="text-primary underline"
+                  >
                     See all types
                   </ULink>
                 </p>

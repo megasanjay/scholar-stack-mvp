@@ -30,6 +30,11 @@ const search = ref(queryText(route.query.q));
 const kind = ref(queryText(route.query.kind) || ALL_KINDS);
 const page = ref(1);
 
+// A label replaces the button's text for screen readers, so it has the choice too
+const kindLabel = computed(
+  () => kindOptions.value.find(({ value }) => value === kind.value)?.label,
+);
+
 const kindOptions = computed(() => {
   const counts = new Map<string, number>();
 
@@ -136,7 +141,7 @@ watchDebounced(
             :search-input="{ placeholder: 'Search kinds...' }"
             size="lg"
             icon="i-lucide-shapes"
-            aria-label="Filter by kind"
+            :aria-label="`Filter by kind: ${kindLabel}`"
             class="sm:w-64"
           />
         </div>
@@ -245,7 +250,7 @@ watchDebounced(
                         :to="type.websiteUrl"
                         target="_blank"
                         :title="type.websiteUrl"
-                        :aria-label="`${type.label} website`"
+                        :aria-label="`${type.label} website: ${hostname(type.websiteUrl)}`"
                         class="text-primary inline-flex max-w-full items-center gap-1 hover:underline"
                       >
                         <span class="truncate">
@@ -275,7 +280,8 @@ watchDebounced(
             <p class="text-muted mt-1 text-sm">
               Try another name. If the repository isn't listed, use the output's
               DOI or URL, or
-              <ULink to="/feedback" class="text-primary">tell us about it</ULink
+              <ULink to="/feedback" class="text-primary underline"
+                >tell us about it</ULink
               >.
             </p>
           </div>
@@ -286,6 +292,7 @@ watchDebounced(
           >
             <UPagination
               v-model:page="page"
+              aria-label="Pages"
               :total="matches.length"
               :items-per-page="PAGE_SIZE"
             />
@@ -298,7 +305,7 @@ watchDebounced(
             <ULink
               to="https://registry.identifiers.org/prefixregistrationrequest"
               target="_blank"
-              class="text-primary"
+              class="text-primary underline"
               >ask identifiers.org to add it</ULink
             >.
           </p>

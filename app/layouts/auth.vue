@@ -37,14 +37,15 @@ const features = [
       </NuxtLink>
 
       <div class="relative max-w-md">
-        <h1 class="text-4xl leading-tight font-bold tracking-tight">
+        <!-- The page has the h1: this panel is hidden on small screens -->
+        <p class="text-4xl leading-tight font-bold tracking-tight">
           Every research output,
           <span
             class="bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent"
           >
             connected.
           </span>
-        </h1>
+        </p>
 
         <p class="mt-4 text-lg text-zinc-400">
           A single home for the papers, data and code behind your work.
@@ -71,13 +72,17 @@ const features = [
         </ul>
       </div>
 
-      <p class="relative text-sm text-zinc-500">
+      <p class="relative text-sm text-zinc-400">
         &copy; {{ new Date().getFullYear() }} SciConnect
       </p>
     </aside>
 
     <!-- Form panel -->
-    <main class="relative flex flex-col bg-white dark:bg-zinc-950">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="relative flex flex-col bg-white outline-none dark:bg-zinc-950"
+    >
       <div class="flex items-center justify-between p-4 sm:p-6">
         <NuxtLink to="/" class="flex items-center gap-2 lg:invisible">
           <img src="/logo/logoicon.svg" alt="" class="size-7" />

@@ -8,6 +8,8 @@ definePageMeta({
   skeleton: "columns",
 });
 
+useSeoMeta({ title: "Changelog" });
+
 const { collectionid } = useRoute().params as {
   collectionid: string;
 };
@@ -435,7 +437,7 @@ const insertContent = (markdown: string) => {
         description="Summarize what changed in this version. The changelog is required to publish, and is shown with the version on the public catalog page."
       >
         <template #links>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <span
               v-if="isDirty"
               class="flex items-center gap-1.5 text-sm text-(--ui-warning)"
@@ -561,6 +563,7 @@ const insertContent = (markdown: string) => {
                 ref="editorRef"
                 v-model="changelog"
                 content-type="markdown"
+                aria-label="Changelog"
                 :editable="canEdit"
                 placeholder="Write about the changes in this version, or type / for blocks…"
                 :image="false"

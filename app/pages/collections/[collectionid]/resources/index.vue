@@ -404,6 +404,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                 <UInput
                   v-model="searchQuery"
                   placeholder="Search by title, identifier or type..."
+                  aria-label="Search resources"
                   icon="i-lucide-search"
                   type="search"
                   class="min-w-56 flex-1"
@@ -411,6 +412,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
 
                 <USelect
                   v-model="selectedSort"
+                  aria-label="Sort resources"
                   :items="sortOptions"
                   :icon="
                     sortOptions.find((o) => o.value === selectedSort)?.icon
@@ -440,6 +442,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                       :variant="selectedView === 'list' ? 'subtle' : 'outline'"
                       icon="i-lucide-list"
                       aria-label="List view"
+                      :aria-pressed="selectedView === 'list'"
                       @click="selectedView = 'list'"
                     />
                   </UTooltip>
@@ -452,6 +455,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                       "
                       icon="i-lucide-layout-list"
                       aria-label="Group by type"
+                      :aria-pressed="selectedView === 'grouped'"
                       @click="selectedView = 'grouped'"
                     />
                   </UTooltip>

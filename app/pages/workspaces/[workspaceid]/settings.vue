@@ -78,6 +78,7 @@ const navItems = computed<NavigationMenuItem[]>(() => [
           <aside class="shrink-0 md:sticky md:top-24 md:w-56">
             <UNavigationMenu
               :items="navItems"
+              aria-label="Settings"
               orientation="vertical"
               color="neutral"
               highlight
@@ -86,6 +87,7 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 
             <UNavigationMenu
               :items="navItems"
+              aria-label="Settings"
               orientation="horizontal"
               color="neutral"
               highlight

@@ -11,7 +11,7 @@ useSeoMeta({
 <template>
   <div class="flex flex-col gap-8">
     <div>
-      <h2 class="text-3xl font-bold tracking-tight">Forgot your password?</h2>
+      <h1 class="text-3xl font-bold tracking-tight">Forgot your password?</h1>
 
       <p class="text-muted mt-2">
         Remembered it?
