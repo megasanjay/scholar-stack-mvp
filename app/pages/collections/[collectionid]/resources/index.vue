@@ -536,7 +536,8 @@ const STAT_ICON_CLASSES: Record<string, string> = {
                 >
                   <UIcon
                     :name="group.type.icon"
-                    class="size-4 text-(--ui-text-muted)"
+                    class="size-4"
+                    :class="outputFamily(group.type.value).color.text"
                   />
 
                   <h3 class="text-sm font-semibold">{{ group.type.label }}</h3>
@@ -591,14 +592,7 @@ const STAT_ICON_CLASSES: Record<string, string> = {
             v-else
             class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) bg-(--ui-bg-elevated)/30 px-4 py-20 text-center"
           >
-            <div
-              class="mb-1 flex size-14 items-center justify-center rounded-2xl bg-(--ui-primary)/10 ring-8 ring-(--ui-primary)/5"
-            >
-              <UIcon
-                name="i-lucide-layers"
-                class="size-6 text-(--ui-primary)"
-              />
-            </div>
+            <PictureTiles />
 
             <p class="text-lg font-semibold">No resources yet</p>
 

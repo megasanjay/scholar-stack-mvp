@@ -42,9 +42,11 @@ const steps = [
               : 'border-default shadow-sm'
           "
         >
-          <DocsIcon
+          <IconTile
             :icon="step.icon"
-            :color="step.isDraft ? docsColors.neutral : docsColors.emerald"
+            :color="
+              step.isDraft ? iconColors.neutral.tile : iconColors.emerald.tile
+            "
             size="md"
           />
 

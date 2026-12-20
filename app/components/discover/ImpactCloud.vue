@@ -16,7 +16,12 @@ const props = defineProps<{
 const outputs = computed(() => {
   const groups = new Map<
     string,
-    { icon: string; subTypes: Map<string, number>; total: number }
+    {
+      color: string;
+      icon: string;
+      subTypes: Map<string, number>;
+      total: number;
+    }
   >();
 
   for (const { resourceSubType, resourceType } of props.resources) {
@@ -26,6 +31,7 @@ const outputs = computed(() => {
     ) ?? { icon: "lucide:ellipsis", label: "Other" };
 
     const group = groups.get(type.label) ?? {
+      color: outputFamily(resourceType).color.text,
       icon: type.icon,
       subTypes: new Map<string, number>(),
       total: 0,
@@ -45,7 +51,8 @@ const outputs = computed(() => {
   }
 
   return [...groups]
-    .map(([label, { icon, subTypes, total }]) => ({
+    .map(([label, { color, icon, subTypes, total }]) => ({
+      color,
       icon,
       label,
       subTypes: [...subTypes]
@@ -117,12 +124,17 @@ const mockImpact = computed(() =>
         Outputs by type
       </h3>
 
+      <ResourceMix
+        :types="resources.map(({ resourceType }) => resourceType)"
+        class="mb-2"
+      />
+
       <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <UCard v-for="item in outputs" :key="item.label">
           <dt
             class="flex items-center gap-2 text-sm font-medium text-(--ui-text-muted)"
           >
-            <UIcon :name="item.icon" class="size-4" />
+            <UIcon :name="item.icon" class="size-4" :class="item.color" />
 
             {{ item.label }}
           </dt>

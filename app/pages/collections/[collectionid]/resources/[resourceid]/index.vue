@@ -144,27 +144,20 @@ const missingFields = computed(() => {
 });
 
 const relationLabel = (type: string, direction: "outgoing" | "incoming") => {
-  const relationType = RELATION_TYPE_JSON.find((r) => r.value === type);
-
-  if (!relationType) {
-    return type;
-  }
-
   // For incoming relations, show the mirrored type so the sentence reads
   // from this resource's point of view (A Cites B -> B Is Cited By A).
-  if (direction === "incoming") {
-    return (
-      RELATION_TYPE_JSON.find((r) => r.value === relationType.mirror)?.label ??
-      relationType.label
-    );
-  }
+  const shownType =
+    direction === "incoming" ? (mirrorRelationType(type) ?? type) : type;
 
-  return relationType.label;
+  return (
+    RELATION_TYPE_JSON.find((r) => r.value === shownType)?.label ?? shownType
+  );
 };
 
 const relations = computed(() => {
   const internal = (resource.value?.relations.internal ?? []).map((r) => ({
     id: r.id,
+    color: outputFamily(r.resource.resourceType).color.tile,
     icon: selectResourceType(r.resource.resourceType).icon,
     label: relationLabel(r.type, r.direction),
     title: r.resource.title || "Untitled resource",
@@ -179,6 +172,7 @@ const relations = computed(() => {
 
   const external = (resource.value?.relations.external ?? []).map((r) => ({
     id: r.id,
+    color: outputFamily(r.resourceType).color.tile,
     icon: r.resourceType
       ? selectResourceType(r.resourceType).icon
       : "i-lucide-globe",
@@ -497,14 +491,11 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         class="flex flex-col gap-6 border-b border-(--ui-border) pt-4 pb-8 lg:flex-row lg:items-start lg:justify-between"
       >
         <div class="flex min-w-0 items-start gap-4">
-          <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--ui-primary)/10"
-          >
-            <UIcon
-              :name="resourceType.icon"
-              class="size-6 text-(--ui-primary)"
-            />
-          </div>
+          <IconTile
+            :icon="resourceType.icon"
+            :color="outputFamily(resourceType.value).color.tile"
+            size="lg"
+          />
 
           <div class="flex min-w-0 flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -668,10 +659,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                     {{ relation.label }}
                   </UBadge>
 
-                  <UIcon
-                    :name="relation.icon"
-                    class="size-4 shrink-0 text-(--ui-text-muted)"
-                  />
+                  <IconTile :icon="relation.icon" :color="relation.color" />
 
                   <div class="flex min-w-0 flex-1 flex-col">
                     <ULink
@@ -718,10 +706,7 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
                 v-else
                 class="flex flex-col items-center gap-2 px-4 py-10 text-center"
               >
-                <UIcon
-                  name="i-lucide-git-fork"
-                  class="size-7 text-(--ui-text-dimmed)"
-                />
+                <PictureRelation />
 
                 <p class="text-sm font-medium">No relations yet</p>
 

@@ -695,7 +695,7 @@ const mirrorRelationExists = computed(() => {
     return false;
   }
 
-  const mirror = RELATION_TYPE_JSON.find((r) => r.value === form.type)?.mirror;
+  const mirror = mirrorRelationType(form.type);
 
   return otherRelationsFromSource(target).some(
     (r) => !r.external && r.target === source && r.type === mirror,
@@ -780,7 +780,6 @@ const duplicationRelationExists = computed(() => {
 
           <UEmpty
             v-else-if="Object.keys(groupedResources).length === 0"
-            icon="material-symbols-light:rebase-edit-rounded"
             title="No relations yet"
             description="For example: a dataset in this collection is cited by a paper, or a script is supplemented by a dataset in this collection."
             variant="naked"
@@ -796,7 +795,9 @@ const duplicationRelationExists = computed(() => {
                     },
                   ]
             "
-          />
+          >
+            <template #leading><PictureRelation class="mb-2" /></template>
+          </UEmpty>
 
           <div v-else class="flex w-full flex-col gap-6">
             <UCard
@@ -895,9 +896,7 @@ const duplicationRelationExists = computed(() => {
                       :class="
                         relation.action === 'delete'
                           ? 'bg-(--ui-error)/10 text-(--ui-error)'
-                          : relation.external
-                            ? 'bg-(--ui-bg-elevated) text-(--ui-text-muted)'
-                            : 'bg-(--ui-primary)/10 text-(--ui-primary)'
+                          : outputFamily(relation.resourceType).color.tile
                       "
                     >
                       <UIcon

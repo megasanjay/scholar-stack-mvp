@@ -1,5 +1,4 @@
 import { z } from "zod";
-import RELATION_TYPE_JSON from "@/assets/json/relation-type.json";
 
 export default defineEventHandler(async (event) => {
   const { collectionid } = event.context.params as { collectionid: string };
@@ -213,13 +212,9 @@ export default defineEventHandler(async (event) => {
 
   // Check internal relations for mirror relations
   for (const relation of internalRelations) {
-    const relationType = relation.type;
+    const mirrorType = mirrorRelationType(relation.type);
 
-    const mirrorRelationType =
-      RELATION_TYPE_JSON.find((type) => type.value === relationType)?.mirror ||
-      "";
-
-    if (mirrorRelationType) {
+    if (mirrorType) {
       if (relation.sourceId === relation.targetId) {
         continue;
       }
@@ -228,7 +223,7 @@ export default defineEventHandler(async (event) => {
         (r) =>
           r.sourceId === relation.targetId &&
           r.targetId === relation.sourceId &&
-          r.type === mirrorRelationType,
+          r.type === mirrorType,
       );
 
       const sourceResource = resourcesMap.get(relation.sourceId);

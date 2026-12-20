@@ -98,7 +98,8 @@ const visibleKeywords = computed(() => {
             <span class="flex items-center gap-1.5">
               <UIcon
                 :name="typeLabel(option.value).icon"
-                class="size-3.5 text-(--ui-text-muted)"
+                class="size-3.5"
+                :class="collectionTypeColor(option.value).text"
               />
               {{ typeLabel(option.value).label }}
             </span>

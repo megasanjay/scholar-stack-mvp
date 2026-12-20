@@ -245,19 +245,19 @@ const previewResources = [
     seed: "preview-paper",
     title: "Single-cell atlas of the human retina",
     type: "Journal article",
-    icon: "i-lucide-file-text",
+    ...exampleOutputs.paper,
   },
   {
     seed: "preview-dataset",
     title: "scRNA-seq count matrices (v2)",
     type: "Dataset",
-    icon: "i-lucide-database",
+    ...exampleOutputs.dataset,
   },
   {
     seed: "preview-code",
     title: "Analysis notebooks and pipeline",
     type: "Software",
-    icon: "i-lucide-code",
+    ...exampleOutputs.software,
   },
 ];
 
@@ -394,21 +394,14 @@ const logos = [
                 :key="resource.seed"
                 class="relative flex items-center gap-3 px-5 py-3"
               >
-                <UAvatar
-                  :src="entityAvatarUrl(resource.seed)"
-                  size="sm"
-                  class="shrink-0 rounded-[25%] bg-transparent"
-                />
+                <IconTile :icon="resource.icon" :color="resource.color" />
 
                 <div class="min-w-0 flex-1">
                   <p class="text-highlighted truncate text-sm font-medium">
                     {{ resource.title }}
                   </p>
 
-                  <p class="text-muted flex items-center gap-1 text-xs">
-                    <UIcon :name="resource.icon" class="size-3.5" />
-                    {{ resource.type }}
-                  </p>
+                  <p class="text-muted text-xs">{{ resource.type }}</p>
                 </div>
 
                 <UBadge

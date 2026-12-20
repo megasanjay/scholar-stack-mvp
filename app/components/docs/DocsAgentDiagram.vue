@@ -21,10 +21,12 @@ const steps = [
         <div
           class="border-default bg-default flex items-center gap-3 rounded-xl border p-3 shadow-sm md:w-36 md:flex-col md:px-3 md:py-5 md:text-center"
         >
-          <DocsIcon
+          <IconTile
             :icon="step.icon"
             :color="
-              step.who === 'Agent' ? docsColors.indigo : docsColors.emerald
+              step.who === 'Agent'
+                ? iconColors.indigo.tile
+                : iconColors.emerald.tile
             "
             size="md"
           />

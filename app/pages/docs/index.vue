@@ -124,25 +124,25 @@ const collectionTypes = [
     type: "Project",
     description: "The data, code and papers from a single study.",
     icon: "i-lucide-flask-conical",
-    color: docsColors.indigo,
+    color: iconColors.indigo.tile,
   },
   {
     type: "Person",
     description: "One researcher's work across projects.",
     icon: "i-lucide-user",
-    color: docsColors.emerald,
+    color: iconColors.emerald.tile,
   },
   {
     type: "Organization",
     description: "The outputs and people of a lab, group or institution.",
     icon: "i-lucide-building-2",
-    color: docsColors.teal,
+    color: iconColors.teal.tile,
   },
   {
     type: "Other",
     description: "Anything that doesn't fit the other types.",
     icon: "i-lucide-shapes",
-    color: docsColors.neutral,
+    color: iconColors.neutral.tile,
   },
 ];
 
@@ -297,46 +297,46 @@ const agentSteps = [
 // Labels and examples from app/assets/json/prefix.json
 const identifierExamples = [
   {
-    ...docsOutputs.paper,
+    ...exampleOutputs.paper,
     kind: "Papers and books",
     types: "DOI, arXiv, PubMed, ISBN",
     example: "arxiv:0807.4956v1",
   },
   {
-    ...docsOutputs.dataset,
+    ...exampleOutputs.dataset,
     kind: "Datasets",
     types: "DOI, Gene Expression Omnibus, BioProject",
     example: "geo:GDS1234",
   },
   {
-    color: docsColors.teal,
+    color: iconColors.teal.tile,
     icon: "i-lucide-table-2",
     kind: "Database records",
     types: "UniProt, Protein Data Bank, NCBI Gene, ChEBI",
     example: "uniprot:P0DP23",
   },
   {
-    ...docsOutputs.software,
+    ...exampleOutputs.software,
     kind: "Software",
     types: "GitHub, PyPI, Software Heritage",
     example: "pypi:numpy",
   },
   {
-    color: docsColors.red,
+    color: iconColors.red.tile,
     icon: "i-lucide-stethoscope",
     kind: "Clinical trials",
     types: "ClinicalTrials.gov",
     example: "clinicaltrials:NCT00222573",
   },
   {
-    color: docsColors.lime,
+    color: iconColors.lime.tile,
     icon: "i-lucide-test-tube",
     kind: "Materials and samples",
     types: "RRID, Addgene, IGSN",
     example: "addgene:50943",
   },
   {
-    color: docsColors.emerald,
+    color: iconColors.emerald.tile,
     icon: "i-lucide-users",
     kind: "People and organizations",
     types: "ORCID, ROR",
@@ -348,23 +348,23 @@ const identifierExamples = [
 const relationTypes = [
   {
     type: "IsSupplementTo",
-    from: { ...docsOutputs.dataset, label: "Dataset" },
-    to: { ...docsOutputs.paper, label: "Paper" },
+    from: { ...exampleOutputs.dataset, label: "Dataset" },
+    to: { ...exampleOutputs.paper, label: "Paper" },
   },
   {
     type: "IsDerivedFrom",
-    from: { ...docsOutputs.dataset, label: "Cleaned dataset" },
-    to: { ...docsOutputs.dataset, label: "Raw data" },
+    from: { ...exampleOutputs.dataset, label: "Cleaned dataset" },
+    to: { ...exampleOutputs.dataset, label: "Raw data" },
   },
   {
     type: "References",
-    from: { ...docsOutputs.paper, label: "Paper" },
-    to: { ...docsOutputs.software, label: "Software package" },
+    from: { ...exampleOutputs.paper, label: "Paper" },
+    to: { ...exampleOutputs.software, label: "Software package" },
   },
   {
     type: "IsNewVersionOf",
-    from: { ...docsOutputs.model, label: "Model, version 2" },
-    to: { ...docsOutputs.model, label: "Model, version 1" },
+    from: { ...exampleOutputs.model, label: "Model, version 2" },
+    to: { ...exampleOutputs.model, label: "Model, version 1" },
   },
 ];
 
@@ -618,7 +618,7 @@ const faq = [
                 :key="type"
                 class="border-default flex gap-4 rounded-xl border p-5"
               >
-                <DocsIcon :icon="icon" :color="color" size="md" />
+                <IconTile :icon="icon" :color="color" size="md" />
 
                 <div>
                   <p class="text-highlighted font-semibold">{{ type }}</p>
@@ -658,7 +658,7 @@ const faq = [
             <div
               class="border-default flex gap-4 rounded-xl border p-5 shadow-sm"
             >
-              <DocsIcon v-bind="docsOutputs.dataset" size="md" />
+              <IconTile v-bind="exampleOutputs.dataset" size="md" />
 
               <dl class="grid min-w-0 flex-1 gap-4 md:grid-cols-[2fr_1fr_2fr]">
                 <div>
@@ -710,7 +710,7 @@ const faq = [
                 <span
                   class="text-highlighted flex items-center gap-3 font-semibold"
                 >
-                  <DocsIcon :icon="row.icon" :color="row.color" />
+                  <IconTile :icon="row.icon" :color="row.color" />
                   {{ row.kind }}
                 </span>
 
@@ -766,7 +766,7 @@ const faq = [
                 class="grid gap-2 px-5 py-4 text-sm md:grid-cols-3 md:items-center md:gap-5"
               >
                 <div class="flex items-center gap-3">
-                  <DocsIcon
+                  <IconTile
                     :icon="relation.from.icon"
                     :color="relation.from.color"
                   />
@@ -779,7 +779,7 @@ const faq = [
                 <DocsArrow :label="relation.type" />
 
                 <div class="flex items-center gap-3">
-                  <DocsIcon
+                  <IconTile
                     :icon="relation.to.icon"
                     :color="relation.to.color"
                   />

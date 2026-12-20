@@ -4,19 +4,19 @@ const parts = [
     text: "2026",
     title: "Year",
     description: "Published in 2026",
-    color: docsColors.indigo,
+    color: iconColors.indigo.tile,
   },
   {
     text: "38",
     title: "Week of the year",
     description: "Week 38, in mid-September",
-    color: docsColors.teal,
+    color: iconColors.teal.tile,
   },
   {
     text: "0",
     title: "Counter",
     description: "The first one that week",
-    color: docsColors.red,
+    color: iconColors.red.tile,
   },
 ];
 </script>

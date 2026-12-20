@@ -1777,6 +1777,7 @@ const citation = computed(() => {
                     color="neutral"
                     variant="outline"
                     :icon="collectionType(data.type).icon"
+                    :ui="{ leadingIcon: collectionTypeColor(data.type).text }"
                   >
                     {{ collectionType(data.type).label }}
                   </UBadge>
@@ -2111,7 +2112,11 @@ const citation = computed(() => {
                   <span
                     class="flex items-center gap-1.5 text-sm whitespace-nowrap text-(--ui-text-muted)"
                   >
-                    <UIcon :name="item.icon" class="size-4 shrink-0" />
+                    <UIcon
+                      :name="item.icon"
+                      class="size-4 shrink-0"
+                      :class="outputFamily(item.type).color.text"
+                    />
                     {{ item.label }}
                   </span>
                 </li>
@@ -2223,7 +2228,11 @@ const citation = computed(() => {
                           :aria-expanded="!group.collapsed"
                           @click="toggleResourceGroup(group.type)"
                         >
-                          <UIcon :name="group.icon" class="size-4" />
+                          <UIcon
+                            :name="group.icon"
+                            class="size-4"
+                            :class="outputFamily(group.type).color.text"
+                          />
                           {{ group.label }}
                           <span class="font-normal tabular-nums">
                             ({{ group.total }})
@@ -2253,16 +2262,14 @@ const citation = computed(() => {
                                 : group.label
                             "
                           >
-                            <div
-                              class="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-(--ui-bg-elevated) sm:flex"
-                            >
-                              <UIcon
-                                :name="
-                                  resourceSubType(resource)?.icon ?? group.icon
-                                "
-                                class="size-5 text-(--ui-text-toned)"
-                              />
-                            </div>
+                            <IconTile
+                              :icon="
+                                resourceSubType(resource)?.icon ?? group.icon
+                              "
+                              :color="outputFamily(group.type).color.tile"
+                              size="md"
+                              class="hidden sm:flex"
+                            />
                           </UTooltip>
 
                           <div class="flex min-w-0 flex-1 flex-col gap-1.5">

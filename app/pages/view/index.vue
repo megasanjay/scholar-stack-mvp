@@ -421,9 +421,12 @@ const creatorLine = (names: string[]) => {
         <UCard v-else-if="!collections.length && !isLoading">
           <div class="flex flex-col items-center gap-3 py-10 text-center">
             <UIcon
-              :name="hasActiveQuery ? 'i-lucide-search-x' : 'i-lucide-library'"
+              v-if="hasActiveQuery"
+              name="i-lucide-search-x"
               class="size-8 text-(--ui-text-dimmed)"
             />
+
+            <PictureTiles v-else />
 
             <div>
               <h2 class="font-semibold">
@@ -552,6 +555,7 @@ const creatorLine = (names: string[]) => {
                     <UIcon
                       :name="typeOption(item.type).icon"
                       class="size-3.5"
+                      :class="collectionTypeColor(item.type).text"
                     />
                     {{ typeOption(item.type).label }}
                   </span>

@@ -119,6 +119,7 @@ const collectionType = (type: string) =>
                 <UIcon
                   :name="collectionType(collection.type).icon"
                   class="size-3.5"
+                  :class="collectionTypeColor(collection.type).text"
                 />
                 {{ collectionType(collection.type).label }}
               </span>

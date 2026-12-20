@@ -293,14 +293,13 @@ const onInviteAccepted = async () => {
               v-else
               class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-12 text-center"
             >
-              <div
-                class="flex size-12 items-center justify-center rounded-full bg-(--ui-primary)/10"
-              >
-                <UIcon
-                  name="i-lucide-users"
-                  class="size-6 text-(--ui-primary)"
-                />
-              </div>
+              <PictureTiles
+                :tiles="[
+                  { color: iconColors.indigo.tile, icon: 'i-lucide-user' },
+                  { color: iconColors.teal.tile, icon: 'i-lucide-building-2' },
+                  { color: iconColors.emerald.tile, icon: 'i-lucide-user' },
+                ]"
+              />
 
               <p class="text-lg font-medium">No team workspaces yet</p>
 

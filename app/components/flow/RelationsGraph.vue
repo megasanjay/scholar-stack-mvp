@@ -65,22 +65,22 @@ const findSubType = (subType?: string | null) =>
       )
     : undefined;
 
-// Distinct colours handed out to resource types in the order they appear, so
-// the types in one collection never end up with near-identical tints
-const TYPE_PALETTE = [
-  "#2563eb",
-  "#db2777",
-  "#16a34a",
-  "#ea580c",
-  "#7c3aed",
-  "#0891b2",
-  "#ca8a04",
+// Types get the colour they have in the rest of the app. Similar types share one
+// there, so in the graph only the first of them gets it. The rest take these in
+// turn, to keep every type distinct
+const SPARE_COLORS = [
   "#dc2626",
-  "#4f46e5",
-  "#0d9488",
+  "#16a34a",
+  "#2563eb",
+  "#c026d3",
+  "#ea580c",
+  "#0891b2",
+  "#78716c",
 ];
 
 const typeColors = new Map<string, string>();
+
+let spareCount = 0;
 
 const typeColor = (type?: string | null) => {
   if (!type) return "#64748b";
@@ -88,11 +88,30 @@ const typeColor = (type?: string | null) => {
   const key = type.toLowerCase();
 
   if (!typeColors.has(key)) {
-    typeColors.set(key, TYPE_PALETTE[typeColors.size % TYPE_PALETTE.length]!);
+    const shared = outputFamily(type).color.hex;
+
+    typeColors.set(
+      key,
+      [...typeColors.values()].includes(shared)
+        ? SPARE_COLORS[spareCount++ % SPARE_COLORS.length]!
+        : shared,
+    );
   }
 
   return typeColors.get(key)!;
 };
+
+// The best known types claim their colour first, so that software is never left
+// with a spare one because a notebook came before it
+const typesInGraph = new Set(
+  [...props.resources, ...props.relations.external].map(({ resourceType }) =>
+    resourceType?.toLowerCase(),
+  ),
+);
+
+for (const type of ["dataset", "journalarticle", "software", "model"]) {
+  if (typesInGraph.has(type)) typeColor(type);
+}
 
 /** Icon, colour and label for a resource type, preferring the subtype's icon */
 const typeDisplay = (type?: string | null, subType?: string | null) => {

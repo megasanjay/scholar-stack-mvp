@@ -177,11 +177,11 @@ watchDebounced(
               :key="type.value"
               class="border-default flex min-w-0 gap-3 rounded-xl border p-4"
             >
-              <div
-                class="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-[25%]"
-              >
-                <UIcon :name="type.icon" class="size-5" />
-              </div>
+              <IconTile
+                :icon="type.icon"
+                :color="outputFamily(type.resourceType).color.tile"
+                size="md"
+              />
 
               <div class="min-w-0 flex-1">
                 <!-- One line keeps the cards even. Phones have one column and no

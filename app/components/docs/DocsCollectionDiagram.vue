@@ -2,19 +2,19 @@
 // Each relation points from its resource to the next one
 const resources = [
   {
-    ...docsOutputs.dataset,
+    ...exampleOutputs.dataset,
     type: "Dataset",
     home: "In a data repository",
     relation: "IsSupplementTo",
   },
   {
-    ...docsOutputs.paper,
+    ...exampleOutputs.paper,
     type: "Paper",
     home: "With a journal",
     relation: "References",
   },
   {
-    ...docsOutputs.software,
+    ...exampleOutputs.software,
     type: "Software",
     home: "On GitHub",
     relation: undefined,
@@ -54,7 +54,7 @@ const resources = [
         <div
           class="border-default bg-default flex items-center gap-3 rounded-xl border p-3 shadow-sm md:w-40 md:flex-col md:p-5 md:text-center"
         >
-          <DocsIcon :icon="resource.icon" :color="resource.color" size="md" />
+          <IconTile :icon="resource.icon" :color="resource.color" size="md" />
 
           <div>
             <p class="text-highlighted font-semibold">{{ resource.type }}</p>

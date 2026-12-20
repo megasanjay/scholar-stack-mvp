@@ -135,16 +135,15 @@ const identifierWarning = computed(() => {
         : 'focus-within:bg-(--ui-bg-elevated)/50 hover:bg-(--ui-bg-elevated)/50'
     "
   >
-    <div
-      class="flex size-10 shrink-0 items-center justify-center rounded-lg"
-      :class="isDeleted ? 'bg-(--ui-error)/10' : 'bg-(--ui-primary)/10'"
-    >
-      <UIcon
-        :name="resourceType.icon"
-        class="size-5"
-        :class="isDeleted ? 'text-(--ui-error)' : 'text-(--ui-primary)'"
-      />
-    </div>
+    <IconTile
+      :icon="resourceType.icon"
+      :color="
+        isDeleted
+          ? 'bg-(--ui-error)/10 text-(--ui-error)'
+          : outputFamily(resource.resourceType).color.tile
+      "
+      size="md"
+    />
 
     <div class="flex min-w-0 flex-1 flex-col gap-1">
       <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">

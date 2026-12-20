@@ -125,9 +125,12 @@ const creatorLine = (names: string[]) => {
 
         <UCard v-else-if="!collections.length">
           <div class="flex flex-col items-center gap-3 py-10 text-center">
-            <UIcon
-              name="i-lucide-star"
-              class="size-8 text-(--ui-text-dimmed)"
+            <PictureTiles
+              :tiles="[
+                exampleOutputs.dataset,
+                { color: iconColors.amber.tile, icon: 'i-lucide-star' },
+                exampleOutputs.paper,
+              ]"
             />
 
             <div>
@@ -229,6 +232,7 @@ const creatorLine = (names: string[]) => {
                     variant="outline"
                     size="sm"
                     :icon="typeOption(item.type).icon"
+                    :ui="{ leadingIcon: collectionTypeColor(item.type).text }"
                   >
                     {{ typeOption(item.type).label }}
                   </UBadge>

@@ -26,6 +26,8 @@ const identifierTypes = PREFIX_JSON.filter(
     // What the identifiers usually point to. Some, like DOI, can be anything
     kind: subType?.label ?? resourceType?.label ?? "Any kind",
     label,
+    // For its color; null when the identifiers can point to anything
+    resourceType: resourceType?.value ?? null,
     value,
     websiteUrl:
       safeHttpUrl(

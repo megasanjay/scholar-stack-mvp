@@ -71,11 +71,13 @@ const collectionStatus = (collection: CollectionItem) => {
 
 const stats = computed(() => [
   {
+    color: iconColors.sky.text,
     icon: "i-lucide-library",
     label: "Collections",
     value: collections.value.length,
   },
   {
+    color: iconColors.emerald.text,
     icon: "i-lucide-users",
     label: "Members",
     to: `/workspaces/${workspaceid}/team`,
@@ -180,7 +182,7 @@ const clearFilters = () => {
               <span
                 class="flex items-center gap-1.5 text-xs text-(--ui-text-muted)"
               >
-                <UIcon :name="stat.icon" class="size-3.5" />
+                <UIcon :name="stat.icon" class="size-3.5" :class="stat.color" />
                 {{ stat.label }}
               </span>
 
@@ -300,14 +302,7 @@ const clearFilters = () => {
             v-else-if="!collections.length"
             class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-(--ui-border-accented) px-4 py-12 text-center"
           >
-            <div
-              class="flex size-12 items-center justify-center rounded-full bg-(--ui-primary)/10"
-            >
-              <UIcon
-                name="i-lucide-library"
-                class="size-6 text-(--ui-primary)"
-              />
-            </div>
+            <PictureTiles />
 
             <p class="text-lg font-medium">No collections yet</p>
 

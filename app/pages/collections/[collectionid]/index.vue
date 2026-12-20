@@ -219,6 +219,15 @@ const basePath = computed(() => `/collections/${collectionid}`);
               </div>
             </div>
 
+            <!-- What the collection is made of -->
+            <UCard v-if="activeResources.length">
+              <h2 class="mb-4 font-semibold">What's inside</h2>
+
+              <ResourceMix
+                :types="activeResources.map(({ resourceType }) => resourceType)"
+              />
+            </UCard>
+
             <!-- About -->
             <UCard>
               <template #header>
@@ -293,14 +302,11 @@ const basePath = computed(() => `/collections/${collectionid}`);
                     :to="`${basePath}/resources/${resource.id}`"
                     class="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-(--ui-bg-elevated)/50 sm:px-6"
                   >
-                    <div
-                      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--ui-primary)/10"
-                    >
-                      <UIcon
-                        :name="selectResourceType(resource.resourceType).icon"
-                        class="size-5 text-(--ui-primary)"
-                      />
-                    </div>
+                    <IconTile
+                      :icon="selectResourceType(resource.resourceType).icon"
+                      :color="outputFamily(resource.resourceType).color.tile"
+                      size="md"
+                    />
 
                     <div class="flex min-w-0 flex-1 flex-col">
                       <span
@@ -350,14 +356,7 @@ const basePath = computed(() => `/collections/${collectionid}`);
                 v-else
                 class="flex flex-col items-center gap-3 px-4 py-10 text-center"
               >
-                <div
-                  class="flex size-12 items-center justify-center rounded-full bg-(--ui-primary)/10"
-                >
-                  <UIcon
-                    name="i-lucide-layers"
-                    class="size-6 text-(--ui-primary)"
-                  />
-                </div>
+                <PictureTiles />
 
                 <p class="font-medium">No resources yet</p>
 
@@ -392,7 +391,11 @@ const basePath = computed(() => `/collections/${collectionid}`);
                   <dt class="text-(--ui-text-muted)">Type</dt>
 
                   <dd class="flex items-center gap-1.5 font-medium">
-                    <UIcon :name="collectionType.icon" class="size-4" />
+                    <UIcon
+                      :name="collectionType.icon"
+                      class="size-4"
+                      :class="collectionTypeColor(collectionType.value).text"
+                    />
                     {{ collectionType.label }}
                   </dd>
                 </div>

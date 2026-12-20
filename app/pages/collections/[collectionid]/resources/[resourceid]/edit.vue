@@ -299,14 +299,11 @@ async function onSubmit(event: FormSubmitEvent<typeof state>) {
         class="flex flex-col gap-6 border-b border-(--ui-border) pt-4 pb-8 lg:flex-row lg:items-start lg:justify-between"
       >
         <div class="flex min-w-0 items-start gap-4">
-          <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--ui-primary)/10"
-          >
-            <UIcon
-              :name="selectedResourceType.icon"
-              class="size-6 text-(--ui-primary)"
-            />
-          </div>
+          <IconTile
+            :icon="selectedResourceType.icon"
+            :color="outputFamily(state.resourceType).color.tile"
+            size="lg"
+          />
 
           <div class="flex min-w-0 flex-col gap-1">
             <div class="flex flex-wrap items-center gap-2">
