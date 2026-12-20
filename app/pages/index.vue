@@ -55,82 +55,145 @@ const identifierExamples = [
   { label: "DOI", example: "10.1038/nbt1156", icon: "i-lucide-fingerprint" },
   {
     label: "Gene Expression Omnibus (GEO)",
+    resourceType: "Dataset",
     example: "GDS1234",
     icon: "i-lucide-database",
   },
   {
     label: "GitHub",
+    resourceType: "Software",
     example: "identifiers-org/registry",
     icon: "i-lucide-code",
   },
   {
     label: "Protein Data Bank (PDB)",
+    resourceType: "Dataset",
     example: "2gc4",
     icon: "i-lucide-flask-conical",
   },
-  { label: "arXiv", example: "0807.4956v1", icon: "i-lucide-file-text" },
+  {
+    label: "arXiv",
+    resourceType: "Preprint",
+    example: "0807.4956v1",
+    icon: "i-lucide-file-text",
+  },
   {
     label: "ClinicalTrials.gov (NCT)",
+    resourceType: "StudyRegistration",
     example: "NCT00222573",
     icon: "i-lucide-clipboard-list",
   },
   {
     label: "UniProt Knowledgebase (UniProtKB)",
+    resourceType: "Dataset",
     example: "P0DP23",
     icon: "i-lucide-flask-conical",
   },
-  { label: "ORCID", example: "0000-0002-5355-2576", icon: "i-lucide-user" },
+  {
+    label: "ORCID",
+    resourceType: "Other",
+    example: "0000-0002-5355-2576",
+    icon: "i-lucide-user",
+  },
   {
     label: "Sequence Read Archive (SRA)",
+    resourceType: "Dataset",
     example: "SRX000007",
     icon: "i-lucide-database",
   },
-  { label: "PyPI", example: "numpy", icon: "i-lucide-code" },
-  { label: "PubMed (PMID)", example: "16333295", icon: "i-lucide-file-text" },
+  {
+    label: "PyPI",
+    resourceType: "Software",
+    example: "numpy",
+    icon: "i-lucide-code",
+  },
+  {
+    label: "PubMed (PMID)",
+    resourceType: "JournalArticle",
+    example: "16333295",
+    icon: "i-lucide-file-text",
+  },
   {
     label: "Research Resource Identifier (RRID)",
     example: "AB_262044",
     icon: "i-lucide-flask-conical",
   },
-  { label: "DANDI Archive", example: "000017", icon: "i-lucide-database" },
-  { label: "ISBN", example: "9781584885658", icon: "i-lucide-book-open" },
+  {
+    label: "DANDI Archive",
+    resourceType: "Dataset",
+    example: "000017",
+    icon: "i-lucide-database",
+  },
+  {
+    label: "ISBN",
+    resourceType: "Book",
+    example: "9781584885658",
+    icon: "i-lucide-book-open",
+  },
   {
     label: "Electron Microscopy Data Bank (EMDB)",
+    resourceType: "Dataset",
     example: "EMD-1001",
     icon: "i-lucide-database",
   },
   {
     label: "Software Heritage (SWHID)",
+    resourceType: "Software",
     example: "1:rev:309cf2674ee7a0749978cf8265ab91a60aea0f7d",
     icon: "i-lucide-archive",
   },
   {
     label: "Database of Genotypes and Phenotypes (dbGaP)",
+    resourceType: "Dataset",
     example: "phs000768.v2.p1",
     icon: "i-lucide-database",
   },
-  { label: "ROR", example: "03yrm5c26", icon: "i-lucide-building-2" },
-  { label: "BioProject", example: "PRJDB3", icon: "i-lucide-folder-kanban" },
+  {
+    label: "ROR",
+    resourceType: "Other",
+    example: "03yrm5c26",
+    icon: "i-lucide-building-2",
+  },
+  {
+    label: "BioProject",
+    resourceType: "Project",
+    example: "PRJDB3",
+    icon: "i-lucide-folder-kanban",
+  },
   {
     label: "PubMed Central (PMCID)",
+    resourceType: "JournalArticle",
     example: "PMC3084216",
     icon: "i-lucide-file-text",
   },
   {
     label: "Addgene Plasmid Repository",
+    resourceType: "PhysicalObject",
     example: "50943",
     icon: "i-lucide-flask-conical",
   },
-  { label: "PRIDE Project", example: "PXD000440", icon: "i-lucide-database" },
+  {
+    label: "PRIDE Project",
+    resourceType: "Dataset",
+    example: "PXD000440",
+    icon: "i-lucide-database",
+  },
   {
     label: "International Generic Sample Number (IGSN)",
+    resourceType: "PhysicalObject",
     example: "AU124",
     icon: "i-lucide-test-tube",
   },
   { label: "Wikidata", example: "Q2207226", icon: "i-lucide-globe" },
-  { label: "MetaboLights", example: "MTBLS1", icon: "i-lucide-database" },
+  {
+    label: "MetaboLights",
+    resourceType: "Dataset",
+    example: "MTBLS1",
+    icon: "i-lucide-database",
+  },
   {
     label: "European Genome-phenome Archive (EGA) Dataset",
+    resourceType: "Dataset",
     example: "EGAD00000000001",
     icon: "i-lucide-database",
   },
@@ -466,7 +529,9 @@ const logos = [
       :features="problems"
       :ui="{ title: 'text-balance' }"
       class="bg-elevated/40 border-default border-y"
-    />
+    >
+      <PictureConnected />
+    </UPageSection>
 
     <!-- Features -->
     <UPageSection

@@ -95,6 +95,7 @@ useRafFn(async ({ delta }) => {
           :example="type.example"
           :icon="type.icon"
           :label="type.label"
+          :resource-type="type.resourceType"
         />
       </div>
     </div>
