@@ -145,12 +145,6 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
         </p>
       </template>
 
-      <p class="text-muted text-center text-sm">
-        Made with <span aria-hidden="true">♥</span>
-
-        <span class="sr-only">love</span> by the FAIR Data Innovations Hub
-      </p>
-
       <template #right>
         <!-- Only the home and error pages have animations that keep moving -->
         <UTooltip v-if="route.path === '/' || error" :text="animationLabel">
