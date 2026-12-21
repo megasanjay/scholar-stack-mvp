@@ -42,4 +42,13 @@ export default async function moveCollectionToWorkspace(
       userId: { notIn: targetPlainMembers.map((member) => member.userId) },
     },
   });
+
+  // Someone in both workspaces keeps it hidden. Anyone else can no longer
+  // see it, and shouldn't find it hidden if they join later.
+  await tx.hiddenCollection.deleteMany({
+    where: {
+      collectionId,
+      user: { WorkspaceMember: { none: { workspaceId: toWorkspaceId } } },
+    },
+  });
 }

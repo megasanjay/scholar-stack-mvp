@@ -219,8 +219,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <p class="text-dimmed text-center text-xs">
       By signing in, you agree to our
       <NuxtLink to="/" class="underline hover:text-current">
-        Terms of Service
-      </NuxtLink>
+        Terms of Service</NuxtLink
+      >
       and
       <NuxtLink to="/" class="underline hover:text-current">
         Privacy Policy</NuxtLink

@@ -52,7 +52,7 @@ flowchart LR
 flowchart LR
   K["AppSearch palette"] --> S["GET /api/search"]
   S --> W["User's workspaces"]
-  S --> C["Collections they can view<br/>(workspace member, or a CollectionAccess row)"]
+  S --> C["Collections they can view<br/>(workspace member), minus HiddenCollection"]
   S --> R["Resources in each collection's latest version"]
   W & C & R --> F["Filtered on the client"]
 ```

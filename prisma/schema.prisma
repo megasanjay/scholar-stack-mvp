@@ -44,6 +44,7 @@ model User {
   WorkspaceMember  WorkspaceMember[]
   Starred          Starred[]
   CollectionAccess CollectionAccess[]
+  HiddenCollection HiddenCollection[]
 
   MoveRequestsMade      CollectionMoveRequest[] @relation("MoveRequestRequester")
   MoveRequestsResponded CollectionMoveRequest[] @relation("MoveRequestResponder")
@@ -202,11 +203,27 @@ model CollectionAccess {
   collectionId Int
   Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-  role   String // admin | editor | viewer
-  hidden Boolean @default(false) // used to hide the collection from the user's dashboard
+  // admin | editor. Only plain workspace members get a row: everyone in the
+  // workspace can already view, and owners and admins can do everything.
+  role String
 
   created DateTime @default(now())
   updated DateTime @updatedAt
+
+  @@id([userId, collectionId])
+  @@index([collectionId])
+}
+
+// A collection the user has hidden from their own dashboard. A preference,
+// not a permission, so it is kept apart from CollectionAccess.
+model HiddenCollection {
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  collectionId Int
+  Collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  created DateTime @default(now())
 
   @@id([userId, collectionId])
   @@index([collectionId])
@@ -233,6 +250,7 @@ model Collection {
   Version               Version[]
   Starred               Starred[]
   CollectionAccess      CollectionAccess[]
+  HiddenCollection      HiddenCollection[]
   CollectionMoveRequest CollectionMoveRequest[]
   AgentTokenCollection  AgentTokenCollection[]
   Activity              Activity[]

@@ -15,6 +15,7 @@ export default defineEventHandler(async (event) => {
    * TODO: split this into three queries
    */
   const collection = await prisma.collection.findUnique({
+    include: { Workspace: { select: { type: true } } },
     where: { id: collectionId },
   });
 
@@ -109,6 +110,7 @@ export default defineEventHandler(async (event) => {
     type: latestVersion?.type ?? "other",
     updated: collection.updated,
     workspaceId: collection.workspaceId,
+    workspaceType: collection.Workspace.type,
     version: latestVersion
       ? {
           id: latestVersion.id,

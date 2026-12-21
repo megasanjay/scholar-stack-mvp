@@ -28,11 +28,10 @@ export default defineEventHandler(async (event) => {
         .where(({ exists, not, selectFrom }) =>
           not(
             exists(
-              selectFrom("CollectionAccess")
-                .select("CollectionAccess.collectionId")
-                .whereRef("CollectionAccess.collectionId", "=", "Collection.id")
-                .where("CollectionAccess.userId", "=", userId)
-                .where("CollectionAccess.hidden", "=", true),
+              selectFrom("HiddenCollection")
+                .select("HiddenCollection.collectionId")
+                .whereRef("HiddenCollection.collectionId", "=", "Collection.id")
+                .where("HiddenCollection.userId", "=", userId),
             ),
           ),
         )

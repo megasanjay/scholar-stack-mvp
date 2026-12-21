@@ -57,7 +57,7 @@ export default defineEventHandler(async (event) => {
   if (workspaceMember.role !== "member") {
     throw createError({
       message:
-        "This user is a workspace owner or admin and cannot be removed from the collection publisher role",
+        "This person is a workspace owner or admin, so they can always publish its collections",
       statusCode: 400,
     });
   }
@@ -74,7 +74,7 @@ export default defineEventHandler(async (event) => {
   // viewer, or someone without a role, edit access
   if (collectionRoleRecord?.role !== "admin") {
     throw createError({
-      message: "The user is not an admin of the collection",
+      message: "This person can't publish this collection",
       statusCode: 400,
     });
   }
@@ -102,8 +102,8 @@ export default defineEventHandler(async (event) => {
 
     await tx.notification.create({
       data: {
-        title: "Collection admin access removed",
-        body: `You are no longer an admin of "${collectionTitle}". You can still edit it.`,
+        title: "You can no longer publish a collection",
+        body: `You can still edit "${collectionTitle}", but no longer publish it or manage who has access.`,
         type: "warning",
         url: `/collections/${collectionId}`,
         userId: userid,
@@ -112,7 +112,7 @@ export default defineEventHandler(async (event) => {
   });
 
   return {
-    message: "User removed from the collection publisher role",
+    message: "They can no longer publish this collection",
     statusCode: 201,
   };
 });

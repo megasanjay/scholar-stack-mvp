@@ -787,7 +787,7 @@ const deleteCollection = async () => {
       variant="subtle"
       icon="i-lucide-lock"
       title="View only"
-      description="Only collection administrators can change these settings."
+      description="Only publishers can change these settings."
     />
 
     <!-- Summary -->

@@ -57,7 +57,7 @@ export default defineEventHandler(async (event) => {
   if (workspaceMember.role !== "member") {
     throw createError({
       message:
-        "The user has admin or owner permissions for the workspace. They already have admin access to all collections in the workspace",
+        "This person is a workspace owner or admin, so they can already publish every collection in it",
       statusCode: 400,
     });
   }
@@ -74,7 +74,7 @@ export default defineEventHandler(async (event) => {
   if (!existingMember) {
     throw createError({
       message:
-        "The user does not have editor permissions for the collection. Only editors can be promoted to admin",
+        "Only editors can be made publishers. Add them as an editor first",
       statusCode: 400,
     });
   }
@@ -97,15 +97,15 @@ export default defineEventHandler(async (event) => {
     // todo: might need to fail gracefully for different conditions here
     if (!access || access.count === 0 || access.count > 1) {
       throw createError({
-        message: "Failed to provide admin privileges to the user",
+        message: "We couldn't make this person a publisher",
         statusCode: 500,
       });
     }
 
     await tx.notification.create({
       data: {
-        title: "You are now a collection admin",
-        body: `You have been made an admin of "${collectionTitle}". You can now publish it and manage its team.`,
+        title: "You can now publish a collection",
+        body: `You can now publish "${collectionTitle}" and manage who has access to it.`,
         type: "success",
         url: `/collections/${collectionId}`,
         userId: userid,

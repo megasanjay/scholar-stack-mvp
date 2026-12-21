@@ -41,16 +41,10 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Members without a collection role get a viewer row to hold the flag
-  await prisma.collectionAccess.upsert({
-    create: { collectionId, hidden: true, role: "viewer", userId },
-    update: { hidden: true },
-    where: {
-      userId_collectionId: {
-        collectionId,
-        userId,
-      },
-    },
+  await prisma.hiddenCollection.upsert({
+    create: { collectionId, userId },
+    update: {},
+    where: { userId_collectionId: { collectionId, userId } },
   });
 
   return {

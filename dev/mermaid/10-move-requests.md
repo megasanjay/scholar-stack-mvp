@@ -69,5 +69,6 @@ flowchart TD
   B -- yes --> X["409 collection no longer in source"]
   B -- no --> C["Plain members of the destination keep<br/>their CollectionAccess rows"]
   C --> D["Every other access row is deleted<br/>(not in destination, or already admin/owner there)"]
-  D --> E["URLs unchanged: /collections/:id<br/>resolves the workspace per request"]
+  D --> H["HiddenCollection rows of users<br/>outside the destination are deleted"]
+  H --> E["URLs unchanged: /collections/:id<br/>resolves the workspace per request"]
 ```

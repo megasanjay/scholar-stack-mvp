@@ -4,8 +4,8 @@
  */
 const ACTIVITY_LABELS = {
   // In a collection
-  "admin.add": "made {person} a collection admin",
-  "admin.remove": "removed {person} as a collection admin",
+  "admin.add": "let {person} publish",
+  "admin.remove": "stopped {person} from publishing",
   "changelog.update": "edited the changelog",
   "collection.create": "created the collection",
   "collection.discard": "discarded the draft",

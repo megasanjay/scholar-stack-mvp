@@ -38,10 +38,10 @@ export default defineEventHandler(async (event) => {
   // collection with new edits
   const collections = await kysely()
     .selectFrom("Collection")
-    .leftJoin("CollectionAccess", (join) =>
+    .leftJoin("HiddenCollection", (join) =>
       join
-        .onRef("CollectionAccess.collectionId", "=", "Collection.id")
-        .on("CollectionAccess.userId", "=", userId),
+        .onRef("HiddenCollection.collectionId", "=", "Collection.id")
+        .on("HiddenCollection.userId", "=", userId),
     )
     .leftJoinLateral(
       (eb) =>
@@ -71,7 +71,7 @@ export default defineEventHandler(async (event) => {
       "Collection.created",
       "Collection.imageUrl",
       "Collection.updated",
-      "CollectionAccess.hidden",
+      "HiddenCollection.created as hiddenOn",
       "latest.id as versionId",
       "latest.name as versionName",
       "latest.changelog",
@@ -95,7 +95,7 @@ export default defineEventHandler(async (event) => {
     .execute();
 
   // Leave out collections that the user has hidden
-  const visibleCollections = collections.filter(({ hidden }) => !hidden);
+  const visibleCollections = collections.filter(({ hiddenOn }) => !hiddenOn);
 
   const responseWorkspace: APIResponseWorkspace = {
     id: workspace.id,

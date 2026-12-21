@@ -112,7 +112,7 @@ Send and receive JSON. \`{id}\` is the collection's number, \`{rid}\` a resource
 | \`DELETE /api/collections/{id}/relations/{relid}\` | Remove a relation |
 | \`PATCH /api/collections/{id}/relations/{relid}\` | Restore a relation marked for deletion (no body) |
 | \`GET /api/collections/{id}/validate\` | Problems that would stop the draft from being published |
-| \`POST /api/collections/{id}/review-request\` | Tell the collection's admins you are done |
+| \`POST /api/collections/{id}/review-request\` | Tell the collection's publishers you are done |
 
 Each resource and relation has an \`action\`: \`clone\` (unchanged since the last published version), \`create\`, \`update\` or \`delete\` (marked for removal).
 

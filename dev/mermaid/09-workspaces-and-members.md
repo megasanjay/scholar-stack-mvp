@@ -66,7 +66,7 @@ stateDiagram-v2
   admin --> owner: owner deletes account,<br/>oldest admin promoted
 ```
 
-> Removing someone from a workspace, or leaving it, also deletes their `CollectionAccess` rows and agent tokens there, so nothing comes back if they are re-added.
+> Removing someone from a workspace, or leaving it, also deletes their `CollectionAccess` and `HiddenCollection` rows and agent tokens there, so nothing comes back if they are re-added.
 
 `POST members/owner` swaps the two roles in one transaction, so a workspace always has an owner. The new owner must already be an admin, and is notified.
 
@@ -74,11 +74,9 @@ stateDiagram-v2
 
 ```mermaid
 flowchart LR
-  H["PUT collections/:id/hide<br/>(viewer+)"] --> U{"Has CollectionAccess row?"}
-  U -- yes --> S["set hidden = true"]
-  U -- no --> N["create viewer row with hidden = true"]
-  UH["PUT collections/:id/unhide"] --> D["delete hidden viewer-only rows,<br/>set hidden = false on others"]
-  S & N --> L["Workspace page lists it under<br/>settings → hidden collections"]
+  H["PUT collections/:id/hide<br/>(viewer+)"] --> S["upsert HiddenCollection row"]
+  UH["PUT collections/:id/unhide"] --> D["delete HiddenCollection row"]
+  S --> L["Workspace page lists it under<br/>settings → hidden collections"]
 ```
 
 ## History

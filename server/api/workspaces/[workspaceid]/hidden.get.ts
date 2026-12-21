@@ -11,8 +11,8 @@ export default defineEventHandler(async (event) => {
   const collections = await kysely()
     .selectFrom("Collection")
     .innerJoin(
-      "CollectionAccess",
-      "CollectionAccess.collectionId",
+      "HiddenCollection",
+      "HiddenCollection.collectionId",
       "Collection.id",
     )
     // Latest version of each collection
@@ -31,8 +31,7 @@ export default defineEventHandler(async (event) => {
       (join) => join.onTrue(),
     )
     .where("Collection.workspaceId", "=", workspaceid)
-    .where("CollectionAccess.userId", "=", userId)
-    .where("CollectionAccess.hidden", "=", true)
+    .where("HiddenCollection.userId", "=", userId)
     .orderBy("Collection.updated", "desc")
     .select([
       "Collection.id",

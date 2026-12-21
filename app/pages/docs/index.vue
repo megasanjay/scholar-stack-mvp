@@ -290,7 +290,7 @@ const agentSteps = [
   {
     title: "Review and publish",
     description:
-      "Collection admins get a notification when the agent is done. Changes it made are labeled in the draft, where you can compare edits with the published version and see warnings for identifiers that couldn't be found. Fix or remove anything wrong, then publish.",
+      "The collection's publishers get a notification when the agent is done. Changes it made are labeled in the draft, where you can compare edits with the published version and see warnings for identifiers that couldn't be found. Fix or remove anything wrong, then publish.",
   },
 ];
 
@@ -585,10 +585,12 @@ const faq = [
             </dl>
 
             <DocsText>
-              To let a member work on someone else's collection, add them to its
-              team. Editors can change the draft; collection admins can also
-              publish it and change its settings. Whoever creates a collection
-              starts as its admin.
+              Everyone in a workspace can view its collections, drafts included.
+              To let a member change someone else's collection, add them on its
+              Access settings page. Editors can change the draft. Publishers can
+              also publish it, change its settings and decide who has access.
+              Whoever creates a collection starts as its publisher. Access is
+              not credit: list the people behind the work on the Creators page.
             </DocsText>
 
             <DocsText>

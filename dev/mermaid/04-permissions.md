@@ -3,7 +3,9 @@
 Two layers of roles:
 
 - **Workspace role** (`WorkspaceMember.role`): `owner` > `admin` > `member`.
-- **Collection role** (`CollectionAccess.role`): `admin` > `editor` > `viewer`. Only matters for plain workspace `member`s; workspace owners and admins are treated as collection admins everywhere in their workspace.
+- **Collection role** (`CollectionAccess.role`): `admin` > `editor`. Only matters for plain workspace `member`s; workspace owners and admins are treated as collection admins everywhere in their workspace. Every workspace member can view, so there is no viewer row.
+
+The interface calls a collection `admin` a **publisher**, and the settings page **Access**, so researchers don't confuse it with the workspace's admins or with a collection's creators (who get the credit). The code and API keep `admin`.
 
 Collection routes don't carry a workspace id. `collectionContext(event)` looks up the collection's current workspace once per request (cached in a `WeakMap`), so a collection keeps its URLs after it moves.
 
@@ -18,7 +20,7 @@ flowchart TD
   WM -- "not a member" --> Deny["401 or 403"]
   CA -- admin --> CAdmin
   CA -- editor --> CEditor["Collection EDITOR"]
-  CA -- "viewer / none" --> CViewer["Collection VIEWER<br/>(any workspace member can view)"]
+  CA -- none --> CViewer["Collection VIEWER<br/>(any workspace member can view)"]
 ```
 
 ## Checks used by routes
@@ -53,7 +55,7 @@ Agent tokens go through the same viewer and editor checks as the user they act a
 | View collection                                      |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
 | Edit draft (resources, relations, creators)          |    ✅    |    ✅    |           ✅            |            ✅            |            ❌             |
 | Publish / discard draft / settings                   |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
-| Manage collection team                               |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
+| Manage collection access                             |    ✅    |    ✅    |           ✅            |            ❌            |            ❌             |
 | Create or import collection                          |    ✅    |    ✅    |           ✅            |            ✅            |            ✅             |
 | Request a collection move                            |    ✅    |    ❌    |           ❌            |            ❌            |            ❌             |
 | Invite / remove workspace members                    |    ✅    |    ✅    |           ❌            |            ❌            |            ❌             |
@@ -67,11 +69,11 @@ Only plain workspace members can get collection roles; owners and admins already
 ```mermaid
 stateDiagram-v2
   direction LR
-  [*] --> Viewer: workspace member<br/>(implicit, or row with hidden flag)
+  [*] --> Viewer: workspace member<br/>(implicit, no row)
   Viewer --> Editor: POST members/editors
   Editor --> Viewer: DELETE members/editors
   Editor --> Admin: PUT members/admin<br/>(only editors can be promoted)
-  Admin --> Editor: DELETE members/publishers
+  Admin --> Editor: DELETE members/admin
   note right of Admin
     The collection's creator
     starts as admin

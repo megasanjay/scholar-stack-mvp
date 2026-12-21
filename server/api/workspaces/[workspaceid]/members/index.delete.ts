@@ -139,6 +139,13 @@ export default defineEventHandler(async (event) => {
       },
     });
 
+    await tx.hiddenCollection.deleteMany({
+      where: {
+        Collection: { workspaceId: workspaceid },
+        userId: userid,
+      },
+    });
+
     // Their agents already stop working. Without this, the tokens would work
     // again if the user is ever re-added.
     await tx.agentToken.deleteMany({

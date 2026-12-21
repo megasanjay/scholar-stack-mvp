@@ -6,6 +6,7 @@ From [prisma/schema.prisma](../../prisma/schema.prisma). A **Collection** is a s
 erDiagram
   User ||--o{ WorkspaceMember : "belongs to"
   User ||--o{ CollectionAccess : "has"
+  User ||--o{ HiddenCollection : "hides"
   User ||--o{ Starred : "stars"
   User ||--o{ Notification : "receives"
   User ||--o{ Session : "signed in with"
@@ -24,6 +25,7 @@ erDiagram
 
   Collection ||--o{ Version : "has"
   Collection ||--o{ CollectionAccess : "grants"
+  Collection ||--o{ HiddenCollection : "hidden by"
   Collection ||--o{ Starred : "starred by"
   Collection ||--o{ CollectionMoveRequest : "moved by"
   Collection ||--o{ AgentTokenCollection : "open to"
@@ -82,8 +84,11 @@ erDiagram
   CollectionAccess {
     string userId PK
     int collectionId PK
-    string role "admin | editor | viewer"
-    bool hidden "hide from my dashboard"
+    string role "admin (publisher) | editor"
+  }
+  HiddenCollection {
+    string userId PK
+    int collectionId PK
   }
   CollectionMoveRequest {
     string id PK
@@ -231,4 +236,5 @@ erDiagram
 - **One draft per collection.** At most one `Version` with `published = false`. Enforced in `collectionNewVersion` and checked again in `validateCollectionDraftVersion`.
 - **One pending move request per collection.** Enforced in `move-request/index.post.ts`.
 - **Collections outlive workspaces.** `Collection.workspaceId` is `onDelete: Restrict`, because published versions may carry DOIs.
-- **Collection roles only matter for plain members.** Workspace owners and admins get collection admin rights from their workspace role; `CollectionAccess` rows are for workspace `member`s (plus the creator's own admin row).
+- **Collection roles only matter for plain members.** Workspace owners and admins get collection admin rights from their workspace role; `CollectionAccess` rows are for workspace `member`s (plus the creator's own admin row). There is no viewer row: every workspace member can view.
+- **Hiding is a preference, not a permission.** `HiddenCollection` records collections a user hid from their own dashboard and search. It grants and removes nothing.

@@ -54,7 +54,8 @@ export default defineEventHandler(async (event) => {
 
     if (workspaceAdminOrOwner) {
       throw createError({
-        message: "You cannot remove yourself from the collection",
+        message:
+          "Workspace owners and admins can always edit the collections in it",
         statusCode: 400,
       });
     }
@@ -92,10 +93,10 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Admins must be demoted to editor (publishers DELETE) before removal
+  // Publishers must step down to editor (DELETE members/admin) first
   if (collectionRoleRecord.role !== "editor") {
     throw createError({
-      message: "The user is not an editor of the collection",
+      message: "Only editors can be removed. Remove their publish access first",
       statusCode: 400,
     });
   }
@@ -110,12 +111,7 @@ export default defineEventHandler(async (event) => {
   const collectionTitle = await latestCollectionTitle(collectionId);
 
   await prisma.$transaction(async (tx) => {
-    // Keep the row as a viewer row if it still holds the user's hidden flag
-    if (collectionRoleRecord.hidden) {
-      await tx.collectionAccess.update({ data: { role: "viewer" }, where });
-    } else {
-      await tx.collectionAccess.delete({ where });
-    }
+    await tx.collectionAccess.delete({ where });
 
     await logActivity(tx, event, {
       action: "editor.remove",

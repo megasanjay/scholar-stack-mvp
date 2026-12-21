@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from "@nuxt/ui";
 import type { FormErrorEvent, FormSubmitEvent, FormError } from "#ui/types";
 
 definePageMeta({
@@ -547,29 +548,158 @@ const removeCreator = async () => {
   creatorToRemove.value = null;
 };
 
-// Dragging needs a pointer, so there are buttons to reorder with as well
-const moveCreator = async (from: number, to: number) => {
+// Dragging needs a pointer, so the same handle also moves with the arrow
+// keys and opens a menu. Moves show at once and are saved after a pause, so
+// pressing an arrow key several times in a row doesn't lose any of them.
+const ORDER_SAVE_DELAY = 700;
+
+const orderSaveTimer = ref<ReturnType<typeof setTimeout>>();
+
+// Counts order changes, so a save that finishes late can't undo newer ones
+const orderChanges = ref(0);
+
+// Screen readers hear this after each move
+const reorderAnnouncement = ref("");
+
+// Where focus goes after a move, also when the menu closes
+const handleToFocus = ref<string | null>(null);
+
+const saveOrder = async () => {
+  clearTimeout(orderSaveTimer.value);
+  orderSaveTimer.value = undefined;
+
+  // Another save is running: try again once it is done
+  if (loading.value) {
+    scheduleOrderSave();
+
+    return;
+  }
+
+  await saveCreators(null);
+};
+
+const scheduleOrderSave = () => {
+  clearTimeout(orderSaveTimer.value);
+  orderSaveTimer.value = setTimeout(saveOrder, ORDER_SAVE_DELAY);
+};
+
+// Leaving the page shouldn't drop a move that hasn't been saved yet
+onBeforeUnmount(() => {
+  if (orderSaveTimer.value) saveOrder();
+});
+
+const announceMove = async (index: number) => {
+  const creator = creators.value[index];
+
+  if (!creator) return;
+
+  // Clear first, so the same text is read again
+  reorderAnnouncement.value = "";
+  await nextTick();
+  reorderAnnouncement.value = `${displayName(creator)} moved to position ${index + 1} of ${creators.value.length}`;
+};
+
+const focusHandle = async (index: number) => {
+  handleToFocus.value = `creator-${index}-handle`;
+
+  // The list re-renders, so follow the creator to its new place
+  await nextTick();
+
+  document.getElementById(handleToFocus.value)?.focus();
+};
+
+const moveCreator = (from: number, to: number) => {
   const reordered = [...creators.value];
   const [moved] = reordered.splice(from, 1);
 
-  if (!moved || to < 0 || to > reordered.length) return;
+  if (!moved || from === to || to < 0 || to > reordered.length) return;
 
   reordered.splice(to, 0, moved);
   creators.value = reordered;
+  orderChanges.value++;
 
-  await saveCreators(`${displayName(moved)} moved to position ${to + 1}`);
-
-  // The buttons are disabled while saving, which loses the keyboard focus. The
-  // one just used stays disabled at the end of the list
-  await nextTick();
-
-  const [used, other] = to < from ? ["up", "down"] : ["down", "up"];
-  const isAtEnd = to === 0 || to === creators.value.length - 1;
-
-  document.getElementById(`creator-${to}-${isAtEnd ? other : used}`)?.focus();
+  announceMove(to);
+  focusHandle(to);
+  scheduleOrderSave();
 };
 
-const saveCreators = async (successMessage = "Creators updated") => {
+const onDragEnd = (event: { oldIndex?: number; newIndex?: number }) => {
+  if (event.newIndex === undefined || event.oldIndex === event.newIndex) {
+    return;
+  }
+
+  orderChanges.value++;
+
+  announceMove(event.newIndex);
+  scheduleOrderSave();
+};
+
+// The menu puts focus back on the handle that opened it, which after a move
+// belongs to someone else
+const onMenuCloseAutoFocus = (event: Event) => {
+  if (!handleToFocus.value) return;
+
+  event.preventDefault();
+  document.getElementById(handleToFocus.value)?.focus();
+  handleToFocus.value = null;
+};
+
+// The trigger would open the menu on ArrowDown, so take the arrow keys first
+const onHandleKeydown = (event: KeyboardEvent, index: number) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+
+  if (!step) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  const to = index + step;
+
+  if (to >= 0 && to < creators.value.length) moveCreator(index, to);
+};
+
+const reorderItems = (index: number): DropdownMenuItem[][] => {
+  const last = creators.value.length - 1;
+
+  return [
+    [
+      {
+        disabled: index === 0,
+        icon: "i-lucide-arrow-up-to-line",
+        label: "Move to top",
+        onSelect: () => moveCreator(index, 0),
+      },
+      {
+        disabled: index === 0,
+        icon: "i-lucide-arrow-up",
+        label: "Move up",
+        onSelect: () => moveCreator(index, index - 1),
+      },
+      {
+        disabled: index === last,
+        icon: "i-lucide-arrow-down",
+        label: "Move down",
+        onSelect: () => moveCreator(index, index + 1),
+      },
+      {
+        disabled: index === last,
+        icon: "i-lucide-arrow-down-to-line",
+        label: "Move to bottom",
+        onSelect: () => moveCreator(index, last),
+      },
+    ],
+  ];
+};
+
+/**
+ * @param successMessage - Toast to show once saved. Null shows none, for
+ * reorders, which are announced as they happen
+ */
+const saveCreators = async (
+  successMessage: string | null = "Creators updated",
+) => {
+  const startedAt = orderChanges.value;
+
   const data = creators.value.map((creator, index) => {
     return {
       ...creator,
@@ -585,13 +715,20 @@ const saveCreators = async (successMessage = "Creators updated") => {
     method: "PUT",
   })
     .then(() => {
-      toast.add({
-        title: successMessage,
-        color: "success",
-        icon: "i-lucide-circle-check",
-      });
+      if (successMessage) {
+        toast.add({
+          title: successMessage,
+          color: "success",
+          icon: "i-lucide-circle-check",
+        });
+      }
 
-      creators.value = normalizeCreators(data);
+      // Moves made while saving are newer than what was sent; the next save
+      // sends them
+      if (orderChanges.value === startedAt) {
+        creators.value = normalizeCreators(data);
+      }
+
       showCreatorDrawer.value = false;
     })
     .catch((error) => {
@@ -737,10 +874,16 @@ function onError(event: FormErrorEvent) {
 
                 <span
                   v-if="canEdit && creators.length > 1"
+                  id="creator-reorder-hint"
                   class="flex items-center gap-1 text-xs text-(--ui-text-dimmed)"
                 >
                   <UIcon name="i-lucide-grip-vertical" class="size-3.5" />
-                  Drag or use the arrows to reorder
+                  Drag the handle, use the arrow keys on it, or click it for
+                  options
+                </span>
+
+                <span role="status" aria-live="polite" class="sr-only">
+                  {{ reorderAnnouncement }}
                 </span>
               </div>
             </template>
@@ -755,55 +898,46 @@ function onError(event: FormErrorEvent) {
                 handle=".handle"
                 ghost-class="opacity-40"
                 class="divide-y divide-(--ui-border)"
-                @end="
-                  (event: { oldIndex?: number; newIndex?: number }) =>
-                    event.oldIndex !== event.newIndex &&
-                    saveCreators('Creator order updated')
-                "
+                @end="onDragEnd"
               >
                 <template #item="{ element, index }">
                   <li
                     class="group flex items-center gap-3 bg-(--ui-bg) px-3 py-3 transition-colors hover:bg-(--ui-bg-elevated)/50 sm:px-4"
                   >
                     <div
-                      v-if="canEdit"
-                      class="flex shrink-0 items-center text-(--ui-text-dimmed) transition-colors hover:text-(--ui-text)"
-                      :class="{
-                        'handle cursor-grab active:cursor-grabbing': !loading,
-                        'animate-pulse cursor-wait': loading,
-                      }"
-                      aria-hidden="true"
-                    >
-                      <UIcon name="i-lucide-grip-vertical" class="size-4" />
-                    </div>
-
-                    <div
                       v-if="canEdit && creators.length > 1"
-                      class="flex shrink-0 flex-col"
+                      class="shrink-0"
+                      @keydown.capture="onHandleKeydown($event, index)"
                     >
-                      <UButton
-                        :id="`creator-${index}-up`"
-                        color="neutral"
-                        variant="ghost"
-                        size="xs"
-                        icon="i-lucide-chevron-up"
-                        class="size-6 justify-center p-0"
-                        :aria-label="`Move ${displayName(element)} up`"
-                        :disabled="loading || index === 0"
-                        @click="moveCreator(index, index - 1)"
-                      />
-
-                      <UButton
-                        :id="`creator-${index}-down`"
-                        color="neutral"
-                        variant="ghost"
-                        size="xs"
-                        icon="i-lucide-chevron-down"
-                        class="size-6 justify-center p-0"
-                        :aria-label="`Move ${displayName(element)} down`"
-                        :disabled="loading || index === creators.length - 1"
-                        @click="moveCreator(index, index + 1)"
-                      />
+                      <UDropdownMenu
+                        :items="reorderItems(index)"
+                        :content="{
+                          align: 'start',
+                          side: 'bottom',
+                          onCloseAutoFocus: onMenuCloseAutoFocus,
+                        }"
+                        @update:open="
+                          (open: boolean) => open && (handleToFocus = null)
+                        "
+                      >
+                        <UButton
+                          :id="`creator-${index}-handle`"
+                          color="neutral"
+                          variant="ghost"
+                          size="sm"
+                          icon="i-lucide-grip-vertical"
+                          aria-describedby="creator-reorder-hint"
+                          aria-keyshortcuts="ArrowUp ArrowDown"
+                          :aria-label="`Move ${displayName(element)}, position ${index + 1} of ${creators.length}`"
+                          :aria-busy="loading"
+                          :class="[
+                            'size-11 justify-center',
+                            loading
+                              ? 'cursor-wait motion-safe:animate-pulse'
+                              : 'handle cursor-grab active:cursor-grabbing',
+                          ]"
+                        />
+                      </UDropdownMenu>
                     </div>
 
                     <span
@@ -819,15 +953,15 @@ function onError(event: FormErrorEvent) {
                       class="shrink-0"
                     />
 
-                    <div
-                      v-else
-                      class="flex size-8 shrink-0 items-center justify-center rounded-md bg-(--ui-primary)/10"
-                    >
-                      <UIcon
-                        name="i-lucide-building-2"
-                        class="size-4 text-(--ui-primary)"
+                    <!-- Square, where people are round, so it reads at a glance -->
+                    <UTooltip v-else text="Organization">
+                      <UAvatar
+                        icon="i-lucide-building-2"
+                        size="md"
+                        class="shrink-0 rounded-md"
+                        aria-hidden="true"
                       />
-                    </div>
+                    </UTooltip>
 
                     <div class="flex min-w-0 flex-1 flex-col gap-0.5">
                       <div class="flex min-w-0 items-center gap-2">
@@ -835,15 +969,12 @@ function onError(event: FormErrorEvent) {
                           {{ displayName(element) }}
                         </span>
 
-                        <UBadge
+                        <span
                           v-if="element.nameType === 'Organizational'"
-                          color="neutral"
-                          variant="outline"
-                          size="sm"
-                          class="shrink-0"
+                          class="sr-only"
                         >
-                          Organization
-                        </UBadge>
+                          (organization)
+                        </span>
                       </div>
 
                       <span
@@ -942,7 +1073,7 @@ function onError(event: FormErrorEvent) {
                 <h2 class="font-semibold">Summary</h2>
               </template>
 
-              <dl class="grid grid-cols-3 gap-2 text-center">
+              <dl class="grid grid-cols-2 gap-2 text-center">
                 <div class="rounded-lg bg-(--ui-bg-elevated)/60 p-3">
                   <dt class="text-xs text-(--ui-text-muted)">People</dt>
 
@@ -952,30 +1083,47 @@ function onError(event: FormErrorEvent) {
                 </div>
 
                 <div class="rounded-lg bg-(--ui-bg-elevated)/60 p-3">
-                  <dt class="text-xs text-(--ui-text-muted)">Orgs</dt>
+                  <dt class="text-xs text-(--ui-text-muted)">Organizations</dt>
 
                   <dd class="text-xl font-semibold tabular-nums">
                     {{ creatorCounts.organizations }}
                   </dd>
                 </div>
-
-                <div class="rounded-lg bg-(--ui-bg-elevated)/60 p-3">
-                  <dt class="text-xs text-(--ui-text-muted)">With ID</dt>
-
-                  <dd class="text-xl font-semibold tabular-nums">
-                    {{ creatorCounts.identified }}
-                  </dd>
-                </div>
               </dl>
 
-              <p
-                v-if="creatorCounts.identified < creators.length"
-                class="mt-3 flex items-start gap-1.5 text-xs text-(--ui-text-muted)"
-              >
-                <UIcon name="i-lucide-info" class="mt-0.5 size-3.5 shrink-0" />
-                Adding an ORCID or ROR ID links each creator to their other work
-                and avoids mix-ups between people with the same name.
-              </p>
+              <div v-if="creators.length" class="mt-4 flex flex-col gap-2">
+                <p class="text-sm">
+                  <span class="font-semibold tabular-nums">
+                    {{ creatorCounts.identified }} of {{ creators.length }}
+                  </span>
+                  have an ORCID or ROR ID
+                </p>
+
+                <UProgress
+                  :model-value="creatorCounts.identified"
+                  :max="creators.length"
+                  size="sm"
+                  :color="
+                    creatorCounts.identified === creators.length
+                      ? 'success'
+                      : 'primary'
+                  "
+                  aria-hidden="true"
+                />
+
+                <p
+                  v-if="creatorCounts.identified < creators.length"
+                  class="flex items-start gap-1.5 text-xs text-(--ui-text-muted)"
+                >
+                  <UIcon
+                    name="i-lucide-info"
+                    class="mt-0.5 size-3.5 shrink-0"
+                  />
+                  An ORCID iD for each person and a ROR ID for each organization
+                  links them to their other work and tells apart people with the
+                  same name.
+                </p>
+              </div>
             </UCard>
           </div>
         </div>

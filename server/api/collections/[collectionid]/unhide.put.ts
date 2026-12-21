@@ -10,17 +10,9 @@ export default defineEventHandler(async (event) => {
 
   const { collectionId } = await collectionContext(event);
 
-  await prisma.$transaction([
-    // A viewer row exists only to hold the hidden flag, so drop it
-    prisma.collectionAccess.deleteMany({
-      where: { collectionId, hidden: true, role: "viewer", userId },
-    }),
-    // Admins and editors keep their row and role
-    prisma.collectionAccess.updateMany({
-      data: { hidden: false },
-      where: { collectionId, hidden: true, userId },
-    }),
-  ]);
+  await prisma.hiddenCollection.deleteMany({
+    where: { collectionId, userId },
+  });
 
   return {
     message: "Collection unhidden",

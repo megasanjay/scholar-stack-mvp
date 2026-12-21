@@ -306,7 +306,7 @@ const autogenerateChangelog = async () => {
 
 const publishBlockedReason = computed(() => {
   if (!canPublish.value) {
-    return "Only collection admins can publish.";
+    return "Only publishers can publish. Ask one of them to publish it or to give you publish access.";
   }
 
   if (validationPending.value) return "Running pre-publish checks…";

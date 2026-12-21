@@ -57,7 +57,7 @@ export default defineEventHandler(async (event) => {
   if (workspaceMember.role !== "member") {
     throw createError({
       message:
-        "The user has admin or owner permissions for the workspace. They already have edit access to all collections in the workspace",
+        "This person is a workspace owner or admin, so they can already edit every collection in it",
       statusCode: 400,
     });
   }
@@ -70,11 +70,9 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  // A viewer row only stores the user's hidden flag, so it can be upgraded
-  if (existingMember && existingMember.role !== "viewer") {
+  if (existingMember) {
     throw createError({
-      message:
-        "The user already has editor or admin permissions for the collection",
+      message: "This person can already edit this collection",
       statusCode: 400,
     });
   }
@@ -82,19 +80,11 @@ export default defineEventHandler(async (event) => {
   const collectionTitle = await latestCollectionTitle(collectionId);
 
   const editorAccess = await prisma.$transaction(async (tx) => {
-    // Create or upgrade the collection access record
-    const access = await tx.collectionAccess.upsert({
-      create: {
+    const access = await tx.collectionAccess.create({
+      data: {
         collectionId,
         role: "editor",
         userId: userid,
-      },
-      update: { role: "editor" },
-      where: {
-        userId_collectionId: {
-          collectionId,
-          userId: userid,
-        },
       },
     });
 

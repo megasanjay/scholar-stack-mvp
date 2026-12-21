@@ -15,6 +15,8 @@ interface CollectionGETAPIResponse {
   changedRelations: Record<string, number>;
   imageUrl: string;
   workspaceId: string;
+  /** A personal workspace has no other members, so nobody else can have access */
+  workspaceType: "personal" | "organization";
   type: string;
   /** ORCID (person) or ROR ID (organization) of who the collection is about */
   subjectIdentifier: string | null;

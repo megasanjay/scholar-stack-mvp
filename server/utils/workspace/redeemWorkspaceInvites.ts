@@ -46,16 +46,17 @@ export default async function redeemWorkspaceInvites(
     return 0;
   }
 
-  // Start from no collection roles, even if rows were left over from an
-  // earlier membership
-  await tx.collectionAccess.deleteMany({
-    where: {
-      Collection: {
-        workspaceId: { in: invites.map(({ workspace }) => workspace.id) },
-      },
-      userId: user.id,
+  // Start from no collection roles or hidden collections, even if rows were
+  // left over from an earlier membership
+  const earlierRows = {
+    Collection: {
+      workspaceId: { in: invites.map(({ workspace }) => workspace.id) },
     },
-  });
+    userId: user.id,
+  };
+
+  await tx.collectionAccess.deleteMany({ where: earlierRows });
+  await tx.hiddenCollection.deleteMany({ where: earlierRows });
 
   await tx.workspaceMember.createMany({
     data: invites.map(({ workspace }) => ({

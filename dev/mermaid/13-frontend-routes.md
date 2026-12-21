@@ -49,7 +49,7 @@ flowchart LR
       cActivity["activity"]
       cPublish["publish"]
       cSettings["settings"]
-      cTeam["settings/team"]
+      cTeam["settings/access"]
     end
   end
 

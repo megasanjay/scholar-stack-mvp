@@ -33,9 +33,9 @@ const navItems: NavigationMenuItem[] = [
     exact: true,
   },
   {
-    label: "Team",
-    icon: "i-lucide-users",
-    to: `${basePath}/team`,
+    label: "Access",
+    icon: "i-lucide-key-round",
+    to: `${basePath}/access`,
   },
 ];
 </script>

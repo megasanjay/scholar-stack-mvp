@@ -26,11 +26,9 @@ export default defineEventHandler(async (event) => {
     },
   });
 
-  // Check if the user has at least admin permisison
   if (
     collectionAccess?.role !== "admin" &&
-    collectionAccess?.role !== "editor" &&
-    collectionAccess?.role !== "viewer"
+    collectionAccess?.role !== "editor"
   ) {
     throw createError({
       statusCode: 401,
