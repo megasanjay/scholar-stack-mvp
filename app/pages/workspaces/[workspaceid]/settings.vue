@@ -75,7 +75,7 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 
       <UPageBody>
         <div class="flex flex-col gap-8 md:flex-row md:items-start">
-          <aside class="shrink-0 md:sticky md:top-24 md:w-56">
+          <aside class="shrink-0 md:sticky md:top-32 md:w-56">
             <UNavigationMenu
               :items="navItems"
               aria-label="Settings"

@@ -13,7 +13,6 @@ const MIN_SCROLLABLE = 128;
 export default function useHeaderScroll() {
   // Shared, so that sticky content can sit below the header while it shows
   const isHidden = useState("header-hidden", () => false);
-  const isAtTop = ref(true);
 
   const { y } = useWindowScroll();
   let turnedAt = 0;
@@ -24,8 +23,6 @@ export default function useHeaderScroll() {
     const scrollable = Math.max(scrollHeight - clientHeight, 0);
     const position = Math.min(Math.max(value, 0), scrollable);
 
-    isAtTop.value = position === 0;
-
     if (position < MIN_MOVE || scrollable < MIN_SCROLLABLE) {
       isHidden.value = false;
       turnedAt = position;
@@ -35,5 +32,5 @@ export default function useHeaderScroll() {
     }
   });
 
-  return { isAtTop, isHidden };
+  return { isHidden };
 }

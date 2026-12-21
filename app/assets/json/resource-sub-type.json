@@ -845,5 +845,28 @@
     "icon": "lucide:git-branch",
     "parentType": "Workflow",
     "keywords": "pipeline analysis steps galaxy cwl nextflow snakemake"
+  },
+  {
+    "label": "Person",
+    "value": "Person",
+    "icon": "lucide:user",
+    "parentType": "Other",
+    "keywords": "researcher scientist author orcid isni viaf people individual",
+    "hint": "To credit an author, add them as a creator."
+  },
+  {
+    "label": "Organization",
+    "value": "Organization",
+    "icon": "lucide:building-2",
+    "parentType": "Other",
+    "keywords": "institution university lab laboratory funder company ror grid group",
+    "hint": "To credit an author, add it as a creator."
+  },
+  {
+    "label": "License",
+    "value": "License",
+    "icon": "lucide:scale",
+    "parentType": "Other",
+    "keywords": "licence spdx terms copyright open source creative commons mit apache"
   }
 ]

@@ -3158,7 +3158,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/clinvar/submitters/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Organization",
     "value": "clinvar.submitter"
   },
   {
@@ -5588,7 +5588,7 @@
         "urlPattern": "http://data.crossref.org/fundingdata/funder/10.13039/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Organization",
     "value": "funderregistry"
   },
   {
@@ -5965,7 +5965,7 @@
         "urlPattern": "https://www.ncbi.nlm.nih.gov/gtr/labs/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Organization",
     "value": "gtrl"
   },
   {
@@ -6231,7 +6231,7 @@
         "urlPattern": "https://www.grid.ac/institutes/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Organization",
     "value": "grid"
   },
   {
@@ -9012,7 +9012,7 @@
         "urlPattern": "https://www.gleif.org/lei/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Organization",
     "value": "lei"
   },
   {
@@ -12564,7 +12564,7 @@
         "urlPattern": "https://orcid.org/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Person",
     "value": "orcid"
   },
   {
@@ -15030,7 +15030,7 @@
         "urlPattern": "https://ror.org/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "Organization",
     "value": "ror"
   },
   {
@@ -15824,7 +15824,7 @@
         "urlPattern": "https://spdx.org/licenses/{$id}"
       }
     ],
-    "type": "Other",
+    "type": "License",
     "value": "spdx"
   },
   {

@@ -215,9 +215,11 @@ You can make 120 requests a minute, ${MAX_AGENT_CHANGES_PER_DAY} changes in any 
 
 ## Resource types
 
-Sub types follow the type they belong to.
+Sub types follow the type they belong to. If no sub type fits, use the type alone.
 
 ${resourceTypes()}
+
+Use \`Person\` and \`Organization\` for people and organizations the collection relates to, not to credit its authors. A person sets the creators.
 
 ## Relation types
 

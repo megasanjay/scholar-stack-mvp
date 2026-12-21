@@ -875,25 +875,22 @@ const PREFIXES_BY_RESOURCE_TYPE: Record<string, string[]> = {
     "yrcpdr",
   ],
 
-  // Always one known kind of thing (a person, an organization, a license), but
-  // not one we have a type for
-  Other: [
+  // People, organizations and licenses: DataCite has no type for them, so they
+  // are sub types of Other
+  Person: ["orcid"],
+  Organization: [
     "clinvar.submitter",
-    "dome",
     "funderregistry",
-    "gnd",
     "grid",
     "gtrl",
-    "isni",
     "lei",
-    "linguist",
-    "moid",
-    "oci",
-    "orcid",
     "ror",
-    "spdx",
-    "viaf",
   ],
+  License: ["spdx"],
+
+  // Always one known kind of thing, but not one we have a type for. GND, ISNI
+  // and VIAF name both people and organizations, so the user picks which
+  Other: ["dome", "gnd", "isni", "linguist", "moid", "oci", "viaf"],
 };
 
 /**

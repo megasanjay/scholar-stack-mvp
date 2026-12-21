@@ -423,8 +423,8 @@ const disableEditing = computed(() => {
                 <UFormField
                   label="Resource type"
                   name="resourceType"
+                  help="No exact match? Pick the group."
                   required
-                  help="Pick the most specific kind that fits."
                 >
                   <ResourceTypePicker
                     v-model:type="state.resourceType"

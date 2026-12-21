@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const route = useHeaderRoute();
-const { isAtTop, isHidden } = useHeaderScroll();
+const { isHidden } = useHeaderScroll();
 
 const currentLayout = computed(() => {
   if (route.value.params.resourceid) {
@@ -27,8 +27,8 @@ const currentLayout = computed(() => {
       :toggle="false"
       :class="{
         '-translate-y-full': isHidden,
-        // At the top, the tabs below have the border
-        'border-b-0': isAtTop && currentLayout !== 'default-layout',
+        // The tabs below are always right under the header and have the border
+        'border-b-0': currentLayout !== 'default-layout',
       }"
     >
       <template #left>
@@ -40,9 +40,11 @@ const currentLayout = computed(() => {
       </template>
     </UHeader>
 
+    <!-- Sticky, so the tabs are never cut in half under the header -->
     <div
       v-if="currentLayout !== 'default-layout'"
-      class="border-default bg-default border-b"
+      class="border-default bg-default sticky z-40 border-b transition-[top] duration-200 motion-reduce:transition-none"
+      :class="isHidden ? 'top-0' : 'top-(--ui-header-height)'"
     >
       <UContainer>
         <HeaderWorkspacesSubMenu
