@@ -2267,15 +2267,6 @@ const citation = computed(() => {
                               </h3>
 
                               <UBadge
-                                v-if="resourceSubType(resource)"
-                                color="primary"
-                                variant="subtle"
-                                size="sm"
-                              >
-                                {{ resourceSubType(resource)!.label }}
-                              </UBadge>
-
-                              <UBadge
                                 v-if="resource.versionLabel"
                                 color="neutral"
                                 variant="subtle"
@@ -2296,6 +2287,22 @@ const citation = computed(() => {
                             <div
                               class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
                             >
+                              <template v-if="resourceSubType(resource)">
+                                <UBadge
+                                  color="neutral"
+                                  variant="soft"
+                                  size="sm"
+                                  :class="outputFamily(group.type).color.tile"
+                                >
+                                  {{ resourceSubType(resource)!.label }}
+                                </UBadge>
+
+                                <span
+                                  aria-hidden="true"
+                                  class="h-3.5 w-px bg-(--ui-border-accented)"
+                                />
+                              </template>
+
                               <span
                                 class="flex min-w-0 items-center gap-1.5 text-(--ui-text-muted)"
                               >
