@@ -5,10 +5,13 @@ export interface CodePart {
   text: string;
 }
 
+export type CodeLanguage = "bash" | "json" | "xml";
+
 let highlighter: Promise<HighlighterCore> | undefined;
 
-// Loaded on first use, with only the languages the API returns. The JavaScript
-// engine is used because the Content Security Policy blocks WebAssembly
+// Loaded on first use, with only the languages the API returns and the docs
+// show. The JavaScript engine is used because the Content Security Policy blocks
+// WebAssembly
 const loadHighlighter = async () => {
   const [{ createHighlighterCore }, { createJavaScriptRegexEngine }] =
     await Promise.all([
@@ -18,7 +21,11 @@ const loadHighlighter = async () => {
 
   return createHighlighterCore({
     engine: createJavaScriptRegexEngine(),
-    langs: [import("shiki/langs/json.mjs"), import("shiki/langs/xml.mjs")],
+    langs: [
+      import("shiki/langs/bash.mjs"),
+      import("shiki/langs/json.mjs"),
+      import("shiki/langs/xml.mjs"),
+    ],
     themes: [
       import("shiki/themes/github-light-default.mjs"),
       import("shiki/themes/github-dark-default.mjs"),
@@ -33,7 +40,7 @@ const loadHighlighter = async () => {
  */
 export const highlightCode = async (
   code: string,
-  lang: "json" | "xml",
+  lang: CodeLanguage,
 ): Promise<CodePart[]> => {
   try {
     highlighter ??= loadHighlighter();

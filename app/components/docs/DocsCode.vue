@@ -5,9 +5,21 @@ const props = defineProps<{
   code: string;
   icon: string;
   label: string;
+  /** Colors the code. Leave out for plain text */
+  lang?: CodeLanguage;
 }>();
 
 const { copied, copy } = useClipboard({ legacy: true });
+
+const parts = ref<CodePart[]>([{ text: props.code }]);
+
+// Colored after the page loads, so the code shows without waiting for the
+// highlighter
+onMounted(async () => {
+  if (props.lang) {
+    parts.value = await highlightCode(props.code, props.lang);
+  }
+});
 </script>
 
 <template>
@@ -32,6 +44,6 @@ const { copied, copy } = useClipboard({ legacy: true });
 
     <pre
       class="p-4 text-sm leading-6 wrap-anywhere whitespace-pre-wrap"
-    ><code>{{ code }}</code></pre>
+    ><code><span v-for="(part, index) in parts" :key="index" :style="part.style" :class="{ 'text-(--shiki-light) dark:text-(--shiki-dark)': part.style }">{{ part.text }}</span></code></pre>
   </div>
 </template>

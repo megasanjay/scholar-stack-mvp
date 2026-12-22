@@ -116,6 +116,7 @@ const apiExample = `curl "${apiExampleUrl}"`;
         <DocsCode
           label="Search the catalog"
           icon="i-lucide-terminal"
+          lang="bash"
           :code="apiExample"
         />
 
