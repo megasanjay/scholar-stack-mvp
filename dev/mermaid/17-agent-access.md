@@ -51,11 +51,11 @@ flowchart TD
   RL -- yes --> D{"A change, and 2,000 already<br/>made in 24 hours?"}
   D -- yes --> E429
   D -- no --> M{"Owner still in the workspace?"}
-  M -- no --> E401b["401"]
+  M -- no --> E403["403"]
   M -- yes --> C{"Collection in the token's workspace<br/>and covered by the token?"}
-  C -- no --> E403["403"]
+  C -- no --> E403
   C -- yes --> Role{"Owner's current role<br/>allows it?"}
-  Role -- no --> E401c["401"]
+  Role -- no --> E403
   Role -- yes --> OK["Run as the owner"]
 ```
 

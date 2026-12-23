@@ -17,7 +17,7 @@ flowchart TD
   Ctx --> WM{"WorkspaceMember row<br/>for that workspace?"}
   WM -- "owner / admin" --> CAdmin["Collection ADMIN"]
   WM -- member --> CA{"CollectionAccess row?"}
-  WM -- "not a member" --> Deny["401 or 403"]
+  WM -- "not a member" --> Deny["403"]
   CA -- admin --> CAdmin
   CA -- editor --> CEditor["Collection EDITOR"]
   CA -- none --> CViewer["Collection VIEWER<br/>(any workspace member can view)"]

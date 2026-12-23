@@ -69,7 +69,7 @@ flowchart TD
   Auth -- "no session" --> E401["401"]
   Auth -- "public route<br/>(discover, orgs, auth)" --> Body
   Auth -- ok --> Perm{"Permission util"}
-  Perm -- "not enough role" --> E4xx["401 / 403"]
+  Perm -- "not enough role" --> E403["403"]
   Perm -- ok --> Body["Validate body with zod"]
   Body -- invalid --> E400["400"]
   Body -- valid --> Work["Prisma / Kysely work<br/>(often in a $transaction)"]

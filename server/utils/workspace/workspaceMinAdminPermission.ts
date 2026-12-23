@@ -18,16 +18,16 @@ export default defineEventHandler(async (event) => {
   // Check if the user is a member of the workspace
   if (!workspaceMember) {
     throw createError({
-      message: "Unauthorized",
-      statusCode: 401,
+      message: "You don't have permission to do this",
+      statusCode: 403,
     });
   }
 
   // Check if the user has at least admin permisison
   if (workspaceMember.role === "member") {
     throw createError({
-      message: "Unauthorized",
-      statusCode: 401,
+      message: "You don't have permission to do this",
+      statusCode: 403,
     });
   }
 

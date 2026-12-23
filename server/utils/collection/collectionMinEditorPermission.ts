@@ -23,8 +23,8 @@ export default defineEventHandler(async (event) => {
 
   if (!collectionAccess) {
     throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized - No collection access found",
+      statusCode: 403,
+      statusMessage: "You don't have permission to do this",
     });
   }
 
@@ -34,8 +34,8 @@ export default defineEventHandler(async (event) => {
     collectionAccess?.role !== "editor"
   ) {
     throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized",
+      statusCode: 403,
+      statusMessage: "You don't have permission to do this",
     });
   }
 

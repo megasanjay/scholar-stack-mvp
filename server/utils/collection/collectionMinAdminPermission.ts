@@ -30,8 +30,8 @@ export default defineEventHandler(async (event) => {
   // Check if the user has at least admin permisison
   if (collectionAccess?.role !== "admin") {
     throw createError({
-      message: "Unauthorized",
-      statusCode: 401,
+      message: "You don't have permission to do this",
+      statusCode: 403,
     });
   }
 
