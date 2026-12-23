@@ -1,12 +1,18 @@
 import { z } from "zod";
+import type { Prisma } from "#shared/generated/client";
 
-export default defineEventHandler(async (event) => {
-  const { collectionid } = event.context.params as { collectionid: string };
-
-  const collectionId = parseInt(collectionid);
-
+/**
+ * Check that a collection's draft can be published.
+ *
+ * To act on the result, lock the draft first and pass that transaction.
+ * Otherwise the draft can change after it was checked.
+ */
+export default async function validateCollectionDraftVersion(
+  collectionId: number,
+  db: Prisma.TransactionClient = prisma,
+) {
   // get the draft versions of the collection
-  const versions = await prisma.version.findMany({
+  const versions = await db.version.findMany({
     include: {
       ExternalRelation: true,
       InternalRelation: true,
@@ -248,4 +254,4 @@ export default defineEventHandler(async (event) => {
   return {
     valid: true,
   };
-});
+}

@@ -1,6 +1,6 @@
 # Publishing a collection
 
-The publish page calls `GET /api/collections/:id/validate` to list problems, then `POST /api/collections/:id/publish`. Publishing runs validation again, then does everything in one transaction.
+The publish page calls `GET /api/collections/:id/validate` to list problems, then `POST /api/collections/:id/publish`. Publishing locks the draft, runs validation again and does everything else in one transaction, so no edit can go out unchecked.
 
 ## Validation (`validateCollectionDraftVersion`)
 
@@ -37,11 +37,13 @@ sequenceDiagram
   A->>UI: Publish
   UI->>API: request
   API->>API: requireUserSession + collectionMinAdminPermission
-  API->>V: validate draft
+  API->>DB: BEGIN
+  API->>DB: lockDraftVersion (waits for edits being saved, holds back new ones)
+  API->>V: validate draft, in the transaction
   alt invalid
+    API->>DB: ROLLBACK
     API-->>UI: 422 Collection is not valid
   end
-  API->>DB: BEGIN
   API->>DB: find draft with resources + relations
   alt no written changelog, autoChangelog on
     API->>API: generate changelog from the draft's changes

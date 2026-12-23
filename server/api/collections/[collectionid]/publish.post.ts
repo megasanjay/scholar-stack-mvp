@@ -23,15 +23,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const validationResults = await validateCollectionDraftVersion(event);
-
-  if (!validationResults.valid) {
-    throw createError({
-      message: "Collection is not valid",
-      statusCode: 422,
-    });
-  }
-
   const datacite = dataciteConfig();
 
   // Run the whole publish in one transaction so a failure can't leave a
@@ -47,6 +38,19 @@ export default defineEventHandler(async (event) => {
 
       if (openDraft) {
         await lockDraftVersion(tx, openDraft.id);
+      }
+
+      // After the lock, so no edit can get in between the check and publishing
+      const validationResults = await validateCollectionDraftVersion(
+        collectionId,
+        tx,
+      );
+
+      if (!validationResults.valid) {
+        throw createError({
+          message: "Collection is not valid",
+          statusCode: 422,
+        });
       }
 
       const draftVersion = await tx.version.findFirst({

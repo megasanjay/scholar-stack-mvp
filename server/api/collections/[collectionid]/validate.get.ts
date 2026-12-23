@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const validationResults = await validateCollectionDraftVersion(event);
+  const validationResults = await validateCollectionDraftVersion(collectionId);
 
   // Shown to whoever is about to publish. Agents can't
   const draft = agent
