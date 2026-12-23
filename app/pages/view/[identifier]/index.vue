@@ -1371,9 +1371,8 @@ const linkGroups = computed(() => [
 
 const citation = computed(() => {
   const names = creators.value.map((creator) => creator.creatorName).join("; ");
-  const year = data.value?.publishedOn
-    ? $dayjs(data.value.publishedOn).format("YYYY")
-    : "n.d.";
+  // The year in UTC, as in the DOI's metadata, whatever the reader's timezone
+  const year = data.value?.publishedOn?.slice(0, 4) ?? "n.d.";
   const link = versionDoi.value
     ? `https://doi.org/${versionDoi.value}`
     : versionUrl.value;

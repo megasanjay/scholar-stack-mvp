@@ -97,7 +97,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       toast.add({
         title: "Error logging in",
         color: "error",
-        description: error.data.statusMessage,
+        description: error.data?.statusMessage,
         icon: "i-lucide-circle-alert",
       });
     })

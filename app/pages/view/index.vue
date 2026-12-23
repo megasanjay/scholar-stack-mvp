@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { LocationQueryRaw } from "vue-router";
-import { watchDebounced } from "@vueuse/core";
+import { useDebounceFn } from "@vueuse/core";
 import COLLECTION_TYPE_JSON from "@/assets/json/collection-type.json";
 import LICENSE_JSON from "@/assets/json/license.json";
 
@@ -107,7 +107,12 @@ const commitSearch = () => {
   if (q !== state.value.q) updateQuery({ q }, { replace: true });
 };
 
-watchDebounced(searchInput, commitSearch, { debounce: 350 });
+const commitSearchSoon = useDebounceFn(commitSearch, 350);
+
+watch(searchInput, () => commitSearchSoon());
+
+// A search still waiting would bring the reader back from the page they opened
+onBeforeRouteLeave(() => commitSearchSoon.cancel());
 
 /* -------------------------------------------------------------------------- */
 /*                                    Data                                    */

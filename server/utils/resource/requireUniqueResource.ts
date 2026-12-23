@@ -6,10 +6,14 @@ interface ResourceIdentity {
   versionLabel?: string | null;
 }
 
-const identifierOf = ({ identifier, identifierType }: ResourceIdentity) =>
+/** The identifier in the one spelling that duplicates are compared by */
+export const resourceIdentifierOf = ({
+  identifier,
+  identifierType,
+}: ResourceIdentity) =>
   normalizeIdentifier(identifierType, identifier).toLowerCase();
 
-const labelOf = ({ versionLabel }: ResourceIdentity) =>
+export const resourceLabelOf = ({ versionLabel }: ResourceIdentity) =>
   (versionLabel ?? "").trim().toLowerCase();
 
 interface Options {
@@ -49,11 +53,11 @@ export default async function requireUniqueResource(
   const matches = candidates.filter(
     (candidate) =>
       candidate.id !== exceptId &&
-      identifierOf(candidate) === identifierOf(resource),
+      resourceIdentifierOf(candidate) === resourceIdentifierOf(resource),
   );
 
   const sameLabel = matches.find(
-    (candidate) => labelOf(candidate) === labelOf(resource),
+    (candidate) => resourceLabelOf(candidate) === resourceLabelOf(resource),
   );
 
   // Prefer one that is still in the draft over one marked for deletion

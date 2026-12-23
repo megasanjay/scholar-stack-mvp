@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watchDebounced } from "@vueuse/core";
+import { useDebounceFn } from "@vueuse/core";
 
 definePageMeta({
   layout: "public",
@@ -95,8 +95,7 @@ watch([search, kind], () => {
 });
 
 // Keep the filters in the URL, so a filtered list can be shared
-watchDebounced(
-  [search, kind],
+const updateUrlSoon = useDebounceFn(
   () =>
     navigateTo(
       {
@@ -108,8 +107,13 @@ watchDebounced(
       },
       { replace: true },
     ),
-  { debounce: 350 },
+  350,
 );
+
+watch([search, kind], () => updateUrlSoon());
+
+// An update still waiting would bring the reader back from the page they opened
+onBeforeRouteLeave(() => updateUrlSoon.cancel());
 </script>
 
 <template>

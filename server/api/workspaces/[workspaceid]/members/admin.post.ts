@@ -106,16 +106,18 @@ export default defineEventHandler(async (event) => {
   });
 
   await prisma.$transaction(async (tx) => {
-    // Update the workspace member to admin
-    await tx.workspaceMember.updateMany({
-      data: {
-        role: "admin",
-      },
-      where: {
-        userId: userid,
-        workspaceId: workspaceid,
-      },
+    // Check the role again, as it may have changed since it was read
+    const promoted = await tx.workspaceMember.updateMany({
+      data: { role: "admin" },
+      where: { role: "member", userId: userid, workspaceId: workspaceid },
     });
+
+    if (promoted.count !== 1) {
+      throw createError({
+        message: "This member's role just changed. Reload and try again",
+        statusCode: 409,
+      });
+    }
 
     await logActivity(tx, event, {
       action: "workspaceAdmin.add",

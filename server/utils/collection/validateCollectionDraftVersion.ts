@@ -1,5 +1,9 @@
 import { z } from "zod";
 import type { Prisma } from "#shared/generated/client";
+import {
+  resourceIdentifierOf,
+  resourceLabelOf,
+} from "../resource/requireUniqueResource";
 
 /**
  * Check that a collection's draft can be published.
@@ -50,7 +54,7 @@ export default async function validateCollectionDraftVersion(
 
   const resourcesWithErrors = [];
 
-  const identifiers: string[] = [];
+  const identifiers = new Set<string>();
 
   // Create a map of resource IDs to titles for efficient lookups
   const resourcesMap = new Map(
@@ -71,10 +75,16 @@ export default async function validateCollectionDraftVersion(
       });
     }
 
-    const identifier = `${resource.identifierType}:${resource.identifier.trim().toLowerCase()}:${resource.versionLabel?.trim().toLowerCase()}`;
+    // The same comparison as when adding a resource, so an import can't bring
+    // in two spellings of one identifier
+    const identifier = JSON.stringify([
+      resource.identifierType,
+      resourceIdentifierOf(resource),
+      resourceLabelOf(resource),
+    ]);
 
     // Check if the resource identifier is unique
-    if (identifiers.includes(identifier)) {
+    if (identifiers.has(identifier)) {
       resourcesWithErrors.push({
         id: resource.id,
         title: resource.title,
@@ -82,7 +92,7 @@ export default async function validateCollectionDraftVersion(
       });
     }
 
-    identifiers.push(identifier);
+    identifiers.add(identifier);
   }
 
   // Publishing removes relations marked for deletion, so they can't conflict
@@ -216,6 +226,12 @@ export default async function validateCollectionDraftVersion(
     }
   }
 
+  const relationKeys = new Set(
+    internalRelations.map(
+      ({ sourceId, targetId, type }) => `${sourceId}:${targetId}:${type}`,
+    ),
+  );
+
   // Check internal relations for mirror relations
   for (const relation of internalRelations) {
     const mirrorType = mirrorRelationType(relation.type);
@@ -225,16 +241,13 @@ export default async function validateCollectionDraftVersion(
         continue;
       }
 
-      const mirrorRelation = internalRelations.find(
-        (r) =>
-          r.sourceId === relation.targetId &&
-          r.targetId === relation.sourceId &&
-          r.type === mirrorType,
-      );
-
       const sourceResource = resourcesMap.get(relation.sourceId);
 
-      if (mirrorRelation) {
+      if (
+        relationKeys.has(
+          `${relation.targetId}:${relation.sourceId}:${mirrorType}`,
+        )
+      ) {
         resourcesWithErrors.push({
           id: sourceResource?.id,
           title: sourceResource?.title || "Unknown resource",

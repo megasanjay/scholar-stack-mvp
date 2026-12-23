@@ -64,7 +64,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       toast.add({
         title: "Something went wrong",
         color: "error",
-        description: err.data.statusMessage,
+        description: err.data?.statusMessage,
         icon: "i-lucide-circle-alert",
       });
 

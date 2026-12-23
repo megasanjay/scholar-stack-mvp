@@ -124,9 +124,8 @@ if (resource.value && "action" in resource.value) {
       icon: "i-lucide-circle-alert",
     });
 
-    navigateTo(`/collections/${collectionid}/resources`);
-
-    throw new Error("Resource marked for deletion");
+    // Throwing here instead would show the error page on a direct visit
+    await navigateTo(`/collections/${collectionid}/resources`);
   }
 
   state.title = resource.value.title || mockResourceData.title;

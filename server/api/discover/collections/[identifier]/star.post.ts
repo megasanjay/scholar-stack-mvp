@@ -23,24 +23,10 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const starred = await prisma.starred.findFirst({
-    where: {
-      collectionId,
-      userId,
-    },
-  });
-
-  if (starred) {
-    return {
-      statusCode: 200,
-    };
-  }
-
-  await prisma.starred.create({
-    data: {
-      collectionId,
-      userId,
-    },
+  // Starring twice, such as with a double click, changes nothing
+  await prisma.starred.createMany({
+    data: [{ collectionId, userId }],
+    skipDuplicates: true,
   });
 
   return {

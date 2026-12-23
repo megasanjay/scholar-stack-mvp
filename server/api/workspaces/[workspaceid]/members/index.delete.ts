@@ -121,13 +121,22 @@ export default defineEventHandler(async (event) => {
   });
 
   await prisma.$transaction(async (tx) => {
-    // Delete the workspace member
-    await tx.workspaceMember.deleteMany({
+    // Only with the role checked above: someone who was just made the owner
+    // must not be removed
+    const removed = await tx.workspaceMember.deleteMany({
       where: {
+        role: workspaceMember.role,
         userId: userid,
         workspaceId: workspaceid,
       },
     });
+
+    if (removed.count !== 1) {
+      throw createError({
+        message: "This member's role just changed. Reload and try again",
+        statusCode: 409,
+      });
+    }
 
     // Collection roles only mean something inside the workspace, so drop them
     // too. Left behind, they would surface the collections in search and come

@@ -134,13 +134,16 @@ const saveChangelog = async () => {
 
   saveLoading.value = true;
 
+  // The editor stays open while saving, so what is typed meanwhile isn't saved
+  const saving = changelog.value;
+
   try {
     await $fetch(`/api/collections/${collectionid}/version/changelog`, {
-      body: { changelog: changelog.value },
+      body: { changelog: saving },
       method: "PUT",
     });
 
-    savedChangelog.value = changelog.value;
+    savedChangelog.value = saving;
     isGenerated.value = false;
     lastSaved.value = new Date().toISOString();
 

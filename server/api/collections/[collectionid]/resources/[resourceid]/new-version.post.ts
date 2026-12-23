@@ -42,11 +42,7 @@ export default defineEventHandler(async (event) => {
 
   // get the latest version of the collection
   const version = await prisma.version.findFirst({
-    include: {
-      ExternalRelation: true,
-      InternalRelation: true,
-      Resource: true,
-    },
+    include: { Resource: true },
     where: { collectionId, published: false },
   });
 
@@ -115,22 +111,6 @@ export default defineEventHandler(async (event) => {
   // The new version starts its own canonical lineage: canonicalId = its own id
   const newResourceId = createId();
 
-  // Relations this resource points to, skipping any marked for deletion.
-  // Relations other resources point to this one stay on the current version.
-  const internalRelations = cloneRelations
-    ? version.InternalRelation.filter(
-        (relation) =>
-          relation.sourceId === resource.id && relation.action !== "delete",
-      )
-    : [];
-
-  const externalRelations = cloneRelations
-    ? version.ExternalRelation.filter(
-        (relation) =>
-          relation.sourceId === resource.id && relation.action !== "delete",
-      )
-    : [];
-
   // Create the resource and its relations together so a failure leaves nothing half made
   const newResource = await prisma.$transaction(async (tx) => {
     await lockDraftVersion(tx, version.id);
@@ -138,30 +118,46 @@ export default defineEventHandler(async (event) => {
       anyVersionLabel: !!agent,
     });
 
-    // Read before the lock, so it may have been removed since
-    if (
-      (await tx.resource.count({
-        where: { id: resource.id, action: { not: "delete" } },
-      })) === 0
-    ) {
+    // Read again under the lock: it may have been edited or removed since
+    const current = await tx.resource.findFirst({
+      where: { id: resource.id, action: { not: "delete" } },
+    });
+
+    if (!current) {
       throw createError({
         statusCode: 409,
         statusMessage: "This resource was just removed from the draft",
       });
     }
 
+    // Relations this resource points to, skipping any marked for deletion.
+    // Relations other resources point to this one stay on the current version.
+    const relationsToCopy = {
+      sourceId: current.id,
+      versionId: version.id,
+      OR: [{ action: null }, { action: { not: "delete" } }],
+    };
+
+    const internalRelations = cloneRelations
+      ? await tx.internalRelation.findMany({ where: relationsToCopy })
+      : [];
+
+    const externalRelations = cloneRelations
+      ? await tx.externalRelation.findMany({ where: relationsToCopy })
+      : [];
+
     const created = await tx.resource.create({
       data: {
         id: newResourceId,
-        title: resource.title,
+        title: current.title,
         action: "create",
         canonicalId: newResourceId,
-        description: resource.description,
+        description: current.description,
         identifier,
         identifierType,
-        lineageId: resource.canonicalId,
-        resourceSubType: resource.resourceSubType,
-        resourceType: resource.resourceType,
+        lineageId: current.canonicalId,
+        resourceSubType: current.resourceSubType,
+        resourceType: current.resourceType,
         versionId: version.id,
         versionLabel,
       },
@@ -219,7 +215,7 @@ export default defineEventHandler(async (event) => {
       await logActivity(tx, event, {
         action: "resource.delete",
         collectionId,
-        summary: resource.title,
+        summary: current.title,
         targetId: resource.id,
         versionId: version.id,
       });

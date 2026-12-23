@@ -394,11 +394,13 @@ export default defineEventHandler(async (event) => {
         ]),
       );
 
-      for (const { newResourceId, resourceData } of newResources) {
-        const { newVersionOf } = resourceData;
+      // Created in bulk: one query for each would run out of time on a large
+      // import
+      await tx.resource.createMany({
+        data: newResources.map(({ newResourceId, resourceData }) => {
+          const { newVersionOf } = resourceData;
 
-        await tx.resource.create({
-          data: {
+          return {
             id: newResourceId,
             title: resourceData.title,
             description: resourceData.description || "",
@@ -421,15 +423,17 @@ export default defineEventHandler(async (event) => {
                 ? (resourceIdMap[newVersionOf] ?? null)
                 : null,
             versionId: version.id,
-          },
-        });
-      }
+          };
+        }),
+      });
 
       // Relations already created. Repeats are skipped, keeping the first, as
       // a version with them can't be published
       const seenRelations = new Set<string>();
       const relationKey = (source: string, type: string, target: string) =>
         JSON.stringify([source, type, target]);
+
+      const internalRelations: Prisma.InternalRelationCreateManyInput[] = [];
 
       // Create internal relations
       if (relations?.internal) {
@@ -443,6 +447,9 @@ export default defineEventHandler(async (event) => {
             );
             continue;
           }
+
+          // A resource can't relate to itself, and publishing refuses it
+          if (newSourceId === newTargetId) continue;
 
           const { type } = relationData;
           const mirror = mirrorRelationType(type);
@@ -460,20 +467,22 @@ export default defineEventHandler(async (event) => {
 
           seenRelations.add(key);
 
-          await tx.internalRelation.create({
-            data: {
-              sourceId: newSourceId,
-              targetId: newTargetId,
-              type: relationData.type,
-              resourceType: relationData.resourceType || null,
-              action: "create",
-              versionId: version.id,
-            },
+          internalRelations.push({
+            sourceId: newSourceId,
+            targetId: newTargetId,
+            type: relationData.type,
+            resourceType: relationData.resourceType || null,
+            action: "create",
+            versionId: version.id,
           });
         }
       }
 
+      await tx.internalRelation.createMany({ data: internalRelations });
+
       seenRelations.clear();
+
+      const externalRelations: Prisma.ExternalRelationCreateManyInput[] = [];
 
       // Create external relations
       if (relations?.external) {
@@ -497,19 +506,19 @@ export default defineEventHandler(async (event) => {
 
           seenRelations.add(key);
 
-          await tx.externalRelation.create({
-            data: {
-              sourceId: newSourceId,
-              target: relationData.target,
-              targetType: relationData.targetType,
-              type: relationData.type,
-              resourceType: relationData.resourceType || null,
-              action: "create",
-              versionId: version.id,
-            },
+          externalRelations.push({
+            sourceId: newSourceId,
+            target: relationData.target,
+            targetType: relationData.targetType,
+            type: relationData.type,
+            resourceType: relationData.resourceType || null,
+            action: "create",
+            versionId: version.id,
           });
         }
       }
+
+      await tx.externalRelation.createMany({ data: externalRelations });
 
       // One entry, not one for each resource and relation
       await logActivity(tx, event, {

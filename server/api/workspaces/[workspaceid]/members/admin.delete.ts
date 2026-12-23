@@ -106,18 +106,19 @@ export default defineEventHandler(async (event) => {
   });
 
   await prisma.$transaction(async (tx) => {
-    // Remove the admin permission from the user
-    await tx.workspaceMember.update({
-      data: {
-        role: "member",
-      },
-      where: {
-        userId_workspaceId: {
-          userId: userid,
-          workspaceId: workspaceid,
-        },
-      },
+    // Check the role again: demoting someone who was just made the owner would
+    // leave the workspace without one
+    const demoted = await tx.workspaceMember.updateMany({
+      data: { role: "member" },
+      where: { role: "admin", userId: userid, workspaceId: workspaceid },
     });
+
+    if (demoted.count !== 1) {
+      throw createError({
+        message: "This member's role just changed. Reload and try again",
+        statusCode: 409,
+      });
+    }
 
     await logActivity(tx, event, {
       action: "workspaceAdmin.remove",

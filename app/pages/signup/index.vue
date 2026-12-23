@@ -88,7 +88,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       toast.add({
         title: "Error creating account",
         color: "error",
-        description: error.data.statusMessage,
+        description: error.data?.statusMessage,
         icon: "i-lucide-circle-alert",
       });
     })
