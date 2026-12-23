@@ -833,7 +833,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <UModal
       :open="!!transferTarget"
       title="Transfer ownership?"
-      :description="`${transferTarget?.name ?? ''} will own this workspace, and you will become an admin. Only the new owner can transfer it back.`"
+      :description="`${transferTarget?.name ?? ''} will own this workspace, and you will become an admin. Only the new owner can transfer it back. Any requests you have made to move its collections to other workspaces can no longer be accepted.`"
       :dismissible="!transferLoading"
       :ui="{ footer: 'justify-end' }"
       @update:open="(open: boolean) => !open && (transferTarget = null)"

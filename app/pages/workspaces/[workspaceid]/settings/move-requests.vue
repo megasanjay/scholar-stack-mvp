@@ -156,6 +156,22 @@ const respond = async (requestId: string, action: "accept" | "decline") => {
               Requested
               {{ $dayjs(moveRequest.created).format("MMM D, YYYY") }}
             </span>
+
+            <span
+              v-if="!moveRequest.requesterIsOwner"
+              class="flex items-start gap-1 text-xs text-(--ui-warning)"
+            >
+              <UIcon
+                name="i-lucide-triangle-alert"
+                class="mt-0.5 size-3 shrink-0"
+              />
+
+              <span>
+                {{ moveRequest.requesterName }} no longer owns
+                {{ moveRequest.fromWorkspace.title }}, so this can't be
+                accepted. Its new owner has to ask again.
+              </span>
+            </span>
           </div>
         </div>
 
@@ -175,7 +191,7 @@ const respond = async (requestId: string, action: "accept" | "decline") => {
             color="primary"
             icon="i-lucide-check"
             :loading="busy?.id === moveRequest.id && busy?.action === 'accept'"
-            :disabled="busy !== null"
+            :disabled="busy !== null || !moveRequest.requesterIsOwner"
             @click="respond(moveRequest.id, 'accept')"
           >
             Accept

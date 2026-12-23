@@ -33,6 +33,11 @@ sequenceDiagram
       DAPI-->>D: 409 request closed
     end
     DAPI->>DB: BEGIN
+    DAPI->>DB: accept: requester still owns the source? (row locked)
+    alt no longer the owner (accept)
+      DAPI->>DB: status cancelled + Notification to requester, COMMIT
+      DAPI-->>D: 409 request closed
+    end
     DAPI->>DB: claim: updateMany status WHERE status = pending
     alt count = 0
       DAPI-->>D: 409 already decided
@@ -45,6 +50,8 @@ sequenceDiagram
   end
 ```
 
+The destination's list and the collection's settings both return `requesterIsOwner`. When it is false they warn that the request can't be accepted, and the list disables Accept. The check on accept is still what enforces it.
+
 ## Request states
 
 ```mermaid
@@ -54,7 +61,7 @@ stateDiagram-v2
   pending --> accepted: destination admin accepts
   pending --> declined: destination admin declines
   pending --> cancelled: source owner withdraws<br/>(DELETE move-request)
-  pending --> cancelled: accept attempted after<br/>collection moved elsewhere
+  pending --> cancelled: accept attempted after<br/>collection moved elsewhere<br/>or requester stopped owning the source
   accepted --> [*]
   declined --> [*]
   cancelled --> [*]

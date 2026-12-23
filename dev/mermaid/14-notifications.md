@@ -28,6 +28,7 @@ flowchart LR
   subgraph Move requests
     c1["Request created (pending)"] --> o1["→ destination owners/admins"]
     c2["Accepted / declined"] --> o2["→ requester"]
+    c4["Closed on accept: requester no longer<br/>owns the source workspace"] --> o4["→ requester"]
     c3["Withdrawn"] --> o3["→ destination owners/admins<br/>+ requester if someone else withdrew"]
   end
 ```

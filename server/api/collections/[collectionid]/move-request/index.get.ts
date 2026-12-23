@@ -12,6 +12,8 @@ export default defineEventHandler(async (event) => {
     select: {
       id: true,
       created: true,
+      fromWorkspaceId: true,
+      requesterId: true,
       requester: {
         select: { emailAddress: true, familyName: true, givenName: true },
       },
@@ -24,10 +26,21 @@ export default defineEventHandler(async (event) => {
     return { moveRequest: null };
   }
 
+  // Only an owner's request can be accepted
+  const sourceOwner = await prisma.workspaceMember.findFirst({
+    select: { userId: true },
+    where: {
+      role: "owner",
+      userId: moveRequest.requesterId,
+      workspaceId: moveRequest.fromWorkspaceId,
+    },
+  });
+
   return {
     moveRequest: {
       id: moveRequest.id,
       created: moveRequest.created.toISOString(),
+      requesterIsOwner: sourceOwner !== null,
       requesterName: userDisplayName(moveRequest.requester),
       toWorkspace: moveRequest.toWorkspace,
     },

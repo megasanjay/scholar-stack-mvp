@@ -1359,7 +1359,15 @@ const deleteCollection = async () => {
                 on
                 {{
                   $dayjs(pendingMove.moveRequest.created).format("MMM D, YYYY")
-                }}. Waiting for its owners or administrators to approve.
+                }}.
+                <template v-if="pendingMove.moveRequest.requesterIsOwner">
+                  Waiting for its owners or administrators to approve.
+                </template>
+
+                <span v-else class="text-(--ui-warning)">
+                  They no longer own this workspace, so it can't be accepted.
+                  The workspace owner can cancel it and ask again.
+                </span>
               </template>
 
               <template v-else-if="moveTargetOptions.length === 0">

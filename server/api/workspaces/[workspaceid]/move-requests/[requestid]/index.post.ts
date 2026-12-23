@@ -3,6 +3,10 @@ import { z } from "zod";
 /**
  * Accept or decline a request to move a collection into this workspace.
  * The requester is notified either way.
+ *
+ * Only the owner of the source workspace can move a collection out, so a
+ * request can't be accepted once its requester has stopped being the owner. It
+ * is closed instead, and the new owner can ask again.
  */
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event);
@@ -39,6 +43,7 @@ export default defineEventHandler(async (event) => {
       collectionId: true,
       fromWorkspaceId: true,
       requesterId: true,
+      fromWorkspace: { select: { title: true } },
       toWorkspace: { select: { title: true } },
     },
     where: { id: requestid, status: "pending", toWorkspaceId: workspaceid },
@@ -76,7 +81,36 @@ export default defineEventHandler(async (event) => {
 
   const collectionTitle = await latestCollectionTitle(moveRequest.collectionId);
 
-  await prisma.$transaction(async (tx) => {
+  const closed = await prisma.$transaction(async (tx) => {
+    if (action === "accept") {
+      // Locked, so ownership can't change hands while the collection moves
+      const owners = await tx.$queryRaw<
+        { userId: string }[]
+      >`SELECT "userId" FROM "WorkspaceMember" WHERE "workspaceId" = ${moveRequest.fromWorkspaceId} AND "userId" = ${moveRequest.requesterId} AND "role" = 'owner' FOR SHARE`;
+
+      if (owners.length === 0) {
+        const cancelled = await tx.collectionMoveRequest.updateMany({
+          data: { respondedAt: new Date(), status: "cancelled" },
+          where: { id: moveRequest.id, status: "pending" },
+        });
+
+        if (cancelled.count > 0) {
+          await tx.notification.create({
+            data: {
+              title: "Move request closed",
+              body: `Your request to move "${collectionTitle}" was closed because you no longer own ${moveRequest.fromWorkspace.title}. The collection stays where it was.`,
+              type: "warning",
+              url: `/collections/${moveRequest.collectionId}`,
+              userId: moveRequest.requesterId,
+            },
+          });
+        }
+
+        // Returned, not thrown, because an error would undo the closing
+        return true;
+      }
+    }
+
     // Claim the request first, so two admins answering at once can't both act
     const claimed = await tx.collectionMoveRequest.updateMany({
       data: {
@@ -134,7 +168,17 @@ export default defineEventHandler(async (event) => {
               userId: moveRequest.requesterId,
             },
     });
+
+    return false;
   });
+
+  if (closed) {
+    throw createError({
+      statusCode: 409,
+      statusMessage:
+        "The requester no longer owns the collection's workspace, so the request was closed",
+    });
+  }
 
   return {
     message: action === "accept" ? "Collection moved" : "Move request declined",

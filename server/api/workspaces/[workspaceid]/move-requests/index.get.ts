@@ -14,6 +14,13 @@ export default defineEventHandler(async (event) => {
     .innerJoin("Collection", "Collection.id", "Request.collectionId")
     .innerJoin("Workspace as From", "From.id", "Request.fromWorkspaceId")
     .innerJoin("User as Requester", "Requester.id", "Request.requesterId")
+    // Missing if the requester has stopped owning the source workspace
+    .leftJoin("WorkspaceMember as SourceOwner", (join) =>
+      join
+        .onRef("SourceOwner.workspaceId", "=", "Request.fromWorkspaceId")
+        .onRef("SourceOwner.userId", "=", "Request.requesterId")
+        .on("SourceOwner.role", "=", "owner"),
+    )
     .leftJoinLateral(
       (eb) =>
         eb
@@ -44,6 +51,7 @@ export default defineEventHandler(async (event) => {
       "Requester.emailAddress",
       "Requester.familyName",
       "Requester.givenName",
+      "SourceOwner.userId as sourceOwnerId",
     ])
     .execute();
 
@@ -58,6 +66,7 @@ export default defineEventHandler(async (event) => {
     },
     created: moveRequest.created.toISOString(),
     fromWorkspace: { id: moveRequest.fromId, title: moveRequest.fromTitle },
+    requesterIsOwner: moveRequest.sourceOwnerId !== null,
     requesterName: userDisplayName(moveRequest),
   }));
 });
