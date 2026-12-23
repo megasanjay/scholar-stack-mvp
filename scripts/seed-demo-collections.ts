@@ -564,7 +564,6 @@ const seedCollection = async (
   const collection = await tx.collection.create({
     data: {
       CollectionAccess: { create: { role: "admin", userId: ownerId } },
-      views: int(50, 2500),
       workspaceId: workspace.id,
     },
   });
@@ -606,7 +605,6 @@ const seedCollection = async (
     names.push(
       await publishDraft(tx, collection.id, changelog, {
         clicks: () => int(0, 150),
-        views: () => int(20, 600),
       }),
     );
 

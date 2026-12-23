@@ -180,7 +180,6 @@ export const validateDraft = async (tx: Tx, versionId: number) => {
 
 /** Made-up counters for demo data. Leave out for real collections */
 export interface PublishStats {
-  views: () => number;
   clicks: () => number;
 }
 
@@ -211,7 +210,6 @@ export const publishDraft = async (
       name,
       published: true,
       publishedOn: new Date(),
-      ...(stats ? { views: stats.views() } : {}),
     },
     where: { id: draft.id },
   });

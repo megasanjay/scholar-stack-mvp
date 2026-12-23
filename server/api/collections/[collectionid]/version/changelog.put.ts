@@ -85,6 +85,8 @@ export default defineEventHandler(async (event) => {
         versionId: latestVersion.id,
       });
     });
+
+    await touchCollection(collectionId);
   }
 
   return {

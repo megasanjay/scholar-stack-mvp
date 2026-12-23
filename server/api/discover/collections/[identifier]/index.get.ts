@@ -63,16 +63,6 @@ export default defineEventHandler(async (event) => {
     where: { collectionId: version.collectionId },
   });
 
-  await prisma.collection.update({
-    data: { views: { increment: 1 } },
-    where: { id: version.collectionId },
-  });
-
-  await prisma.version.update({
-    data: { views: { increment: 1 } },
-    where: { id: version.id },
-  });
-
   const dois = await collectionDois(version.collectionId);
 
   return {
@@ -89,6 +79,5 @@ export default defineEventHandler(async (event) => {
     Resource: await withIdentifierMetadata(version.Resource),
     stars,
     Versions: allVersions,
-    views: fakeViewCount(version.collectionId),
   };
 });

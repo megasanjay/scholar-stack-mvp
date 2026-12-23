@@ -603,7 +603,7 @@ const creatorLine = (names: string[]) => {
                         class="relative z-10 flex items-center gap-1.5 tabular-nums"
                       >
                         <UIcon name="i-lucide-eye" class="size-3.5" />
-                        {{ displayAbbreviatedNumber(item.views) }}
+                        {{ displayAbbreviatedNumber(fakeViewCount(item.id)) }}
                         <span class="sr-only">views</span>
                       </span>
                     </UTooltip>

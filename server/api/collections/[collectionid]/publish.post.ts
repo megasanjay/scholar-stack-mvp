@@ -203,6 +203,8 @@ export default defineEventHandler(async (event) => {
     { timeout: 30_000 },
   );
 
+  await touchCollection(collectionId);
+
   // Not awaited: publishing has succeeded, whether or not DataCite can be
   // reached. server/plugins/doiSync.ts tries again if this fails
   event.waitUntil(

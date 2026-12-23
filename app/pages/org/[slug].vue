@@ -137,7 +137,7 @@ const collectionType = (type: string) =>
 
               <span class="flex items-center gap-1">
                 <UIcon name="i-lucide-eye" class="size-3.5" />
-                {{ collection.views }}
+                {{ fakeViewCount(collection.id) }}
               </span>
             </div>
           </NuxtLink>

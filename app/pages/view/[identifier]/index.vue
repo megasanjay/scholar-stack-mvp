@@ -1576,7 +1576,7 @@ const citation = computed(() => {
               </dt>
 
               <dd class="text-right text-(--ui-text-toned) tabular-nums">
-                {{ displayAbbreviatedNumber(data.views || 0) }}
+                {{ displayAbbreviatedNumber(fakeViewCount(data.collectionId)) }}
               </dd>
 
               <template v-if="data.publishedOn">
@@ -1789,8 +1789,10 @@ const citation = computed(() => {
                     icon="i-lucide-eye"
                     class="tabular-nums"
                   >
-                    {{ displayAbbreviatedNumber(data.views || 0) }}
-                    {{ data.views === 1 ? "view" : "views" }}
+                    {{
+                      displayAbbreviatedNumber(fakeViewCount(data.collectionId))
+                    }}
+                    views
                   </UBadge>
 
                   <UTooltip

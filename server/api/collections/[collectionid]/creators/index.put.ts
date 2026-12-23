@@ -73,7 +73,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Update the version with the new creators
-  await prisma.$transaction(async (tx) => {
+  const changed = await prisma.$transaction(async (tx) => {
     await lockDraftVersion(tx, version.id);
 
     const updated = await tx.version.update({
@@ -84,14 +84,20 @@ export default defineEventHandler(async (event) => {
     });
 
     // Compare what the database returns: it may reorder the keys
-    if (JSON.stringify(updated.creators) !== JSON.stringify(version.creators)) {
-      await logActivity(tx, event, {
-        action: "creators.update",
-        collectionId,
-        versionId: version.id,
-      });
+    if (JSON.stringify(updated.creators) === JSON.stringify(version.creators)) {
+      return false;
     }
+
+    await logActivity(tx, event, {
+      action: "creators.update",
+      collectionId,
+      versionId: version.id,
+    });
+
+    return true;
   });
+
+  if (changed) await touchCollection(collectionId);
 
   return {
     creators,

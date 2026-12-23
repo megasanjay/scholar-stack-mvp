@@ -15,8 +15,7 @@ flowchart TD
   Kind -- c --> Latest["latest published version<br/>of the collection"]
   Kind -- v --> Ver["that version, if published"]
   Latest & Ver --> Load["Load version + resources + relations<br/>+ all published versions + star count"]
-  Load --> Count["views +1 on Collection and Version"]
-  Count --> Page["Collection page:<br/>resources, relations graph (Vue Flow + dagre),<br/>version selector, metrics charts,<br/>DataCite XML / JSON download"]
+  Load --> Page["Collection page:<br/>resources, relations graph (Vue Flow + dagre),<br/>version selector, metrics charts,<br/>DataCite XML / JSON download"]
 
   Page --> Click["Resource link clicked<br/>POST /api/discover/collections/:versionId/:resourceId<br/>→ Resource.clicks +1"]
   Page --> Star["Star / unstar (signed in)<br/>POST / DELETE .../star"]
@@ -30,7 +29,7 @@ flowchart TD
 
 ## Public API
 
-Reads the same published versions, for scripts and agents. No session or token, 120 requests a minute per IP, and reads don't count as views.
+Reads the same published versions, for scripts and agents. No session or token, 120 requests a minute per IP, and nothing is counted.
 
 The JSON responses are defined once, as zod schemas in `server/utils/publicApi/publicApiSchemas.ts`. The routes take their types from them and `openapi.json` is built from them. `/docs/api` reads `openapi.json` to let people try each GET endpoint.
 

@@ -79,7 +79,6 @@ export default defineEventHandler(
         imageUrl: collection.imageUrl,
         publishedOn: collection.publishedOn?.toISOString() ?? "",
         versionName: collection.name,
-        views: fakeViewCount(collection.id),
       })),
       description: workspace.description,
       imageUrl: workspace.imageUrl,

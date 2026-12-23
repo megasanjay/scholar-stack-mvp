@@ -15,10 +15,6 @@ export default defineEventHandler(async (event) => {
 
   return {
     ...results,
-    collections: results.collections.map((collection) => ({
-      ...collection,
-      views: fakeViewCount(collection.id),
-    })),
     facets,
   };
 });

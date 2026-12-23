@@ -27,6 +27,9 @@ const createForm = useTemplateRef("createForm");
 
 const creators = ref<CollectionCreator[]>([]);
 
+// What the server has, to go back to when saving a new order fails
+const savedCreators = ref<CollectionCreator[]>([]);
+
 type NameType = "Personal" | "Organizational";
 
 const sampleCreator = (nameType: string) =>
@@ -218,6 +221,7 @@ if (error.value) {
 
 if (data.value) {
   creators.value = normalizeCreators(data.value);
+  savedCreators.value = normalizeCreators(data.value);
 }
 
 // The rest of the citation preview. The page works without either of these
@@ -534,15 +538,17 @@ const confirmRemoveCreator = (creator: CollectionCreator) => {
 };
 
 const removeCreator = async () => {
-  if (!creatorToRemove.value) return;
+  if (!creatorToRemove.value || loading.value) return;
 
   const index = creatorToRemove.value.creatorIndex;
 
-  creators.value = normalizeCreators(
+  const saved = await saveCreators(
     creators.value.filter((creator) => creator.creatorIndex !== index),
+    "Creator removed",
   );
 
-  await saveCreators("Creator removed");
+  // Keep the dialog open, so they can try again
+  if (!saved) return;
 
   showRemoveModal.value = false;
   creatorToRemove.value = null;
@@ -568,14 +574,21 @@ const saveOrder = async () => {
   clearTimeout(orderSaveTimer.value);
   orderSaveTimer.value = undefined;
 
-  // Another save is running: try again once it is done
-  if (loading.value) {
+  // Wait for a running save to finish. Also wait while a creator is being
+  // edited or removed: saving renumbers the list they were picked from
+  if (loading.value || showCreatorDrawer.value || showRemoveModal.value) {
     scheduleOrderSave();
 
     return;
   }
 
-  await saveCreators(null);
+  const startedAt = orderChanges.value;
+  const saved = await saveCreators(creators.value);
+
+  // Moves made while saving are sent by the next save, so keep those
+  if (!saved && orderChanges.value === startedAt) {
+    creators.value = normalizeCreators(savedCreators.value);
+  }
 };
 
 const scheduleOrderSave = () => {
@@ -585,7 +598,12 @@ const scheduleOrderSave = () => {
 
 // Leaving the page shouldn't drop a move that hasn't been saved yet
 onBeforeUnmount(() => {
-  if (orderSaveTimer.value) saveOrder();
+  if (!orderSaveTimer.value) return;
+
+  // An open form would hold the save back
+  showCreatorDrawer.value = false;
+  showRemoveModal.value = false;
+  saveOrder();
 });
 
 const announceMove = async (index: number) => {
@@ -692,15 +710,20 @@ const reorderItems = (index: number): DropdownMenuItem[][] => {
 };
 
 /**
- * @param successMessage - Toast to show once saved. Null shows none, for
- * reorders, which are announced as they happen
+ * Save a list of creators, and show it once the server has accepted it.
+ *
+ * @param list - The whole list, with the change applied
+ * @param successMessage - Toast to show once saved. Reorders leave it out:
+ * they are announced as they happen
+ * @returns Whether it was saved
  */
 const saveCreators = async (
-  successMessage: string | null = "Creators updated",
+  list: CollectionCreator[],
+  successMessage?: string,
 ) => {
   const startedAt = orderChanges.value;
 
-  const data = creators.value.map((creator, index) => {
+  const data = list.map((creator, index) => {
     return {
       ...creator,
       creatorIndex: index,
@@ -710,7 +733,7 @@ const saveCreators = async (
 
   loading.value = true;
 
-  await $fetch(`/api/collections/${collectionid}/creators`, {
+  return $fetch(`/api/collections/${collectionid}/creators`, {
     body: JSON.stringify(data),
     method: "PUT",
   })
@@ -723,13 +746,15 @@ const saveCreators = async (
         });
       }
 
+      savedCreators.value = normalizeCreators(data);
+
       // Moves made while saving are newer than what was sent; the next save
       // sends them
       if (orderChanges.value === startedAt) {
         creators.value = normalizeCreators(data);
       }
 
-      showCreatorDrawer.value = false;
+      return true;
     })
     .catch((error) => {
       console.error(error);
@@ -741,6 +766,8 @@ const saveCreators = async (
         description: error.data?.message,
         icon: "i-lucide-circle-alert",
       });
+
+      return false;
     })
     .finally(() => {
       loading.value = false;
@@ -748,6 +775,9 @@ const saveCreators = async (
 };
 
 async function onSubmit(_event: FormSubmitEvent<CollectionCreator>) {
+  // Pressing Enter submits the form even while the button is loading
+  if (loading.value) return;
+
   const isPersonal = selectedCreator.value.nameType === "Personal";
   const identifier = cleanIdentifier(selectedCreator.value.identifier || "");
 
@@ -769,21 +799,18 @@ async function onSubmit(_event: FormSubmitEvent<CollectionCreator>) {
     nameType: selectedCreator.value.nameType,
   };
 
-  if (drawerAction.value === "Edit") {
-    const index = creators.value.findIndex(
-      (c) => c.creatorIndex === creator.creatorIndex,
-    );
+  const saved =
+    drawerAction.value === "Edit"
+      ? await saveCreators(
+          creators.value.map((c) =>
+            c.creatorIndex === creator.creatorIndex ? creator : c,
+          ),
+          "Creator updated",
+        )
+      : await saveCreators([...creators.value, creator], "Creator added");
 
-    if (index !== -1) {
-      creators.value[index] = creator;
-    }
-
-    await saveCreators("Creator updated");
-  } else {
-    creators.value.push(creator);
-
-    await saveCreators("Creator added");
-  }
+  // If it failed, the form stays open with what they typed
+  if (saved) showCreatorDrawer.value = false;
 }
 
 function onError(event: FormErrorEvent) {

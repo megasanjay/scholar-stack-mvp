@@ -63,8 +63,6 @@ interface APIResponseOrgProfileCollection {
   /** Latest published version */
   versionName: string;
   publishedOn: string;
-
-  views: number;
 }
 
 type APIResponseOrgProfile =

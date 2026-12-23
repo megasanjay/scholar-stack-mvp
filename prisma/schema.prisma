@@ -237,8 +237,6 @@ model Collection {
   // Generate the changelog from the draft's changes when none is written
   autoChangelog Boolean @default(false)
 
-  views Int @default(0)
-
   created DateTime @default(now())
   updated DateTime @updatedAt
 
@@ -349,8 +347,6 @@ model Version {
   // outlives the activity log. Null for drafts and for versions published
   // before it was recorded
   provenance Json?
-
-  views Int @default(0)
 
   created DateTime @default(now())
   updated DateTime @updatedAt

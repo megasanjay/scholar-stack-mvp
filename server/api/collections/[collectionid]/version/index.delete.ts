@@ -83,6 +83,8 @@ export default defineEventHandler(async (event) => {
     { timeout: 30_000 },
   );
 
+  await touchCollection(collectionId);
+
   return {
     message: "Draft version deleted",
     statusCode: 200,

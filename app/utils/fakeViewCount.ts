@@ -1,5 +1,6 @@
 /**
- * Placeholder view count until a real analytics tool is wired in.
+ * Placeholder view count until an outside analytics tool is wired in. We don't
+ * count views ourselves.
  * Deterministic per collection so the number is stable across requests
  * and the same on every page that shows it.
  */
