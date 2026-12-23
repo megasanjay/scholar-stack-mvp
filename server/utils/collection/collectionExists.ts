@@ -1,6 +1,9 @@
 /**
  * Check the collection exists and the user is a member of its workspace. For an
  * agent, also that its token covers the collection.
+ *
+ * Someone outside the workspace gets the same 404 as for a collection that
+ * doesn't exist, so they can't find out which ids are in use.
  * @returns The collection's id
  */
 export default defineEventHandler(async (event) => {
@@ -15,10 +18,11 @@ export default defineEventHandler(async (event) => {
     },
   });
 
+  // Keep this identical to the 404 in collectionContext
   if (!workspaceMember) {
     throw createError({
-      statusCode: 403,
-      statusMessage: "You don't have permission to do this",
+      statusCode: 404,
+      statusMessage: "Collection not found",
     });
   }
 

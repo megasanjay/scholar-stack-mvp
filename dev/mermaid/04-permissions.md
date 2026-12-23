@@ -9,6 +9,8 @@ The interface calls a collection `admin` a **publisher**, and the settings page 
 
 Collection routes don't carry a workspace id. `collectionContext(event)` looks up the collection's current workspace once per request (cached in a `WeakMap`), so a collection keeps its URLs after it moves.
 
+People outside the workspace get the same 404 as for a collection that doesn't exist, so they can't find out which ids are in use. Members whose role is too low get a 403. `collectionExists` does this, and the collection checks all call it. A collection route that uses a workspace check instead must call `collectionExists` first.
+
 ## Effective collection role
 
 ```mermaid
@@ -17,7 +19,7 @@ flowchart TD
   Ctx --> WM{"WorkspaceMember row<br/>for that workspace?"}
   WM -- "owner / admin" --> CAdmin["Collection ADMIN"]
   WM -- member --> CA{"CollectionAccess row?"}
-  WM -- "not a member" --> Deny["403"]
+  WM -- "not a member" --> Deny["404, same as missing"]
   CA -- admin --> CAdmin
   CA -- editor --> CEditor["Collection EDITOR"]
   CA -- none --> CViewer["Collection VIEWER<br/>(any workspace member can view)"]

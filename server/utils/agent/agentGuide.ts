@@ -206,8 +206,8 @@ Up to ${MAX_REVIEW_SUMMARY_LENGTH} characters of plain text. Say what you change
 | --- | --- |
 | 400 | The request is wrong. \`message\` says which fields are wrong, and \`data.issues\` lists them |
 | 401 | The token is invalid, expired or revoked, or agents can't use this endpoint. Stop and tell the person you work for |
-| 403 | The token doesn't cover this collection, or its owner left the workspace or can no longer edit it. Don't try other ids |
-| 404 | It doesn't exist. Read the draft again |
+| 403 | The token doesn't cover this collection, or its owner can no longer edit it. From \`GET /api/agent\`, its owner left the workspace. Don't try other ids |
+| 404 | It doesn't exist. Read the draft again. If that is also a 404, the collection is gone or the token's owner left its workspace: stop and tell the person you work for |
 | 409 | It already exists, someone changed it after you read it, or the draft was just published. \`data\` may have the existing \`resourceId\` or \`relationId\`. Read the draft again; don't send the same request in a loop |
 | 429 | Too many requests or changes. Wait for the number of seconds in \`Retry-After\`. If that is more than a few minutes, you have reached the daily limit: request a review of what you changed, then stop |
 

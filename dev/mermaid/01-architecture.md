@@ -70,6 +70,7 @@ flowchart TD
   Auth -- "public route<br/>(discover, orgs, auth)" --> Body
   Auth -- ok --> Perm{"Permission util"}
   Perm -- "not enough role" --> E403["403"]
+  Perm -- "collection in a workspace<br/>you are not in" --> E404
   Perm -- ok --> Body["Validate body with zod"]
   Body -- invalid --> E400["400"]
   Body -- valid --> Work["Prisma / Kysely work<br/>(often in a $transaction)"]

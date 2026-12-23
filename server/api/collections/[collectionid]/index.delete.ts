@@ -4,6 +4,8 @@
 
 export default defineEventHandler(async (event) => {
   await protectRoute(event);
+  // First, so people outside the workspace get a 404 and not a 403
+  await collectionExists(event);
   await workspaceMinOwnerPermission(event);
 
   const { user } = await requireUserSession(event);
