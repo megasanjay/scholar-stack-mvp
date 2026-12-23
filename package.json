@@ -50,7 +50,6 @@
     "@xyflow/vue": "2.0.3",
     "apexcharts": "8.10.0",
     "argon2": "0.45.2",
-    "calver": "22.9.1",
     "dayjs": "1.11.23",
     "dotenv": "18.0.10",
     "kysely": "0.29.9",

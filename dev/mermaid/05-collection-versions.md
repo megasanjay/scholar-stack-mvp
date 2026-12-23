@@ -1,6 +1,6 @@
 # Collection versions
 
-A collection always has exactly one **draft** (unpublished version). Publishing freezes the draft under a calendar version name (`yyyy.ww.minor`, from `calver`) and immediately clones it into a fresh draft. Published versions can never be edited or deleted, because DOIs may point at them.
+A collection always has exactly one **draft** (unpublished version). Publishing freezes the draft under a calendar version name (`year.week.counter`, from `shared/utils/nextVersionName.ts`; the week is the ISO week in UTC, and the year is the one that week belongs to) and immediately clones it into a fresh draft. Published versions can never be edited or deleted, because DOIs may point at them.
 
 ```mermaid
 stateDiagram-v2
@@ -14,7 +14,7 @@ stateDiagram-v2
 
   state Published {
     direction LR
-    named: name = calver yyyy.ww.minor
+    named: name = year.week.counter
     named --> served: public at /view/v{versionId}<br/>latest at /view/c{collectionId}
   }
 

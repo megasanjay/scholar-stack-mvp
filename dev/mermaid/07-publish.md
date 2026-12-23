@@ -49,7 +49,7 @@ sequenceDiagram
     API->>DB: ROLLBACK
     API-->>UI: 422 write a changelog
   end
-  API->>DB: collectionNextVersionName (calver inc from last published)
+  API->>DB: collectionNextVersionName (next name after last published)
   API->>DB: draftProvenance (draft's actions + its activity entries)<br/>before either is cleared
   API->>DB: updateMany draft SET published, name, publishedOn, provenance<br/>WHERE id AND published = false
   alt count ≠ 1 (someone else published first)

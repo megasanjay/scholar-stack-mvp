@@ -319,7 +319,7 @@ model Version {
   collectionId Int
   collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-  name      String @default("") // "Draft" until published, then calver: yyyy.ww.minor
+  name      String @default("") // "Draft" until published, then year.week.counter (shared/utils/nextVersionName.ts)
   changelog String @default("")
 
   // [{"creatorName": "Smith, John", "familyName": "Smith", "givenName": "John", "nameType": "personal", "affiliation": "University of California, Berkeley", "affiliationIdentifier": "01an7q238", "identifier": "0000-0002-1825-0097", "identifierType": "orcid"}]

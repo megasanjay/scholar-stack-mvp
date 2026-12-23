@@ -910,6 +910,12 @@ const faq = [
               </li>
             </ul>
 
+            <DocsText>
+              Weeks start on Monday and follow the ISO calendar, in UTC. A week
+              that spans New Year belongs to the year that has most of its days,
+              so a version published on January 1, 2027 is named 2026.53.0.
+            </DocsText>
+
             <h3 class="text-highlighted pt-2 text-lg font-semibold">
               Why versions are named by date
             </h3>

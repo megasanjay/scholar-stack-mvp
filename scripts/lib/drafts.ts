@@ -8,10 +8,10 @@
  * server/utils/collection/validateCollectionDraftVersion.ts.
  */
 import { createId } from "@paralleldrive/cuid2";
-import calver from "calver";
 import RELATION_TYPE_JSON from "../../app/assets/json/relation-type.json";
 import type { Prisma } from "../../shared/generated/client";
 import { validateIdentifier } from "../../shared/utils/identifier";
+import { nextVersionName } from "../../shared/utils/nextVersionName";
 import {
   isValidResourceSubType,
   isValidResourceType,
@@ -203,11 +203,7 @@ export const publishDraft = async (
     where: { collectionId, published: true },
   });
 
-  const name = calver.inc(
-    "yyyy.ww.minor",
-    lastPublished?.name || "",
-    "calendar.minor",
-  );
+  const name = nextVersionName(lastPublished?.name);
 
   await tx.version.update({
     data: {

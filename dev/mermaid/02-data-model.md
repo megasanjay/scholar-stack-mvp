@@ -102,7 +102,7 @@ erDiagram
   Version {
     int id PK
     int collectionId FK
-    string name "Draft, then calver yyyy.ww.minor"
+    string name "Draft, then year.week.counter"
     string collectionTitle
     string collectionDescription
     string type "project | person | ... | other"

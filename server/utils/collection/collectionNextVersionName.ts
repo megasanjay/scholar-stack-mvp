@@ -1,4 +1,3 @@
-import calver from "calver";
 import type { Prisma } from "#shared/generated/client";
 
 /**
@@ -16,9 +15,5 @@ export default async function collectionNextVersionName(
     where: { collectionId, published: true },
   });
 
-  return calver.inc(
-    "yyyy.ww.minor",
-    lastPublishedVersion?.name || "",
-    "calendar.minor",
-  );
+  return nextVersionName(lastPublishedVersion?.name);
 }
