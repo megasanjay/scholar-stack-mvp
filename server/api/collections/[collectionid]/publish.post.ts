@@ -126,7 +126,7 @@ export default defineEventHandler(async (event) => {
 
       /**
        * * Remove the resources and relations marked for deletion
-       * * Clear the draft actions on the rest of the resources
+       * * Clear the draft actions on the rest of them
        */
 
       const resources = draftVersion.Resource;
@@ -176,6 +176,14 @@ export default defineEventHandler(async (event) => {
           },
         },
       });
+
+      const keptRelations = {
+        data: { action: null, originalRelationId: null },
+        where: { versionId: draftVersion.id },
+      };
+
+      await tx.externalRelation.updateMany(keptRelations);
+      await tx.internalRelation.updateMany(keptRelations);
 
       const { statusCode } = await collectionNewVersion(
         collectionId,

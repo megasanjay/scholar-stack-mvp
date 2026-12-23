@@ -35,14 +35,20 @@ export default defineEventHandler(async (event) => {
     await requireUniqueRelation(
       tx,
       version.id,
-      {
-        external: draft.external,
-        sourceId: draft.relation.sourceId,
-        target: draft.external
-          ? draft.relation.target
-          : draft.relation.targetId,
-        type: draft.relation.type,
-      },
+      draft.external
+        ? {
+            external: true,
+            sourceId: draft.relation.sourceId,
+            target: draft.relation.target,
+            targetType: draft.relation.targetType,
+            type: draft.relation.type,
+          }
+        : {
+            external: false,
+            sourceId: draft.relation.sourceId,
+            target: draft.relation.targetId,
+            type: draft.relation.type,
+          },
       relationid,
     );
 

@@ -50,6 +50,9 @@ export const requireValidIdentifier = (
   }
 };
 
+export const hijackedTypeMessage = (identifierType: string) =>
+  `The identifier type "${identifierType}" can't be used, because its website now belongs to someone else. Use a DOI or URL instead`;
+
 /**
  * Throw a 400 if the site of an identifier type was hijacked. Only for a type
  * that is being chosen: a record that already has one can still be edited.
@@ -57,7 +60,7 @@ export const requireValidIdentifier = (
 export const requireUsableIdentifierType = (identifierType: string) => {
   if (isHijackedIdentifierType(identifierType)) {
     throw createError({
-      message: `The identifier type "${identifierType}" can't be used, because its website now belongs to someone else. Use a DOI or URL instead`,
+      message: hijackedTypeMessage(identifierType),
       statusCode: 400,
     });
   }

@@ -49,26 +49,18 @@ interface GroupedRelations {
 interface CatalogInternalRelation {
   id: string;
   sourceId: string;
-  originalRelationId: string | null;
   targetId: string;
   type: string;
   resourceType: string;
-  action: null;
-  created: Date;
-  updated: Date;
 }
 
 interface CatalogExternalRelation {
   id: string;
   sourceId: string;
-  originalRelationId: string | null;
   target: string;
   targetType: string;
   type: string;
   resourceType: string;
-  action: null;
-  created: Date;
-  updated: Date;
 }
 
 interface CatalogRelations {

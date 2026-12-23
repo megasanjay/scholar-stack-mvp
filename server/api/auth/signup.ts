@@ -56,32 +56,37 @@ export default defineEventHandler(async (event) => {
 
   // Create the user, their personal workspace and any workspace memberships
   // they were invited to together, so a failure can't leave a half-made user
-  await prisma.$transaction(async (tx) => {
-    const newUser = await tx.user.create({
-      data: {
-        emailAddress: body.data.emailAddress,
-        familyName: body.data.familyName,
-        givenName: body.data.givenName,
-        password: hashedPassword,
-      },
-    });
+  try {
+    await prisma.$transaction(async (tx) => {
+      const newUser = await tx.user.create({
+        data: {
+          emailAddress: body.data.emailAddress,
+          familyName: body.data.familyName,
+          givenName: body.data.givenName,
+          password: hashedPassword,
+        },
+      });
 
-    await tx.workspace.create({
-      data: {
-        title: "My Personal Workspace",
-        description: `Personal workspace for ${body.data.givenName} ${body.data.familyName}`,
-        type: "personal",
-        WorkspaceMember: {
-          create: {
-            role: "owner",
-            userId: newUser.id,
+      await tx.workspace.create({
+        data: {
+          title: "My Personal Workspace",
+          description: `Personal workspace for ${body.data.givenName} ${body.data.familyName}`,
+          type: "personal",
+          WorkspaceMember: {
+            create: {
+              role: "owner",
+              userId: newUser.id,
+            },
           },
         },
-      },
-    });
+      });
 
-    await redeemWorkspaceInvites(tx, newUser);
-  });
+      await redeemWorkspaceInvites(tx, newUser);
+    });
+  } catch (error) {
+    // The same email was registered a moment ago: answer as above
+    if (!isUniqueConstraintError(error)) throw error;
+  }
 
   return sendRedirect(event, "/login");
 });

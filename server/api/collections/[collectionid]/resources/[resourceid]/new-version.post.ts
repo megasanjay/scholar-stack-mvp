@@ -132,14 +132,21 @@ export default defineEventHandler(async (event) => {
 
     // Relations this resource points to, skipping any marked for deletion.
     // Relations other resources point to this one stay on the current version.
+    const notDeleted = {
+      OR: [{ action: null }, { action: { not: "delete" } }],
+    };
     const relationsToCopy = {
+      ...notDeleted,
       sourceId: current.id,
       versionId: version.id,
-      OR: [{ action: null }, { action: { not: "delete" } }],
     };
 
     const internalRelations = cloneRelations
-      ? await tx.internalRelation.findMany({ where: relationsToCopy })
+      ? await tx.internalRelation.findMany({
+          // Publishing removes a deleted resource along with its relations, so
+          // a copy pointing to one would be lost
+          where: { ...relationsToCopy, target: notDeleted },
+        })
       : [];
 
     const externalRelations = cloneRelations

@@ -29,7 +29,7 @@ sequenceDiagram
   end
   API->>DB: create Resource (action create,<br/>canonicalId = new id, lineageId = old canonicalId,<br/>title/type copied)
   opt cloneRelations
-    API->>DB: copy relations where old resource is SOURCE<br/>(skip ones marked delete), action create
+    API->>DB: copy relations where old resource is SOURCE<br/>(skip ones marked delete, or whose target is),<br/>action create
   end
   opt replaceCurrent
     API->>DB: mark old resource action = delete

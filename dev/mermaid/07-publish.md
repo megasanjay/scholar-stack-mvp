@@ -14,7 +14,7 @@ flowchart TD
   C --> C2["identifierType + identifier + versionLabel<br/>unique in the draft"]
   A --> D["For each relation"]
   D --> D1["internal: source ≠ target"]
-  D --> D2["no duplicate source + target + type<br/>(internal checks both directions)"]
+  D --> D2["no duplicate source + target + type<br/>(internal checks both directions, external<br/>compares targetType + normalized target)"]
   D --> D3["IsNewVersionOf / IsPreviousVersionOf / IsVersionOf:<br/>versionLabel on source (and target if internal)"]
   D --> D4["internal: no explicit mirror pair<br/>(mirror comes from relation-type.json)"]
   D -.- D0["relations marked delete are skipped"]
@@ -64,6 +64,7 @@ sequenceDiagram
   API->>DB: delete resources with action = delete
   API->>DB: clear action + originalResourceId on create/update/clone
   API->>DB: delete relations with action = delete
+  API->>DB: clear action + originalRelationId on the other relations
   API->>DB: collectionNewVersion → clone published version into a new Draft
   API->>DB: COMMIT
   API-->>UI: 201 success

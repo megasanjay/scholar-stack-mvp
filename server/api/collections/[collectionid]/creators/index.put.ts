@@ -49,9 +49,6 @@ export default defineEventHandler(async (event) => {
     return {
       ...creator,
       creatorIndex: index,
-      creatorName: creator.familyName
-        ? `${creator.familyName}, ${creator.givenName}`
-        : creator.givenName,
     };
   });
 

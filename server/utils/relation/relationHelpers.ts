@@ -232,6 +232,34 @@ export const getRelationTargetResource = async (
   return targetResource;
 };
 
+/** A relation to the same outside identifier, however its target is spelled */
+const findSameExternalRelation = async (
+  tx: Prisma.TransactionClient,
+  versionId: number,
+  relation: {
+    sourceId: string;
+    target: string;
+    targetType: string;
+    type: string;
+  },
+  exceptId?: string,
+) => {
+  const { sourceId, targetType, type } = relation;
+
+  const candidates = await tx.externalRelation.findMany({
+    where: { sourceId, targetType, type, versionId },
+  });
+
+  const key = externalRelationKey(relation);
+  const matches = candidates.filter(
+    (candidate) =>
+      candidate.id !== exceptId && externalRelationKey(candidate) === key,
+  );
+
+  // Prefer one that is still in the draft over one marked for deletion
+  return matches.find(({ action }) => action !== "delete") ?? matches[0];
+};
+
 /**
  * Throw a 409 if the draft already has this relation, which
  * validateCollectionDraftVersion would refuse to publish. Between two
@@ -243,12 +271,9 @@ export const getRelationTargetResource = async (
 export const requireUniqueRelation = async (
   tx: Prisma.TransactionClient,
   versionId: number,
-  relation: {
-    external: boolean;
-    sourceId: string;
-    target: string;
-    type: string;
-  },
+  relation: { sourceId: string; target: string; type: string } & (
+    { external: false } | { external: true; targetType: string }
+  ),
   exceptId?: string,
 ) => {
   const { external, sourceId, target, type } = relation;
@@ -256,11 +281,8 @@ export const requireUniqueRelation = async (
   const select = { id: true, action: true };
   const notSelf = exceptId ? { id: { not: exceptId } } : {};
 
-  const same = external
-    ? await tx.externalRelation.findFirst({
-        select,
-        where: { ...notSelf, sourceId, target, type, versionId },
-      })
+  const same = relation.external
+    ? await findSameExternalRelation(tx, versionId, relation, exceptId)
     : await tx.internalRelation.findFirst({
         select,
         where: { ...notSelf, sourceId, targetId: target, type, versionId },

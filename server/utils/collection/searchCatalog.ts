@@ -31,7 +31,7 @@ type CatalogQuery = z.infer<typeof catalogQuerySchema>;
 type Filter = "keyword" | "license" | "org" | "q" | "type";
 
 // Escape LIKE wildcards so user text matches literally
-const likePattern = (text: string) =>
+export const likePattern = (text: string) =>
   `%${text.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
 
 const conditions = (query: CatalogQuery, except?: Filter) => {

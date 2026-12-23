@@ -159,7 +159,7 @@ export default async function validateCollectionDraftVersion(
   );
 
   for (const relation of externalRelations) {
-    const relationKey = `${relation.sourceId}:${relation.target}:${relation.type}`;
+    const relationKey = externalRelationKey(relation);
 
     if (seenRelations.has(relationKey)) {
       const resource = resourcesMap.get(relation.sourceId);

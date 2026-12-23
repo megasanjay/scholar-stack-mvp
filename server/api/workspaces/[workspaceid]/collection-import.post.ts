@@ -285,6 +285,10 @@ export default defineEventHandler(async (event) => {
 
     if (error) {
       importErrors.push(`Resource "${resource.title}": ${error}`);
+    } else if (isHijackedIdentifierType(resource.identifierType)) {
+      importErrors.push(
+        `Resource "${resource.title}": ${hijackedTypeMessage(resource.identifierType)}`,
+      );
     }
   }
 
@@ -297,6 +301,10 @@ export default defineEventHandler(async (event) => {
 
     if (error) {
       importErrors.push(`External relation target: ${error}`);
+    } else if (isHijackedIdentifierType(relation.targetType)) {
+      importErrors.push(
+        `External relation target: ${hijackedTypeMessage(relation.targetType)}`,
+      );
     }
   }
 
@@ -387,7 +395,8 @@ export default defineEventHandler(async (event) => {
         resourceData,
       }));
 
-      const resourceIdMap = Object.fromEntries(
+      // A Map, as the file's IDs can be any text, such as "constructor"
+      const resourceIdMap = new Map(
         newResources.map(({ newResourceId, resourceData }) => [
           resourceData.id,
           newResourceId,
@@ -420,7 +429,7 @@ export default defineEventHandler(async (event) => {
             // An imported resource's canonicalId is its own new ID
             lineageId:
               newVersionOf && newVersionOf !== resourceData.id
-                ? (resourceIdMap[newVersionOf] ?? null)
+                ? (resourceIdMap.get(newVersionOf) ?? null)
                 : null,
             versionId: version.id,
           };
@@ -438,8 +447,8 @@ export default defineEventHandler(async (event) => {
       // Create internal relations
       if (relations?.internal) {
         for (const relationData of relations.internal) {
-          const newSourceId = resourceIdMap[relationData.sourceId];
-          const newTargetId = resourceIdMap[relationData.targetId];
+          const newSourceId = resourceIdMap.get(relationData.sourceId);
+          const newTargetId = resourceIdMap.get(relationData.targetId);
 
           if (!newSourceId || !newTargetId) {
             console.warn(
@@ -487,7 +496,7 @@ export default defineEventHandler(async (event) => {
       // Create external relations
       if (relations?.external) {
         for (const relationData of relations.external) {
-          const newSourceId = resourceIdMap[relationData.sourceId];
+          const newSourceId = resourceIdMap.get(relationData.sourceId);
 
           if (!newSourceId) {
             console.warn(
@@ -496,11 +505,10 @@ export default defineEventHandler(async (event) => {
             continue;
           }
 
-          const key = relationKey(
-            newSourceId,
-            relationData.type,
-            relationData.target,
-          );
+          const key = externalRelationKey({
+            ...relationData,
+            sourceId: newSourceId,
+          });
 
           if (seenRelations.has(key)) continue;
 

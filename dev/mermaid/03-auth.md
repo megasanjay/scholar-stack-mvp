@@ -29,6 +29,7 @@ sequenceDiagram
     S-->>P: redirect /login (same as success: no account enumeration)
   else new email
     S->>DB: $transaction: create User +<br/>personal Workspace with owner membership
+    Note over S,DB: If another signup took the email meanwhile,<br/>nothing is saved and the answer is the same
     S-->>P: redirect /login
   end
 ```

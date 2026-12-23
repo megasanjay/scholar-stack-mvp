@@ -286,10 +286,11 @@ const removeResource = async () => {
 };
 
 // Relations the server copies to the new version: outgoing ones that are not
-// marked for deletion. Incoming relations stay on this version.
+// marked for deletion and don't point to a resource that is. Incoming relations
+// stay on this version.
 const clonableRelationCount = computed(() => {
   const internal = (resource.value?.relations.internal ?? []).filter(
-    (r) => r.direction === "outgoing",
+    (r) => r.direction === "outgoing" && r.resource.action !== "delete",
   ).length;
 
   return internal + (resource.value?.relations.external.length ?? 0);

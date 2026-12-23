@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { CommandPaletteGroup, CommandPaletteItem } from "@nuxt/ui";
+import { refDebounced } from "@vueuse/core";
 
 const open = ref(false);
+const searchTerm = ref("");
+const resourceQuery = refDebounced(
+  computed(() => searchTerm.value.trim().slice(0, 200)),
+  200,
+);
 
 // Loaded when the palette opens, so pages don't pay for it up front
 const {
@@ -13,8 +19,30 @@ const {
   server: false,
 });
 
+// There can be too many resources to load them all, so the server searches them
+const {
+  data: foundResources,
+  pending: resourcesPending,
+  refresh: refreshResources,
+} = useLazyFetch("/api/search/resources", {
+  immediate: false,
+  key: "app-search-resources",
+  query: { q: resourceQuery },
+  server: false,
+  watch: false,
+});
+
 watch(open, (isOpen) => {
-  if (isOpen) refreshSearch();
+  if (!isOpen) return;
+
+  refreshSearch();
+
+  // The last search can still be there
+  if (resourceQuery.value) refreshResources();
+});
+
+watch(resourceQuery, (q) => {
+  if (q) refreshResources();
 });
 
 const pageItems: CommandPaletteItem[] = [
@@ -27,7 +55,7 @@ const pageItems: CommandPaletteItem[] = [
 const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
   const workspaces = data.value?.workspaces ?? [];
   const collections = data.value?.collections ?? [];
-  const resources = data.value?.resources ?? [];
+  const resources = searchTerm.value.trim() ? (foundResources.value ?? []) : [];
 
   const workspaceTitles = new Map(workspaces.map((w) => [w.id, w.title]));
 
@@ -69,6 +97,8 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
     },
     {
       id: "resources",
+      // Already filtered by the server
+      ignoreFilter: true,
       items: resources.map((resource) => ({
         avatar: {
           alt: "",
@@ -106,8 +136,9 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => {
 
   <UDashboardSearch
     v-model:open="open"
+    v-model:search-term="searchTerm"
     :groups="groups"
-    :loading="pending"
+    :loading="pending || resourcesPending"
     placeholder="Search workspaces, collections and resources..."
   />
 </template>

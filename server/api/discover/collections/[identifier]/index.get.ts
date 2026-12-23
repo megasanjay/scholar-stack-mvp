@@ -40,8 +40,26 @@ export default defineEventHandler(async (event) => {
   const version = await prisma.version.findUnique({
     include: {
       collection: { select: { id: true, imageUrl: true, updated: true } },
-      ExternalRelation: true,
-      InternalRelation: true,
+      // Only public columns: the rest track how the draft was edited
+      ExternalRelation: {
+        select: {
+          id: true,
+          resourceType: true,
+          sourceId: true,
+          target: true,
+          targetType: true,
+          type: true,
+        },
+      },
+      InternalRelation: {
+        select: {
+          id: true,
+          resourceType: true,
+          sourceId: true,
+          targetId: true,
+          type: true,
+        },
+      },
       Resource: true,
     },
     where: { id: versionId, published: true },

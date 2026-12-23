@@ -10,6 +10,7 @@
 import { createId } from "@paralleldrive/cuid2";
 import RELATION_TYPE_JSON from "../../app/assets/json/relation-type.json";
 import type { Prisma } from "../../shared/generated/client";
+import { externalRelationKey } from "../../shared/utils/externalRelationKey";
 import { validateIdentifier } from "../../shared/utils/identifier";
 import { nextVersionName } from "../../shared/utils/nextVersionName";
 import {
@@ -153,7 +154,7 @@ export const validateDraft = async (tx: Tx, versionId: number) => {
       );
     }
 
-    const key = `${r.sourceId}:${r.target}:${r.type}`;
+    const key = externalRelationKey(r);
 
     if (seen.has(key)) {
       errors.push(`External relation ${r.id} is a duplicate`);
@@ -264,6 +265,14 @@ export const publishDraft = async (
       },
     },
   });
+
+  const keptRelations = {
+    data: { action: null, originalRelationId: null },
+    where: { versionId: draft.id },
+  };
+
+  await tx.externalRelation.updateMany(keptRelations);
+  await tx.internalRelation.updateMany(keptRelations);
 
   return name;
 };

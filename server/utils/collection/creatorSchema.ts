@@ -37,13 +37,14 @@ const checkIdentifier = (
 /**
  * A creator as clients send it, for saving and importing. ORCIDs and ROR IDs
  * must be valid, and are reduced to the bare ID. Types are stored in uppercase.
+ * The name that citations use is always made from the given and family names.
  */
 export const creatorSchema = z
   .object({
     affiliation: field,
     // ROR ID of the affiliation. Older clients and export files don't have it
     affiliationIdentifier: field.default(""),
-    // "family, given"
+    // Replaced below, so it can't differ from the names it is made from
     creatorName: z.string().max(MAX_CREATOR_FIELD_LENGTH * 2 + 2),
     familyName: field,
     givenName: field.min(1),
@@ -87,6 +88,9 @@ export const creatorSchema = z
       // Left out when empty, so that saving creators stored before this field
       // existed doesn't count as a change to the draft
       ...(affiliationRor && { affiliationIdentifier: affiliationRor }),
+      creatorName: creator.familyName
+        ? `${creator.familyName}, ${creator.givenName}`
+        : creator.givenName,
       identifier: checked.identifier,
       identifierType,
     };
