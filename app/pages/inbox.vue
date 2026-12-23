@@ -22,28 +22,84 @@ const selectedTab = ref<"unread" | "archived">("unread");
 const selectedId = ref<string | null>(null);
 const busy = ref(false);
 
-const { data: notifications, refresh } = await useFetch("/api/notifications", {
-  onResponseError: () => {
-    toast.add({
-      title: "Something went wrong",
-      color: "error",
-      description: "We couldn't load your notifications",
-      icon: "i-lucide-circle-alert",
-    });
-  },
+const onResponseError = () => {
+  toast.add({
+    title: "Something went wrong",
+    color: "error",
+    description: "We couldn't load your notifications",
+    icon: "i-lucide-circle-alert",
+  });
+};
+
+const [{ data: unreadPage }, { data: archivedPage }] = await Promise.all([
+  useFetch("/api/notifications", {
+    onResponseError,
+    query: { read: "false" },
+  }),
+  useFetch("/api/notifications", {
+    onResponseError,
+    query: { read: "true" },
+  }),
+]);
+
+const unread = ref<InboxNotification[]>(unreadPage.value?.notifications ?? []);
+const archived = ref<InboxNotification[]>(
+  archivedPage.value?.notifications ?? [],
+);
+
+const nextCursors = ref({
+  archived: archivedPage.value?.nextCursor ?? null,
+  unread: unreadPage.value?.nextCursor ?? null,
 });
 
-const unread = computed<InboxNotification[]>(
-  () => notifications.value?.unreadNotifications ?? [],
-);
-
-const archived = computed<InboxNotification[]>(
-  () => notifications.value?.allNotifications ?? [],
-);
+// Counts the ones that aren't loaded too
+const unreadCount = ref(unreadPage.value?.unreadCount ?? 0);
+const loadingMore = ref(false);
 
 const visibleNotifications = computed(() =>
   selectedTab.value === "unread" ? unread.value : archived.value,
 );
+
+// Newest first. One moved here from the other tab can also arrive in a later
+// page, so keep each only once
+const mergeNotifications = (
+  current: InboxNotification[],
+  added: InboxNotification[],
+) =>
+  [...new Map([...current, ...added].map((n) => [n.id, n])).values()].sort(
+    (a, b) => b.created.localeCompare(a.created),
+  );
+
+const loadMore = async () => {
+  const tab = selectedTab.value;
+  const cursor = nextCursors.value[tab];
+
+  if (!cursor || loadingMore.value) return;
+
+  loadingMore.value = true;
+
+  try {
+    const page = await $fetch("/api/notifications", {
+      query: { cursor, read: tab === "archived" ? "true" : "false" },
+    });
+
+    const list = tab === "unread" ? unread : archived;
+
+    list.value = mergeNotifications(list.value, page.notifications);
+    nextCursors.value[tab] = page.nextCursor;
+    unreadCount.value = page.unreadCount;
+  } catch (error) {
+    console.error(error);
+    onResponseError();
+  } finally {
+    loadingMore.value = false;
+  }
+};
+
+const removeFromLists = (id: string) => {
+  unread.value = unread.value.filter((n) => n.id !== id);
+  archived.value = archived.value.filter((n) => n.id !== id);
+};
 
 // Look in both lists: marking one as read moves it to the other tab, and the
 // open notification should stay open when that happens
@@ -82,7 +138,12 @@ const setRead = async (notification: InboxNotification, read: boolean) => {
       method: "POST",
     });
 
-    await refresh();
+    const list = read ? archived : unread;
+
+    removeFromLists(notification.id);
+    list.value = mergeNotifications(list.value, [{ ...notification, read }]);
+
+    if (notification.read !== read) unreadCount.value += read ? -1 : 1;
   } catch (error) {
     showError(error as { data?: { statusMessage?: string } });
   } finally {
@@ -99,8 +160,9 @@ const deleteNotification = async (notification: InboxNotification) => {
     });
 
     selectedId.value = null;
+    removeFromLists(notification.id);
 
-    await refresh();
+    if (!notification.read) unreadCount.value -= 1;
   } catch (error) {
     showError(error as { data?: { statusMessage?: string } });
   } finally {
@@ -145,8 +207,8 @@ watch(selectedTab, () => {
           <UDashboardNavbar title="Inbox">
             <template #trailing>
               <UBadge
-                v-if="unread.length"
-                :label="unread.length"
+                v-if="unreadCount"
+                :label="unreadCount"
                 variant="subtle"
               />
             </template>
@@ -166,7 +228,10 @@ watch(selectedTab, () => {
           <InboxList
             v-model="selectedId"
             :notifications="visibleNotifications"
+            :has-more="!!nextCursors[selectedTab]"
+            :loading-more="loadingMore"
             class="-mx-4 -my-4 sm:-mx-6 sm:-my-6"
+            @load-more="loadMore"
           />
         </template>
       </UDashboardPanel>

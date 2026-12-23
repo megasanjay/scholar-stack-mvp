@@ -23,9 +23,7 @@ watch(
   { immediate: true },
 );
 
-const unreadCount = computed(
-  () => notifications.value?.unreadNotifications.length ?? 0,
-);
+const unreadCount = computed(() => notifications.value?.unreadCount ?? 0);
 </script>
 
 <template>

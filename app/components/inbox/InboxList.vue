@@ -1,7 +1,11 @@
 <script setup lang="ts">
 const props = defineProps<{
   notifications: InboxNotification[];
+  hasMore?: boolean;
+  loadingMore?: boolean;
 }>();
+
+const emit = defineEmits<{ loadMore: [] }>();
 
 const selectedId = defineModel<string | null>({ default: null });
 
@@ -34,7 +38,7 @@ defineShortcuts({
 
 <template>
   <div
-    v-if="notifications.length === 0"
+    v-if="notifications.length === 0 && !hasMore"
     class="text-muted flex flex-1 flex-col items-center justify-center gap-2 p-6 text-sm"
   >
     <UIcon name="i-lucide-inbox" class="size-8" />
@@ -94,5 +98,16 @@ defineShortcuts({
         {{ notification.body }}
       </p>
     </button>
+
+    <div v-if="hasMore" class="flex justify-center p-4">
+      <UButton
+        color="neutral"
+        variant="outline"
+        :loading="loadingMore"
+        @click="emit('loadMore')"
+      >
+        Load more
+      </UButton>
+    </div>
   </div>
 </template>

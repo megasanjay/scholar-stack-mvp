@@ -2,6 +2,8 @@
 
 Notifications are rows in `Notification`, written in the same transaction as the change they describe. The inbox (`/inbox`) reads `GET /api/notifications`, marks rows read or unread with `POST /api/notifications/:id`, and deletes them with `DELETE`.
 
+The list comes in pages of 50, newest first: unread by default, archived with `read=true`, and the next page with `cursor`. `unreadCount` counts every unread notification, not just the page. The header badge uses it.
+
 ```mermaid
 flowchart LR
   subgraph Workspace
