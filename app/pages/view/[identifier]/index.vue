@@ -207,6 +207,7 @@ interface LayoutConfig {
    * Descriptive fields this type uses; mirrors the settings form, which keeps
    * values a type leaves out so switching back doesn't lose them
    */
+  showCareer: boolean;
   showDates: boolean;
   showFunding: boolean;
   showLicense: boolean;
@@ -228,6 +229,7 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     subject: "ror",
     keywordsLabel: "Research areas",
     websiteLabel: "Website",
+    showCareer: false,
     showDates: false,
     showFunding: false,
     showLicense: false,
@@ -241,6 +243,7 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     peopleAsMembers: false,
     keywordsLabel: "Keywords",
     websiteLabel: "Website",
+    showCareer: false,
     showDates: false,
     showFunding: true,
     showLicense: true,
@@ -263,6 +266,7 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     subject: "orcid",
     keywordsLabel: "Research interests",
     websiteLabel: "Homepage",
+    showCareer: true,
     showDates: false,
     showFunding: false,
     showLicense: false,
@@ -276,6 +280,7 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     peopleAsMembers: false,
     keywordsLabel: "Keywords",
     websiteLabel: "Project website",
+    showCareer: false,
     showDates: true,
     showFunding: true,
     showLicense: true,
@@ -441,6 +446,19 @@ const projectPeriod = computed(() => {
 const fundingReferences = computed(() =>
   layoutConfig.value.showFunding && Array.isArray(data.value?.fundingReferences)
     ? (data.value.fundingReferences as unknown as FundingReference[])
+    : [],
+);
+
+/** A person's positions and education, leaving out empty lists */
+const careerSections = computed(() =>
+  layoutConfig.value.showCareer
+    ? [
+        {
+          title: "Professional positions",
+          entries: data.value?.positions ?? [],
+        },
+        { title: "Education", entries: data.value?.education ?? [] },
+      ].filter(({ entries }) => entries.length)
     : [],
 );
 
@@ -1220,6 +1238,10 @@ const buildExportJson = () => {
       ({ creatorIndex: _creatorIndex, ...creator }) => creator,
     ),
     description: data.value.collectionDescription,
+    ...(details.showCareer && {
+      education: data.value.education,
+      positions: data.value.positions,
+    }),
     ...(details.showDates && {
       endDate: data.value.endDate,
       startDate: data.value.startDate,
@@ -2004,6 +2026,15 @@ const citation = computed(() => {
                   </li>
                 </ul>
               </section>
+
+              <!-- Positions and education -->
+              <CareerList
+                v-for="section in careerSections"
+                :key="section.title"
+                :title="section.title"
+                :entries="section.entries"
+                class="mt-8 max-w-4xl"
+              />
 
               <!-- Funding -->
               <section v-if="fundingReferences.length" class="mt-8">

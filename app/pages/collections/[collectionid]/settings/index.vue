@@ -106,11 +106,11 @@ const KEYWORDS_MAX = 25;
 // their saved values, so switching type back doesn't lose them
 const TYPE_FIELDS: Record<
   string,
-  { dates?: boolean; funding?: boolean; license?: boolean }
+  { career?: boolean; dates?: boolean; funding?: boolean; license?: boolean }
 > = {
   organization: {},
   other: { funding: true, license: true },
-  person: {},
+  person: { career: true },
   project: { dates: true, funding: true, license: true },
 };
 
@@ -155,6 +155,32 @@ const partialDateSchema = z
     error: "Enter a valid date",
   });
 
+const partialMonthSchema = z
+  .string()
+  .refine((value) => value === "" || isPartialMonth(value), {
+    error: "Enter a valid year and month",
+  });
+
+const careerSchema = z.array(
+  z
+    .object({
+      endDate: partialMonthSchema,
+      startDate: partialMonthSchema,
+      text: z
+        .string()
+        .trim()
+        .min(1, "Enter a description, or remove this entry")
+        .max(MAX_CAREER_TEXT_LENGTH),
+    })
+    .refine(
+      ({ endDate, startDate }) => isPartialDateRange(startDate, endDate),
+      {
+        error: "End must be on or after the start",
+        path: ["endDate"],
+      },
+    ),
+);
+
 const schema = z
   .object({
     title: z.string().trim().min(1, "Title is required"),
@@ -181,6 +207,8 @@ const schema = z
     startDate: partialDateSchema,
     endDate: partialDateSchema,
     fundingReferences: z.array(fundingSchema),
+    education: careerSchema,
+    positions: careerSchema,
   })
   .superRefine((value, ctx) => {
     const identifierType = SUBJECT_IDENTIFIER_TYPES[value.type];
@@ -210,6 +238,20 @@ const schema = z
 
 type Schema = z.output<typeof schema>;
 
+const toCareerForm = (entries: CareerEntry[] = []): CareerFormEntry[] =>
+  entries.map(({ endDate, startDate, text }) => ({
+    endDate: endDate ?? "",
+    startDate: startDate ?? "",
+    text,
+  }));
+
+const fromCareerForm = (entries: CareerFormEntry[]): CareerEntry[] =>
+  entries.map(({ endDate, startDate, text }) => ({
+    endDate: endDate || null,
+    startDate: startDate || null,
+    text: text.trim(),
+  }));
+
 const savedState = (): Schema => ({
   title: collection.value?.title ?? "",
   autoChangelog: collection.value?.autoChangelog ?? false,
@@ -229,6 +271,8 @@ const savedState = (): Schema => ({
       funderName,
     }),
   ),
+  education: toCareerForm(collection.value?.education),
+  positions: toCareerForm(collection.value?.positions),
 });
 
 /**
@@ -251,6 +295,12 @@ const initialState = (): Schema => {
     fundingReferences: saved.fundingReferences.length
       ? saved.fundingReferences
       : mock.fundingReferences,
+    education: saved.education.length
+      ? saved.education
+      : toCareerForm(mock.education),
+    positions: saved.positions.length
+      ? saved.positions
+      : toCareerForm(mock.positions),
   };
 };
 
@@ -295,6 +345,8 @@ const comparable = (value: Schema) =>
       funderIdentifier: funding.funderIdentifier.trim(),
       funderName: funding.funderName.trim(),
     })),
+    education: fromCareerForm(value.education),
+    positions: fromCareerForm(value.positions),
   });
 
 const isDirty = computed(() => comparable(state) !== comparable(savedState()));
@@ -473,6 +525,8 @@ const updateCollectionDetails = async (event: FormSubmitEvent<Schema>) => {
           ...funding,
           funderIdentifierType: funderIdentifierType(funding.funderIdentifier),
         })),
+        education: fromCareerForm(event.data.education),
+        positions: fromCareerForm(event.data.positions),
       },
       method: "PUT",
     });
@@ -1045,6 +1099,28 @@ const deleteCollection = async () => {
             <DatePartialInput v-model="state.endDate" label="End date" />
           </UFormField>
         </div>
+
+        <template v-if="typeFields.career">
+          <CareerListInput
+            v-model="state.positions"
+            name="positions"
+            title="Professional positions"
+            description="Current and past roles. The public page lists the newest first."
+            add-label="Add position"
+            text-label="Position"
+            placeholder="e.g. Associate Professor, University of Westhaven"
+          />
+
+          <CareerListInput
+            v-model="state.education"
+            name="education"
+            title="Education"
+            description="Degrees and training. The public page lists the newest first."
+            add-label="Add education"
+            text-label="Degree or training"
+            placeholder="e.g. PhD in Neuroscience, University of Westhaven"
+          />
+        </template>
 
         <UFormField
           v-if="typeFields.license"

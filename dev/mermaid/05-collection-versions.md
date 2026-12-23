@@ -37,7 +37,7 @@ flowchart TD
   E -- no --> F["Return the existing draft<br/>→ 200"]
   E -- yes --> G{"Any other unpublished<br/>version?"}
   G -- yes --> H["422 multiple drafts"]
-  G -- no --> I["Create Draft copying creators, keywords,<br/>license, website, dates, funding"]
+  G -- no --> I["Create Draft copying creators, keywords,<br/>license, website, dates, funding,<br/>education, positions"]
   I --> J["Clone every Resource<br/>action = clone<br/>originalResourceId = published id<br/>canonicalId / lineageId kept"]
   J --> K["Map published resource id → clone id"]
   K --> L["Clone ExternalRelations<br/>sourceId remapped, action = clone"]
@@ -45,4 +45,3 @@ flowchart TD
   L --> N["→ 201"]
   M --> N
 ```
-

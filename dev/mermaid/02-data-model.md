@@ -111,6 +111,8 @@ erDiagram
     stringArray keywords
     string license "SPDX"
     json fundingReferences
+    json education "for a person"
+    json positions "for a person"
     bool published
     datetime publishedOn
     json provenance "set when published"

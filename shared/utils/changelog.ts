@@ -32,6 +32,8 @@ const DETAIL_LABELS: Record<CollectionDetailField, string> = {
   websiteUrl: "Website",
   dates: "Project dates",
   fundingReferences: "Funding",
+  education: "Education",
+  positions: "Professional positions",
 };
 
 /** A collection detail's name, worded for the collection type as in settings */

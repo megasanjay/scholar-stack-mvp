@@ -87,6 +87,9 @@ export default defineEventHandler(async (event) => {
         )
         .max(25)
         .default([]),
+      // Files exported before these existed don't have them
+      education: careerEntriesSchema.default([]),
+      positions: careerEntriesSchema.default([]),
       subjectIdentifier: z.string().trim().max(200).nullish(),
       // Ignored: the identifier type is derived from the collection type
       subjectIdentifierType: z.unknown().optional(),
@@ -209,6 +212,8 @@ export default defineEventHandler(async (event) => {
     startDate,
     endDate,
     fundingReferences,
+    education,
+    positions,
     subjectIdentifier,
     resources,
     relations,
@@ -377,6 +382,8 @@ export default defineEventHandler(async (event) => {
           endDate: end.date,
           endDatePrecision: end.precision,
           fundingReferences,
+          education,
+          positions,
           published: false,
         },
       });

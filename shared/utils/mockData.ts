@@ -614,10 +614,43 @@ const MOCK_LICENSES = ["CC-BY-4.0", "CC0-1.0", "MIT", "Apache-2.0"];
 /** "2025-03-01" for a date input, from a Date */
 const toDateValue = (date: Date) => date.toISOString().slice(0, 10);
 
+/** A made-up career, newest first: one current position and two degrees */
+const mockCareer = (domain: ResearchDomain) => {
+  const doctorateYear = faker.number.int({ max: 2018, min: 1995 });
+
+  return {
+    education: [
+      {
+        endDate: String(doctorateYear),
+        startDate: `${doctorateYear - 5}-09`,
+        text: `PhD, ${mockAffiliation()}`,
+      },
+      {
+        endDate: `${doctorateYear - 5}-06`,
+        startDate: `${doctorateYear - 9}-09`,
+        text: `BSc, ${pick(INSTITUTIONS)}`,
+      },
+    ],
+    positions: [
+      {
+        endDate: null,
+        startDate: `${doctorateYear + 3}-09`,
+        text: `Principal Investigator, ${domain.project}, ${pick(INSTITUTIONS)}`,
+      },
+      {
+        endDate: `${doctorateYear + 3}-08`,
+        startDate: String(doctorateYear),
+        text: `Postdoctoral Researcher, ${mockAffiliation()}`,
+      },
+    ],
+  };
+};
+
 /**
  * The optional descriptive fields on a collection's settings page, for a
  * collection of the given type. The subject identifier is an ORCID for a
- * person, a ROR ID for an organization, and empty otherwise. The project runs
+ * person, a ROR ID for an organization, and empty otherwise. Only a person has
+ * education and positions. The project runs
  * from a few years back to a few years ahead so it reads as active.
  */
 export const mockCollectionDetails = (
@@ -657,7 +690,13 @@ export const mockCollectionDetails = (
       funderName,
     }));
 
+  const career: { education: CareerEntry[]; positions: CareerEntry[] } =
+    collectionType === "person"
+      ? mockCareer(domain)
+      : { education: [], positions: [] };
+
   return {
+    ...career,
     endDate: toDateValue(faker.date.soon({ days: 365 * 3 })),
     fundingReferences,
     keywords,

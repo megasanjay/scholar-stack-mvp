@@ -22,6 +22,10 @@ export const isPartialDate = (value: string) => {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 };
 
+/** Whether a string is a real year or month, with no day */
+export const isPartialMonth = (value: string) =>
+  value.length <= PRECISION_LENGTH.month && isPartialDate(value);
+
 /** How much of a valid partial date was given */
 export const partialDatePrecision = (value: string): DatePrecision => {
   if (value.length === PRECISION_LENGTH.year) return "year";

@@ -29,6 +29,9 @@ interface CollectionGETAPIResponse {
   startDate: string | null;
   endDate: string | null;
   fundingReferences: FundingReference[];
+  /** Only used for a person */
+  education: CareerEntry[];
+  positions: CareerEntry[];
   resourceCount: number;
   resources: ResourceType[];
   version: Version | null;
@@ -45,7 +48,21 @@ type CollectionDetailField =
   | "license"
   | "websiteUrl"
   | "dates"
-  | "fundingReferences";
+  | "fundingReferences"
+  | "education"
+  | "positions";
+
+/** One item of a person's education or positions */
+interface CareerEntry {
+  text: string;
+  /** "2025" or "2025-03" */
+  startDate: string | null;
+  /** Null while ongoing */
+  endDate: string | null;
+}
+
+/** A CareerEntry in the settings form, where an empty date is "" */
+type CareerFormEntry = Record<keyof CareerEntry, string>;
 
 /** DataCite fundingReference */
 interface FundingReference {

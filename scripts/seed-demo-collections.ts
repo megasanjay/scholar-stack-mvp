@@ -577,12 +577,14 @@ const seedCollection = async (
       collectionId: collection.id,
       collectionTitle: content.title,
       creators: content.creators,
+      education: content.details.education,
       endDate: faker.datatype.boolean(0.7)
         ? new Date(content.details.endDate)
         : null,
       fundingReferences: content.details.fundingReferences,
       keywords: content.details.keywords,
       license: content.details.license,
+      positions: content.details.positions,
       startDate: new Date(content.details.startDate),
       subjectIdentifier: subjectIdentifierType
         ? content.details.subjectIdentifier

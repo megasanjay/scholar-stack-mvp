@@ -11,6 +11,8 @@ const DETAILS = {
   Website: ["websiteUrl"],
   Dates: ["startDate", "startDatePrecision", "endDate", "endDatePrecision"],
   Funding: ["fundingReferences"],
+  Education: ["education"],
+  "Professional positions": ["positions"],
   "Automatic changelog": ["autoChangelog"],
 } as const;
 

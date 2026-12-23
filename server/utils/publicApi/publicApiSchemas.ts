@@ -8,6 +8,16 @@ import { z } from "zod";
 
 const nullableString = z.string().nullable();
 
+const careerSchema = z.array(
+  z.object({
+    text: z.string(),
+    startDate: nullableString.describe("`2025` or `2025-03`"),
+    endDate: nullableString.describe(
+      "`2025` or `2025-03`. Null with a start date means ongoing",
+    ),
+  }),
+);
+
 export const publishedCollectionSchema = z.object({
   id: z.string().describe("The version, e.g. `v4`"),
   collectionId: z.string().describe("The collection, e.g. `c1`"),
@@ -60,6 +70,12 @@ export const publishedCollectionSchema = z.object({
       awardNumber: z.string(),
       awardTitle: z.string(),
     }),
+  ),
+  education: careerSchema.describe(
+    "The person's education, newest first. Empty for other collection types",
+  ),
+  positions: careerSchema.describe(
+    "The person's professional positions, newest first. Empty for other collection types",
   ),
   resources: z.array(
     z.object({

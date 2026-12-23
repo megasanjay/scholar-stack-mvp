@@ -46,6 +46,9 @@ export default defineEventHandler(async (event) => {
         )
         .max(25)
         .default([]),
+      // Left as they are when not sent
+      education: careerEntriesSchema.optional(),
+      positions: careerEntriesSchema.optional(),
     })
     .strict()
     .refine(
@@ -114,6 +117,8 @@ export default defineEventHandler(async (event) => {
     startDate,
     endDate,
     fundingReferences,
+    education,
+    positions,
   } = parsedBody.data;
 
   // The identifier kind follows the collection type: a person is an ORCID, an
@@ -165,6 +170,8 @@ export default defineEventHandler(async (event) => {
         endDate: end.date,
         endDatePrecision: end.precision,
         fundingReferences,
+        ...(education && { education }),
+        ...(positions && { positions }),
       },
       where: { id: latestVersion.id },
     });

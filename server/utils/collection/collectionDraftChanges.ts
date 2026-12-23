@@ -22,11 +22,13 @@ export default async function collectionDraftChanges(
       collectionDescription: true,
       collectionTitle: true,
       creators: true,
+      education: true,
       endDate: true,
       endDatePrecision: true,
       fundingReferences: true,
       keywords: true,
       license: true,
+      positions: true,
       startDate: true,
       startDatePrecision: true,
       subjectIdentifier: true,
@@ -105,6 +107,8 @@ export default async function collectionDraftChanges(
         draft.fundingReferences,
         publishedVersion.fundingReferences,
       ),
+      education: !sameJson(draft.education, publishedVersion.education),
+      positions: !sameJson(draft.positions, publishedVersion.positions),
     };
 
     changedDetails = (

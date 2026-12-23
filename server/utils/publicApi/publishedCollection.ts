@@ -129,6 +129,8 @@ export const loadPublishedCollection = async (
       awardNumber: funding.awardNumber ?? "",
       awardTitle: funding.awardTitle ?? "",
     })),
+    education: details.education,
+    positions: details.positions,
     resources: version.Resource.map((resource) => ({
       id: resource.id,
       title: resource.title,

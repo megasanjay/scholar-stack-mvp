@@ -31,6 +31,12 @@ export const MAX_CREATORS = 5000;
 /** Longest name, affiliation or identifier of a creator */
 export const MAX_CREATOR_FIELD_LENGTH = 500;
 
+/** Most entries in a person's education, and in their positions */
+export const MAX_CAREER_ENTRIES = 50;
+
+/** Longest text of an education or position entry */
+export const MAX_CAREER_TEXT_LENGTH = 300;
+
 /** Longest given or family name of a user */
 export const MAX_USER_NAME_LENGTH = 100;
 

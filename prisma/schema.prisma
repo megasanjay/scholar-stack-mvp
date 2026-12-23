@@ -339,6 +339,11 @@ model Version {
   // [{"funderName": "National Institutes of Health", "funderIdentifier": "https://ror.org/01cwqze88", "funderIdentifierType": "ROR", "awardNumber": "OT2OD032644", "awardTitle": "..."}]
   fundingReferences Json @default("[]")
 
+  // For a person. Each date is a year or a year and month, or null
+  // [{"text": "PhD in Neuroscience, University of California, Berkeley", "startDate": "2014-09", "endDate": "2019"}]
+  education Json @default("[]")
+  positions Json @default("[]")
+
   published   Boolean   @default(false)
   publishedOn DateTime?
 

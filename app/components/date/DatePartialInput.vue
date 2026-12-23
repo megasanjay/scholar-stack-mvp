@@ -2,13 +2,16 @@
 /**
  * A date with an optional month and day. The model is "2025", "2025-03",
  * "2025-03-01" or "" when empty. Each part needs the one before it, so clearing
- * the year clears the date.
+ * the year clears the date. With `monthOnly` there is no day.
  */
 const model = defineModel<string>({ required: true });
 
-const { label } = defineProps<{
+const { firstYear = 1970, label } = defineProps<{
+  /** Earliest year to pick from */
+  firstYear?: number;
   /** Names the three controls for screen readers, e.g. "Start date" */
   label: string;
+  monthOnly?: boolean;
 }>();
 
 // The three controls act as one form field
@@ -33,7 +36,6 @@ const daysInMonth = (year: string, month: string) =>
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-const FIRST_YEAR = 1970;
 const YEARS_AHEAD = 10;
 
 /** Newest first, plus the saved year when it's outside the range */
@@ -41,7 +43,7 @@ const yearItems = computed(() => {
   const { year } = parts.value;
   const lastYear = new Date().getFullYear() + YEARS_AHEAD;
 
-  const years = Array.from({ length: lastYear - FIRST_YEAR + 1 }, (_, index) =>
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) =>
     String(lastYear - index),
   );
 
@@ -91,7 +93,10 @@ const update = (change: Partial<typeof parts.value>) => {
   <!-- The clear icons are mouse only, so Delete and Backspace clear too -->
   <!-- One line when there's room, otherwise the year above the month and day -->
   <div class="@container">
-    <div class="grid grid-cols-2 gap-2 @sm:grid-cols-[1fr_1.4fr_1fr]">
+    <div
+      class="grid grid-cols-2 gap-2"
+      :class="monthOnly ? '' : '@sm:grid-cols-[1fr_1.4fr_1fr]'"
+    >
       <USelectMenu
         :id="id"
         v-bind="ariaAttrs"
@@ -104,7 +109,8 @@ const update = (change: Partial<typeof parts.value>) => {
         :disabled="disabled"
         :aria-label="`${label}: year`"
         placeholder="Year"
-        class="col-span-2 w-full @sm:col-span-1"
+        class="w-full"
+        :class="monthOnly ? '' : 'col-span-2 @sm:col-span-1'"
         :ui="{ content: 'min-w-36' }"
         size="lg"
         @update:model-value="(value) => update({ year: value ?? '' })"
@@ -131,6 +137,7 @@ const update = (change: Partial<typeof parts.value>) => {
       />
 
       <USelectMenu
+        v-if="!monthOnly"
         :model-value="parts.day || null"
         :items="dayItems"
         value-key="value"

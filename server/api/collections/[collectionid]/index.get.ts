@@ -84,6 +84,7 @@ export default defineEventHandler(async (event) => {
     title: latestVersion?.collectionTitle ?? "",
     created: collection.created,
     description: latestVersion?.collectionDescription ?? "",
+    education: (latestVersion?.education ?? []) as unknown as CareerEntry[],
     endDate: latestVersion
       ? formatPartialDate(latestVersion.endDate, latestVersion.endDatePrecision)
       : null,
@@ -91,6 +92,7 @@ export default defineEventHandler(async (event) => {
       []) as unknown as FundingReference[],
     keywords: latestVersion?.keywords ?? [],
     license: latestVersion?.license ?? "",
+    positions: (latestVersion?.positions ?? []) as unknown as CareerEntry[],
     startDate: latestVersion
       ? formatPartialDate(
           latestVersion.startDate,
