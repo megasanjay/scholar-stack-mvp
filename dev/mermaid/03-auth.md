@@ -76,7 +76,7 @@ flowchart TD
     Nav["Navigate to a page"] --> HasMW{"page uses<br/>middleware: auth?"}
     HasMW -- no --> Render["Render (public pages:<br/>/, /view, /org, /docs, /login ...)"]
     HasMW -- yes --> LoggedIn{"useUserSession().loggedIn"}
-    LoggedIn -- no --> ToLogin["navigateTo /login"]
+    LoggedIn -- no --> ToLogin["navigateTo /login?required=1<br/>(shows why they are there)"]
     LoggedIn -- yes --> Render
   end
 
@@ -93,6 +93,6 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  A["Profile dropdown / dashboard header"] -->|"useUserSession().clear()"| B["Session row deleted,<br/>cookie dropped"] --> C["/login"]
+  A["Profile dropdown / dashboard header"] -->|"useLogout()"| B["Session row deleted,<br/>cookie dropped"] -->|"logged out toast"| C["/login"]
   D["Profile page: delete account"] -->|"DELETE /api/user"| E["deleteUserAccount()<br/>see 11-account-deletion.md"] --> F["clearUserSession"] --> C
 ```

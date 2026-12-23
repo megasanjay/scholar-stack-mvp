@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from "@nuxt/ui";
 
-const { clear, user } = useUserSession();
+const { user } = useUserSession();
 const route = useRoute();
 const workspaceStore = useWorkspaceStore();
 const collectionStore = useCollectionStore();
@@ -18,12 +18,7 @@ const currentWorkspaceId = computed(() => {
 // Log in returns to this page
 const loginLink = computed(() => loginPath(route.fullPath));
 
-const logout = async () => {
-  // Awaited: until the session is cleared, /login still sees a signed-in user
-  // and sends them back to the dashboard
-  await clear();
-  await navigateTo("/login");
-};
+const logout = useLogout();
 
 const fullName = computed(() =>
   [user.value?.givenName, user.value?.familyName].filter(Boolean).join(" "),

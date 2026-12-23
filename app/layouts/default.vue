@@ -1,12 +1,7 @@
 <script setup lang="ts">
-const { clear, loggedIn, user } = useUserSession();
+const { loggedIn, user } = useUserSession();
 
-const logout = async () => {
-  // Awaited: until the session is cleared, /login still sees a signed-in user
-  // and sends them back to the dashboard
-  await clear();
-  await navigateTo("/login");
-};
+const logout = useLogout();
 
 const route = useRoute();
 

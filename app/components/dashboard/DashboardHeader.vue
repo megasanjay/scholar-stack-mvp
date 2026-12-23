@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { clear, loggedIn, user } = useUserSession();
+const { loggedIn, user } = useUserSession();
 
 // Showing an alert for now but can redirect to a verification page later if needed
 const emailVerified = computed(
@@ -13,12 +13,7 @@ const loginLink = computed(() => loginPath(route.fullPath));
 
 const sidebarCollapsed = ref(false);
 
-const logout = async () => {
-  // Awaited: until the session is cleared, /login still sees a signed-in user
-  // and sends them back to the dashboard
-  await clear();
-  await navigateTo("/login");
-};
+const logout = useLogout();
 
 const toggleSidebar = () => {
   sidebarCollapsed.value = !sidebarCollapsed.value;

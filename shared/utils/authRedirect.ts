@@ -48,3 +48,14 @@ export function loginPath(returnTo?: string) {
     ? "/login"
     : `/login?redirect=${encodeURIComponent(redirect)}`;
 }
+
+/**
+ * loginPath for someone stopped at a page that needs an account. The marker
+ * makes /login say why they are there, which ?redirect= can't: ordinary login
+ * links set it too, and it is left out for the dashboard.
+ */
+export function loginRequiredPath(returnTo: string) {
+  const path = loginPath(returnTo);
+
+  return `${path}${path.includes("?") ? "&" : "?"}required=1`;
+}

@@ -26,6 +26,9 @@ const loading = ref(false);
 // Set by /api/auth/orcid when ORCID sign-in doesn't work out
 const orcidNotice = computed(() => orcidOutcomeNotice(route.query.orcid));
 
+// Set by the auth middleware when a page needs an account
+const loginRequired = computed(() => route.query.required === "1");
+
 const showPassword = ref(false);
 
 const schema = z.object({
@@ -119,6 +122,14 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </NuxtLink>
       </p>
     </div>
+
+    <UAlert
+      v-if="loginRequired"
+      color="error"
+      variant="subtle"
+      title="Please log in to access that page."
+      icon="i-lucide-triangle-alert"
+    />
 
     <UAlert
       color="neutral"

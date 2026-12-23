@@ -2,7 +2,7 @@ export default defineNuxtRouteMiddleware((to) => {
   const { loggedIn } = useUserSession();
 
   if (!loggedIn.value) {
-    // Come back here after signing in
-    return navigateTo(loginPath(to.fullPath));
+    // Say why they are at /login, and come back here after signing in
+    return navigateTo(loginRequiredPath(to.fullPath));
   }
 });
