@@ -58,21 +58,11 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const pending = await prisma.collectionMoveRequest.findFirst({
-    where: { collectionId, status: "pending" },
-  });
-
-  if (pending) {
-    throw createError({
-      statusCode: 409,
-      statusMessage:
-        "This collection already has a pending move request. Cancel it before asking again.",
-    });
-  }
-
   // The requester can approve it themselves: move now, and keep the record
   if (targetMember.role !== "member") {
     await prisma.$transaction(async (tx) => {
+      await lockCollectionForMove(tx, collectionId, fromWorkspaceId);
+
       await moveCollectionToWorkspace(
         tx,
         collectionId,
@@ -131,6 +121,8 @@ export default defineEventHandler(async (event) => {
     ]);
 
   const moveRequest = await prisma.$transaction(async (tx) => {
+    await lockCollectionForMove(tx, collectionId, fromWorkspaceId);
+
     const created = await tx.collectionMoveRequest.create({
       data: {
         collectionId,

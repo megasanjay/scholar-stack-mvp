@@ -17,15 +17,14 @@ sequenceDiagram
     API-->>R: 400
   else requester not a member of destination
     API-->>R: 403
-  else a pending request exists
-    API-->>R: 409 cancel it first
   end
+  Note over API,DB: Both transactions below start with lockCollectionForMove:<br/>409 if a pending request exists or the collection has left the source.<br/>The lock makes simultaneous requests wait for each other
 
   alt requester is owner/admin of destination
-    API->>DB: $transaction: moveCollectionToWorkspace +<br/>MoveRequest(status accepted, responder = requester)
+    API->>DB: $transaction: lock + moveCollectionToWorkspace +<br/>MoveRequest(status accepted, responder = requester)
     API-->>R: 200 status moved
   else requester is a plain member there
-    API->>DB: $transaction: MoveRequest(pending) +<br/>Notification to each destination owner/admin
+    API->>DB: $transaction: lock + MoveRequest(pending) +<br/>Notification to each destination owner/admin
     API-->>R: 201 status requested
     D->>DAPI: accept or decline
     DAPI->>DB: collection still in fromWorkspace?
