@@ -44,10 +44,21 @@ export default defineEventHandler(async (event) => {
         where: { id: draftVersion.id },
       });
 
+      const publishedVersion = await tx.version.findFirst({
+        orderBy: { created: "desc" },
+        select: { collectionDescription: true, collectionTitle: true },
+        where: { collectionId, published: true },
+      });
+
+      // A collection needs a title, so one that was never published keeps the
+      // draft's title and description
+      const { collectionDescription, collectionTitle } =
+        publishedVersion ?? draftVersion;
+
       const { statusCode } = await collectionNewVersion(
         collectionId,
-        draftVersion.collectionTitle,
-        draftVersion.collectionDescription,
+        collectionTitle,
+        collectionDescription,
         tx,
         // Only used when nothing has been published to copy them from
         {

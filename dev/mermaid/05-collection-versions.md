@@ -26,6 +26,8 @@ stateDiagram-v2
 
 Called when a collection is created, after every publish, and after a draft is discarded.
 
+The caller passes the title and description. Discarding a draft passes those of the latest published version, or the draft's own if nothing was ever published.
+
 ```mermaid
 flowchart TD
   A["collectionNewVersion(collectionId, title, description, tx?)"] --> B["Latest version by created desc"]
