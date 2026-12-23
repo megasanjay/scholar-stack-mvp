@@ -2,23 +2,6 @@ import type { H3Event } from "h3";
 
 const MAX_INT = 2_147_483_647;
 
-/**
- * Details each collection type uses. Values a type leaves out stay in the
- * database, so that switching back doesn't lose them, but the form and the
- * public page (LAYOUTS in app/pages/view/[identifier]/index.vue) hide them.
- * They must not be published here either.
- */
-const TYPE_DETAILS: Record<
-  string,
-  { dates: boolean; funding: boolean; license: boolean }
-> = {
-  organization: { dates: false, funding: false, license: false },
-  person: { dates: false, funding: false, license: false },
-  project: { dates: true, funding: true, license: true },
-};
-
-const DEFAULT_DETAILS = { dates: false, funding: true, license: true };
-
 const notFound = () =>
   createError({
     message: "Collection not found",
@@ -93,8 +76,8 @@ export const loadPublishedCollection = async (
   });
 
   const { collection } = version;
-  const details = TYPE_DETAILS[version.type] ?? DEFAULT_DETAILS;
-  const license = details.license ? version.license : "";
+  const details = publicVersionDetails(version);
+  const { license, subjectIdentifier, subjectIdentifierType } = details;
 
   return {
     id: `v${version.id}`,
@@ -109,16 +92,11 @@ export const loadPublishedCollection = async (
     isLatestVersion: versions[0]?.id === version.id,
     changelog: version.changelog,
     subject:
-      version.subjectIdentifier &&
-      version.subjectIdentifierType &&
-      version.subjectIdentifierType === SUBJECT_IDENTIFIER_TYPES[version.type]
+      subjectIdentifier && subjectIdentifierType
         ? {
-            identifier: version.subjectIdentifier,
-            identifierType: version.subjectIdentifierType,
-            url: identifierLink(
-              version.subjectIdentifierType,
-              version.subjectIdentifier,
-            ),
+            identifier: subjectIdentifier,
+            identifierType: subjectIdentifierType,
+            url: identifierLink(subjectIdentifierType, subjectIdentifier),
           }
         : null,
     creators: jsonArray<CollectionCreator>(version.creators).map((creator) => ({
@@ -142,23 +120,15 @@ export const loadPublishedCollection = async (
         }
       : null,
     websiteUrl: safeHttpUrl(version.websiteUrl) ?? null,
-    startDate: details.dates
-      ? formatPartialDate(version.startDate, version.startDatePrecision)
-      : null,
-    endDate: details.dates
-      ? formatPartialDate(version.endDate, version.endDatePrecision)
-      : null,
-    fundingReferences: details.funding
-      ? jsonArray<FundingReference>(version.fundingReferences).map(
-          (funding) => ({
-            funderName: funding.funderName ?? "",
-            funderIdentifier: funding.funderIdentifier ?? "",
-            funderIdentifierType: funding.funderIdentifierType ?? "",
-            awardNumber: funding.awardNumber ?? "",
-            awardTitle: funding.awardTitle ?? "",
-          }),
-        )
-      : [],
+    startDate: details.startDate,
+    endDate: details.endDate,
+    fundingReferences: details.fundingReferences.map((funding) => ({
+      funderName: funding.funderName ?? "",
+      funderIdentifier: funding.funderIdentifier ?? "",
+      funderIdentifierType: funding.funderIdentifierType ?? "",
+      awardNumber: funding.awardNumber ?? "",
+      awardTitle: funding.awardTitle ?? "",
+    })),
     resources: version.Resource.map((resource) => ({
       id: resource.id,
       title: resource.title,

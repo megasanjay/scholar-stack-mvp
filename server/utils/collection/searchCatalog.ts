@@ -99,12 +99,15 @@ const catalog = () =>
         "Version.name as versionName",
         "Version.creators",
         "Version.keywords",
-        "Version.license",
         "Version.publishedOn",
         "Version.type",
         "Collection.imageUrl",
       ])
       .select((eb) => [
+        // Left out where the type hides it, so it can't be filtered on either
+        sql<string>`CASE WHEN ${eb.ref("Version.type")} IN (${sql.join(TYPES_WITHOUT_LICENSE)}) THEN '' ELSE ${eb.ref("Version.license")} END`.as(
+          "license",
+        ),
         // Only organizations with a public handle have a page to link to
         sql<
           string | null

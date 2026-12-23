@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
 
   const version = await prisma.version.findUnique({
     include: {
-      collection: true,
+      collection: { select: { id: true, imageUrl: true, updated: true } },
       ExternalRelation: true,
       InternalRelation: true,
       Resource: true,
@@ -53,6 +53,7 @@ export default defineEventHandler(async (event) => {
 
   const allVersions = await prisma.version.findMany({
     orderBy: { created: "desc" },
+    select: { id: true, name: true, publishedOn: true },
     where: {
       collectionId: version.collectionId,
       published: true,
@@ -65,19 +66,33 @@ export default defineEventHandler(async (event) => {
 
   const dois = await collectionDois(version.collectionId);
 
+  // Listed one by one so that private columns, such as provenance, and new ones
+  // don't become public by accident
   return {
-    ...version,
+    id: version.id,
+    name: version.name,
+    type: version.type,
+    changelog: version.changelog,
+    collection: version.collection,
+    collectionDescription: version.collectionDescription,
+    collectionId: version.collectionId,
+    collectionTitle: version.collectionTitle,
+    creators: version.creators,
     dois: {
       collection: dois.collection,
       enabled: dois.enabled,
       version: dois.versions.get(version.id) ?? null,
     },
-    endDate: formatPartialDate(version.endDate, version.endDatePrecision),
-    startDate: formatPartialDate(version.startDate, version.startDatePrecision),
+    ExternalRelation: version.ExternalRelation,
+    InternalRelation: version.InternalRelation,
     isLatestVersion:
       allVersions.length > 1 ? allVersions[0]?.id === version.id : true,
+    keywords: version.keywords,
+    publishedOn: version.publishedOn,
     Resource: await withIdentifierMetadata(version.Resource),
     stars,
     Versions: allVersions,
+    websiteUrl: version.websiteUrl,
+    ...publicVersionDetails(version),
   };
 });

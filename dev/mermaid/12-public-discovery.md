@@ -14,7 +14,7 @@ flowchart TD
   Mid -- yes --> Kind{"c or v?"}
   Kind -- c --> Latest["latest published version<br/>of the collection"]
   Kind -- v --> Ver["that version, if published"]
-  Latest & Ver --> Load["Load version + resources + relations<br/>+ all published versions + star count"]
+  Latest & Ver --> Load["Load version + resources + relations<br/>+ all published versions + star count<br/>(only details its type shows)"]
   Load --> Page["Collection page:<br/>resources, relations graph (Vue Flow + dagre),<br/>version selector, metrics charts,<br/>DataCite XML / JSON download"]
 
   Page --> Click["Resource link clicked<br/>POST /api/discover/collections/:versionId/:resourceId<br/>→ Resource.clicks +1<br/>(per IP: 60 a minute,<br/>10 a day per resource)"]
@@ -26,6 +26,8 @@ flowchart TD
   Redir -- yes --> Re["{ redirect: currentSlug }<br/>page navigates"]
   Redir -- no --> O404["404"]
 ```
+
+A collection keeps the details its type doesn't use, such as funding saved before its type changed. `publicVersionDetails` in `server/utils/collection/publicDetails.ts` empties them, and every public endpoint that returns a version's details must use it. The catalog hides licenses the same way, in its query. `Version.provenance` is never returned.
 
 ## Public API
 
