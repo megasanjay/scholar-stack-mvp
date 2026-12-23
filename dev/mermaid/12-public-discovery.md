@@ -18,7 +18,7 @@ flowchart TD
   Load --> Page["Collection page:<br/>resources, relations graph (Vue Flow + dagre),<br/>version selector, metrics charts,<br/>DataCite XML / JSON download"]
 
   Page --> Click["Resource link clicked<br/>POST /api/discover/collections/:versionId/:resourceId<br/>→ Resource.clicks +1"]
-  Page --> Star["Star / unstar (signed in)<br/>POST / DELETE .../star"]
+  Page --> Star["Star / unstar (signed in)<br/>POST / DELETE .../star<br/>(404 if nothing is published)"]
 
   Org --> Slug{"Workspace with this slug<br/>and type organization?"}
   Slug -- yes --> OrgPage["Its published collections"]

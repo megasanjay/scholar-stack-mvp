@@ -10,39 +10,18 @@ export default defineEventHandler(async (event) => {
 
   const collectionId = parseInt(identifier);
 
-  const collection = await prisma.collection.findUnique({
-    where: { id: collectionId },
+  // Only looks at the user's own stars, so it can't tell them whether an
+  // unpublished collection exists
+  const removed = await prisma.starred.deleteMany({
+    where: { collectionId, userId },
   });
 
-  if (!collection) {
-    throw createError({
-      message: "Collection not found",
-      statusCode: 404,
-    });
-  }
-
-  const starred = await prisma.starred.findFirst({
-    where: {
-      collectionId,
-      userId,
-    },
-  });
-
-  if (!starred) {
+  if (removed.count === 0) {
     throw createError({
       message: "Star not found",
       statusCode: 404,
     });
   }
-
-  await prisma.starred.delete({
-    where: {
-      userId_collectionId: {
-        collectionId,
-        userId,
-      },
-    },
-  });
 
   return {
     statusCode: 200,

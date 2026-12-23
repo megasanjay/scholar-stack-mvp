@@ -5,8 +5,10 @@ export default defineEventHandler(async (event) => {
 
   const collectionId = parseInt(identifier);
 
+  // Same answer for an unpublished collection as for one that doesn't exist
   const collection = await prisma.collection.findUnique({
-    where: { id: collectionId },
+    select: { id: true },
+    where: { id: collectionId, Version: { some: { published: true } } },
   });
 
   if (!collection) {
