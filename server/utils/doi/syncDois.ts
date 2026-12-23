@@ -98,8 +98,9 @@ const syncDoi = async (config: Config, pending: PendingDoi) => {
 /**
  * Register and update the DOIs of a collection that are waiting for it. New
  * versions go first, then the collection, then versions that only gain a link
- * to a newer one. It stops at the first that doesn't work, so the collection's
- * DOI never points to a version that isn't registered.
+ * to a newer one. One that doesn't work doesn't stop the other versions, but the
+ * collection waits until every new version is registered, so that its DOI never
+ * lists one that isn't.
  */
 export const syncCollectionDois = async (collectionId: number) => {
   const config = dataciteConfig();
@@ -121,8 +122,14 @@ export const syncCollectionDois = async (collectionId: number) => {
     return registeredOn ? 2 : 0;
   };
 
+  let holdCollection = false;
+
   for (const doi of pending.sort((a, b) => step(a) - step(b))) {
-    if (!(await syncDoi(config, doi))) return;
+    if (doi.versionId === null && holdCollection) continue;
+
+    const synced = await syncDoi(config, doi);
+
+    if (!synced && !doi.registeredOn) holdCollection = true;
   }
 };
 

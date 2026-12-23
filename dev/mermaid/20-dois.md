@@ -27,7 +27,7 @@ sequenceDiagram
       S->>DB: registeredOn, clear pendingSince, log in DoiUpdate
     else failed
       S->>DB: lastError, next attempt in 5 min, 10 min, ... 24 h
-      Note over S: Stop here, so c never lists<br/>an unregistered version
+      Note over S: Go on with the other versions. If a new v failed,<br/>skip c, so it never lists an unregistered version
     end
   end
   T->>S: whatever is still pending and due
@@ -35,6 +35,7 @@ sequenceDiagram
 
 - **Publishing never waits for DataCite.** If it is down, the version is still published and its DOI follows.
 - **The public page, API and exports only show registered DOIs.** While one is being registered, the page and its citation use the URL.
+- **A version that fails only holds back c.** Other versions are still sent. They can link to the failed one's DOI, which doesn't resolve until DataCite accepts it.
 - **`PUT` replaces the metadata**, so sending a record twice is harmless.
 - **Drafts get no DOIs.** They are only queued when a version is published.
 
