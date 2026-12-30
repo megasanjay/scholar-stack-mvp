@@ -462,7 +462,7 @@ const deleteAccount = async () => {
               <h2 class="text-lg font-semibold">Account</h2>
 
               <p class="text-sm text-(--ui-text-muted)">
-                How you sign in to SciConnect.
+                How you sign in to {{ APP_NAME }}.
               </p>
             </div>
 

@@ -7,7 +7,7 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Words that would read as part of the product rather than an org, or that we
 // may want for routes later. Keep this list generous: adding to it later
 // can't take a slug back from a workspace that already has it.
-const RESERVED_SLUGS = new Set([
+export const RESERVED_SLUGS = new Set([
   "about",
   "account",
   "admin",

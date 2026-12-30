@@ -39,13 +39,13 @@ RUN PRISMA_VERSION=$(node -p "require('/tmp/package.json').devDependencies.prism
   && DOTENV_VERSION=$(node -p "require('/tmp/package.json').dependencies.dotenv") \
   && echo '{"private":true}' > package.json \
   && npm install --no-audit --no-fund --omit=dev \
-    "prisma@${PRISMA_VERSION}" "dotenv@${DOTENV_VERSION}" \
+  "prisma@${PRISMA_VERSION}" "dotenv@${DOTENV_VERSION}" \
   && npm cache clean --force
 
 # Production stage
 FROM node:26.14.0-alpine
 
-LABEL maintainer="FAIR Data Innovations Hub <contact@fairdataihub.org>" \
+LABEL maintainer="Sanjay Soundarajan <contact@sanjaysoundarajan.dev>" \
   description="Reimagining the links between scientific research outputs and the people who need them. "
 
 RUN apk add --no-cache openssl

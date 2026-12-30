@@ -31,11 +31,12 @@ export default defineEventHandler((event) => {
     const identifier = discoverMatch[1] ?? "";
     const subPath = discoverMatch[2];
 
-    // The public page takes c<collectionId> or v<versionId>.
+    // The public page takes c<collectionId>, v<versionId> or a custom address.
     // The routes below it take a plain number.
     const valid =
       !subPath || subPath === "/"
-        ? /^[cv]/.test(identifier) && isValidId(identifier.slice(1))
+        ? (/^[cv]/.test(identifier) && isValidId(identifier.slice(1))) ||
+          !collectionSlugError(normalizeCollectionSlug(identifier))
         : isValidId(identifier);
 
     if (!valid) {

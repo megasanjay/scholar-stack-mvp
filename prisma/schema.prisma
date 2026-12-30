@@ -237,6 +237,11 @@ model Collection {
   // Generate the changelog from the draft's changes when none is written
   autoChangelog Boolean @default(false)
 
+  // The custom address people are shown, /view/<slug>, which opens the latest
+  // published version. Also in CollectionSlug, which keeps it unique. It can
+  // change, so never use it in a citation or DOI
+  slug String?
+
   created DateTime @default(now())
   updated DateTime @updatedAt
 
@@ -253,8 +258,22 @@ model Collection {
   AgentTokenCollection  AgentTokenCollection[]
   Activity              Activity[]
   Doi                   Doi[]
+  CollectionSlug        CollectionSlug[]
 
   @@index([workspaceId])
+}
+
+// Every custom address a collection has, current and former. Former ones keep
+// working and stay taken, because people have shared them.
+model CollectionSlug {
+  slug String @id
+
+  collectionId Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  created DateTime @default(now())
+
+  @@index([collectionId])
 }
 
 enum CollectionMoveRequestStatus {

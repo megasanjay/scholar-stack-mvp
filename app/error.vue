@@ -46,7 +46,7 @@ const content = computed(() => {
 
 // app.vue, which sets these elsewhere, isn't on this page
 useHead({
-  title: () => `${content.value.pageTitle} - SciConnect`,
+  title: () => `${content.value.pageTitle} - ${APP_NAME}`,
   htmlAttrs: { lang: "en" },
 });
 

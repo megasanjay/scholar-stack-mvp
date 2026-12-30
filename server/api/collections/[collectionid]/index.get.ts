@@ -15,7 +15,13 @@ export default defineEventHandler(async (event) => {
    * TODO: split this into three queries
    */
   const collection = await prisma.collection.findUnique({
-    include: { Workspace: { select: { type: true } } },
+    include: {
+      CollectionSlug: {
+        orderBy: { created: "asc" },
+        select: { created: true, slug: true },
+      },
+      Workspace: { select: { type: true } },
+    },
     where: { id: collectionId },
   });
 
@@ -107,6 +113,11 @@ export default defineEventHandler(async (event) => {
     changedDetails,
     changedRelations,
     imageUrl: collection.imageUrl,
+    addresses: collection.CollectionSlug.map(({ created, slug }) => ({
+      created,
+      current: slug === collection.slug,
+      slug,
+    })),
     resourceCount: latestVersion?.Resource.length ?? 0,
     resources,
     type: latestVersion?.type ?? "other",

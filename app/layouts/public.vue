@@ -64,13 +64,13 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
       <template #left>
         <NuxtLink
           to="/"
-          aria-label="SciConnect home"
+          :aria-label="`${APP_NAME} home`"
           class="flex items-center gap-2"
         >
           <AppLogoIcon class="size-6" />
 
           <span class="text-highlighted text-lg font-bold tracking-tight">
-            SciConnect
+            {{ APP_NAME }}
           </span>
         </NuxtLink>
       </template>
@@ -97,18 +97,6 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
               class="hidden sm:inline-flex"
             />
           </AuthState>
-
-          <UTooltip text="GitHub">
-            <UButton
-              icon="i-simple-icons-github"
-              to="https://github.com/fairdataihub/sciconnect"
-              target="_blank"
-              color="neutral"
-              variant="ghost"
-              aria-label="GitHub"
-              class="hidden sm:inline-flex"
-            />
-          </UTooltip>
 
           <!-- Also in the footer, for phones -->
           <UColorModeButton class="hidden sm:inline-flex" />
@@ -159,24 +147,6 @@ const mobileItems = computed<NavigationMenuItem[]>(() => [
         </UTooltip>
 
         <UColorModeButton />
-
-        <UButton
-          icon="i-simple-icons-github"
-          color="neutral"
-          variant="ghost"
-          to="https://github.com/fairdataihub/sciconnect"
-          target="_blank"
-          aria-label="GitHub"
-        />
-
-        <UButton
-          icon="i-simple-icons-linkedin"
-          color="neutral"
-          variant="ghost"
-          to="https://www.linkedin.com/company/fairdataihub"
-          target="_blank"
-          aria-label="LinkedIn"
-        />
       </template>
     </UFooter>
   </div>

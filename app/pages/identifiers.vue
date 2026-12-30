@@ -7,8 +7,7 @@ definePageMeta({
 
 useSeoMeta({
   title: "Identifier types",
-  description:
-    "Search the types of identifier you can use on SciConnect, from data repositories, scientific databases, archives and registries.",
+  description: `Search the types of identifier you can use on ${APP_NAME}, from books and web pages to scientific databases, archives and registries.`,
 });
 
 const PAGE_SIZE = 48;
@@ -121,7 +120,7 @@ onBeforeRouteLeave(() => updateUrlSoon.cancel());
     <UPage>
       <UPageHeader
         title="Identifier types"
-        description="Every type of identifier you can use for a resource or relation, from data repositories, scientific databases, archives and registries."
+        description="Every type of identifier you can use for a resource or relation, from books and web pages to scientific databases, archives and registries."
         :ui="{ root: 'border-b-0 pb-6', description: 'mt-2 text-base' }"
       />
 

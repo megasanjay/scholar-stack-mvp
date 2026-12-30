@@ -584,7 +584,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
               <h2 class="text-lg font-semibold">Invite a teammate</h2>
 
               <p class="text-sm text-(--ui-text-muted)">
-                People who already have a SciConnect account are added right
+                People who already have a {{ APP_NAME }} account are added right
                 away. Everyone else joins when they sign up with that email
                 address. We don't email them yet, so let them know yourself.
               </p>

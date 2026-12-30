@@ -14,6 +14,11 @@ interface CollectionGETAPIResponse {
   /** Relations the draft changed since the last published version, by action (create, update, delete) */
   changedRelations: Record<string, number>;
   imageUrl: string;
+  /**
+   * Every custom address, /view/<slug>, it has had, oldest first. At most one
+   * is current
+   */
+  addresses: { slug: string; created: string; current: boolean }[];
   workspaceId: string;
   /** A personal workspace has no other members, so nobody else can have access */
   workspaceType: "personal" | "organization";

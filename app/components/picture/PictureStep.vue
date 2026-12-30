@@ -33,7 +33,7 @@ const versions = [
   {
     label: "v1.0",
     value: "v1.0",
-    link: "sciconnect.io/view/v42",
+    link: `${SITE_HOST}/view/v42`,
     note: "First version",
     outputs: [paper, dataset, software],
   },
@@ -41,7 +41,7 @@ const versions = [
     label: "v1.1",
     value: "v1.1",
     added: model,
-    link: "sciconnect.io/view/v57",
+    link: `${SITE_HOST}/view/v57`,
     note: "1 output added",
     outputs: [paper, dataset, software, model],
   },

@@ -43,6 +43,12 @@ export const MAX_USER_NAME_LENGTH = 100;
 /** Most resources in one collection import */
 export const MAX_IMPORT_RESOURCES = 5000;
 
+/** Most links someone can add to a collection at once */
+export const MAX_BULK_RESOURCES = 50;
+
+/** Most custom addresses a collection can have had, as each stays taken */
+export const MAX_COLLECTION_SLUGS = 3;
+
 /** Most relations of each kind (internal, external) in one import */
 export const MAX_IMPORT_RELATIONS = 20_000;
 

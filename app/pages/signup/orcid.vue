@@ -55,7 +55,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   })
     .then(() => {
       toast.add({
-        title: "Welcome to SciConnect",
+        title: `Welcome to ${APP_NAME}`,
         color: "success",
         description: "Your account is ready",
         icon: "i-lucide-circle-check",
@@ -184,7 +184,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       </UForm>
 
       <p class="text-muted text-sm">
-        Already have a SciConnect account?
+        Already have a {{ APP_NAME }} account?
         <NuxtLink
           to="/login"
           class="font-semibold text-blue-600 hover:underline dark:text-cyan-400"

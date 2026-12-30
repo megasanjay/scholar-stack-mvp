@@ -8,7 +8,8 @@ definePageMeta({ layout: "public" });
 
 useSeoMeta({
   title: "Catalog",
-  description: "Search and browse published collections of research resources.",
+  description:
+    "Search and browse published collections, from research studies to books and stories.",
 });
 
 const toast = useToast();
@@ -291,7 +292,7 @@ const creatorLine = (names: string[]) => {
 
       <UPageHeader
         title="Catalog"
-        description="Search published collections of research resources. Each version is citable and kept as it was published."
+        description="Search published collections and what is behind them. Each version is citable and kept as it was published."
         :ui="{ root: 'border-b-0 pb-6', description: 'mt-2 text-base' }"
       />
 

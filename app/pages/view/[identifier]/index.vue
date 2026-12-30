@@ -159,6 +159,22 @@ const targetUrl = (type: string, value: string) =>
 const collectionUrl = computed(() => `${SITE_URL}/view/c${collectionId.value}`);
 const versionUrl = computed(() => `${SITE_URL}/view/v${data.value?.id}`);
 
+/** The custom address, which can change, so never cite it */
+const customUrl = computed(() =>
+  data.value?.collection.slug
+    ? `${SITE_URL}/view/${data.value.collection.slug}`
+    : undefined,
+);
+
+// A custom address shows the same page as the collection's permanent one
+const pageUrl = computed(() =>
+  /^[cv]\d+$/.test(identifier)
+    ? `${SITE_URL}/view/${identifier}`
+    : collectionUrl.value,
+);
+
+useHead({ link: [{ href: pageUrl, rel: "canonical" }] });
+
 // Null while a DOI is being registered. Until DOIs are set up at all, these are
 // placeholders that don't resolve
 const collectionDoi = computed(() =>
@@ -227,7 +243,7 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     showOutputSummary: true,
     peopleAsMembers: true,
     subject: "ror",
-    keywordsLabel: "Research areas",
+    keywordsLabel: "Topics",
     websiteLabel: "Website",
     showCareer: false,
     showDates: false,
@@ -264,7 +280,7 @@ const LAYOUTS: Record<LayoutKey, LayoutConfig> = {
     showOutputSummary: true,
     peopleAsMembers: false,
     subject: "orcid",
-    keywordsLabel: "Research interests",
+    keywordsLabel: "Interests",
     websiteLabel: "Homepage",
     showCareer: true,
     showDates: false,
@@ -581,7 +597,6 @@ const collectionImage = computed(() =>
 const schemaNodes = computed(() => {
   if (!data.value) return [];
 
-  const pageUrl = `${SITE_URL}${route.path}`;
   const name = data.value.collectionTitle || "Untitled collection";
   const description = data.value.collectionDescription || undefined;
   const image = data.value.collection.imageUrl || undefined;
@@ -609,7 +624,7 @@ const schemaNodes = computed(() => {
         };
 
   if (layout.value === "person" || layout.value === "organization") {
-    const id = `${pageUrl}#${layout.value}`;
+    const id = `${pageUrl.value}#${layout.value}`;
     const sameAs = [subject.value?.url, website.value?.url].filter(
       (url): url is string => !!url,
     );
@@ -661,7 +676,7 @@ const schemaNodes = computed(() => {
     ];
   }
 
-  const id = `${pageUrl}#collection`;
+  const id = `${pageUrl.value}#collection`;
 
   return [
     defineWebPage({
@@ -1380,9 +1395,19 @@ const linkGroups = computed(() => [
     description:
       "Always resolves to the newest published version of this collection.",
     links: [
+      ...(customUrl.value
+        ? [
+            {
+              label: "Custom address",
+              icon: "i-lucide-at-sign",
+              display: customUrl.value,
+              url: customUrl.value,
+            },
+          ]
+        : []),
       ...doiLinks(collectionDoi.value),
       {
-        label: "URL",
+        label: customUrl.value ? "Permanent URL" : "URL",
         icon: "i-lucide-link",
         display: collectionUrl.value,
         url: collectionUrl.value,
@@ -1390,6 +1415,27 @@ const linkGroups = computed(() => [
     ],
   },
 ]);
+
+const escapeAttribute = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+/**
+ * Fits short lists, so the frame isn't mostly blank. Longer ones scroll. The
+ * minimum leaves room for resources added after the code was pasted.
+ */
+const embedHeight = computed(() =>
+  Math.min(480, Math.max(240, 120 + 105 * (data.value?.Resource.length ?? 0))),
+);
+
+/** HTML that shows the latest version's resources on another website */
+const embedCode = computed(
+  () =>
+    `<iframe src="${SITE_URL}/embed/c${collectionId.value}" title="${escapeAttribute(data.value?.collectionTitle || "Collection")}" width="100%" height="${embedHeight.value}" style="border: 1px solid #ddd; border-radius: 8px" loading="lazy"></iframe>`,
+);
 
 const citation = computed(() => {
   const names = creators.value.map((creator) => creator.creatorName).join("; ");
@@ -1399,7 +1445,7 @@ const citation = computed(() => {
     ? `https://doi.org/${versionDoi.value}`
     : versionUrl.value;
 
-  return `${names ? `${names}. ` : ""}(${year}). ${data.value?.collectionTitle} (Version ${data.value?.name}) [Collection]. SciConnect. ${link}`;
+  return `${names ? `${names}. ` : ""}(${year}). ${data.value?.collectionTitle} (Version ${data.value?.name}) [Collection]. ${APP_NAME}. ${link}`;
 });
 </script>
 
@@ -2889,6 +2935,49 @@ const citation = computed(() => {
                         </ul>
                       </UCard>
                     </div>
+
+                    <UCard>
+                      <template #header>
+                        <div class="flex items-center justify-between gap-2">
+                          <h2 class="flex items-center gap-2 font-semibold">
+                            <UIcon name="i-lucide-code" class="size-4" />
+                            Embed on your website
+                          </h2>
+
+                          <UButton
+                            color="neutral"
+                            variant="ghost"
+                            size="xs"
+                            icon="i-lucide-copy"
+                            @click="copyToClipboard(embedCode, 'Embed code')"
+                          >
+                            Copy
+                          </UButton>
+                        </div>
+
+                        <p class="mt-1 text-sm text-(--ui-text-muted)">
+                          Shows the list of resources, and updates when a new
+                          version is published.
+                        </p>
+                      </template>
+
+                      <pre
+                        class="overflow-x-auto rounded-md bg-(--ui-bg-elevated) px-4 py-3 text-xs whitespace-pre-wrap text-(--ui-text-toned)"
+                      ><code class="break-all">{{ embedCode }}</code></pre>
+
+                      <h3 class="mt-6 mb-2 text-sm font-medium">Preview</h3>
+
+                      <!-- A relative address, so it shows this site's own data
+                      when running locally. Same size and border as embedCode -->
+                      <iframe
+                        :src="`/embed/c${collectionId}`"
+                        :title="`Embed preview of ${data.collectionTitle || 'Collection'}`"
+                        width="100%"
+                        :height="embedHeight"
+                        style="border: 1px solid #ddd; border-radius: 8px"
+                        loading="lazy"
+                      />
+                    </UCard>
                   </div>
 
                   <UModal

@@ -118,7 +118,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       color="neutral"
       variant="subtle"
       title="Invite only"
-      description="If you don't have an invite, contact us at support@sciconnect.io."
+      :description="`If you don't have an invite, contact us at ${SUPPORT_EMAIL}.`"
       icon="i-lucide-lock"
     />
 

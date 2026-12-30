@@ -6,9 +6,9 @@ definePageMeta({
 });
 
 useSeoMeta({
-  title: "Connect your research outputs",
+  title: "Show everything behind your work",
   description:
-    "Bring the papers, datasets, code and protocols behind your research into one collection, show how they relate, and publish versions others can cite.",
+    "Bring the papers, data, code and sources behind your work into one collection, show how they relate, and publish versions others can cite. Built for research, open to everyone.",
 });
 
 const { loggedIn } = useUserSession();
@@ -32,7 +32,7 @@ const heroLinks = computed(() => [
 
 const problems = [
   {
-    title: "Outputs are scattered",
+    title: "The parts are scattered",
     description:
       "The paper is with a journal, the data in a repository and the code on GitHub. Finding one doesn't mean finding the rest.",
     icon: "i-lucide-unlink",
@@ -40,13 +40,13 @@ const problems = [
   {
     title: "Links don't explain themselves",
     description:
-      "A list of links doesn't say which dataset a paper used, or which code produced a result.",
+      "A list of links doesn't say which dataset a paper used, or which source backs a claim.",
     icon: "i-lucide-circle-help",
   },
   {
-    title: "Research keeps changing",
+    title: "Work keeps changing",
     description:
-      "Data gets corrected and software gets new releases. Readers need to know what belonged together at the time.",
+      "Data gets corrected, software gets new releases and books get new editions. Readers need to know what belonged together at the time.",
     icon: "i-lucide-refresh-cw",
   },
 ];
@@ -55,6 +55,19 @@ const problems = [
 // example identifiers. IdentifierTypeMarquee goes through the rest
 const identifierExamples = [
   { label: "DOI", example: "10.1038/nbt1156", icon: "i-lucide-fingerprint" },
+  { label: "URL", example: "https://example.com/123", icon: "i-lucide-link" },
+  {
+    label: "ISBN",
+    resourceType: "Book",
+    example: "9781584885658",
+    icon: "i-lucide-book-open",
+  },
+  {
+    label: "ISSN",
+    resourceType: "Journal",
+    example: "0745-4570",
+    icon: "i-lucide-newspaper",
+  },
   {
     label: "Gene Expression Omnibus (GEO)",
     resourceType: "Dataset",
@@ -127,12 +140,6 @@ const identifierExamples = [
     icon: "i-lucide-database",
   },
   {
-    label: "ISBN",
-    resourceType: "Book",
-    example: "9781584885658",
-    icon: "i-lucide-book-open",
-  },
-  {
     label: "Electron Microscopy Data Bank (EMDB)",
     resourceType: "Dataset",
     example: "EMD-1001",
@@ -202,65 +209,122 @@ const identifierExamples = [
 ];
 
 // The collection types in app/assets/json/collection-type.json
-const audiences = [
+const pageLayouts = [
   {
     type: "project" as const,
-    title: "For a project",
+    title: "For one piece of work",
     description:
-      "Share everything behind a study in one link: its data, code, protocols and papers.",
+      "Everything behind a study, story, book or talk in one link, with how the parts connect.",
     icon: "i-lucide-folder-kanban",
   },
   {
     type: "person" as const,
-    title: "For a researcher",
+    title: "For a person",
     description:
-      "Show your work across projects, including the datasets and software a publication list leaves out.",
+      "Your work across projects and publishers, including the parts a publication list leaves out.",
     icon: "i-lucide-user",
   },
   {
     type: "organization" as const,
-    title: "For a lab or institution",
+    title: "For a team or institution",
     description:
-      "Present what your group has produced, and the people behind it, in one place.",
+      "What your lab, newsroom, studio or nonprofit has made, and the people behind it.",
     icon: "i-lucide-building-2",
+  },
+];
+
+const audiences = [
+  {
+    title: "Researchers and labs",
+    description:
+      "Connect papers, data, code and protocols, so a study can be understood, cited and reused as a whole.",
+    icon: "i-lucide-flask-conical",
+  },
+  {
+    title: "Journalists and podcasters",
+    description:
+      "Show the documents, interviews and data behind a story or episode, and keep a record of corrections.",
+    icon: "i-lucide-mic",
+  },
+  {
+    title: "Writers",
+    description:
+      "Keep every edition, translation, essay and review of your work together, wherever it was published.",
+    icon: "i-lucide-pen-line",
+  },
+  {
+    title: "Teachers and speakers",
+    description:
+      "Give a class or audience one link to the slides, readings and recordings.",
+    icon: "i-lucide-presentation",
+  },
+  {
+    title: "Open source maintainers",
+    description:
+      "Bring a project's repository, packages, docs and talks together.",
+    icon: "i-lucide-code",
+  },
+  {
+    title: "Nonprofits and archives",
+    description:
+      "Show funders and the public what a program produced, and where to find it.",
+    icon: "i-lucide-landmark",
   },
 ];
 
 const features = [
   {
-    title: "Collections",
+    title: "Ready for research",
     description:
-      "Group papers, datasets, code and protocols in one place. Your files stay where they are already published.",
-    icon: "i-lucide-layers",
+      "ORCID and ROR IDs, funding, and exports as DataCite and RO-Crate, so your work can be found and reused by people and software.",
+    icon: "i-lucide-microscope",
+  },
+  {
+    title: "Paste a list of links",
+    description:
+      "Add up to 50 at once. Titles and descriptions are filled in where they can be found. Your files stay where they are.",
+    icon: "i-lucide-list-plus",
   },
   {
     title: "Relations",
     description:
-      "Describe how outputs connect, such as what was derived from, cites or supplements what, so others can follow the thread.",
+      "Say how the parts connect, such as what cites, continues or is derived from what, so others can follow the thread.",
     icon: "i-lucide-git-fork",
   },
   {
-    title: "Versions & changelog",
+    title: "Versions and changelog",
     description:
-      "Work in drafts, publish when ready, and keep a clear record of what changed between every version.",
+      "Work in drafts, publish when ready, and keep a clear record of what changed.",
     icon: "i-lucide-history",
   },
   {
-    title: "Citable versions",
+    title: "Links that last",
     description:
       "Every published version has its own link and never changes, so a citation always leads to what its author saw.",
     icon: "i-lucide-fingerprint",
   },
   {
-    title: "Creators & credit",
+    title: "An address you can say out loud",
     description:
-      "List everyone who contributed, with their roles and identifiers, so credit lands where it belongs.",
+      "Choose a custom address for your collection. It always opens the latest version.",
+    icon: "i-lucide-at-sign",
+  },
+  {
+    title: "Embed it anywhere",
+    description:
+      "Show the list on your own website. It updates when you publish a new version.",
+    icon: "i-lucide-code-xml",
+  },
+  {
+    title: "Credit for everyone",
+    description:
+      "List the people and organizations who contributed, with their identifiers if they have them.",
     icon: "i-lucide-users",
   },
   {
     title: "Workspaces for teams",
     description:
-      "Invite collaborators into shared workspaces and manage who can edit, publish and administer.",
+      "Invite others, and choose who can edit, publish and administer.",
     icon: "i-lucide-building-2",
   },
 ];
@@ -270,39 +334,40 @@ const steps = [
     key: "gather" as const,
     title: "Gather",
     description:
-      "Start a collection and add outputs by their identifiers, from a DOI to a database accession number. There are no files to upload.",
+      "Start a collection and paste in your links, or add things by identifier, from a DOI to an ISBN. There are no files to upload.",
     icon: "i-lucide-plus",
   },
   {
     key: "connect" as const,
     title: "Connect",
     description:
-      "Say how outputs relate to each other and to outside work: this paper cites that dataset, this code is derived from that.",
+      "Say how the parts relate to each other and to outside work: this paper cites that dataset, this story references that interview.",
     icon: "i-lucide-link",
   },
   {
     key: "publish" as const,
     title: "Publish",
-    description: "Release a versioned, citable snapshot to the public catalog.",
+    description:
+      "Release a version to the public catalog, then share its link, cite it or embed it.",
     icon: "i-lucide-rocket",
   },
 ];
 
-// Agents are the user's own: SciConnect has no AI built in. Only list what they
+// Agents are the user's own: the app has no AI built in. Only list what they
 // can do through the API (see dev/mermaid/17-agent-access.md)
 const agentFeatures = [
   {
     task: "gather" as const,
-    title: "Gather outputs",
+    title: "Gather resources",
     description:
-      "Ask your agent to find a project's papers, datasets and code, and add them to a draft.",
+      "Ask your agent to find a project's papers, data and code, and add them to a draft.",
     icon: "i-lucide-search",
   },
   {
     task: "connect" as const,
     title: "Suggest connections",
     description:
-      "It can add relations between outputs, such as which paper cites or supplements which dataset.",
+      "It can add relations, such as which paper cites or supplements which dataset.",
     icon: "i-lucide-git-fork",
   },
   {
@@ -317,29 +382,126 @@ const agentFeatures = [
 // The task shown in the agents picture
 const agentTask = ref<(typeof agentFeatures)[number]["task"]>("gather");
 
-const previewResources = [
+const SOUND = {
+  color: outputFamily("Sound").color.tile,
+  icon: "i-lucide-mic",
+};
+const BOOK = { ...exampleOutputs.paper, icon: "i-lucide-book-open" };
+
+// Made-up collections, to show the range. The first resource is the work
+// itself, and `relation` is how each of the others relates to it
+const previews = [
   {
-    seed: "preview-paper",
-    title: "Single-cell atlas of the human retina",
-    type: "Journal article",
-    ...exampleOutputs.paper,
+    value: "study",
+    label: "A study",
+    icon: "i-lucide-microscope",
+    title: "Human Retina Cell Atlas",
+    address: "retina-atlas",
+    resources: [
+      {
+        ...exampleOutputs.paper,
+        title: "Single-cell atlas of the human retina",
+        type: "Journal article",
+      },
+      {
+        ...exampleOutputs.dataset,
+        title: "scRNA-seq count matrices",
+        type: "Dataset",
+        relation: "Is supplement to",
+      },
+      {
+        ...exampleOutputs.software,
+        title: "Analysis notebooks and pipeline",
+        type: "Software",
+        relation: "Is cited by",
+      },
+    ],
   },
   {
-    seed: "preview-dataset",
-    title: "scRNA-seq count matrices (v2)",
-    type: "Dataset",
-    ...exampleOutputs.dataset,
+    value: "story",
+    label: "A story",
+    icon: "i-lucide-newspaper",
+    title: "The River Nobody Tested",
+    address: "river-story",
+    resources: [
+      {
+        ...exampleOutputs.paper,
+        title: "The river nobody tested",
+        type: "Article",
+      },
+      {
+        ...SOUND,
+        title: "Interview with a water engineer",
+        type: "Audio interview",
+        relation: "Is source of",
+      },
+      {
+        ...exampleOutputs.dataset,
+        title: "Water quality records, 2015 to 2025",
+        type: "Dataset",
+        relation: "Is referenced by",
+      },
+    ],
   },
   {
-    seed: "preview-code",
-    title: "Analysis notebooks and pipeline",
-    type: "Software",
-    ...exampleOutputs.software,
+    value: "book",
+    label: "A book",
+    icon: "i-lucide-book-open",
+    title: "Salt Roads",
+    address: "salt-roads",
+    resources: [
+      { ...BOOK, title: "Salt Roads", type: "Book" },
+      {
+        ...exampleOutputs.paper,
+        title: "The essay it grew from",
+        type: "Essay",
+        relation: "Is source of",
+      },
+      {
+        ...SOUND,
+        title: "Audiobook, read by the author",
+        type: "Audio recording",
+        relation: "Is variant form of",
+      },
+    ],
   },
 ];
 
+const previewValue = ref("study");
+
+const preview = computed(
+  () =>
+    previews.find(({ value }) => value === previewValue.value) ?? previews[0]!,
+);
+
 // Paused with the button in the footer
 const marqueesPaused = useMarqueesPaused();
+
+// The hero's examples change by themselves until someone picks one, the same way
+// as the agents picture below
+const previewPicked = ref(false);
+const previewHovered = ref(false);
+const previewFocused = ref(false);
+const previewVisible = useElementVisibility(useTemplateRef("heroPreview"));
+
+const previewPaused = computed(
+  () =>
+    marqueesPaused.value ||
+    previewHovered.value ||
+    previewFocused.value ||
+    !previewVisible.value,
+);
+
+const nextPreview = () => {
+  const index = previews.findIndex(({ value }) => value === previewValue.value);
+
+  previewValue.value = previews[(index + 1) % previews.length]!.value;
+};
+
+const pickPreview = (value: string) => {
+  previewPicked.value = true;
+  previewValue.value = value;
+};
 
 // The agents picture moves through the tasks by itself until someone picks one.
 // The bar under the current task is the timer, so the two stay in step and
@@ -367,54 +529,12 @@ const pickAgentTask = (task: typeof agentTask.value) => {
   agentPicked.value = true;
   agentTask.value = task;
 };
-
-// Demo placeholders: replace the university logos with real users before launch
-// Copied into public, so a change on another site can't break or swap them. The
-// backgrounds must be transparent, or dark mode inverts them into black boxes
-const logos = [
-  {
-    src: "/images/logos/fair-data-innovations-hub.svg",
-    alt: "FAIR Data Innovations Hub",
-  },
-  {
-    src: "/images/logos/california-medical-innovations-institute.png",
-    alt: "California Medical Innovations Institute",
-  },
-  {
-    src: "/images/logos/acculab.png",
-    alt: "AccuLab",
-  },
-  {
-    src: "/images/logos/3dt-holdings.png",
-    alt: "3DT Holdings",
-  },
-  {
-    src: "/images/logos/uc-san-diego.svg",
-    alt: "UC San Diego",
-  },
-  {
-    src: "/images/logos/stanford.svg",
-    alt: "Stanford University",
-  },
-  {
-    src: "/images/logos/uc-san-francisco.svg",
-    alt: "UC San Francisco",
-  },
-  {
-    src: "/images/logos/mit.svg",
-    alt: "Massachusetts Institute of Technology",
-  },
-  {
-    src: "/images/logos/harvard.svg",
-    alt: "Harvard University",
-  },
-];
 </script>
 
 <template>
   <div>
     <UBanner
-      title="SciConnect is in alpha. Things may change or break."
+      :title="`${APP_NAME} is in alpha. Things may change or break.`"
       color="warning"
       icon="i-lucide-flask-conical"
     />
@@ -433,7 +553,7 @@ const logos = [
 
       <UPageHero
         orientation="horizontal"
-        headline="For researchers, labs and institutions"
+        headline="Built for research, open to everyone"
         :links="heroLinks"
         :ui="{
           container: 'lg:py-28',
@@ -442,21 +562,29 @@ const logos = [
         }"
       >
         <template #title>
-          Creating the
+          Show everything
           <span
             class="bg-gradient-to-r from-amber-600 to-pink-600 bg-clip-text text-transparent dark:from-amber-400 dark:to-pink-400"
           >
-            connections that matter
+            behind your work
           </span>
         </template>
 
         <template #description>
-          Every discovery is made of many parts. Keep yours together, so others
-          can see the whole picture and build on it.
+          Every discovery is made of many parts, and so is every story, book and
+          project. Keep yours together, so others can see the whole picture and
+          build on it.
         </template>
 
         <!-- Product preview -->
-        <div class="relative">
+        <div
+          ref="heroPreview"
+          class="relative"
+          @pointerenter="previewHovered = true"
+          @pointerleave="previewHovered = false"
+          @focusin="previewFocused = true"
+          @focusout="previewFocused = false"
+        >
           <div
             class="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-pink-500/15 to-amber-400/20 blur-2xl"
             aria-hidden="true"
@@ -467,25 +595,73 @@ const logos = [
             :ui="{ body: 'p-0 sm:p-0' }"
           >
             <div
+              class="border-default bg-elevated/50 divide-default grid grid-cols-3 divide-x border-b"
+              role="group"
+              aria-label="Example collections"
+            >
+              <button
+                v-for="{ label, value, icon } in previews"
+                :key="value"
+                type="button"
+                class="focus-visible:ring-inverted relative flex cursor-pointer items-center justify-center gap-2 px-3 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset"
+                :class="
+                  previewValue === value
+                    ? 'bg-default text-highlighted'
+                    : 'text-muted hover:text-highlighted hover:bg-elevated'
+                "
+                :aria-pressed="previewValue === value"
+                @click="pickPreview(value)"
+              >
+                <span
+                  v-if="previewValue === value"
+                  class="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-amber-500 to-pink-500 motion-reduce:transform-none!"
+                  :class="[
+                    !previewPicked && 'auto-timer',
+                    previewPaused && 'paused',
+                  ]"
+                  aria-hidden="true"
+                  @animationend="nextPreview"
+                />
+
+                <UIcon :name="icon" class="size-4 shrink-0" />
+
+                {{ label }}
+              </button>
+            </div>
+
+            <!-- The frame stays still. Only what is in each row changes, from the
+              top down -->
+            <div
               class="border-default flex items-center gap-3 border-b px-5 py-4"
             >
-              <UAvatar
-                alt=""
-                :src="entityAvatarUrl('preview-collection')"
-                size="lg"
-                class="shrink-0 rounded-[25%] bg-transparent"
-              />
+              <div class="grid min-w-0 flex-1">
+                <Transition name="swap">
+                  <div
+                    :key="preview.value"
+                    class="col-start-1 row-start-1 flex min-w-0 items-center gap-3"
+                  >
+                    <UAvatar
+                      alt=""
+                      :src="entityAvatarUrl(`preview-${preview.value}`)"
+                      size="lg"
+                      class="shrink-0 rounded-[25%] bg-transparent"
+                    />
 
-              <div class="min-w-0 flex-1">
-                <p class="text-highlighted truncate font-semibold">
-                  Human Retina Cell Atlas
-                </p>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-highlighted truncate font-semibold">
+                        {{ preview.title }}
+                      </p>
 
-                <p class="text-muted text-sm">3 resources · 4 relations</p>
+                      <p class="text-muted text-sm">
+                        3 resources · 2 relations
+                      </p>
+                    </div>
+                  </div>
+                </Transition>
               </div>
 
               <UBadge
-                label="v1.2"
+                label="Published"
                 color="success"
                 variant="subtle"
                 icon="i-lucide-circle-check"
@@ -494,85 +670,71 @@ const logos = [
 
             <ul class="divide-default divide-y">
               <li
-                v-for="(resource, index) in previewResources"
-                :key="resource.seed"
-                class="relative flex items-center gap-3 px-5 py-3"
+                v-for="(resource, index) in preview.resources"
+                :key="index"
+                class="grid px-5 py-3"
+                :style="{ '--swap-delay': `${(index + 1) * 70}ms` }"
               >
-                <IconTile :icon="resource.icon" :color="resource.color" />
+                <Transition name="swap">
+                  <div
+                    :key="preview.value"
+                    class="col-start-1 row-start-1 flex min-w-0 items-center gap-3"
+                  >
+                    <IconTile :icon="resource.icon" :color="resource.color" />
 
-                <div class="min-w-0 flex-1">
-                  <p class="text-highlighted truncate text-sm font-medium">
-                    {{ resource.title }}
-                  </p>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-highlighted truncate text-sm font-medium">
+                        {{ resource.title }}
+                      </p>
 
-                  <p class="text-muted text-xs">{{ resource.type }}</p>
-                </div>
+                      <p class="text-muted text-xs">{{ resource.type }}</p>
+                    </div>
 
-                <UBadge
-                  v-if="index > 0"
-                  :label="index === 1 ? 'Supplements' : 'Derived from'"
-                  color="neutral"
-                  variant="outline"
-                  size="sm"
-                  icon="i-lucide-corner-left-up"
-                  class="hidden sm:inline-flex"
-                />
+                    <UBadge
+                      v-if="'relation' in resource"
+                      :label="resource.relation"
+                      color="neutral"
+                      variant="outline"
+                      size="sm"
+                      icon="i-lucide-corner-left-up"
+                      class="hidden sm:inline-flex"
+                    />
+                  </div>
+                </Transition>
               </li>
             </ul>
 
             <div
               class="border-default bg-elevated/50 text-muted flex items-center gap-2 rounded-b-2xl border-t px-5 py-3 text-xs"
+              :style="{ '--swap-delay': '280ms' }"
             >
-              <UIcon name="i-lucide-fingerprint" class="size-4 shrink-0" />
+              <UIcon name="i-lucide-link" class="size-4 shrink-0" />
 
-              <span class="truncate font-mono">sciconnect.io/view/v42</span>
+              <span class="flex min-w-0 font-mono">
+                <span class="shrink-0">{{ SITE_HOST }}/view/</span>
+
+                <span class="grid min-w-0">
+                  <Transition name="swap">
+                    <span
+                      :key="preview.value"
+                      class="col-start-1 row-start-1 truncate"
+                    >
+                      {{ preview.address }}
+                    </span>
+                  </Transition>
+                </span>
+              </span>
             </div>
           </UCard>
         </div>
       </UPageHero>
     </div>
 
-    <!-- Partners -->
-    <UContainer class="py-8">
-      <p class="text-muted mb-6 text-center text-sm font-medium">
-        Used by researchers and teams at
-      </p>
-
-      <!-- Mask fades the edges in both light and dark mode -->
-      <div
-        class="[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
-      >
-        <ClientOnly>
-          <Vue3Marquee
-            clone
-            pause-on-hover
-            pause-on-reduced-motion
-            :pause="marqueesPaused"
-            :duration="30"
-          >
-            <img
-              v-for="logo in logos"
-              :key="logo.alt"
-              :src="logo.src"
-              :alt="logo.alt"
-              :title="logo.alt"
-              class="mx-10 h-10 w-auto max-w-36 object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0 dark:invert dark:hover:grayscale"
-            />
-          </Vue3Marquee>
-        </ClientOnly>
-      </div>
-
-      <p class="text-dimmed mx-auto mt-6 max-w-2xl text-center text-xs">
-        All names and logos are trademarks of their respective owners. Their
-        display does not imply endorsement of SciConnect.
-      </p>
-    </UContainer>
-
     <!-- Why -->
     <UPageSection
-      headline="Why SciConnect"
-      title="Research is published in pieces"
-      description="Each output may have a good home of its own. What gets lost is how they fit together, and that is what SciConnect records."
+      :headline="`Why ${APP_NAME}`"
+      title="Research is published in pieces, and so is most good work"
+      :description="`Each part may have a good home of its own. What gets lost is how they fit together, and that is what ${APP_NAME} records.`"
       :features="problems"
       :ui="{ title: 'text-balance' }"
       class="bg-elevated/40 border-default border-y"
@@ -583,19 +745,20 @@ const logos = [
     <!-- Features -->
     <UPageSection
       headline="Features"
-      title="Everything your research outputs need to travel together"
-      description="Built around the FAIR principles, so your work stays findable, accessible, interoperable and reusable."
+      title="Everything your work needs to travel together"
+      description="Built around the FAIR principles, so your work stays findable, accessible, interoperable and reusable. That helps a news story as much as a study."
       :features="features"
       :ui="{ title: 'text-balance' }"
     >
       <div class="text-center">
         <h3 class="text-highlighted text-lg font-semibold">
-          Works with the repositories you already use
+          Works with wherever your work already lives
         </h3>
 
         <p class="text-muted mx-auto mt-1 max-w-2xl">
-          Choose from more than 700 types of identifier, from data repositories,
-          scientific databases, archives and registries.
+          Any web address will do. When there is something more permanent,
+          choose from more than 700 types of identifier, from data repositories,
+          scientific databases, archives, publishers and registries.
         </p>
       </div>
 
@@ -650,7 +813,7 @@ const logos = [
     <!-- How it works -->
     <UPageSection
       headline="How it works"
-      title="From scattered links to a citable record"
+      title="From scattered links to one page you can stand behind"
       class="bg-elevated/40 border-default border-y"
     >
       <ol class="grid gap-6 md:grid-cols-3">
@@ -687,15 +850,27 @@ const logos = [
     <!-- Who it's for -->
     <UPageSection
       headline="Who it's for"
-      title="One study, one person or a whole institution"
-      description="Choose what your collection is about, and its public page is laid out to match."
+      title="Made for science. Useful for your work too"
+      description="If your work has sources, parts or versions, you can use it the way researchers do."
+      :features="audiences"
       :ui="{ title: 'text-balance' }"
     >
+      <div class="text-center">
+        <h3 class="text-highlighted text-lg font-semibold">
+          A page laid out to match
+        </h3>
+
+        <p class="text-muted mx-auto mt-1 max-w-2xl">
+          Choose what your collection is about, and its public page puts the
+          right things first.
+        </p>
+      </div>
+
       <ul class="grid gap-x-8 gap-y-12 lg:grid-cols-3">
         <PictureFeature
-          v-for="{ type, ...audience } in audiences"
+          v-for="{ type, ...layout } in pageLayouts"
           :key="type"
-          v-bind="audience"
+          v-bind="layout"
         >
           <PicturePageLayout :type="type" />
         </PictureFeature>
@@ -737,7 +912,7 @@ const logos = [
             <span
               v-if="!agentPicked && agentTask === feature.task"
               aria-hidden="true"
-              class="agent-timer bg-primary absolute inset-x-0 bottom-0 h-0.5 origin-left"
+              class="auto-timer bg-primary absolute inset-x-0 bottom-0 h-0.5 origin-left"
               :class="agentsPaused && 'paused'"
               @animationend="nextAgentTask"
             />
@@ -805,7 +980,7 @@ const logos = [
         />
 
         <UPageCTA
-          title="Start connecting your research"
+          title="Show what is behind your work"
           description="Create an account, set up a workspace and publish your first collection in minutes."
           variant="subtle"
           :links="[
@@ -834,23 +1009,61 @@ const logos = [
 </template>
 
 <style scoped>
-/* Fills over the time each task is shown. With reduced motion it never runs,
-   so the tasks don't move on by themselves */
-.agent-timer {
+/* Fills over the time each task or example is shown. With reduced motion it
+   never runs, so they don't move on by themselves */
+.auto-timer {
   transform: scaleX(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .agent-timer {
-    animation: agent-timer 6s linear;
+  .auto-timer {
+    animation: auto-timer 6s linear;
   }
 }
 
-.agent-timer.paused {
+.auto-timer.paused {
   animation-play-state: paused;
 }
 
-@keyframes agent-timer {
+/* The old content lifts away while the new content rises into its place. Each
+   row sets its own delay */
+.swap-enter-active {
+  transition:
+    opacity 350ms ease-out,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 350ms ease-out;
+  transition-delay: calc(var(--swap-delay, 0ms) + 90ms);
+}
+
+.swap-leave-active {
+  pointer-events: none;
+  transition:
+    opacity 180ms ease-in,
+    transform 180ms ease-in,
+    filter 180ms ease-in;
+  transition-delay: var(--swap-delay, 0ms);
+}
+
+.swap-enter-from {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(10px);
+}
+
+.swap-leave-to {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap-enter-active,
+  .swap-leave-active {
+    transition: none;
+  }
+}
+
+@keyframes auto-timer {
   to {
     transform: scaleX(1);
   }

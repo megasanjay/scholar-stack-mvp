@@ -139,7 +139,7 @@ export const buildDataciteXml = (collection: PublishedCollection) => {
         : [`<creator>${element("creatorName", ":unav")}</creator>`],
     ),
     ...group("titles", [element("title", collection.title)]),
-    `  ${element("publisher", "SciConnect")}`,
+    `  ${element("publisher", APP_NAME)}`,
     `  ${element("publicationYear", year)}`,
     `  ${element("resourceType", dataciteCollectionType(collection.type), { resourceTypeGeneral: "Collection" })}`,
     ...group(

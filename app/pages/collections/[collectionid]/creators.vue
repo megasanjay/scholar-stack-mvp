@@ -49,7 +49,7 @@ const selectedCreator = ref<CollectionCreator>({
 
 const nameTypeOptions = [
   {
-    description: "A researcher or other individual",
+    description: "A writer, researcher or other individual",
     label: "Person",
     value: "Personal",
   },
@@ -269,7 +269,7 @@ const citationTitle = computed(
 const citationSuffix = computed(() => {
   const nextVersion = release.value?.nextVersion;
 
-  return `${nextVersion ? `(Version ${nextVersion}) ` : ""}[Collection]. SciConnect.`;
+  return `${nextVersion ? `(Version ${nextVersion}) ` : ""}[Collection]. ${APP_NAME}.`;
 });
 
 type LookupStatus = "idle" | "loading" | "found" | "error";
@@ -858,7 +858,7 @@ function onError(event: FormErrorEvent) {
           v-if="creators.length === 0"
           icon="i-lucide-users"
           title="No creators yet"
-          description="Add the researchers, labs or institutions who should be credited when this collection is cited."
+          description="Add the people, teams or institutions who should be credited when this collection is cited."
           variant="naked"
           class="rounded-xl border border-dashed border-(--ui-border) py-12"
           :actions="

@@ -57,8 +57,7 @@ const NOTICES: Record<OrcidOutcome, OrcidNotice> = {
   },
   taken: {
     color: "error",
-    description:
-      "It's connected to another SciConnect account. Sign in to that account to use it, or disconnect it there first.",
+    description: `It's connected to another ${APP_NAME} account. Sign in to that account to use it, or disconnect it there first.`,
     title: "This ORCID iD is already in use",
   },
   unavailable: {

@@ -24,3 +24,4 @@ Mermaid diagrams of the app, drawn from the code as of commit `dc3ed8b`. Each fi
 | [18-activity-log.md](18-activity-log.md)                     | Who changed what in collections and workspaces: what is recorded and who can see it |
 | [19-public-identifiers.md](19-public-identifiers.md)         | Policy for the public `c` and `v` identifiers: what must never change               |
 | [20-dois.md](20-dois.md)                                     | Registering DOIs with DataCite, and what their records say                          |
+| [21-adding-links.md](21-adding-links.md)                     | Adding several links at once, and how their titles are looked up safely             |

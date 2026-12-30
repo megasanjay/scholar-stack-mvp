@@ -108,7 +108,7 @@ export const buildRoCrate = (collection: PublishedCollection) => {
   const publisher = describe({
     "@id": `${SITE_URL}/#identity`,
     "@type": "Organization",
-    name: "SciConnect",
+    name: APP_NAME,
     url: SITE_URL,
   });
 

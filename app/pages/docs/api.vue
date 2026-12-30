@@ -5,8 +5,7 @@ definePageMeta({
 
 useSeoMeta({
   title: "API",
-  description:
-    "Read published SciConnect collections from your own scripts and agents, and try each endpoint.",
+  description: `Read published ${APP_NAME} collections from your own scripts and agents, and try each endpoint.`,
 });
 
 const apiEndpoints = [
@@ -33,8 +32,7 @@ const apiEndpoints = [
   },
 ];
 
-const apiExampleUrl =
-  "https://sciconnect.io/api/v1/collections?q=climate&pageSize=10";
+const apiExampleUrl = `${SITE_URL}/api/v1/collections?q=climate&pageSize=10`;
 // Quoted, because & means something else in a shell
 const apiExample = `curl "${apiExampleUrl}"`;
 </script>

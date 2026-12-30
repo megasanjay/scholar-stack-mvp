@@ -24,7 +24,7 @@ const resources = [
 
 <template>
   <DocsFigure
-    caption="Each output stays where it is published. The collection records how they fit together."
+    caption="Each part stays where it is published. The collection records how they fit together."
   >
     <template #header>
       <div

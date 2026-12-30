@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import type { H3Event } from "h3";
 
 // Scripts in the parts of the page Nuxt and the app write. The app's own markup
 // (`body`) is left out on purpose: it holds user content, and a script that got
@@ -13,6 +14,14 @@ const IMAGE_ERROR_HANDLER_HASH = createHash("sha256")
   .digest("base64");
 
 /**
+ * Pages other websites may show in a frame. They only read public data: never
+ * put anything there that acts for a signed-in user, or a website could trick
+ * people into clicking it.
+ */
+const isEmbed = (event: H3Event) =>
+  getRequestURL(event).pathname.startsWith("/embed/");
+
+/**
  * Content Security Policy for every page. Inline scripts only run with the
  * request's nonce, so injected ones don't.
  *
@@ -20,6 +29,11 @@ const IMAGE_ERROR_HANDLER_HASH = createHash("sha256")
  * allows.
  */
 export default defineNitroPlugin((nitroApp) => {
+  // Set for every page by routeRules, which can't leave one route out
+  nitroApp.hooks.hook("render:html", (_html, { event }) => {
+    if (isEmbed(event)) removeResponseHeader(event, "X-Frame-Options");
+  });
+
   if (import.meta.dev) return;
 
   nitroApp.hooks.hook("render:html", (html, { event }) => {
@@ -45,11 +59,12 @@ export default defineNitroPlugin((nitroApp) => {
         "font-src 'self' data:",
         // Icons missing from the bundle are fetched from Iconify
         "connect-src 'self' https://api.iconify.design",
-        "frame-src 'none'",
+        // The share tab previews the embed page
+        "frame-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
-        "frame-ancestors 'self'",
+        `frame-ancestors ${isEmbed(event) ? "*" : "'self'"}`,
       ].join("; "),
     );
   });

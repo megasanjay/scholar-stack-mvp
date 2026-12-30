@@ -4,6 +4,11 @@
  */
 export const PLACEHOLDER_DOI_PREFIX = "10.9898";
 
+/*
+ * "sciconnect" is written out on purpose: a registered DOI can never change, so
+ * it must not follow APP_NAME.
+ */
+
 /** The DOI of a collection, whatever the version. Named after its c page */
 export const buildCollectionDoi = (
   prefix: string,

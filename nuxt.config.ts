@@ -1,3 +1,5 @@
+import { APP_NAME, SITE_URL } from "./shared/utils/siteUrl";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // Hot reloading a page inside an out-in transition crashes Vue
@@ -5,7 +7,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: "SciConnect",
+      title: APP_NAME,
       meta: [
         {
           name: "viewport",
@@ -79,18 +81,17 @@ export default defineNuxtConfig({
   schemaOrg: {
     identity: {
       type: "Organization",
-      name: "SciConnect",
-      logo: "/logo/logo.svg",
-      sameAs: ["https://github.com/fairdataihub/sciconnect"],
-      url: "https://sciconnect.io",
+      name: APP_NAME,
+      logo: "/logo/logoicon.svg",
+      url: SITE_URL,
     },
   },
 
   // Used by nuxt-schema-org to build absolute URLs. Override per environment
   // with NUXT_SITE_URL.
   site: {
-    name: "SciConnect",
-    url: "https://sciconnect.io",
+    name: APP_NAME,
+    url: SITE_URL,
   },
   vite: {
     optimizeDeps: {

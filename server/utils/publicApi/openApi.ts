@@ -79,7 +79,7 @@ export const openApiDocument = () => ({
   info: {
     description:
       "Read published collections of research outputs. No account or token is needed. Limited to 120 requests a minute.",
-    title: "SciConnect public API",
+    title: `${APP_NAME} public API`,
     version: "1.0.0",
   },
   openapi: "3.1.0",

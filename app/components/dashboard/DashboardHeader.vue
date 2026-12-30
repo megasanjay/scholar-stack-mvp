@@ -48,7 +48,9 @@ const toggleSidebar = () => {
           @click="toggleSidebar"
         />
 
-        <NuxtLink to="/" class="flex text-2xl font-bold"> SciConnect </NuxtLink>
+        <NuxtLink to="/" class="flex text-2xl font-bold">
+          {{ APP_NAME }}
+        </NuxtLink>
       </div>
 
       <div class="flex items-center justify-center gap-3">

@@ -1,5 +1,3 @@
-import { createId } from "@paralleldrive/cuid2";
-
 export default defineEventHandler(async (event) => {
   const { agent } = await requireUserOrAgent(event);
   await collectionMinEditorPermission(event);
@@ -38,58 +36,23 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const {
-    title,
-    description,
-    identifier,
-    identifierType,
-    resourceSubType,
-    resourceType,
-    versionLabel,
-  } = body;
-
-  // A new resource starts its own canonical lineage: canonicalId = its own id
-  const resourceId = createId();
-
   // Add the resource to the collection version
-  const { updated } = await prisma.$transaction(async (tx) => {
+  const created = await prisma.$transaction(async (tx) => {
     await lockDraftVersion(tx, version.id);
-    await requireUniqueResource(tx, version.id, body, {
+
+    return createDraftResource(tx, event, {
       anyVersionLabel: !!agent,
-    });
-
-    const created = await tx.resource.create({
-      data: {
-        id: resourceId,
-        title,
-        action: "create",
-        canonicalId: resourceId,
-        description,
-        identifier,
-        identifierType,
-        resourceSubType: resourceSubType || null,
-        resourceType,
-        versionId: version.id,
-        versionLabel: versionLabel || null,
-      },
-    });
-
-    await logActivity(tx, event, {
-      action: "resource.create",
       collectionId,
-      summary: title,
-      targetId: resourceId,
+      resource: body,
       versionId: version.id,
     });
-
-    return created;
   });
 
   await touchCollection(collectionId);
 
   return {
-    resourceId,
+    resourceId: created.id,
     statusCode: 201,
-    updated,
+    updated: created.updated,
   };
 });

@@ -1,5 +1,10 @@
 export default defineEventHandler(async (event) => {
-  const { identifier } = event.context.params as { identifier: string };
+  const { identifier: requested } = event.context.params as {
+    identifier: string;
+  };
+
+  // A custom address stands for the collection, so it opens the latest version
+  const identifier = await resolveCollectionSlug(requested);
 
   const regex = /^[cv]\d+/;
 
@@ -39,7 +44,9 @@ export default defineEventHandler(async (event) => {
 
   const version = await prisma.version.findUnique({
     include: {
-      collection: { select: { id: true, imageUrl: true, updated: true } },
+      collection: {
+        select: { id: true, imageUrl: true, slug: true, updated: true },
+      },
       // Only public columns: the rest track how the draft was edited
       ExternalRelation: {
         select: {

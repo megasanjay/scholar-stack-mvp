@@ -2,9 +2,9 @@
 const features = [
   {
     description:
-      "Group papers, datasets and software into versioned collections.",
+      "Group articles, books, data, code and links into versioned collections.",
     icon: "i-lucide-layers",
-    title: "Organize your research",
+    title: "Gather your work",
   },
   {
     description:
@@ -33,13 +33,13 @@ const features = [
       <NuxtLink to="/" class="relative flex items-center gap-3">
         <img src="/logo/logoicon.svg" alt="" class="size-9" />
 
-        <span class="text-xl font-bold tracking-tight">SciConnect</span>
+        <span class="text-xl font-bold tracking-tight">{{ APP_NAME }}</span>
       </NuxtLink>
 
       <div class="relative max-w-md">
         <!-- The page has the h1: this panel is hidden on small screens -->
         <p class="text-4xl leading-tight font-bold tracking-tight">
-          Every research output,
+          Everything behind your work,
           <span
             class="bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent"
           >
@@ -48,7 +48,7 @@ const features = [
         </p>
 
         <p class="mt-4 text-lg text-zinc-400">
-          A single home for the papers, data and code behind your work.
+          One page for the sources, data and people that made it possible.
         </p>
 
         <ul class="mt-10 space-y-6">
@@ -73,7 +73,7 @@ const features = [
       </div>
 
       <p class="relative text-sm text-zinc-400">
-        &copy; {{ new Date().getFullYear() }} SciConnect
+        &copy; {{ new Date().getFullYear() }} {{ APP_NAME }}
       </p>
     </aside>
 
@@ -87,7 +87,7 @@ const features = [
         <NuxtLink to="/" class="flex items-center gap-2 lg:invisible">
           <img src="/logo/logoicon.svg" alt="" class="size-7" />
 
-          <span class="text-lg font-bold">SciConnect</span>
+          <span class="text-lg font-bold">{{ APP_NAME }}</span>
         </NuxtLink>
 
         <div class="flex items-center gap-2">

@@ -7,8 +7,7 @@ definePageMeta({
 
 useSeoMeta({
   title: "Docs",
-  description:
-    "What SciConnect is for, and how to group, connect and publish your research outputs with it.",
+  description: `What ${APP_NAME} is for, and how to gather, connect and publish what is behind your work.`,
 });
 
 const groups = [
@@ -17,7 +16,7 @@ const groups = [
     sections: [
       {
         id: "overview",
-        label: "What is SciConnect?",
+        label: `What is ${APP_NAME}?`,
         icon: "i-lucide-compass",
       },
       {
@@ -84,13 +83,13 @@ const quickLinks = [
   },
   {
     title: "Start a collection",
-    description: "Group related datasets, software and papers.",
+    description: "Bring the parts of your work together.",
     icon: "i-lucide-library",
     to: "#collections",
   },
   {
     title: "Publish a version",
-    description: "Share a citable snapshot with the world.",
+    description: "Share a fixed snapshot anyone can cite.",
     icon: "i-lucide-send",
     to: "#publishing",
   },
@@ -100,12 +99,12 @@ const concepts = [
   {
     term: "Resource",
     description:
-      "One research output, such as a paper, dataset or software release, known by its identifier.",
+      "One part of the work, such as an article, book, recording, dataset or software release, known by its link or identifier.",
   },
   {
     term: "Relation",
     description:
-      "How two outputs connect: this dataset supplements that paper, this code is derived from that code.",
+      "How two resources connect: this article references that dataset, this book is a translation of that one.",
   },
   {
     term: "Collection",
@@ -122,19 +121,21 @@ const concepts = [
 const collectionTypes = [
   {
     type: "Project",
-    description: "The data, code and papers from a single study.",
+    description:
+      "Everything behind one piece of work, such as a study, story, book, talk or course.",
     icon: "i-lucide-flask-conical",
     color: iconColors.indigo.tile,
   },
   {
     type: "Person",
-    description: "One researcher's work across projects.",
+    description: "One person's work across projects and publishers.",
     icon: "i-lucide-user",
     color: iconColors.emerald.tile,
   },
   {
     type: "Organization",
-    description: "The outputs and people of a lab, group or institution.",
+    description:
+      "The work and people of a team, lab, newsroom, nonprofit or institution.",
     icon: "i-lucide-building-2",
     color: iconColors.teal.tile,
   },
@@ -165,15 +166,29 @@ const roles = [
 const versionLinks = [
   {
     title: "This version",
-    url: "sciconnect.io/view/v42",
+    url: `${SITE_HOST}/view/v42`,
     description: "Never changes. Use it to cite exactly what you saw.",
     icon: "i-lucide-lock",
   },
   {
     title: "The latest version",
-    url: "sciconnect.io/view/c7",
-    description: "Always the newest. Use it to point people to the collection.",
+    url: `${SITE_HOST}/view/c7`,
+    description: "Always the newest, and the link itself never changes.",
     icon: "i-lucide-refresh-cw",
+  },
+  {
+    title: "Your custom address",
+    url: `${SITE_HOST}/view/river-story`,
+    description:
+      "Optional. Opens the latest version, and is easy to say and share. You can change it, so don't cite it.",
+    icon: "i-lucide-at-sign",
+  },
+  {
+    title: "The embed",
+    url: `${SITE_HOST}/embed/c7`,
+    description:
+      "The list of resources, for showing on your own website. Copy the code from the collection's share tab.",
+    icon: "i-lucide-code-xml",
   },
 ];
 
@@ -187,8 +202,7 @@ const versionNumbers = [
   {
     example: "v58",
     title: "The version's ID",
-    description:
-      "Used in its link. Versions from every collection on SciConnect share one sequence, so the number doesn't say how many versions yours has.",
+    description: `Used in its link. Versions from every collection on ${APP_NAME} share one sequence, so the number doesn't say how many versions yours has.`,
   },
   {
     example: "c7",
@@ -238,8 +252,7 @@ const agentAccess = [
   },
 ];
 
-const agentPrompt =
-  "Read https://sciconnect.io/agents.md and follow it. Your token is in the SCICONNECT_TOKEN environment variable. Find papers from the last month that cite the datasets in my collection, and add them.";
+const agentPrompt = `Read ${SITE_URL}/agents.md and follow it. Your token is in the SCICONNECT_TOKEN environment variable. Find articles from the last month that cite the datasets in my collection, and add them.`;
 
 // The default colors are too pale to read on a light background
 const calloutUi = { description: "text-muted", title: "text-highlighted" };
@@ -257,7 +270,7 @@ const steps = [
   {
     title: "Add resources",
     description:
-      "Add each research output (a dataset, a repository, a preprint) with its identifier and a short description.",
+      "Paste a list of links to add up to 50 at once, or add them one by one by identifier. Give each a title and, if it helps, a short description.",
   },
   {
     title: "Describe relations",
@@ -267,7 +280,7 @@ const steps = [
   {
     title: "Publish",
     description:
-      "Say what changed in the changelog, then publish a version. It appears in the catalog, with a link to share and cite.",
+      "Say what changed in the changelog, then publish a version. It appears in the catalog, with links to share, cite and embed.",
   },
 ];
 
@@ -297,10 +310,17 @@ const agentSteps = [
 // Labels and examples from app/assets/json/prefix.json
 const identifierExamples = [
   {
+    color: iconColors.neutral.tile,
+    icon: "i-lucide-globe",
+    kind: "Web pages",
+    types: "URL, for articles, videos, episodes and posts",
+    example: "https://example.com/123",
+  },
+  {
     ...exampleOutputs.paper,
-    kind: "Papers and books",
-    types: "DOI, arXiv, PubMed, ISBN",
-    example: "arxiv:0807.4956v1",
+    kind: "Books and papers",
+    types: "ISBN, ISSN, DOI, arXiv, PubMed",
+    example: "isbn:9781584885658",
   },
   {
     ...exampleOutputs.dataset,
@@ -344,6 +364,8 @@ const identifierExamples = [
   },
 ];
 
+const BOOK = { ...exampleOutputs.paper, icon: "i-lucide-book-open" };
+
 // Types from app/assets/json/relation-type.json
 const relationTypes = [
   {
@@ -358,26 +380,45 @@ const relationTypes = [
   },
   {
     type: "References",
-    from: { ...exampleOutputs.paper, label: "Paper" },
-    to: { ...exampleOutputs.software, label: "Software package" },
+    from: { ...exampleOutputs.paper, label: "News story" },
+    to: { ...exampleOutputs.dataset, label: "Public records" },
   },
   {
     type: "IsNewVersionOf",
-    from: { ...exampleOutputs.model, label: "Model, version 2" },
-    to: { ...exampleOutputs.model, label: "Model, version 1" },
+    from: { ...BOOK, label: "Second edition" },
+    to: { ...BOOK, label: "First edition" },
+  },
+  {
+    type: "Continues",
+    from: { ...BOOK, label: "Book two" },
+    to: { ...BOOK, label: "Book one" },
   },
 ];
 
 const faq = [
   {
-    label: "Does SciConnect store my data or code?",
+    label: "Is it only for research?",
     content:
-      "No. Keep your files in a repository such as Zenodo or GitHub. SciConnect records where each output is, what it is and how it relates to the others.",
+      "No. It is built with research in mind, with ORCID and ROR IDs, funding details, hundreds of scientific identifier types, and exports as DataCite and RO-Crate. None of that is required. Journalists, writers, teachers and open source maintainers can use it to show what is behind their own work, with nothing more than web addresses.",
+  },
+  {
+    label: "Does it store my files?",
+    content: `No. Keep them where they are published, such as your website, a publisher, Zenodo or GitHub. ${APP_NAME} records where each one is, what it is and how it relates to the others.`,
+  },
+  {
+    label: "Why couldn't a link's title be filled in?",
+    content:
+      "Some websites, including several large news sites, don't let other services read their pages. Type the title yourself and the link works like any other.",
+  },
+  {
+    label: "Can I change my custom address?",
+    content:
+      "Yes, in the collection's settings. Addresses you used after publishing keep working and nobody else can take them. A collection can have up to 3, counting former ones.",
   },
   {
     label: "Can I add work that isn't mine?",
     content:
-      "Yes. Add an output as a resource when it belongs in the collection. If your work only builds on it or cites it, add a relation to it as outside work instead. List only the collection's own contributors as its creators.",
+      "Yes. Add it as a resource when it belongs in the collection, such as a source behind your story. If your work only mentions or builds on it, you can add a relation to it as outside work instead. List only the collection's own contributors as its creators.",
   },
   {
     label: "Who can see my collection?",
@@ -391,8 +432,7 @@ const faq = [
   },
   {
     label: "Why is my first version v42 and not v1?",
-    content:
-      "The number after v is an ID shared by every collection on SciConnect, not a count of your versions. The version's name, such as 2026.38.0, says when it was published.",
+    content: `The number after v is an ID shared by every collection on ${APP_NAME}, not a count of your versions. The version's name, such as 2026.38.0, says when it was published.`,
   },
   {
     label: "Can I move a collection to another workspace?",
@@ -402,7 +442,7 @@ const faq = [
   {
     label: "What identifiers are supported?",
     content:
-      "More than 700 types, from data repositories, scientific databases, archives and registries. They include DOI, arXiv, PubMed, GitHub, UniProt, Protein Data Bank and ClinicalTrials.gov. The list comes from the identifiers.org registry. You can use a URL for anything that has no other identifier.",
+      "Any web address, and more than 700 types of identifier. They include ISBN, ISSN, DOI, arXiv, GitHub, Wikidata, PubMed, UniProt and Protein Data Bank. The list comes from the identifiers.org registry.",
   },
 ];
 </script>
@@ -428,13 +468,13 @@ const faq = [
           <span
             class="bg-gradient-to-r from-amber-500 to-pink-500 bg-clip-text text-transparent"
           >
-            connect your research
+            show what is behind your work
           </span>
         </h1>
 
         <p class="text-muted mt-4 text-lg">
-          What SciConnect is for, and how to group, connect and publish your
-          research outputs with it.
+          What {{ APP_NAME }} is for, and how to gather, connect and publish
+          what is behind your work.
         </p>
 
         <ul class="mt-10 grid gap-4 sm:grid-cols-3">
@@ -503,20 +543,21 @@ const faq = [
         <UPageBody class="space-y-14">
           <DocsSection
             id="overview"
-            title="What is SciConnect?"
+            :title="`What is ${APP_NAME}?`"
             icon="i-lucide-compass"
           >
             <DocsText>
-              The outputs of one study usually end up in different places: the
-              paper with a journal, the data in a repository, the code on
-              GitHub. Each can be found on its own, but how they fit together is
-              easily lost.
+              The parts of one piece of work usually end up in different places.
+              For a study, that is the paper with a journal, the data in a
+              repository and the code on GitHub. For a story, it is the article,
+              the interviews and the documents behind it. Each can be found on
+              its own, but how they fit together is easily lost.
             </DocsText>
 
             <DocsText>
-              SciConnect records those connections. You group related outputs
-              into a collection, describe how they relate, and publish it as a
-              version others can find, explore and cite. The same record is
+              {{ APP_NAME }} records those connections. You bring the parts
+              together in a collection, describe how they relate, and publish it
+              as a version others can find, explore and cite. The same record is
               available to software in standard formats.
             </DocsText>
 
@@ -563,7 +604,7 @@ const faq = [
             <DocsText>
               A workspace holds collections and the people who manage them.
               Every account has a personal workspace; create an organization
-              workspace to share collections with your lab or team.
+              workspace to share collections with your team, lab or newsroom.
             </DocsText>
 
             <h3 class="text-highlighted pt-2 text-lg font-semibold">Roles</h3>
@@ -608,8 +649,8 @@ const faq = [
             icon="i-lucide-library"
           >
             <DocsText>
-              A collection groups outputs that belong together, such as a paper,
-              the data behind it and the code that analyzed it. Its type says
+              A collection groups things that belong together, such as a paper
+              with its data and code, or a story with its sources. Its type says
               what it is about, and decides how its public page is laid out:
             </DocsText>
 
@@ -650,8 +691,9 @@ const faq = [
             icon="i-lucide-file-text"
           >
             <DocsText>
-              A resource is a single research output. Give it a title, a type
-              and the identifier it has where it is published:
+              A resource is one part of the work: an article, a book, a
+              recording, a dataset or anything else with an address. Give it a
+              title, a type and the identifier it has where it is published:
             </DocsText>
 
             <div
@@ -689,13 +731,27 @@ const faq = [
             </div>
 
             <h3 class="text-highlighted pt-2 text-lg font-semibold">
+              Adding several at once
+            </h3>
+
+            <DocsText>
+              On the Resources page, choose Add several links and paste a list
+              of up to 50. Web addresses, DOIs, arXiv links and ORCID links all
+              work, and text around a link is ignored, so you can paste show
+              notes or a reference list. Titles and descriptions are filled in
+              where they can be found, and you check everything before it is
+              added.
+            </DocsText>
+
+            <h3 class="text-highlighted pt-2 text-lg font-semibold">
               Choosing an identifier
             </h3>
 
             <DocsText>
-              It doesn't have to be a DOI. You can choose from more than 700
-              types of identifier, from data repositories, scientific databases,
-              archives and registries. Some examples:
+              A web address is enough to start. If the resource also has
+              something more permanent, such as an ISBN or a DOI, use that
+              instead. There are more than 700 types to choose from. Some
+              examples:
             </DocsText>
 
             <ul
@@ -722,16 +778,16 @@ const faq = [
             </ul>
 
             <DocsText>
-              When you add a resource, search the type list for the repository
-              or database it is in, or
+              When you add a resource, search the type list for where it is
+              published, or
               <ULink
                 to="/identifiers"
                 class="text-highlighted font-medium underline underline-offset-4"
                 >browse every type</ULink
               >
-              first. If an output has several identifiers, use the one its
-              publisher or repository asks people to cite. Use a URL only when
-              there is nothing else, because ordinary links can break.
+              first. If it has several identifiers, use the one its publisher
+              asks people to cite. Ordinary links can break, so prefer a
+              permanent identifier when there is one.
             </DocsText>
 
             <IdentifierCredit />
@@ -745,9 +801,9 @@ const faq = [
             icon="i-lucide-git-fork"
           >
             <DocsText>
-              Relations turn a list of outputs into a record of how the work
-              fits together. They connect resources in the collection to each
-              other or to outside work.
+              Relations turn a list of links into a record of how the work fits
+              together. They connect resources in the collection to each other
+              or to outside work.
             </DocsText>
 
             <DocsText>
@@ -810,7 +866,7 @@ const faq = [
               :ui="calloutUi"
             />
 
-            <DocsText>A published collection has two kinds of link:</DocsText>
+            <DocsText>A published collection has several links:</DocsText>
 
             <ul class="grid gap-4 sm:grid-cols-2">
               <li
@@ -836,6 +892,11 @@ const faq = [
                 </p>
               </li>
             </ul>
+
+            <DocsText>
+              Set a custom address in the collection's settings. It applies
+              right away, and starts working once you publish.
+            </DocsText>
 
             <DocsVersionsDiagram />
 
@@ -882,8 +943,9 @@ const faq = [
 
             <DocsText>
               Names follow calendar versioning, or CalVer for short. That means
-              a version is named after the date it was published. SciConnect
-              uses the year, the week of that year, and a counter:
+              a version is named after the date it was published.
+              {{ APP_NAME }} uses the year, the week of that year, and a
+              counter:
             </DocsText>
 
             <DocsVersionName />
@@ -946,10 +1008,10 @@ const faq = [
 
           <DocsSection id="agents" title="Agents" icon="i-lucide-bot">
             <DocsText>
-              Research keeps moving after you publish: new papers cite your
-              data, and software gets new releases. If you use an AI agent or
+              Work keeps moving after you publish: others cite it, sources get
+              updated, and software gets new releases. If you use an AI agent or
               have a script of your own, it can help your collections keep up.
-              You run it and choose what it looks for; SciConnect gives it
+              You run it and choose what it looks for; {{ APP_NAME }} gives it
               limited access to your drafts, and a person always decides what is
               published.
             </DocsText>

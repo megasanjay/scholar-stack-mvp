@@ -262,6 +262,16 @@ const STAT_ICON_CLASSES: Record<string, string> = {
         description="Papers, datasets, software and other outputs that make up this collection."
       >
         <template #links>
+          <UButton
+            v-if="canAddResource"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-list-plus"
+            :to="`${basePath}/resources/links`"
+          >
+            Add several links
+          </UButton>
+
           <UTooltip
             :disabled="canAddResource"
             :text="
@@ -614,6 +624,15 @@ const STAT_ICON_CLASSES: Record<string, string> = {
               :to="`${basePath}/resources/new`"
             >
               Add a resource
+            </UButton>
+
+            <UButton
+              v-if="canAddResource"
+              color="neutral"
+              variant="link"
+              :to="`${basePath}/resources/links`"
+            >
+              Or paste a list of links
             </UButton>
           </div>
         </div>

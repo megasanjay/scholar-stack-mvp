@@ -51,7 +51,7 @@ export const buildDataciteJson = (collection: PublishedCollection) => {
       ...(funding.awardTitle && { awardTitle: funding.awardTitle }),
     })),
     publicationYear: (issued ?? new Date().toISOString()).slice(0, 4),
-    publisher: { name: "SciConnect" },
+    publisher: { name: APP_NAME },
     relatedIdentifiers: versionRelations(collection),
     rightsList: collection.license
       ? [

@@ -49,10 +49,11 @@ const defaultWorkspaceId = () =>
   "";
 
 const COLLECTION_TYPE_DESCRIPTIONS: Record<string, string> = {
-  organization: "Outputs from a lab, group or institution",
+  organization: "Work from a team, group or institution",
   other: "Anything that doesn't fit the other types",
-  person: "One researcher's work across projects",
-  project: "Data, code and papers from a single study",
+  person: "One person's work across projects",
+  project:
+    "Everything behind one piece of work, such as a study, book or story",
 };
 
 const collectionTypeOptions = COLLECTION_TYPE_JSON;
@@ -179,7 +180,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
           <UInput
             v-model="state.name"
             :maxlength="MAX_COLLECTION_TITLE_LENGTH"
-            placeholder="e.g. Retinal Imaging and Diabetes Study"
+            placeholder="e.g. Sources for my river pollution story"
             class="w-full"
             autofocus
           />

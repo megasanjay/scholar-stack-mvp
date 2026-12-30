@@ -35,7 +35,7 @@ const draft = [
     aria-hidden="true"
   >
     <!-- Gather: a chat with the agent, in its own window since it isn't part of
-      SciConnect -->
+      the app -->
     <template v-if="task === 'gather'">
       <div
         class="border-default bg-elevated/50 relative flex items-center justify-center border-b px-4 py-2.5"

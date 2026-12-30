@@ -46,8 +46,7 @@ export const ensureGhostWorkspace = async (tx: Prisma.TransactionClient) => {
     create: {
       id: GHOST_WORKSPACE_ID,
       title: "Curated Collections",
-      description:
-        "Published research outputs gathered and linked by the SciConnect team",
+      description: `Published research outputs gathered and linked by the ${APP_NAME} team`,
       type: "organization",
       WorkspaceMember: {
         create: { role: "owner", userId: GHOST_USER_ID },

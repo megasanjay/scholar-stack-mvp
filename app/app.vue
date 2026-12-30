@@ -26,12 +26,17 @@ useHead({
 });
 
 // The image shown when a page is shared
-const shareImage =
-  "https://kalai.fairdataihub.org/api/generate?title=SciConnect&description=Connect%20the%20papers%2C%20datasets%20and%20code%20behind%20your%20research&app=SciConnect.io&org=fairdataihub";
+const shareImage = `https://kalai.fairdataihub.org/api/generate?${new URLSearchParams(
+  {
+    title: APP_NAME,
+    description: "Show everything behind your work",
+    app: SITE_HOST,
+  },
+)}`;
 
 useSeoMeta({
   ogImage: shareImage,
-  titleTemplate: "%s - SciConnect",
+  titleTemplate: `%s - ${APP_NAME}`,
   twitterCard: "summary_large_image",
   twitterImage: shareImage,
 });

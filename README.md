@@ -1,10 +1,14 @@
 # SciConnect
 
-Reimagining the links between scientific research outputs and the people who need them.
+Show everything behind your work.
 
-The outputs of one study usually end up in different places: the paper with a journal, the data in a repository, the code on GitHub. Each can be found on its own, but how they fit together is easily lost. SciConnect records those connections.
+The parts of one piece of work usually end up in different places. For a study, that is the paper with a journal, the data in a repository and the code on GitHub. For a story, it is the article, the interviews and the documents behind it. Each can be found on its own, but how they fit together is easily lost. SciConnect records those connections.
 
-Researchers group related outputs (datasets, software, papers and more) into **collections**, describe how those outputs relate to each other, and publish fixed versions that others can find and cite. SciConnect doesn't host the outputs: they stay where they are published, and collections point to them by their identifiers. More than 700 identifier types are supported, from data repositories, scientific databases, archives and registries. That is possible thanks to [identifiers.org](https://identifiers.org), whose registry provides the types and where their identifiers lead. Collections live in personal or organization **workspaces** and are managed by their members.
+People bring related resources (articles, books, recordings, datasets, software and more) together in **collections**, describe how they relate to each other, and publish fixed versions that others can find, cite and embed. It is built for research first, and open to anyone who wants to do the same for their own work, such as journalists, podcasters, writers, teachers and open source maintainers.
+
+SciConnect doesn't host the resources: they stay where they are published, and collections point to them by link or identifier. More than 700 identifier types are supported besides plain web addresses, thanks to [identifiers.org](https://identifiers.org), whose registry provides the types and where their identifiers lead. Collections live in personal or organization **workspaces** and are managed by their members.
+
+The app's name and web address are set in [shared/utils/siteUrl.ts](shared/utils/siteUrl.ts).
 
 ## Tech stack
 

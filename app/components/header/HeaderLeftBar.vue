@@ -337,14 +337,14 @@ const resourceItems = computed<DropdownMenuItem[][]>(() =>
     <NuxtLink
       to="/dashboard"
       class="hover:bg-elevated/70 flex shrink-0 items-center gap-2 rounded-lg px-1.5 py-1 transition-colors"
-      aria-label="SciConnect dashboard"
+      :aria-label="`${APP_NAME} dashboard`"
     >
       <AppLogoIcon class="size-5" />
 
       <span
         class="text-highlighted hidden text-base font-bold tracking-tight md:inline"
       >
-        SciConnect
+        {{ APP_NAME }}
       </span>
     </NuxtLink>
 

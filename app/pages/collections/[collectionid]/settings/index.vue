@@ -15,10 +15,11 @@ const { collectionid } = useRoute().params as { collectionid: string };
 const DESCRIPTION_MAX = 350;
 
 const COLLECTION_TYPE_DESCRIPTIONS: Record<string, string> = {
-  organization: "Outputs from a lab, group or institution",
+  organization: "Work from a team, group or institution",
   other: "Anything that doesn't fit the other types",
-  person: "One researcher's work across projects",
-  project: "Data, code and papers from a single study",
+  person: "One person's work across projects",
+  project:
+    "Everything behind one piece of work, such as a study, book or story",
 };
 
 const collectionTypeOptions = COLLECTION_TYPE_JSON;
@@ -131,8 +132,8 @@ const SUBJECT_FIELD: Record<
 };
 
 const KEYWORDS_LABEL: Record<string, string> = {
-  organization: "Research areas",
-  person: "Research interests",
+  organization: "Topics",
+  person: "Interests",
 };
 
 const WEBSITE_LABEL: Record<string, string> = {
@@ -951,6 +952,14 @@ const deleteCollection = async () => {
       :image-url="collection?.imageUrl"
       :fallback="entityAvatarUrl(collection?.id)"
       :on-changed="imageChanged"
+    />
+
+    <CollectionAddress
+      v-if="isAdmin && collection"
+      :collectionid="collectionid"
+      :published="hasPublishedVersion"
+      :addresses="collection.addresses"
+      @changed="refreshCollection()"
     />
 
     <!-- Details -->

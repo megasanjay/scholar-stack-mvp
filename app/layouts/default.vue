@@ -30,7 +30,7 @@ const emailVerified = computed(
             to="/"
             class="flex flex-row items-center justify-start gap-2"
           >
-            <span class="text-xl font-bold"> SciConnect </span>
+            <span class="text-xl font-bold"> {{ APP_NAME }} </span>
           </NuxtLink>
 
           <div class="flex items-center gap-3 lg:order-2">

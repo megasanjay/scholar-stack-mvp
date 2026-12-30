@@ -50,22 +50,12 @@ const categories = [
 
 const otherWays = [
   {
-    title: "Prefer GitHub?",
-    description:
-      "Open an issue to report a bug or request a feature in public, and follow along as we work on it.",
-    icon: "i-simple-icons-github",
-    color: iconColors.neutral.tile,
-    to: "https://github.com/fairdataihub/sciconnect/issues/new",
-    external: true,
-  },
-  {
     title: "Looking for help?",
     description:
       "The docs cover workspaces, collections, resources and publishing.",
     icon: "i-lucide-book-open",
     color: iconColors.indigo.tile,
     to: "/docs",
-    external: false,
   },
 ];
 
@@ -174,13 +164,13 @@ const resetForm = () => {
           <span
             class="bg-gradient-to-r from-amber-600 to-pink-600 bg-clip-text text-transparent dark:from-amber-400 dark:to-pink-400"
           >
-            SciConnect better
+            {{ APP_NAME }} better
           </span>
         </h1>
 
         <p class="text-muted mt-4 max-w-2xl text-lg text-pretty">
-          SciConnect is still early. Tell us what's working, what's broken and
-          what's missing. Every message is read by the team.
+          {{ APP_NAME }} is still early. Tell us what's working, what's broken
+          and what's missing. Every message is read by the team.
         </p>
       </UContainer>
     </div>
@@ -277,7 +267,7 @@ const resetForm = () => {
               </UFormField>
 
               <UFormField
-                label="How do you feel about SciConnect?"
+                :label="`How do you feel about ${APP_NAME}?`"
                 name="rating"
                 hint="Optional"
               >
@@ -311,7 +301,7 @@ const resetForm = () => {
               </UFormField>
 
               <UFormField
-                label="Which part of SciConnect?"
+                :label="`Which part of ${APP_NAME}?`"
                 name="area"
                 hint="Optional"
               >
@@ -388,7 +378,7 @@ const resetForm = () => {
             >
               <span class="text-dimmed flex items-center gap-1.5 text-sm">
                 <UIcon name="i-lucide-lock" class="size-4 shrink-0" />
-                Only the SciConnect team can see your feedback.
+                Only the {{ APP_NAME }} team can see your feedback.
               </span>
 
               <UButton
@@ -408,7 +398,6 @@ const resetForm = () => {
             <li v-for="way in otherWays" :key="way.title">
               <NuxtLink
                 :to="way.to"
-                :target="way.external ? '_blank' : undefined"
                 class="group border-default bg-default hover:border-inverted focus-visible:outline-primary flex h-full gap-4 rounded-2xl border p-5 transition-colors"
               >
                 <IconTile :color="way.color" :icon="way.icon" size="md" />
@@ -420,11 +409,7 @@ const resetForm = () => {
                     {{ way.title }}
 
                     <UIcon
-                      :name="
-                        way.external
-                          ? 'i-lucide-external-link'
-                          : 'i-lucide-arrow-right'
-                      "
+                      name="i-lucide-arrow-right"
                       class="size-4 transition-transform group-hover:translate-x-1"
                     />
                   </p>

@@ -24,6 +24,7 @@ erDiagram
   Workspace ||--o{ CollectionMoveRequest : "to"
 
   Collection ||--o{ Version : "has"
+  Collection ||--o{ CollectionSlug : "custom addresses, old and new"
   Collection ||--o{ CollectionAccess : "grants"
   Collection ||--o{ HiddenCollection : "hidden by"
   Collection ||--o{ Starred : "starred by"
@@ -78,7 +79,12 @@ erDiagram
   Collection {
     int id PK
     bool autoChangelog "generate a missing changelog"
+    string slug "custom address shown to people, or null"
     string workspaceId FK
+  }
+  CollectionSlug {
+    string slug PK
+    int collectionId FK
   }
   CollectionAccess {
     string userId PK

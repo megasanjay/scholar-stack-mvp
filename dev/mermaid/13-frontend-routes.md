@@ -15,6 +15,10 @@ flowchart LR
     org["/org/:slug"]
   end
 
+  subgraph Bare["no layout, for other websites to frame"]
+    embed["/embed/:identifier"]
+  end
+
   subgraph Auth["layout: auth"]
     login["/login"]
     signup["/signup"]
@@ -41,6 +45,7 @@ flowchart LR
       cHome["index: overview"]
       cRes["resources"]
       cResNew["resources/new"]
+      cResLinks["resources/links"]
       cResOne["resources/:resourceid"]
       cResEdit["resources/:resourceid/edit"]
       cRel["relations"]
@@ -59,6 +64,7 @@ flowchart LR
   wsHome --> cHome
   cHome --> cRes --> cResOne --> cResEdit
   cRes --> cResNew
+  cRes --> cResLinks
   cHome --> cRel
   cHome --> cPublish -->|"after publish"| viewId
   view --> viewId

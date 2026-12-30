@@ -29,6 +29,14 @@ flowchart TD
 
 A collection keeps the details its type doesn't use, such as funding saved before its type changed. `publicVersionDetails` in `server/utils/collection/publicDetails.ts` empties them, and every public endpoint that returns a version's details must use it. The catalog hides licenses the same way, in its query. `Version.provenance` is never returned.
 
+## Custom addresses
+
+An owner or publisher sets one in the collection's settings (`PUT /api/collections/:id/slug`), and it applies right away, without a new version. The collection must have been published first. [The limits](19-public-identifiers.md#limits-on-custom-addresses) stop people from hoarding names. `resolveCollectionSlug` turns it into `c{collectionId}` for `GET /api/discover/collections/:identifier`, so `/view/my-show` and `/embed/my-show` open the latest published version. The star and click routes and the public API only take the permanent identifiers.
+
+## Embedding
+
+`/embed/:identifier` is a plain list of a collection's resources for other websites to show in a frame. The code to paste is on the page's share tab, with a preview that frames the same page (`frame-src 'self'` allows it). It is the only page that can be framed by another site: `securityHeaders.ts` lifts `X-Frame-Options` and `frame-ancestors` for it. Keep it to public data and plain links. Anything that acts for a signed-in user could be clicked by someone who can't tell what they are clicking.
+
 ## Public API
 
 Reads the same published versions, for scripts and agents. No session or token, 120 requests a minute per IP, and nothing is counted.

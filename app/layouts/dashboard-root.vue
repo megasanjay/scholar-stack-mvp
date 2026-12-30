@@ -8,7 +8,7 @@ const { isHidden } = useHeaderScroll();
       <template #left>
         <NuxtLink
           to="/"
-          aria-label="SciConnect home"
+          :aria-label="`${APP_NAME} home`"
           class="flex items-center gap-2"
         >
           <AppLogoIcon class="size-6" />
@@ -16,7 +16,7 @@ const { isHidden } = useHeaderScroll();
           <span
             class="text-highlighted hidden text-lg font-bold tracking-tight sm:inline"
           >
-            SciConnect
+            {{ APP_NAME }}
           </span>
         </NuxtLink>
       </template>
