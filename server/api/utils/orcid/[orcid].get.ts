@@ -26,7 +26,7 @@ type OrcidRecord = {
 };
 
 export default defineEventHandler(async (event): Promise<OrcidProfile> => {
-  await requireUserSession(event);
+  const { user } = await requireUserSession(event);
 
   const { orcid } = event.context.params as { orcid: string };
 
@@ -36,6 +36,13 @@ export default defineEventHandler(async (event): Promise<OrcidProfile> => {
       statusMessage: "Invalid ORCID",
     });
   }
+
+  // Each lookup makes the server call ORCID, which could block its IP
+  rateLimit(event, {
+    key: `orcid-lookup:${user.id}`,
+    limit: 120,
+    windowMs: 10 * 60 * 1000,
+  });
 
   const record = await $fetch<OrcidRecord>(
     `https://pub.orcid.org/v3.0/${orcid}/record`,

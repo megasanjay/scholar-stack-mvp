@@ -11,7 +11,7 @@ type RorRecord = {
 };
 
 export default defineEventHandler(async (event): Promise<RorOrganization> => {
-  await requireUserSession(event);
+  const { user } = await requireUserSession(event);
 
   const { ror } = event.context.params as { ror: string };
 
@@ -21,6 +21,13 @@ export default defineEventHandler(async (event): Promise<RorOrganization> => {
       statusMessage: "Invalid ROR ID",
     });
   }
+
+  // Each lookup makes the server call ROR, which could block its IP
+  rateLimit(event, {
+    key: `ror-lookup:${user.id}`,
+    limit: 120,
+    windowMs: 10 * 60 * 1000,
+  });
 
   const organization = await $fetch<RorRecord>(
     `https://api.ror.org/v2/organizations/${ror}`,
