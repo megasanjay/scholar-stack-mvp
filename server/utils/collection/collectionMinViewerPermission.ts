@@ -1,38 +1,13 @@
+/**
+ * Check the user can view the collection.
+ *
+ * Every member of the collection's workspace can, so there is no "viewer" role
+ * in CollectionAccess: a viewer is a member without a row there.
+ * collectionExists already checks the membership, and what an agent's token
+ * covers. Anyone outside the workspace gets its 404.
+ */
 export default defineEventHandler(async (event) => {
-  const { userId } = await requireUserOrAgent(event);
+  await collectionExists(event);
 
-  const { workspaceId: workspaceid } = await collectionContext(event);
-
-  // Check if the collection exists in the workspace
-  const collectionId = await collectionExists(event);
-
-  // Having access to the workspace is enough to view the collection
-  const workspaceMember = await prisma.workspaceMember.findFirst({
-    where: {
-      userId,
-      workspaceId: workspaceid,
-    },
-  });
-
-  if (workspaceMember) {
-    return true;
-  }
-
-  // Check access table for the workspace
-  const collectionAccess = await prisma.collectionAccess.findFirst({
-    where: {
-      collectionId,
-      userId,
-    },
-  });
-
-  if (
-    collectionAccess?.role !== "admin" &&
-    collectionAccess?.role !== "editor"
-  ) {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "You don't have permission to do this",
-    });
-  }
+  return true;
 });

@@ -27,24 +27,27 @@ export default async function readImageUpload(event: H3Event) {
     windowMs: 60 * 60 * 1000,
   });
 
-  // Checked before reading, as the body is held in memory. Node doesn't read
-  // past the stated length
-  const length = Number(getRequestHeader(event, "content-length"));
-
-  if (!length) {
-    throw createError({ statusCode: 400, statusMessage: "No image was sent" });
-  }
-
-  if (length > MAX_IMAGE_UPLOAD_BYTES) {
-    throw createError({
+  const tooLarge = () =>
+    createError({
       statusCode: 413,
       statusMessage: `Images can be up to ${MAX_IMAGE_UPLOAD_BYTES / 1024 / 1024} MB`,
     });
+
+  // Refuse early when the stated length is too large. It's missing when the
+  // body is sent in chunks, so the size is also checked while reading
+  if (
+    Number(getRequestHeader(event, "content-length")) > MAX_IMAGE_UPLOAD_BYTES
+  ) {
+    throw tooLarge();
   }
 
-  const body = await readRawBody(event, false);
+  const body = await readBodyUpTo(event, MAX_IMAGE_UPLOAD_BYTES);
 
-  if (!body?.length) {
+  if (!body) {
+    throw tooLarge();
+  }
+
+  if (!body.length) {
     throw createError({ statusCode: 400, statusMessage: "No image was sent" });
   }
 
