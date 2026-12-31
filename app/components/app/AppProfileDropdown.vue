@@ -67,6 +67,18 @@ const items = computed<DropdownMenuItem[][]>(() => [
   ],
   [
     {
+      icon: "i-lucide-book-open",
+      label: "Documentation",
+      to: "/docs",
+    },
+    {
+      icon: "i-lucide-message-square",
+      label: "Feedback",
+      to: "/feedback",
+    },
+  ],
+  [
+    {
       icon: "i-lucide-log-out",
       label: "Log out",
       onSelect: logout,
